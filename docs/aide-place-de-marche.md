@@ -1,6 +1,6 @@
 # Page d'aide : le texte prêt pour l'ouverture de la place de marché
 
-Brouillon du 28 novembre 2026. **Rien n'est dans l'application** : la page d'aide actuelle (`src/data/docs/aide.ts`) dit cinq sièges, et c'est exact tant que la place est fermée. Ce texte s'applique le jour où `PLACE_DE_MARCHE=on` est posé pour tous.
+Brouillon du 28 novembre 2026. **Français validé par le client le 28 novembre 2026**, sauf la dernière réponse (teneur de compte) qui reste **[à valider]**. **Rien n'est dans l'application** : la page d'aide actuelle (`src/data/docs/aide.ts`) dit cinq sièges, et c'est exact tant que la place est fermée. Ce texte s'applique le jour où `PLACE_DE_MARCHE=on` est posé pour tous.
 
 Règles suivies : `ETALON.md` § 10 (le geste avant la menace, un vocabulaire calme, rien de retiré, la liquidité d'abord) ; un seul mot « Frais », jamais « commission », jamais qui les perçoit ni leur décomposition ; la contrepartie reste anonyme ; la voix « vous ». L'anglais ne s'écrit qu'une fois le français validé : il est donné ici pour mémoire.
 
@@ -34,6 +34,25 @@ Chapitre en tableau « Question · Réponse ».
 | Combien cela coûte-t-il ? | Vous lisez une seule ligne, « Frais », dans le contrat, avant de signer. Elle est convenue avec vous et vous ne signez rien sans l'avoir vue. |
 | Que dois-je savoir avant de vendre ou d'acheter ? | Peu de titres non cotés s'échangent : prévoyez un délai, une annonce peut ne recevoir aucune proposition, et aucun prix n'est garanti. Le capital n'est pas garanti. Le texte complet est dans « Risques et limites ». |
 | Quand les titres et l'argent changent-ils de main ? | **[à valider : dépend du teneur de compte retenu]** Les fonds de l'acheteur et les titres du vendeur sont bloqués, puis l'échange est réglé le même jour. |
+
+## 2 bis. L'anglais, prêt à publier avec le français
+
+Écrit après la validation du français. La dernière paire dépend de la même décision que le français (teneur de compte).
+
+| Question | Answer |
+|---|---|
+| What is the Exchange? | A place where clients post a listing to sell or buy unlisted Treasury securities, and receive price offers. Purpose arranges the exchange: it brings the two parties together and follows them through to settlement. |
+| Who can take part? | Any client whose file allows investing. If the "Exchange" seat does not appear in your bar, write to us: we will look at your file. |
+| How do I post a listing? | In "Exchange", tap "Post a listing": you choose the line, the amount (face value, with the number of securities), the price, and say whether a part of it can be taken. A listing commits no one. The house reviews it before publishing; it may not be published, and you are then given a reason. |
+| Is my name visible? | No. Listings and offers are anonymous: nobody sees who you are, and you do not see who answers. There is no messaging: one answers with a price. |
+| How do I answer a listing? | Two gestures: "Accept the price" or "Propose another price". The poster sees the offers received, without names, and accepts or refuses one. |
+| Can I take a part? | If the seller or buyer allowed splitting, yes, from a minimum amount set by the house (or to clear what remains). Otherwise the offer covers the whole. The amount, or face value, is shown first, with the number of securities. |
+| What happens when an offer is accepted? | An agreement in principle is reached, valid for 72 hours. The house calls you to agree your fees; you then read the exchange contract and sign it with your six-digit code. After 72 hours without both parties' signatures, the agreement lapses and the quantity returns to the listing. |
+| How much does it cost? | You read a single line, "Fees", in the contract, before signing. It is agreed with you and you sign nothing without having seen it. |
+| What should I know before selling or buying? | Few unlisted securities trade: allow for a delay, a listing may receive no offer, and no price is guaranteed. Capital is not guaranteed. The full text is in "Risks and limits". |
+| When do securities and money change hands? | **[to validate]** The buyer's funds and the seller's securities are blocked, then the exchange is settled the same day. |
+
+Titre du chapitre : « The Exchange » ; promesse : « sell or buy between clients, over the counter, with Purpose arranging the exchange ».
 
 ## 3. Au moment de publier
 
