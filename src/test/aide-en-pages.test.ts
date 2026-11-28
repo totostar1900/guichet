@@ -76,8 +76,8 @@ describe("l'aide se lit en pages", () => {
        répétés sous les tuiles, à déplier un par un. */
     expect(src, "un accordéon est revenu sur l'index de l'aide").not.toMatch(/FoldSection|FoldAll/);
     expect(code("src/app/info/aide/page.tsx"), "un accordéon est revenu sur l'index de l'aide").not.toMatch(/FoldSection|FoldAll/);
-    // Non-vacuité : les sept chapitres sont bien ceux qu'on attend.
-    expect(PUBLIC_DOCS[0]?.chapters.length, "l'aide n'a plus ses sept chapitres").toBe(7);
+    // Non-vacuité : les huit chapitres sont bien ceux qu'on attend (le huitième, « La Place de marché », est entré à l'ouverture de la place, le 28 novembre 2026).
+    expect(PUBLIC_DOCS[0]?.chapters.length, "l'aide n'a plus ses huit chapitres").toBe(8);
   });
 
   /* CHAQUE CHAPITRE DIT CE QU'ON Y TROUVE, puisqu'il ne compte plus. */

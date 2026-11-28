@@ -59,9 +59,7 @@ export function paires(source: string): { fr: string; en: string }[] {
 
 /** Les sièges du dock, dans leur ordre : la propriété « label » de chaque entrée, suivie de « icon ». */
 export function siegesDuDock(shell: string): string[] {
-  /* LA SIXIÈME ICÔNE (la place de marché) EST CONDITIONNELLE : `...(place ? [{ … }] : [])`. L'aide annonce les sièges de tout client ; tant que la place est fermée, il y en a cinq. Quand elle s'ouvrira
-     à tous, l'aide devra dire six sièges et ce filtre tombera. */
-  return [...sansNotes(shell).replace(/\.\.\.\(place \? \[[\s\S]*?\] : \[\]\)/g, "").matchAll(/label:\s*t\("([^"]+)"\),\s*icon/g)].map((m) => m[1]);
+  return [...sansNotes(shell).matchAll(/label:\s*t\("([^"]+)"\),\s*icon/g)].map((m) => m[1]);
 }
 
 /** Les étiquettes de page que « nav-groups » déclare. */
@@ -169,7 +167,7 @@ describe("les sièges de l'aide sont ceux du dock", () => {
     /* NON VACUITÉ, D'ABORD : le dock a bien été lu. Un motif qui ne trouve
        plus aucun siège rendrait « aucune annonce fausse » — c'est ce que
        répond aussi une page irréprochable. */
-    expect(dock, "le dock n'a pas été relu : le motif ne trouve plus ses étiquettes").toEqual(["Accueil", "Activité", "Investir", "Marché", "Aide"]);
+    expect(dock, "le dock n'a pas été relu : le motif ne trouve plus ses étiquettes").toEqual(["Accueil", "Activité", "Investir", "Marché", "Place", "Aide"]);
     const annonces = fr.flatMap((p) => annonceDeSieges(p.fr));
     expect(annonces.length, "la page ne dit plus combien de sièges porte la barre du bas : la clause ne garde plus rien").toBeGreaterThan(0);
     for (const a of annonces) {
