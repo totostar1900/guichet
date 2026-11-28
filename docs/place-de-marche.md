@@ -1,0 +1,53 @@
+# Place de marché de gré à gré : dossier pour le juriste et la direction
+
+Document de travail du 28 novembre 2026. Il ne tranche aucun point de conformité ; il rassemble ce que le code fait aujourd'hui et les propositions à valider. La place reste fermée en production (`PLACE_DE_MARCHE` non posé).
+
+## 1. Le contrat d'échange : les cinq blocs que le client lit
+
+Chaque participant lit le contrat sur sa page d'accord, puis le signe avec le code à six chiffres de son compte (le même que celui du verrou et des ordres), dans les 72 heures de l'accord de principe.
+
+1. **Parties et rôle d'arrangeur.** Le client est vendeur ou acheteur ; la contrepartie reste anonyme. Purpose arrange l'échange : elle rapproche les parties, reçoit les fonds, livre les titres.
+2. **Objet.** Nombre de titres, facial, prix, valeur.
+3. **Frais.** Les frais propres au participant, en une seule ligne ; jamais ceux de l'autre partie, ni leur destination, ni leur décomposition.
+4. **Règlement.** Blocage des fonds de l'acheteur et des titres du vendeur, puis échange réglé le même jour.
+5. **Dispositions juridiques.** *Espace réservé : « [Texte du juriste : à insérer avant l'ouverture.] »* Aucune clause n'est écrite dans l'application.
+
+À rédiger par le juriste : le bloc 5, les conditions générales de la place de marché, la définition du rôle d'arrangeur, la clause d'exclusivité (proposition au § 3), le traitement d'un accord tombé (72 heures écoulées) et d'un échec de règlement.
+
+## 2. Teneur de compte des titres non cotés : propositions
+
+Aujourd'hui le règlement est un **constat saisi par le desk** : l'application ne déplace aucun titre. Trois façons de le rendre réel, à faire valider par la conformité :
+
+- **A. Registre interne.** Purpose tient le registre des titres non cotés de ses clients et inscrit le transfert le jour du règlement. Simple pour le client ; engage la responsabilité de la maison comme teneur de registre.
+- **B. Teneur de compte tiers.** Les titres restent chez le teneur de compte habituel de chaque partie ; la maison transmet les instructions de livraison contre paiement. Aucun registre à tenir ; dépend des délais de chaque teneur.
+- **C. Mixte.** Les fonds passent par un compte de séquestre de la maison ; les titres sont livrés par attestation de transfert signée, que le client fait inscrire chez son teneur. Intermédiaire, mais le transfert des titres reste à la charge du client.
+
+Recommandation : B ou C selon ce que la conformité accepte, A seulement si la maison est agréée pour tenir ce registre. À trancher avant l'ouverture : sans réponse, la place constate ce que le desk dit avoir fait.
+
+## 3. Clause d'exclusivité : proposition
+
+*Texte de travail, à relire et à réécrire par le juriste.*
+
+> **Exclusivité.** Pendant une durée de **[douze] mois** à compter de la mise en relation par la Plateforme, chaque Partie s'interdit de conclure, directement ou indirectement, avec la contrepartie qui lui a été présentée ou avec toute personne agissant pour son compte, une opération portant sur les mêmes titres autrement que par l'intermédiaire de la Plateforme. La Plateforme ne communique pas l'identité de la contrepartie. En cas de manquement, la Partie défaillante est redevable envers Purpose Capital d'une indemnité égale aux frais qui auraient été dus sur l'opération, sans préjudice de tout autre recours.
+
+Points à décider avec le juriste : la durée ; l'indemnité (égale aux frais, ou forfaitaire) ; la preuve d'un contournement, puisque les parties ne se connaissent pas. L'anonymat est la première protection : le contournement suppose que l'une des parties devine l'autre.
+
+## 4. Réglages posés par défaut (modifiables par la direction sur `/desk/place/accords`)
+
+| Réglage | Valeur par défaut | Effet |
+|---|---|---|
+| Écart permis au repère | 10 % | Une proposition au-delà de l'écart est refusée ; une annonce hors écart est signalée au desk à la modération. Repère : prix de l'adjudication ou du desk pour la dette, dernier cours pour une action ; sans repère connu, la ligne n'est pas encadrée. |
+| Facial minimum d'un échange | 1 000 000 FCFA | Une proposition sous le minimum est refusée, sauf pour solder ce qui reste de l'annonce. |
+| Fourchette de frais | non posée | Tant que la direction n'a rien posé, tout montant convenu demande sa dérogation. À fixer : pourcentage bas et haut, plancher, plafond. |
+| Durée d'une annonce | 30 jours | Valeur du code. |
+
+## 5. Avis au client
+
+Par WhatsApp et par e-mail, sans identité ni frais, au mieux (un avis qui échoue ne bloque pas le geste) : proposition reçue, accord de principe, signature de l'autre partie, signature des deux, échange réglé, échec, annulation. **Pas encore fait** : le rappel avant la fin des 72 heures (il demande une tâche planifiée).
+
+## 6. Avant l'ouverture
+
+1. Appliquer la migration `0137_place_de_marche.sql` (relue par la direction ; elle réserve à la direction les frais, les réglages et les accès des gestionnaires).
+2. Textes du juriste insérés ; décision sur le teneur de compte.
+3. Fourchette de frais posée ; réglages relus.
+4. `PLACE_DE_MARCHE=on` ; page d'aide réécrite à six sièges et datée.

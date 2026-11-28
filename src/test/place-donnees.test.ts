@@ -26,7 +26,7 @@ describe("la place, de bout en bout", () => {
   });
   it("déposer, modérer, publier, répondre, accepter : l'accord naît, et l'identité ne sort jamais", async () => {
     const o = await uneLigne();
-    const depot = await deposerUneAnnonce(moi("u-acheteur"), { sens: "achete", offerId: o.id, facial: o.nominal * 100, decoupage: true, prix: 94 });
+    const depot = await deposerUneAnnonce(moi("u-acheteur"), { sens: "achete", offerId: o.id, facial: o.nominal * 300, decoupage: true, prix: 94 });
     if (!depot.ok) throw new Error(depot.erreur);
     expect((await annoncesAModerer()).some((a) => a.id === depot.id)).toBe(true);
     expect((await annoncesPubliees("u-vendeur")).some((a) => a.id === depot.id)).toBe(false);
@@ -35,21 +35,21 @@ describe("la place, de bout en bout", () => {
     expect((await modererUneAnnonce(desk, depot.id, "publier")).ok).toBe(true);
     const vues = await annoncesPubliees("u-vendeur");
     const v = vues.find((a) => a.id === depot.id)!;
-    expect(v).toMatchObject({ facial: o.nominal * 100, titres: 100, decoupage: true, mienne: false });
+    expect(v).toMatchObject({ facial: o.nominal * 300, titres: 300, decoupage: true, mienne: false });
     expect(JSON.stringify(vues)).not.toMatch(/u-acheteur|exemple\.test|Nom u-/);
-    const moi2 = await repondre(moi("u-acheteur"), depot.id, { facial: o.nominal * 10, prix: 94 });
+    const moi2 = await repondre(moi("u-acheteur"), depot.id, { facial: o.nominal * 100, prix: 94 });
     expect(moi2.ok).toBe(false);
-    const rep = await repondre(moi("u-vendeur"), depot.id, { facial: o.nominal * 40, prix: 93 });
+    const rep = await repondre(moi("u-vendeur"), depot.id, { facial: o.nominal * 100, prix: 93 });
     if (!rep.ok) throw new Error(rep.erreur);
     const recues = await propositionsRecues(moi("u-acheteur"), depot.id);
     expect(recues?.liste).toHaveLength(1);
-    expect(recues?.liste[0]).toMatchObject({ titres: 40, facial: o.nominal * 40, prix: 93 });
+    expect(recues?.liste[0]).toMatchObject({ titres: 100, facial: o.nominal * 100, prix: 93 });
     expect(JSON.stringify(recues?.liste)).not.toMatch(/u-vendeur/);
     expect(await propositionsRecues(moi("u-vendeur"), depot.id)).toBeNull();
     const acc = await accepterUneProposition(moi("u-acheteur"), depot.id, rep.id);
     expect(acc.ok).toBe(true);
     const apres = (await annoncesPubliees("u-vendeur")).find((a) => a.id === depot.id)!;
-    expect(apres).toMatchObject({ titresOfferts: 60, facialOffert: o.nominal * 60 });
+    expect(apres).toMatchObject({ titresOfferts: 200, facialOffert: o.nominal * 200 });
   });
   it("sans découpage, il faut prendre la totalité", async () => {
     const o = await uneLigne();
@@ -124,5 +124,35 @@ describe("de l'accord de principe au règlement", () => {
     expect((await passageDuDesk(desk, acc.id, "bloquer_titres")).ok).toBe(true);
     expect((await passageDuDesk(desk, acc.id, "regler")).ok).toBe(true);
     expect((await mesAccords("u-a2"))[0]).toMatchObject({ etat: "regle", fondsBloques: true, titresBloques: true });
+  });
+});
+
+import { PARAMETRES_PAR_DEFAUT, parametres, poserLesParametresDeLaPlace, repereDeLaLigne } from "@/lib/place-donnees";
+
+describe("les réglages de la direction", () => {
+  it("défauts d'abord ; la direction seule les change, avec l'ancien et le nouveau au journal", async () => {
+    expect(await parametres()).toEqual(PARAMETRES_PAR_DEFAUT);
+    expect((await poserLesParametresDeLaPlace(desk, { ecartMaxPct: 5, facialMinimum: 2_000_000 })).ok).toBe(false);
+    expect((await poserLesParametresDeLaPlace(direction, { ecartMaxPct: 101, facialMinimum: 0 })).ok).toBe(false);
+    expect((await poserLesParametresDeLaPlace(direction, { ecartMaxPct: 5, facialMinimum: 2_000_000 })).ok).toBe(true);
+    expect(await parametres()).toEqual({ ecartMaxPct: 5, facialMinimum: 2_000_000 });
+    await poserLesParametresDeLaPlace(direction, PARAMETRES_PAR_DEFAUT);
+  });
+  it("le repère d'une dette est son prix en %, celui d'une action son dernier cours ; sans valeur, pas de repère", async () => {
+    const o = await uneLigne();
+    expect(repereDeLaLigne({ ...o, servedPricePct: 97, pricePct: 95 }, "pct")).toBe(97);
+    expect(repereDeLaLigne({ ...o, servedPricePct: undefined, pricePct: 95 }, "pct")).toBe(95);
+    expect(repereDeLaLigne({ ...o, lastPrice: 12_000, pricePerShare: 10_000 }, "fcfa")).toBe(12_000);
+    expect(repereDeLaLigne({ ...o, servedPricePct: undefined, pricePct: undefined }, "pct")).toBeUndefined();
+  });
+  it("une annonce à modérer porte son écart au repère, et un prix hors de l'écart est signalé", async () => {
+    const o = (await repo().listOffers()).find((x) => ligneAdmise(x) && repereDeLaLigne(x, unitePourLaLigne(x)));
+    if (!o) return; // aucune ligne de démonstration avec un repère : rien à mesurer
+    const repere = repereDeLaLigne(o, unitePourLaLigne(o))!;
+    const hors = await deposerUneAnnonce(moi("u-ecart"), { sens: "achete", offerId: o.id, facial: o.nominal * 10, decoupage: true, prix: repere * 1.5 });
+    if (!hors.ok) throw new Error(hors.erreur);
+    const vue = (await annoncesAModerer()).find((a) => a.id === hors.id)!;
+    expect(vue.horsEcart).toBe(true);
+    expect(Math.round(vue.ecartPct!)).toBe(50);
   });
 });

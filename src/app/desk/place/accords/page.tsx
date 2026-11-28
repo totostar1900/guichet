@@ -4,8 +4,8 @@ import { isResponsable } from "@/lib/auth/types";
 import { getT } from "@/i18n/server";
 import { fmt, fmtDateTime } from "@/lib/format";
 import { facialLisible } from "@/lib/domain/facial-lisible";
-import { accordsDuDesk, fourchette } from "@/lib/place-donnees";
-import { fraisConvenus, passage, poserFourchette } from "./actions";
+import { accordsDuDesk, fourchette, parametres } from "@/lib/place-donnees";
+import { fraisConvenus, passage, poserFourchette, poserReglages } from "./actions";
 import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +18,7 @@ export const metadata = { title: "Place de marché : accords" };
 export default async function AccordsDuDesk() {
   const s = await requireDesk("/desk/place/accords");
   const t = await getT();
-  const [liste, four] = await Promise.all([accordsDuDesk(), fourchette()]);
+  const [liste, four, reglages] = await Promise.all([accordsDuDesk(), fourchette(), parametres()]);
   const direction = isResponsable(s);
   return (
     <div className={styles.page}>
@@ -40,6 +40,19 @@ export default async function AccordsDuDesk() {
           </form>
         ) : (
           <p className={styles.meta}>{t("Seule la direction pose la fourchette.")}</p>
+        )}
+      </section>
+      <section className={styles.bloc}>
+        <h2>{t("Réglages de la place")}</h2>
+        <p className={styles.meta}>{`${t("Écart permis au repère")} : ${reglages.ecartMaxPct} % · ${t("Facial minimum d'un échange")} : ${fmt(reglages.facialMinimum)} FCFA`}</p>
+        {direction ? (
+          <form action={poserReglages} className={styles.form}>
+            <input name="ecartMaxPct" placeholder={t("Écart permis (%)")} defaultValue={reglages.ecartMaxPct} inputMode="decimal" />
+            <input name="facialMinimum" placeholder={t("Facial minimum (FCFA)")} defaultValue={reglages.facialMinimum} inputMode="numeric" />
+            <button className="btn primary sm" type="submit">{t("Poser")}</button>
+          </form>
+        ) : (
+          <p className={styles.meta}>{t("Seule la direction pose les réglages.")}</p>
         )}
       </section>
       <section className={styles.bloc}>

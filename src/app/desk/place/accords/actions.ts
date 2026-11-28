@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireDesk, requireResponsable } from "@/lib/auth";
-import { convenirLesFrais, passageDuDesk, poserLaFourchette } from "@/lib/place-donnees";
+import { convenirLesFrais, passageDuDesk, poserLaFourchette, poserLesParametresDeLaPlace } from "@/lib/place-donnees";
 
 const nb = (v: FormDataEntryValue | null): number => Number(String(v ?? "").replace(/\s/g, "").replace(",", "."));
 
@@ -25,5 +25,12 @@ export async function passage(form: FormData): Promise<void> {
 export async function poserFourchette(form: FormData): Promise<void> {
   const s = await requireResponsable("/desk/place/accords");
   await poserLaFourchette(s, { pctMin: nb(form.get("pctMin")), pctMax: nb(form.get("pctMax")), plancher: nb(form.get("plancher")), plafond: nb(form.get("plafond")) });
+  revalidatePath("/desk/place/accords");
+}
+
+/** L'écart permis au repère et le facial minimum d'un échange : la direction seule. */
+export async function poserReglages(form: FormData): Promise<void> {
+  const s = await requireResponsable("/desk/place/accords");
+  await poserLesParametresDeLaPlace(s, { ecartMaxPct: nb(form.get("ecartMaxPct")), facialMinimum: nb(form.get("facialMinimum")) });
   revalidatePath("/desk/place/accords");
 }

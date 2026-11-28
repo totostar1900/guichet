@@ -33,6 +33,7 @@ export default async function DeskPlacePage() {
             <li key={a.id} className={styles.ligne}>
               <span>
                 <strong>{a.titre}</strong> · {a.sens === "vend" ? t("vend") : t("cherche")} · {facialLisible(a.quantite * a.nominal)} FCFA · {fmt(a.quantite)} {t("titres")} · {a.decoupage ? t("découpage permis") : t("tout ou rien")} · {a.prix.toLocaleString("fr-FR")} {a.unite === "pct" ? "%" : "FCFA"} · {fmtDate(a.deposeeLe)}
+                {a.ecartPct != null && <> · <span className={a.horsEcart ? styles.hors : undefined}>{t("écart au repère")} {a.ecartPct > 0 ? "+" : ""}{a.ecartPct.toFixed(1)} %{a.horsEcart ? ` · ${t("hors de l'écart permis")}` : ""}</span></>}
               </span>
               <form action={moderer} className={styles.gestes}>
                 <input type="hidden" name="id" value={a.id} />

@@ -167,7 +167,7 @@ export function prixDansLEcart(prix: number, repere: number | undefined, ecartMa
 }
 
 /** Quelqu'un répond à une annonce publiée : une quantité (partielle permise) et un prix. */
-export function proposer(a: Annonce, accords: Accord[], p: { id: string; porteur: string; quantite: number; prix: number; le: string }, repere?: number, ecartMaxPct?: number): Resultat<{ proposition: Proposition }> {
+export function proposer(a: Annonce, accords: Accord[], p: { id: string; porteur: string; quantite: number; prix: number; le: string }, repere?: number, ecartMaxPct?: number, facialMinimum = 0): Resultat<{ proposition: Proposition }> {
   if (a.etat !== "publiee") return non("Cette annonce n'est pas ouverte aux réponses.");
   if (a.expireLe && Date.parse(p.le) > Date.parse(a.expireLe)) return non("Cette annonce a expiré.");
   if (p.porteur === a.porteur) return non("Vous ne pouvez pas répondre à votre propre annonce.");
@@ -175,6 +175,7 @@ export function proposer(a: Annonce, accords: Accord[], p: { id: string; porteur
   const restant = quantiteOfferte(a, accords);
   if (p.quantite > restant) return non(`Il ne reste que ${restant} titre(s) à offrir (facial ${facialDe(restant, a.nominal)} FCFA).`);
   if (!a.decoupage && p.quantite !== restant) return non(`Le découpage n'est pas permis : la proposition porte sur la totalité encore offerte, ${restant} titre(s), facial ${facialDe(restant, a.nominal)} FCFA.`);
+  if (facialMinimum > 0 && facialDe(p.quantite, a.nominal) < facialMinimum && p.quantite !== restant) return non(`Un échange porte sur ${facialMinimum} FCFA de facial au moins, sauf pour solder ce qui reste de l'annonce.`);
   if (!Number.isFinite(p.prix) || p.prix <= 0) return non("Le prix doit être positif.");
   if (!prixDansLEcart(p.prix, repere, ecartMaxPct)) return non("Ce prix s'écarte trop du repère du marché.");
   return { ok: true, proposition: { id: p.id, annonceId: a.id, porteur: p.porteur, quantite: p.quantite, prix: p.prix, etat: "ouverte", le: p.le } };

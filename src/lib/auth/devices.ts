@@ -227,7 +227,7 @@ export async function forgetDevice(s: Session, id: string): Promise<void> {
 
 /** Adding or removing a device is told on both proven channels: the one thing a thief cannot silence. */
 /** Une phrase au client sur ses deux canaux prouvés, et au journal : ce qu'un voleur ne peut pas faire taire. Au mieux de l'effort : le fait est déjà accompli. */
-async function annoncerAuClient(userId: string, sujet: string, texte: string): Promise<void> {
+export async function annoncerAuClient(userId: string, sujet: string, texte: string): Promise<void> {
   try {
     const ch = await repo().getChannelStatus(userId);
     const { whatsappConfigured, sendWhatsAppText, emailConfigured, sendEmail } = await import("@/lib/notify/providers");

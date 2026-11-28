@@ -287,4 +287,12 @@ export const EN_COMPRENDRE: Record<string, string> = {
   "Régler l'échange": "Settle the exchange",
   "Annuler l'accord": "Cancel the agreement",
   "Place": "Exchange",
+  "Réglages de la place": "Marketplace settings",
+  "Écart permis au repère": "Allowed gap to the reference",
+  "Facial minimum d'un échange": "Minimum face value per exchange",
+  "Écart permis (%)": "Allowed gap (%)",
+  "Facial minimum (FCFA)": "Minimum face value (FCFA)",
+  "Seule la direction pose les réglages.": "Only the direction sets the settings.",
+  "écart au repère": "gap to the reference",
+  "hors de l'écart permis": "outside the allowed gap",
 };

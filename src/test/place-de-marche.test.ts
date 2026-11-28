@@ -272,3 +272,31 @@ describe("le domaine ne dépend de rien", () => {
     expect(d).not.toMatch(/^import /m);
   });
 });
+
+/* 28 novembre 2026 : le facial minimum d'un échange (solde permis) et l'écart au repère. */
+describe("facial minimum et écart au repère", () => {
+  const a = creerUneAnnonce({ id: "m1", sens: "vend", offerId: "o", porteur: "p-v", quantite: 100, nominal: 1_000_000, decoupage: true, prix: 95, unite: "pct", le: "2026-11-28T08:00:00Z" });
+  if (!a.ok) throw new Error(a.erreur);
+  const pub = publier(a.annonce, "desk", "2026-11-28T09:00:00Z");
+  if (!pub.ok) throw new Error(pub.erreur);
+  const ouverte = pub.annonce;
+  const rep = (quantite: number, prix = 95) => proposer(ouverte, [], { id: "x", porteur: "p-a", quantite, prix, le: "2026-11-28T10:00:00Z" }, 95, 10, 5_000_000);
+
+  it("une proposition sous le minimum est refusée, au minimum ou au-dessus elle passe", () => {
+    expect(rep(4).ok).toBe(false);
+    expect(rep(5).ok).toBe(true);
+    expect(rep(100).ok).toBe(true);
+  });
+  it("solder ce qui reste est permis même sous le minimum", () => {
+    const r = proposer(ouverte, [{ id: "ac", annonceId: "m1", propositionId: "p", offerId: "o", vendeur: "p-v", acheteur: "p-b", quantite: 98, nominal: 1_000_000, prix: 95, unite: "pct", etat: "accord_de_principe", creeLe: "2026-11-28T09:30:00Z", expireLe: "2026-12-01T09:30:00Z", frais: {}, signatures: {}, bloque: {} }], { id: "x", porteur: "p-a", quantite: 2, prix: 95, le: "2026-11-28T10:00:00Z" }, 95, 10, 5_000_000);
+    expect(r.ok).toBe(true);
+  });
+  it("sans minimum posé, aucune contrainte de montant", () => {
+    expect(proposer(ouverte, [], { id: "x", porteur: "p-a", quantite: 1, prix: 95, le: "2026-11-28T10:00:00Z" }, 95, 10, 0).ok).toBe(true);
+  });
+  it("un prix au-delà de l'écart permis au repère est refusé, dans l'écart il passe", () => {
+    expect(rep(10, 106).ok).toBe(false);
+    expect(rep(10, 104).ok).toBe(true);
+    expect(rep(10, 85).ok).toBe(false);
+  });
+});

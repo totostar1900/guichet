@@ -90,6 +90,14 @@ describe("ce qui reste au desk", () => {
     for (const kind of ["partenaire", "commission_fonds", "releve_commissionnement", "trailer_historique", "frais", "recu_de_tiers"]) expect(m, `le kind ${kind} n'est pas réservé`).toContain(`'${kind}'`);
   });
 
+  it("la migration 0137 réserve à la direction les frais de la place, ses réglages et les accès des gestionnaires, et laisse la modération aux opérateurs", () => {
+    const m = readFileSync(join(ROOT, "..", "supabase/migrations/0137_place_de_marche.sql"), "utf8");
+    for (const kind of ["place_accord", "place_fourchette", "place_parametres", "gestionnaire_acces"]) expect(m, `le kind ${kind} n'est pas réservé`).toContain(`'${kind}'`);
+    expect(m, "la 0137 doit garder les kinds de la 0136").toContain("'releve_commissionnement'");
+    expect(m, "les annonces se modèrent : un opérateur les lit").not.toMatch(/not in \([^)]*'place_annonce'/);
+    expect(m).toMatch(/using \(is_responsable\(\)\)/);
+  });
+
   it("les frais de gestion, eux, se montrent au client", () => {
     // L’inverse de la règle au-dessus : ce chiffre doit atteindre le Guichet.
     expect(files.some((f) => f.path.startsWith("app/fonds/") && f.text.includes("managementFeePct"))).toBe(true);

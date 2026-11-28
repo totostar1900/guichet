@@ -33,3 +33,7 @@
   margin: 0;
   color: var(--ink-3);
 }
+.hors {
+  color: var(--crit);
+  font-weight: 600;
+}

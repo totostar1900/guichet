@@ -6,6 +6,8 @@ import { positionsFrom } from "@/lib/positions";
 import {
   accepter,
   annuler,
+  ecartAuRepere,
+  prixDansLEcart,
   bloquer,
   convenirDesFrais,
   echouer,
@@ -131,10 +133,12 @@ export async function repondre(s: Session, annonceId: string, d: { facial?: numb
   const titres = a.decoupage ? (d.facial ?? 0) / a.nominal : restant;
   if (!Number.isInteger(titres)) return { ok: false, erreur: `Le facial doit être un multiple du nominal d'un titre (${a.nominal} FCFA).` };
   const id = randomUUID();
-  const r = proposer(a, acc, { id, porteur: s.userId, quantite: titres, prix: d.prix, le: maintenant });
+  const [offre, reglages] = await Promise.all([repo().listOffers().then((l) => l.find((o) => o.id === a.offerId)), parametres()]);
+  const r = proposer(a, acc, { id, porteur: s.userId, quantite: titres, prix: d.prix, le: maintenant }, offre ? repereDeLaLigne(offre, a.unite) : undefined, reglages.ecartMaxPct, reglages.facialMinimum);
   if (!r.ok) return { ok: false, erreur: r.erreur };
   await ecrire(KIND_PROPOSITION, id, r.proposition, s.email ?? s.name);
   await audit("place.proposition", KIND_PROPOSITION, id, { after: { annonceId, titres, prix: d.prix } });
+  await aviser(a.porteur, "une proposition", "Vous avez reçu une proposition de prix sur l'une de vos annonces de la Place. Ouvrez Guichet › Place pour la lire.");
   return { ok: true, id };
 }
 
@@ -171,6 +175,7 @@ export async function accepterUneProposition(s: Session, annonceId: string, prop
   await ecrire(KIND_ACCORD, id, r.accord, s.email ?? s.name);
   await ecrire(KIND_PROPOSITION, p.id, r.proposition, s.email ?? s.name);
   await audit("place.accord_de_principe", KIND_ACCORD, id, { after: { annonceId, titres: r.accord.quantite, prix: r.accord.prix } });
+  for (const u of [r.accord.vendeur, r.accord.acheteur]) await aviser(u, "accord de principe", "Un accord de principe est conclu sur la Place. Vous avez 72 heures pour signer le contrat d'échange : ouvrez Guichet › Place › Mes accords.");
   return { ok: true, id };
 }
 
@@ -186,16 +191,55 @@ export async function refuserUneProposition(s: Session, annonceId: string, propo
 }
 
 /** Les annonces à modérer, pour le desk. */
-export async function annoncesAModerer(): Promise<(Annonce & { titre: string })[]> {
-  const [liste, offres] = await Promise.all([annonces(), repo().listOffers()]);
-  const titres = new Map(offres.map((o) => [o.id, o.title]));
-  return liste.filter((a) => a.etat === "en_moderation").sort((a, b) => a.deposeeLe.localeCompare(b.deposeeLe)).map((a) => ({ ...a, titre: titres.get(a.offerId) ?? a.offerId }));
+export async function annoncesAModerer(): Promise<(Annonce & { titre: string; ecartPct?: number; horsEcart: boolean })[]> {
+  const [liste, offres, reglages] = await Promise.all([annonces(), repo().listOffers(), parametres()]);
+  const parId = new Map(offres.map((o) => [o.id, o]));
+  return liste
+    .filter((a) => a.etat === "en_moderation")
+    .sort((a, b) => a.deposeeLe.localeCompare(b.deposeeLe))
+    .map((a) => {
+      const o = parId.get(a.offerId);
+      const repere = o ? repereDeLaLigne(o, a.unite) : undefined;
+      const ecartPct = ecartAuRepere(a.prix, repere);
+      return { ...a, titre: o?.title ?? a.offerId, ecartPct, horsEcart: !prixDansLEcart(a.prix, repere, reglages.ecartMaxPct) };
+    });
 }
 
 
 /* ------------------------------------------------------------------ ÉTAPE 2 : l'accord, le contrat, les frais, le règlement ------------------------------------------------------------------ */
 
 export const KIND_FOURCHETTE = "place_fourchette";
+export const KIND_PARAMETRES = "place_parametres";
+
+/** Les deux réglages de la direction, hors fourchette de frais : l'écart permis au repère, et le facial minimum d'un échange. Défauts posés le 28 novembre 2026, réglables sur `/desk/place/accords`. */
+export interface Parametres {
+  ecartMaxPct: number;
+  facialMinimum: number;
+}
+export const PARAMETRES_PAR_DEFAUT: Parametres = { ecartMaxPct: 10, facialMinimum: 1_000_000 };
+
+export async function parametres(): Promise<Parametres> {
+  const r = (await repo().listPrive(KIND_PARAMETRES)).find((x) => x.key === "courants");
+  return { ...PARAMETRES_PAR_DEFAUT, ...((r?.data as Partial<Parametres> | undefined) ?? {}) };
+}
+
+export async function poserLesParametresDeLaPlace(s: Session, p: Parametres): Promise<Gest> {
+  if (!isResponsable(s)) return { ok: false, erreur: "Les réglages de la place sont posés par la direction." };
+  if (!(Number.isFinite(p.ecartMaxPct) && p.ecartMaxPct >= 0 && p.ecartMaxPct <= 100) || !(Number.isFinite(p.facialMinimum) && p.facialMinimum >= 0)) return { ok: false, erreur: "Un écart entre 0 et 100 %, un facial minimum positif ou nul." };
+  const avant = await parametres();
+  await ecrire(KIND_PARAMETRES, "courants", p, s.email ?? s.name);
+  await audit("place.parametres", KIND_PARAMETRES, "courants", { before: avant, after: p });
+  return { ok: true, id: "courants" };
+}
+
+/** Le repère d'une ligne : le prix de l'adjudication ou du desk pour la dette (en %), le dernier cours pour une action (en francs). Sans valeur connue, la ligne n'est pas encadrée. */
+export const repereDeLaLigne = (o: Offer, unite: UnitePrix): number | undefined => (unite === "pct" ? (o.servedPricePct ?? o.pricePct) : (o.lastPrice ?? o.pricePerShare)) || undefined;
+
+/** Un avis au participant, par WhatsApp et par e-mail, sans identité ni frais : le fait seul et la page où le lire. Au mieux : un avis qui échoue ne fait jamais échouer le geste. */
+async function aviser(userId: string, sujet: string, texte: string): Promise<void> {
+  const { annoncerAuClient } = await import("@/lib/auth/devices");
+  await annoncerAuClient(userId, `Guichet : ${sujet}`, texte).catch(() => undefined);
+}
 const CLE_FOURCHETTE = "courante";
 /** Tant que la direction n'a rien posé, la fourchette est nulle : tout montant convenu demande sa dérogation. */
 export const FOURCHETTE_NON_POSEE: FourchetteDeFrais = { pctMin: 0, pctMax: 0, plancher: 0, plafond: 0 };
@@ -292,6 +336,7 @@ export async function signerMonAccord(s: Session, id: string, pin: string): Prom
   if (!r.ok) return { ok: false, erreur: r.erreur };
   await ecrire(KIND_ACCORD, id, r.accord, s.email ?? s.name);
   await audit("place.signature", KIND_ACCORD, id, { after: { partie, etat: r.accord.etat, maniere: "code du compte" } });
+  await aviser(partie === "vendeur" ? x.acheteur : x.vendeur, "signature", r.accord.etat === "signe" ? "Les deux parties ont signé le contrat d'échange. La maison prend la suite : blocage des fonds et des titres, puis règlement." : "L'autre partie a signé le contrat d'échange. À vous de signer, dans les 72 heures : Guichet › Place › Mes accords.");
   return { ok: true, id };
 }
 
@@ -389,5 +434,12 @@ export async function passageDuDesk(s: Session, id: string, passage: Passage): P
   if (!r.ok) return { ok: false, erreur: r.erreur };
   await ecrire(KIND_ACCORD, id, r.accord, s.email ?? s.name);
   await audit(`place.${passage}`, KIND_ACCORD, id, { after: { etat: r.accord.etat } });
+  const fait: Partial<Record<Passage, [string, string]>> = {
+    regler: ["échange réglé", "Votre échange sur la Place est réglé."],
+    echouer: ["échange non réglé", "Votre échange sur la Place n'a pas pu être réglé : fonds et titres sont débloqués. La maison vous appelle."],
+    annuler: ["accord annulé", "Un accord de principe sur la Place a été annulé."],
+  };
+  const m = fait[passage];
+  if (m) for (const u of [x.vendeur, x.acheteur]) await aviser(u, m[0], m[1]);
   return { ok: true, id };
 }
