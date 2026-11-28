@@ -5,7 +5,7 @@ import { getT } from "@/i18n/server";
 import { fmt, fmtDateTime } from "@/lib/format";
 import { facialLisible } from "@/lib/domain/facial-lisible";
 import { accordsDuDesk, fourchette, parametres } from "@/lib/place-donnees";
-import { fraisConvenus, passage, poserFourchette, poserReglages } from "./actions";
+import { fraisConvenus, passage, poserFourchette, poserReglages, teneurNote } from "./actions";
 import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
@@ -44,11 +44,14 @@ export default async function AccordsDuDesk() {
       </section>
       <section className={styles.bloc}>
         <h2>{t("Réglages de la place")}</h2>
-        <p className={styles.meta}>{`${t("Écart permis au repère")} : ${reglages.ecartMaxPct} % · ${t("Facial minimum d'un échange")} : ${fmt(reglages.facialMinimum)} FCFA`}</p>
+        <p className={styles.meta}>{`${t("Écart permis au repère")} : ${reglages.ecartMaxPct} % · ${t("Facial minimum d'un échange")} : ${fmt(reglages.facialMinimum)} FCFA · ${t("Séquestre des fonds")} : ${reglages.sequestre ? t("oui") : t("non")}`}</p>
         {direction ? (
           <form action={poserReglages} className={styles.form}>
             <input name="ecartMaxPct" placeholder={t("Écart permis (%)")} defaultValue={reglages.ecartMaxPct} inputMode="decimal" />
             <input name="facialMinimum" placeholder={t("Facial minimum (FCFA)")} defaultValue={reglages.facialMinimum} inputMode="numeric" />
+            <label className={styles.case}>
+              <input type="checkbox" name="sequestre" defaultChecked={reglages.sequestre} /> {t("Séquestre des fonds de l'acheteur (si la conformité l'exige)")}
+            </label>
             <button className="btn primary sm" type="submit">{t("Poser")}</button>
           </form>
         ) : (
@@ -72,6 +75,21 @@ export default async function AccordsDuDesk() {
                 <p className={styles.meta}>
                   {t("Signatures")} : {x.signatures.vendeur ? t("vendeur ✓") : t("vendeur —")} · {x.signatures.acheteur ? t("acheteur ✓") : t("acheteur —")} · {t("Blocage")} : {x.bloque.fonds ? t("fonds ✓") : t("fonds —")} · {x.bloque.titres ? t("titres ✓") : t("titres —")}
                 </p>
+                <p className={styles.meta}>
+                  {t("Teneur du vendeur")} : {x.teneurs.vendeur ?? "—"} · {t("Teneur de l'acheteur")} : {x.teneurs.acheteur ?? "—"}
+                  {(x.references.titres || x.references.fonds || x.references.livraison) && (
+                    <> · {t("Références")} : {[x.references.titres && `${t("instruction")} ${x.references.titres}`, x.references.fonds && `${t("séquestre")} ${x.references.fonds}`, x.references.livraison && `${t("livraison")} ${x.references.livraison}`].filter(Boolean).join(" · ")}</>
+                  )}
+                </p>
+                {x.etat !== "regle" && x.etat !== "annule" && x.etat !== "expire" && x.etat !== "echec" &&
+                  (["vendeur", "acheteur"] as const).map((partie) => (
+                    <form key={`t-${partie}`} action={teneurNote} className={styles.form}>
+                      <input type="hidden" name="id" value={x.id} />
+                      <input type="hidden" name="partie" value={partie} />
+                      <input name="teneur" placeholder={t(partie === "vendeur" ? "Teneur de compte du vendeur (nom, n° de compte)" : "Teneur de compte de l'acheteur (nom, n° de compte)")} />
+                      <button className="btn sm" type="submit">{t("Noter")}</button>
+                    </form>
+                  ))}
                 {x.etat === "accord_de_principe" &&
                   (["vendeur", "acheteur"] as const).map((partie) => (
                     <form key={partie} action={fraisConvenus} className={styles.form}>
@@ -86,6 +104,9 @@ export default async function AccordsDuDesk() {
                   ))}
                 <form action={passage} className={styles.gestes}>
                   <input type="hidden" name="id" value={x.id} />
+                  {(x.etat === "signe" || x.etat === "bloque") && (
+                    <input name="reference" placeholder={t(x.etat === "bloque" ? "Confirmation de livraison du teneur (pour régler)" : x.sequestre ? "N° d'instruction de livraison ou référence du virement au séquestre" : "N° de l'instruction de livraison (pour bloquer les titres)")} />
+                  )}
                   {x.etat === "signe" && !x.bloque.fonds && <button className="btn sm" name="passage" value="bloquer_fonds" type="submit">{t("Bloquer les fonds")}</button>}
                   {x.etat === "signe" && !x.bloque.titres && <button className="btn sm" name="passage" value="bloquer_titres" type="submit">{t("Bloquer les titres")}</button>}
                   {x.etat === "bloque" && <button className="btn primary sm" name="passage" value="regler" type="submit">{t("Régler l'échange")}</button>}

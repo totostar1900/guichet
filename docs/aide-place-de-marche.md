@@ -1,6 +1,6 @@
 # Page d'aide : le texte prêt pour l'ouverture de la place de marché
 
-Brouillon du 28 novembre 2026. **Français validé par le client le 28 novembre 2026**, sauf la dernière réponse (teneur de compte) qui reste **[à valider]**. **Rien n'est dans l'application** : la page d'aide actuelle (`src/data/docs/aide.ts`) dit cinq sièges, et c'est exact tant que la place est fermée. Ce texte s'applique le jour où `PLACE_DE_MARCHE=on` est posé pour tous.
+Brouillon du 28 novembre 2026. **Français validé par le client le 28 novembre 2026**, sauf la dernière réponse (règlement), réécrite le 28 novembre 2026 pour l'option B du teneur de compte, qui reste **[à valider]**. **Rien n'est dans l'application** : la page d'aide actuelle (`src/data/docs/aide.ts`) dit cinq sièges, et c'est exact tant que la place est fermée. Ce texte s'applique le jour où `PLACE_DE_MARCHE=on` est posé pour tous.
 
 Règles suivies : `ETALON.md` § 10 (le geste avant la menace, un vocabulaire calme, rien de retiré, la liquidité d'abord) ; un seul mot « Frais », jamais « commission », jamais qui les perçoit ni leur décomposition ; la contrepartie reste anonyme ; la voix « vous ». L'anglais ne s'écrit qu'une fois le français validé : il est donné ici pour mémoire.
 
@@ -33,7 +33,7 @@ Chapitre en tableau « Question · Réponse ».
 | Que se passe-t-il quand une proposition est acceptée ? | Un accord de principe est conclu, valable 72 heures. La maison vous appelle pour convenir de vos frais ; vous lisez ensuite le contrat d'échange et vous le signez avec votre code à six chiffres. Passé 72 heures sans signature des deux parties, l'accord tombe et la quantité revient à l'annonce. |
 | Combien cela coûte-t-il ? | Vous lisez une seule ligne, « Frais », dans le contrat, avant de signer. Elle est convenue avec vous et vous ne signez rien sans l'avoir vue. |
 | Que dois-je savoir avant de vendre ou d'acheter ? | Peu de titres non cotés s'échangent : prévoyez un délai, une annonce peut ne recevoir aucune proposition, et aucun prix n'est garanti. Le capital n'est pas garanti. Le texte complet est dans « Risques et limites ». |
-| Quand les titres et l'argent changent-ils de main ? | **[à valider : dépend du teneur de compte retenu]** Les fonds de l'acheteur et les titres du vendeur sont bloqués, puis l'échange est réglé le même jour. |
+| Comment les titres et l'argent changent-ils de main ? | **[à valider : nouveau texte, option B]** Vos titres restent inscrits chez votre teneur de compte. La maison transmet les instructions de livraison contre paiement ; l'échange est réglé quand la livraison est confirmée. *(Si la conformité exige le séquestre, on ajoute pour l'acheteur :)* Vos fonds passent par un compte de séquestre de la maison jusqu'à la livraison. |
 
 ## 2 bis. L'anglais, prêt à publier avec le français
 
@@ -50,7 +50,7 @@ Chapitre en tableau « Question · Réponse ».
 | What happens when an offer is accepted? | An agreement in principle is reached, valid for 72 hours. The house calls you to agree your fees; you then read the exchange contract and sign it with your six-digit code. After 72 hours without both parties' signatures, the agreement lapses and the quantity returns to the listing. |
 | How much does it cost? | You read a single line, "Fees", in the contract, before signing. It is agreed with you and you sign nothing without having seen it. |
 | What should I know before selling or buying? | Few unlisted securities trade: allow for a delay, a listing may receive no offer, and no price is guaranteed. Capital is not guaranteed. The full text is in "Risks and limits". |
-| When do securities and money change hands? | **[to validate]** The buyer's funds and the seller's securities are blocked, then the exchange is settled the same day. |
+| How do securities and money change hands? | **[to validate: new text, option B]** Your securities stay registered with your account keeper. The house passes on the delivery-versus-payment instructions; the exchange is settled when delivery is confirmed. *(If compliance requires escrow, for the buyer, add:)* Your funds go through an escrow account of the house until delivery. |
 
 Titre du chapitre : « The Exchange » ; promesse : « sell or buy between clients, over the counter, with Purpose arranging the exchange ».
 

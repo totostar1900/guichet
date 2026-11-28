@@ -22,7 +22,15 @@ Aujourd'hui le règlement est un **constat saisi par le desk** : l'application n
 - **B. Teneur de compte tiers.** Les titres restent chez le teneur de compte habituel de chaque partie ; la maison transmet les instructions de livraison contre paiement. Aucun registre à tenir ; dépend des délais de chaque teneur.
 - **C. Mixte.** Les fonds passent par un compte de séquestre de la maison ; les titres sont livrés par attestation de transfert signée, que le client fait inscrire chez son teneur. Intermédiaire, mais le transfert des titres reste à la charge du client.
 
-Recommandation : B ou C selon ce que la conformité accepte, A seulement si la maison est agréée pour tenir ce registre. À trancher avant l'ouverture : sans réponse, la place constate ce que le desk dit avoir fait.
+**Décision du client, le 28 novembre 2026 : option B, avec séquestre des fonds si la conformité l'exige.**
+
+Ce que fait l'application, depuis cette décision :
+- Les titres restent chez le teneur de compte de chaque partie ; la maison transmet les instructions de livraison contre paiement.
+- Le desk note le teneur de compte de chaque partie (nom et numéro de compte) ; chaque partie ne lit que le sien, dans son contrat.
+- Chaque passage garde sa pièce : le **numéro de l'instruction de livraison** pour bloquer les titres, la **confirmation de livraison du teneur** pour régler l'échange (sans elle, l'échange n'est pas réglé), et, **si le séquestre est exigé**, la **référence du virement au séquestre** pour les fonds.
+- Le séquestre est un réglage de la direction (`/desk/place/accords`, « Séquestre des fonds de l'acheteur »), éteint par défaut. Il suffit de l'allumer si la conformité l'exige : rien d'autre à changer dans le code.
+
+Reste à confirmer par la conformité : le séquestre est-il exigé, et un échange de gré à gré entre clients doit-il être déclaré au dépositaire central.
 
 ## 3. Clause d'exclusivité : proposition
 
@@ -47,7 +55,7 @@ Par WhatsApp et par e-mail, sans identité ni frais, au mieux (un avis qui écho
 
 ## 6. Avant l'ouverture
 
-1. Appliquer la migration `0137_place_de_marche.sql` (relue par la direction ; elle réserve à la direction les frais, les réglages et les accès des gestionnaires).
-2. Textes du juriste insérés ; décision sur le teneur de compte.
+1. ~~Appliquer la migration `0137_place_de_marche.sql`~~ : fait le 28 novembre 2026 (elle réserve à la direction les frais, les réglages, les références du règlement et les accès des gestionnaires).
+2. Textes du juriste insérés, dont le bloc 4 du contrat (règlement, réécrit pour l'option B) ; réponse de la conformité sur le séquestre.
 3. Fourchette de frais posée ; réglages relus.
 4. `PLACE_DE_MARCHE=on` ; page d'aide réécrite à six sièges et datée.

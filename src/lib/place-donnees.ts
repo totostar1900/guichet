@@ -215,8 +215,10 @@ export const KIND_PARAMETRES = "place_parametres";
 export interface Parametres {
   ecartMaxPct: number;
   facialMinimum: number;
+  /** Les fonds de l'acheteur passent par un compte de séquestre de la maison : posé par la direction si la conformité l'exige (option B « avec séquestre », 28 novembre 2026). Sans lui, la livraison se fait contre paiement chez les teneurs de compte. */
+  sequestre: boolean;
 }
-export const PARAMETRES_PAR_DEFAUT: Parametres = { ecartMaxPct: 10, facialMinimum: 1_000_000 };
+export const PARAMETRES_PAR_DEFAUT: Parametres = { ecartMaxPct: 10, facialMinimum: 1_000_000, sequestre: false };
 
 export async function parametres(): Promise<Parametres> {
   const r = (await repo().listPrive(KIND_PARAMETRES)).find((x) => x.key === "courants");
@@ -225,7 +227,7 @@ export async function parametres(): Promise<Parametres> {
 
 export async function poserLesParametresDeLaPlace(s: Session, p: Parametres): Promise<Gest> {
   if (!isResponsable(s)) return { ok: false, erreur: "Les réglages de la place sont posés par la direction." };
-  if (!(Number.isFinite(p.ecartMaxPct) && p.ecartMaxPct >= 0 && p.ecartMaxPct <= 100) || !(Number.isFinite(p.facialMinimum) && p.facialMinimum >= 0)) return { ok: false, erreur: "Un écart entre 0 et 100 %, un facial minimum positif ou nul." };
+  if (!(Number.isFinite(p.ecartMaxPct) && p.ecartMaxPct >= 0 && p.ecartMaxPct <= 100) || !(Number.isFinite(p.facialMinimum) && p.facialMinimum >= 0) || typeof p.sequestre !== "boolean") return { ok: false, erreur: "Un écart entre 0 et 100 %, un facial minimum positif ou nul." };
   const avant = await parametres();
   await ecrire(KIND_PARAMETRES, "courants", p, s.email ?? s.name);
   await audit("place.parametres", KIND_PARAMETRES, "courants", { before: avant, after: p });
@@ -280,10 +282,14 @@ export interface AccordEnVue {
   peutSigner: boolean;
   fondsBloques: boolean;
   titresBloques: boolean;
+  /** Le teneur de compte du participant, noté par la maison ; jamais celui de l'autre partie. */
+  monTeneur?: string;
+  /** Les fonds de l'acheteur passent par le séquestre de la maison. */
+  sequestre: boolean;
   regleLe?: string;
 }
 
-const enVue = (x: Accord, userId: string, titre: string): AccordEnVue => {
+const enVue = (x: Accord, userId: string, titre: string, sequestre: boolean): AccordEnVue => {
   const role = x.vendeur === userId ? "vendeur" : "acheteur";
   const autre = role === "vendeur" ? "acheteur" : "vendeur";
   return {
@@ -305,18 +311,20 @@ const enVue = (x: Accord, userId: string, titre: string): AccordEnVue => {
     peutSigner: x.etat === "accord_de_principe" && Boolean(x.frais.vendeur && x.frais.acheteur) && !x.signatures[role],
     fondsBloques: Boolean(x.bloque.fonds),
     titresBloques: Boolean(x.bloque.titres),
+    monTeneur: x.teneurs?.[role],
+    sequestre,
     regleLe: x.regleLe,
   };
 };
 
 /** Les accords d'un participant, les plus récents d'abord. */
 export async function mesAccords(userId: string): Promise<AccordEnVue[]> {
-  const [liste, offres] = await Promise.all([accords(), repo().listOffers()]);
+  const [liste, offres, reglages] = await Promise.all([accords(), repo().listOffers(), parametres()]);
   const titres = new Map(offres.map((o) => [o.id, o.title]));
   return liste
     .filter((x) => x.vendeur === userId || x.acheteur === userId)
     .sort((a, b) => b.creeLe.localeCompare(a.creeLe))
-    .map((x) => enVue(x, userId, titres.get(x.offerId) ?? x.offerId));
+    .map((x) => enVue(x, userId, titres.get(x.offerId) ?? x.offerId, reglages.sequestre));
 }
 
 export async function monAccord(userId: string, id: string): Promise<AccordEnVue | undefined> {
@@ -357,6 +365,9 @@ export interface AccordPourLeDesk {
   signatures: Accord["signatures"];
   bloque: Accord["bloque"];
   permis: { min: number; max: number };
+  references: NonNullable<Accord["references"]>;
+  teneurs: NonNullable<Accord["teneurs"]>;
+  sequestre: boolean;
   regleLe?: string;
 }
 
@@ -367,7 +378,7 @@ async function nomDuClient(userId: string): Promise<string> {
 }
 
 export async function accordsDuDesk(): Promise<AccordPourLeDesk[]> {
-  const [liste, offres, four] = await Promise.all([accords(), repo().listOffers(), fourchette()]);
+  const [liste, offres, four, reglages] = await Promise.all([accords(), repo().listOffers(), fourchette(), parametres()]);
   const titres = new Map(offres.map((o) => [o.id, o.title]));
   const noms = new Map<string, string>();
   for (const id of new Set(liste.flatMap((x) => [x.vendeur, x.acheteur]))) noms.set(id, await nomDuClient(id));
@@ -389,6 +400,9 @@ export async function accordsDuDesk(): Promise<AccordPourLeDesk[]> {
       signatures: x.signatures,
       bloque: x.bloque,
       permis: fraisPermis(valeurDeLAccord(x), four.f),
+      references: x.references ?? {},
+      teneurs: x.teneurs ?? {},
+      sequestre: reglages.sequestre,
       regleLe: x.regleLe,
     }));
 }
@@ -421,14 +435,15 @@ export async function convenirLesFrais(s: Session, id: string, partie: "vendeur"
 type Passage = "bloquer_fonds" | "bloquer_titres" | "regler" | "echouer" | "annuler";
 
 /** Les passages du desk : blocage des fonds de l'acheteur et des titres du vendeur, règlement, échec, annulation avant signature. */
-export async function passageDuDesk(s: Session, id: string, passage: Passage): Promise<Gest> {
+export async function passageDuDesk(s: Session, id: string, passage: Passage, reference = ""): Promise<Gest> {
   const x = await chargerAccord(id);
   if (!x) return { ok: false, erreur: "Accord introuvable." };
   const maintenant = new Date().toISOString();
+  const reglages = await parametres();
   const r =
-    passage === "bloquer_fonds" ? bloquer(x, "fonds", maintenant)
-    : passage === "bloquer_titres" ? bloquer(x, "titres", maintenant)
-    : passage === "regler" ? regler(x, maintenant)
+    passage === "bloquer_fonds" ? bloquer(x, "fonds", maintenant, reference, reglages.sequestre)
+    : passage === "bloquer_titres" ? bloquer(x, "titres", maintenant, reference, reglages.sequestre)
+    : passage === "regler" ? regler(x, maintenant, reference)
     : passage === "echouer" ? echouer(x)
     : annuler(x);
   if (!r.ok) return { ok: false, erreur: r.erreur };
@@ -441,5 +456,16 @@ export async function passageDuDesk(s: Session, id: string, passage: Passage): P
   };
   const m = fait[passage];
   if (m) for (const u of [x.vendeur, x.acheteur]) await aviser(u, m[0], m[1]);
+  return { ok: true, id };
+}
+
+/** Le desk note le teneur de compte d'une partie (nom et numéro de compte) : il sert aux instructions de livraison. Seule la partie concernée le lit, dans son contrat. */
+export async function noterLeTeneur(s: Session, id: string, partie: "vendeur" | "acheteur", teneur: string): Promise<Gest> {
+  const x = await chargerAccord(id);
+  if (!x) return { ok: false, erreur: "Accord introuvable." };
+  const t = teneur.trim();
+  if (t.length < 3) return { ok: false, erreur: "Le teneur de compte s'écrit avec son nom et le numéro du compte." };
+  await ecrire(KIND_ACCORD, id, { ...x, teneurs: { ...(x.teneurs ?? {}), [partie]: t } }, s.email ?? s.name);
+  await audit("place.teneur_note", KIND_ACCORD, id, { after: { partie } });
   return { ok: true, id };
 }

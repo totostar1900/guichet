@@ -69,7 +69,7 @@ describe("la place, de bout en bout", () => {
 });
 
 /* L'ÉTAPE 2 : fourchette, frais, signature par le code du compte, blocage, règlement. */
-import { accordsDuDesk, convenirLesFrais, fourchette, mesAccords, passageDuDesk, poserLaFourchette, signerMonAccord } from "@/lib/place-donnees";
+import { accordsDuDesk, convenirLesFrais, fourchette, mesAccords, noterLeTeneur, passageDuDesk, poserLaFourchette, signerMonAccord } from "@/lib/place-donnees";
 import { poserCodeDuCompte } from "@/lib/auth/devices";
 
 const direction = { ...desk, userId: "dir-1", role: "responsable", name: "Direction", email: "dir@exemple.test" } as Session;
@@ -118,12 +118,29 @@ describe("de l'accord de principe au règlement", () => {
     expect((await passageDuDesk(desk, acc.id, "regler")).ok).toBe(false);
     expect((await signerMonAccord(acheteur, acc.id, "135790")).ok).toBe(true);
 
+    /* le teneur de compte de chaque partie : noté par le desk, lu seulement par la partie concernée */
+    expect((await noterLeTeneur(desk, acc.id, "vendeur", "x")).ok).toBe(false);
+    expect((await noterLeTeneur(desk, acc.id, "vendeur", "Banque Alpha · compte 111")).ok).toBe(true);
+    expect((await noterLeTeneur(desk, acc.id, "acheteur", "Banque Beta · compte 222")).ok).toBe(true);
+    const apresTeneurs = [(await mesAccords("u-v2"))[0], (await mesAccords("u-a2"))[0]];
+    expect(apresTeneurs[0].monTeneur).toBe("Banque Alpha · compte 111");
+    expect(apresTeneurs[1].monTeneur).toBe("Banque Beta · compte 222");
+    expect(JSON.stringify(apresTeneurs[0])).not.toMatch(/Beta|222/);
+    expect(JSON.stringify(apresTeneurs[1])).not.toMatch(/Alpha|111/);
+
+    /* option B « avec séquestre » : quand la direction l'exige, les fonds demandent la référence du virement au séquestre */
+    await poserLesParametresDeLaPlace(direction, { ...PARAMETRES_PAR_DEFAUT, sequestre: true });
+    expect((await passageDuDesk(desk, acc.id, "bloquer_fonds")).ok).toBe(false);
+    expect((await passageDuDesk(desk, acc.id, "bloquer_fonds", "VIR-SEQ-77")).ok).toBe(true);
+    await poserLesParametresDeLaPlace(direction, PARAMETRES_PAR_DEFAUT);
+
     /* blocage des deux côtés, puis seulement le règlement */
-    expect((await passageDuDesk(desk, acc.id, "bloquer_fonds")).ok).toBe(true);
     expect((await passageDuDesk(desk, acc.id, "regler")).ok).toBe(false);
-    expect((await passageDuDesk(desk, acc.id, "bloquer_titres")).ok).toBe(true);
-    expect((await passageDuDesk(desk, acc.id, "regler")).ok).toBe(true);
-    expect((await mesAccords("u-a2"))[0]).toMatchObject({ etat: "regle", fondsBloques: true, titresBloques: true });
+    expect((await passageDuDesk(desk, acc.id, "bloquer_titres")).ok).toBe(false);
+    expect((await passageDuDesk(desk, acc.id, "bloquer_titres", "INSTR-2026-001")).ok).toBe(true);
+    expect((await passageDuDesk(desk, acc.id, "regler")).ok).toBe(false);
+    expect((await passageDuDesk(desk, acc.id, "regler", "LIV-2026-001")).ok).toBe(true);
+    expect((await mesAccords("u-a2"))[0]).toMatchObject({ etat: "regle", fondsBloques: true, titresBloques: true, sequestre: false });
   });
 });
 
@@ -132,10 +149,10 @@ import { PARAMETRES_PAR_DEFAUT, parametres, poserLesParametresDeLaPlace, repereD
 describe("les réglages de la direction", () => {
   it("défauts d'abord ; la direction seule les change, avec l'ancien et le nouveau au journal", async () => {
     expect(await parametres()).toEqual(PARAMETRES_PAR_DEFAUT);
-    expect((await poserLesParametresDeLaPlace(desk, { ecartMaxPct: 5, facialMinimum: 2_000_000 })).ok).toBe(false);
-    expect((await poserLesParametresDeLaPlace(direction, { ecartMaxPct: 101, facialMinimum: 0 })).ok).toBe(false);
-    expect((await poserLesParametresDeLaPlace(direction, { ecartMaxPct: 5, facialMinimum: 2_000_000 })).ok).toBe(true);
-    expect(await parametres()).toEqual({ ecartMaxPct: 5, facialMinimum: 2_000_000 });
+    expect((await poserLesParametresDeLaPlace(desk, { ecartMaxPct: 5, facialMinimum: 2_000_000, sequestre: true })).ok).toBe(false);
+    expect((await poserLesParametresDeLaPlace(direction, { ecartMaxPct: 101, facialMinimum: 0, sequestre: false })).ok).toBe(false);
+    expect((await poserLesParametresDeLaPlace(direction, { ecartMaxPct: 5, facialMinimum: 2_000_000, sequestre: true })).ok).toBe(true);
+    expect(await parametres()).toEqual({ ecartMaxPct: 5, facialMinimum: 2_000_000, sequestre: true });
     await poserLesParametresDeLaPlace(direction, PARAMETRES_PAR_DEFAUT);
   });
   it("le repère d'une dette est son prix en %, celui d'une action son dernier cours ; sans valeur, pas de repère", async () => {

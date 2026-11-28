@@ -94,6 +94,14 @@ export interface Accord {
   frais: { vendeur?: FraisConvenus; acheteur?: FraisConvenus };
   signatures: { vendeur?: string; acheteur?: string };
   bloque: { fonds?: string; titres?: string };
+  /**
+   * LES RÉFÉRENCES DU RÈGLEMENT (28 novembre 2026, le client : « option B, avec séquestre si la conformité l'exige »). Les titres restent chez le teneur de compte de chaque partie ; la maison transmet les
+   * instructions de livraison contre paiement. Chaque passage garde donc la pièce qui le prouve : le numéro de l'instruction de livraison (titres), la référence du virement au séquestre (fonds, quand
+   * le séquestre est exigé), la confirmation de livraison du teneur (règlement).
+   */
+  references?: { fonds?: string; titres?: string; livraison?: string };
+  /** Le teneur de compte de chaque partie (nom et numéro de compte), noté par le desk. Chaque partie ne lit que le sien. */
+  teneurs?: { vendeur?: string; acheteur?: string };
   regleLe?: string;
 }
 
@@ -277,16 +285,21 @@ export function mettreAJourLesAnnonces(annonces: Annonce[], accords: Accord[], m
 }
 
 /** Le blocage : les fonds de l'acheteur ET les titres du vendeur, chacun à son tour, jamais le règlement avant les deux. */
-export function bloquer(x: Accord, quoi: "fonds" | "titres", le: string): Resultat<{ accord: Accord }> {
+export function bloquer(x: Accord, quoi: "fonds" | "titres", le: string, reference = "", sequestre = false): Resultat<{ accord: Accord }> {
   if (x.etat !== "signe") return non("Rien n'est bloqué avant que les deux signatures soient posées.");
+  const ref = reference.trim();
+  if (quoi === "titres" && ref.length < 3) return non("Le numéro de l'instruction de livraison est obligatoire : il prouve que les titres sont bloqués chez le teneur de compte du vendeur.");
+  if (quoi === "fonds" && sequestre && ref.length < 3) return non("La référence du virement au séquestre est obligatoire : les fonds de l'acheteur passent par le compte de séquestre de la maison.");
   const bloque = { ...x.bloque, [quoi]: le };
-  return { ok: true, accord: { ...x, bloque, etat: bloque.fonds && bloque.titres ? "bloque" : "signe" } };
+  const references = { ...(x.references ?? {}), ...(ref ? { [quoi]: ref } : {}) };
+  return { ok: true, accord: { ...x, bloque, references, etat: bloque.fonds && bloque.titres ? "bloque" : "signe" } };
 }
 
 /** L'échange : seulement quand les fonds ET les titres sont bloqués. */
-export function regler(x: Accord, le: string): Resultat<{ accord: Accord }> {
+export function regler(x: Accord, le: string, confirmation = ""): Resultat<{ accord: Accord }> {
   if (x.etat !== "bloque" || !x.bloque.fonds || !x.bloque.titres) return non("Le règlement attend que les fonds de l'acheteur et les titres du vendeur soient bloqués.");
-  return { ok: true, accord: { ...x, etat: "regle", regleLe: le } };
+  if (confirmation.trim().length < 3) return non("La confirmation de livraison du teneur de compte est obligatoire : sans elle, l'échange n'est pas réglé.");
+  return { ok: true, accord: { ...x, etat: "regle", regleLe: le, references: { ...(x.references ?? {}), livraison: confirmation.trim() } } };
 }
 
 /** Un échec de règlement : tout se débloque, l'accord est clos, la quantité n'est pas rendue à l'annonce sans décision du desk. */

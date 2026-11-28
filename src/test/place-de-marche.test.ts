@@ -231,10 +231,10 @@ describe("la signature et le règlement, dans l'ordre", () => {
     if (!f.ok) throw new Error();
     expect(f.accord.etat).toBe("signe");
     expect(regler(f.accord, T0).ok).toBe(false);
-    const t = bloquer(f.accord, "titres", T0);
+    const t = bloquer(f.accord, "titres", T0, "INSTR-001");
     if (!t.ok) throw new Error();
     expect(t.accord.etat).toBe("bloque");
-    const r = regler(t.accord, T0);
+    const r = regler(t.accord, T0, "LIV-001");
     expect(r.ok && r.accord.etat).toBe("regle");
   });
   it("un échec débloque tout ; un accord de principe seul peut être annulé, un contrat non", () => {
@@ -256,8 +256,8 @@ describe("la vie de l'annonce", () => {
     const s2 = s.ok ? signer(s.accord, "acheteur", T0) : s;
     if (!s2.ok) throw new Error();
     const b1 = bloquer(s2.accord, "fonds", T0);
-    const b2 = b1.ok ? bloquer(b1.accord, "titres", T0) : b1;
-    const r = b2.ok ? regler(b2.accord, T0) : b2;
+    const b2 = b1.ok ? bloquer(b1.accord, "titres", T0, "INSTR-002") : b1;
+    const r = b2.ok ? regler(b2.accord, T0, "LIV-002") : b2;
     if (!r.ok) throw new Error();
     expect(mettreAJourLesAnnonces([a], [r.accord], T0)[0].etat).toBe("conclue");
     expect(mettreAJourLesAnnonces([annoncePubliee()], [], "2027-02-01T00:00:00.000Z")[0].etat).toBe("expiree");
@@ -298,5 +298,30 @@ describe("facial minimum et écart au repère", () => {
     expect(rep(10, 106).ok).toBe(false);
     expect(rep(10, 104).ok).toBe(true);
     expect(rep(10, 85).ok).toBe(false);
+  });
+});
+
+/* 28 novembre 2026, option B : les titres restent chez le teneur de compte ; chaque passage garde sa pièce. */
+describe("les références du règlement", () => {
+  const signe = (): Accord => ({ id: "r1", annonceId: "a", propositionId: "p", offerId: "o", vendeur: "v", acheteur: "b", quantite: 10, nominal: 1_000_000, prix: 95, unite: "pct", etat: "signe", creeLe: T0, expireLe: "2099-01-01T00:00:00Z", frais: {}, signatures: { vendeur: T0, acheteur: T0 }, bloque: {} });
+  it("bloquer les titres exige le numéro de l'instruction de livraison, qui est gardé", () => {
+    expect(bloquer(signe(), "titres", T0).ok).toBe(false);
+    expect(bloquer(signe(), "titres", T0, "ab").ok).toBe(false);
+    const r = bloquer(signe(), "titres", T0, "INSTR-9");
+    expect(r.ok && r.accord.references?.titres).toBe("INSTR-9");
+  });
+  it("bloquer les fonds n'exige une référence que si le séquestre est exigé", () => {
+    expect(bloquer(signe(), "fonds", T0).ok).toBe(true);
+    expect(bloquer(signe(), "fonds", T0, "", true).ok).toBe(false);
+    const r = bloquer(signe(), "fonds", T0, "VIR-77", true);
+    expect(r.ok && r.accord.references?.fonds).toBe("VIR-77");
+  });
+  it("régler exige la confirmation de livraison, qui est gardée", () => {
+    const f = bloquer(signe(), "fonds", T0);
+    const t = f.ok ? bloquer(f.accord, "titres", T0, "INSTR-1") : f;
+    if (!t.ok) throw new Error(t.erreur);
+    expect(regler(t.accord, T0).ok).toBe(false);
+    const r = regler(t.accord, T0, "LIV-5");
+    expect(r.ok && r.accord.references).toMatchObject({ titres: "INSTR-1", livraison: "LIV-5" });
   });
 });

@@ -32,8 +32,8 @@ export default async function AccordPage({ params }: { params: Promise<{ id: str
     { cle: "principe", titre: t("Accord de principe"), detail: t("Le prix est convenu. Vous avez 72 heures pour signer."), etat: "fait" },
     { cle: "frais", titre: t("Frais"), detail: a.mesFrais != null ? `${fmt(a.mesFrais)} FCFA` : t("La maison vous appelle pour les convenir."), etat: a.mesFrais != null ? "fait" : "en_cours" },
     { cle: "signature", titre: t("Signatures"), detail: `${a.jAiSigne ? t("Vous avez signé.") : t("Vous n'avez pas signé.")} ${a.lAutreASigne ? t("L'autre partie a signé.") : t("L'autre partie n'a pas signé.")}`, etat: signe ? "fait" : a.mesFrais != null ? "en_cours" : "a_venir" },
-    { cle: "blocage", titre: a.role === "acheteur" ? t("Fonds bloqués") : t("Titres bloqués"), detail: (a.role === "acheteur" ? a.fondsBloques : a.titresBloques) ? t("C'est fait.") : t("Après les deux signatures."), etat: a.etat === "bloque" || a.etat === "regle" ? "fait" : a.etat === "signe" ? "en_cours" : "a_venir" },
-    { cle: "echange", titre: t("Échange réglé"), detail: a.regleLe ? fmtDateTime(a.regleLe) : t("Quand fonds et titres sont bloqués."), etat: a.etat === "regle" ? "fait" : a.etat === "bloque" ? "en_cours" : "a_venir" },
+    { cle: "blocage", titre: a.role === "acheteur" ? (a.sequestre ? t("Fonds au séquestre") : t("Fonds prêts")) : t("Instruction de livraison"), detail: (a.role === "acheteur" ? a.fondsBloques : a.titresBloques) ? t("C'est fait.") : t("Après les deux signatures."), etat: a.etat === "bloque" || a.etat === "regle" ? "fait" : a.etat === "signe" ? "en_cours" : "a_venir" },
+    { cle: "echange", titre: t("Échange réglé"), detail: a.regleLe ? fmtDateTime(a.regleLe) : t("Quand la livraison est confirmée."), etat: a.etat === "regle" ? "fait" : a.etat === "bloque" ? "en_cours" : "a_venir" },
   ];
   const prix = a.unite === "pct" ? `${a.prix.toLocaleString("fr-FR")} %` : `${fmt(a.prix)} FCFA`;
   return (
@@ -66,7 +66,7 @@ export default async function AccordPage({ params }: { params: Promise<{ id: str
           </div>
           <div className={styles.bloc}>
             <h3>{t("4. Règlement")}</h3>
-            <p>{t("Les fonds de l'acheteur et les titres du vendeur sont bloqués, puis l'échange est réglé le même jour.")}</p>
+            <p>{t("Vos titres restent inscrits chez votre teneur de compte. Purpose transmet les instructions de livraison contre paiement ; l'échange est réglé quand la livraison est confirmée.")}{a.sequestre && a.role === "acheteur" ? ` ${t("Vos fonds passent par un compte de séquestre de la maison jusqu'à la livraison.")}` : ""}{a.monTeneur ? ` ${t("Votre teneur de compte noté par la maison")} : ${a.monTeneur}.` : ""}</p>
           </div>
           <div className={styles.bloc}>
             <h3>{t("5. Dispositions juridiques")}</h3>

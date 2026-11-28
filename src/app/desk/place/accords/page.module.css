@@ -60,3 +60,10 @@
   flex: 1 1 100%;
   font-size: var(--t-3);
 }
+.case {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  flex: 1 1 100%;
+  font-size: var(--t-3);
+}
