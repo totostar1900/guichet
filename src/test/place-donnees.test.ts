@@ -179,14 +179,12 @@ import { attentesDeLaPlace, deposerUneAnnonceDeclaree, mesTitresPourLAnnonce, re
 
 describe("l'annonce d'un titre décrit", () => {
   const ota = { tresor: "Cameroun" as const, instrument: "OTA" as const, echeance: "2031-02-14", taux: 6.25, remboursement: "in_fine" as const, nominal: 10_000 };
-  it("se dépose sans ligne du catalogue, passe à la modération avec son teneur, et publie sans lui", async () => {
-    const sans = await deposerUneAnnonceDeclaree(moi("u-d1"), { sens: "vend", titre: ota, titres: 500, decoupage: true, prix: 98.5 });
-    expect(sans.ok).toBe(false);
-    const depot = await deposerUneAnnonceDeclaree(moi("u-d1"), { sens: "vend", titre: ota, titres: 500, decoupage: true, prix: 98.5, teneur: "Banque Alpha · compte 0123" });
+  it("se dépose sans ligne du catalogue ni numéro de compte, passe à la modération, et se publie", async () => {
+    const depot = await deposerUneAnnonceDeclaree(moi("u-d1"), { sens: "vend", titre: ota, titres: 500, decoupage: true, prix: 98.5 });
     if (!depot.ok) throw new Error(depot.erreur);
     const mod = (await annoncesAModerer()).find((a) => a.id === depot.id)!;
     expect(mod.nom).toBe("OTA Cameroun 6,25 % · échéance 14 févr. 2031");
-    expect(mod.teneur).toBe("Banque Alpha · compte 0123");
+    expect(mod.teneur, "aucun numéro de compte à la publication").toBeUndefined();
     expect(typeof mod.reconnu).toBe("boolean");
     expect((await modererUneAnnonce(desk, depot.id, "publier")).ok).toBe(true);
     const vues = await annoncesPubliees("u-lecteur");

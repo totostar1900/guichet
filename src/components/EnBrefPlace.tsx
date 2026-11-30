@@ -49,7 +49,7 @@ export function EnBrefPlace({ className }: { className?: string }) {
     "Les propositions : on répond à une annonce par un prix. Il n'y a pas de messagerie.",
     "L'accord de principe : quand une proposition est acceptée, il vaut 72 heures. La maison vous appelle pour convenir de vos frais, une seule ligne, que vous lisez avant de signer.",
     "Le contrat : vous le lisez, puis vous le signez avec votre code à six chiffres. Passé 72 heures sans les deux signatures, l'accord tombe.",
-    "Le règlement : vos titres restent chez votre teneur de compte ; l'échange est réglé quand la livraison est confirmée.",
+    "Le règlement : vos titres restent chez votre teneur de compte. Le paiement des fonds et la livraison des titres sont initiés par chacune des parties ; l'échange est réglé quand la livraison est confirmée.",
   ];
   return (
     <>

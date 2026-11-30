@@ -37,10 +37,9 @@ export interface Brouillon {
   source: "titres" | "montant";
   prix: string;
   decoupage: boolean;
-  teneur: string;
 }
 
-export const BROUILLON_VIDE: Brouillon = { sens: "vend", tresor: "", instrument: "", taux: "", date: "", remb: "", nominal: "", isin: "", nb: "", mt: "", source: "montant", prix: "", decoupage: false, teneur: "" };
+export const BROUILLON_VIDE: Brouillon = { sens: "vend", tresor: "", instrument: "", taux: "", date: "", remb: "", nominal: "", isin: "", nb: "", mt: "", source: "montant", prix: "", decoupage: false };
 
 export const nombre = (v: string): number => Number(v.replace(/[^\d.,]/g, "").replace(",", "."));
 /** « 14022031 » devient « 14/02/2031 » au fil de la frappe. */
@@ -52,7 +51,7 @@ export const enIso = (v: string): string => (v.length === 10 ? `${v.slice(6)}-${
 export const enJourMoisAnnee = (iso: string): string => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
 
 /** Ce qui reste à renseigner pour relire l'annonce : une clef par chose, dite par l'écran. */
-export type Manque = "montant" | "prix" | "titre" | "teneur";
+export type Manque = "montant" | "prix" | "titre";
 
 export function calculer(b: Brouillon, reperes: Repere[], aujourdhui: string) {
   const iso = enIso(b.date);
@@ -84,7 +83,6 @@ export function calculer(b: Brouillon, reperes: Repere[], aujourdhui: string) {
   if (facial <= 0) manque.push("montant");
   if (!(prixNum > 0)) manque.push("prix");
   if (!valide.ok) manque.push("titre");
-  if (b.sens === "vend" && b.teneur.trim().length < 3) manque.push("teneur");
   /* Ce qui empêche le titre d'être complet, dit par le domaine : la barre du bas le répète, pour qu'on sache quoi toucher. */
   const detail = titre && !valide.ok ? valide.erreur : "";
   return { titre, valide, detail, eTaux, eDate, eIsin, duree, nominal, nbTitres, facial, eMultiple, prixNum, valeur, repere, ecart, manque, pret: manque.length === 0 };

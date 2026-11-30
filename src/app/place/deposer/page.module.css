@@ -179,12 +179,6 @@
   align-items: flex-start;
   font-size: var(--t-3);
 }
-.prive {
-  color: var(--warn);
-  font-size: var(--t-2);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
 .mes {
   display: grid;
   gap: var(--tuiles-gap);

@@ -247,7 +247,7 @@ export function creerUneAnnonce(a: { id: string; sens: Sens; offerId?: string; t
     if (!v.ok) return non(v.erreur);
     titre = v.titre;
     a = { ...a, nominal: titre.nominal };
-    if (a.sens === "vend" && (a.teneur ?? "").trim().length < 3) return non("Indiquez votre teneur de compte : la maison vérifie auprès de lui que vous détenez ces titres.");
+    /* AUCUN NUMÉRO DE COMPTE À LA PUBLICATION (30 novembre 2026, le client : « le paiement des fonds et la livraison sont initiés par les parties respectives ») : la maison ne vérifie plus la détention auprès d'un teneur à ce stade. */
   }
   if (!Number.isFinite(a.quantite) || a.quantite < 1 || !Number.isInteger(a.quantite)) return non("La quantité est un nombre entier de titres, au moins un.");
   if (!Number.isFinite(a.nominal) || a.nominal <= 0) return non("Le nominal d'un titre doit être positif.");

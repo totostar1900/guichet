@@ -466,4 +466,6 @@ export const EN_COMPRENDRE: Record<string, string> = {
   "Pourquoi le desk la met en avant : sa durée, ce qu'elle apporte.": "Why the desk puts it forward: its length, what it brings.",
   "Ce que l'on peut acheter, comment lire une carte, comment se passe un ordre.": "What you can buy, how to read a card, how an order works.",
   "Huit éclairages de deux à trois minutes pour comprendre une fiche.": "Eight insights of two to three minutes to understand a line's page.",
+  "Vous détenez {n} titres de cette ligne au Guichet : votre annonce en porte davantage.": "You hold {n} securities of this line at Guichet: your listing carries more.",
+  "Le règlement : vos titres restent chez votre teneur de compte. Le paiement des fonds et la livraison des titres sont initiés par chacune des parties ; l'échange est réglé quand la livraison est confirmée.": "Settlement: your securities stay with your account keeper. Each party initiates its own payment of funds and delivery of securities; the exchange is settled when delivery is confirmed.",
 };

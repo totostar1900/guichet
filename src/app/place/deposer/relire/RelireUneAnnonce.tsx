@@ -74,15 +74,6 @@ export function RelireUneAnnonce({ reperes, facialMinimum, aujourdhui, titrePage
           )}
         </div>
       )}
-      {b.teneur.trim() && (
-        <div className={styles.bloc}>
-          <span className={styles.prive}>{t("Pour la maison seule")}</span>
-          <div className={styles.ligne}>
-            <span>{t("Teneur de compte")}</span>
-            <b>{b.teneur}</b>
-          </div>
-        </div>
-      )}
       <p className={styles.phrase}>{t("Sans votre nom : personne ne verra qui vous êtes. La maison la relit avant de la publier ; vous pouvez ne pas être publié, et un motif vous est alors donné.")}</p>
       <label className={styles.interrupteur}>
         <input type="checkbox" name="arrangeur" checked={arrangeur} onChange={(e) => setArrangeur(e.target.checked)} />
@@ -99,7 +90,6 @@ export function RelireUneAnnonce({ reperes, facialMinimum, aujourdhui, titrePage
       <input type="hidden" name="titres" value={c.nbTitres} />
       <input type="hidden" name="prix" value={c.prixNum} />
       {b.decoupage && <input type="hidden" name="decoupage" value="on" />}
-      <input type="hidden" name="teneur" value={b.teneur} />
       <div className={styles.pied}>
         <button className="btn primary" type="submit" disabled={enCours}>
           {t("Déposer l'annonce")}

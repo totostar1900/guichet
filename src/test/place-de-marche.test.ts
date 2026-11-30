@@ -371,15 +371,13 @@ describe("le titre décrit par l'annonceur", () => {
     expect(dureeRestante("2025-01-01", AUJ)).toBeUndefined();
     expect(dureeRestante("n'importe quoi", AUJ)).toBeUndefined();
   });
-  it("une annonce décrite se crée sans ligne du catalogue ; un vendeur doit donner son teneur de compte", () => {
+  it("une annonce décrite se crée sans ligne du catalogue, sans numéro de compte", () => {
     const base = { id: "t1", sens: "vend" as const, titre: ota, porteur: "p-v", quantite: 50_000, nominal: 1, decoupage: true, prix: 98.5, unite: "pct" as const, le: `${AUJ}T08:00:00Z` };
-    expect(creerUneAnnonce({ ...base }).ok).toBe(false);
-    expect(creerUneAnnonce({ ...base, teneur: "x" }).ok).toBe(false);
-    const ok = creerUneAnnonce({ ...base, teneur: "Banque Alpha · compte 0123" });
+    const ok = creerUneAnnonce({ ...base });
     expect(ok.ok && ok.annonce.nominal).toBe(10_000);
     expect(ok.ok && ok.annonce.offerId).toBeUndefined();
     expect(creerUneAnnonce({ ...base, sens: "achete" }).ok).toBe(true);
-    expect(creerUneAnnonce({ ...base, titre: undefined, teneur: "Banque Alpha" }).ok).toBe(false);
+    expect(creerUneAnnonce({ ...base, titre: undefined }).ok).toBe(false);
   });
   it("la vue publique porte le titre décrit et jamais le teneur de compte", () => {
     const c = creerUneAnnonce({ id: "t2", sens: "vend", titre: ota, teneur: "Banque Alpha · compte 0123", porteur: "p-v", quantite: 100, nominal: 1, decoupage: false, prix: 98, unite: "pct", le: `${AUJ}T08:00:00Z` });

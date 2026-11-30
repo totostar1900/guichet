@@ -28,7 +28,7 @@ export function FormulaireDAnnonce(props: Props) {
   return <Saisie key={brut ? "reprise" : "neuf"} {...props} initial={brouillonDe(brut) ?? BROUILLON_VIDE} />;
 }
 
-const LIBELLE_DU_MANQUE: Record<Manque, string> = { montant: "le montant", prix: "le prix", titre: "le titre", teneur: "votre teneur de compte" };
+const LIBELLE_DU_MANQUE: Record<Manque, string> = { montant: "le montant", prix: "le prix", titre: "le titre" };
 
 function Saisie({ mesTitres, reperes, facialMinimum, aujourdhui, titrePage, initial }: Props & { initial: Brouillon }) {
   const t = useT();
@@ -86,61 +86,8 @@ function Saisie({ mesTitres, reperes, facialMinimum, aujourdhui, titrePage, init
           </button>
         </div>
 
-        <section className={styles.section} aria-label={t("Le montant")}>
-          {section(1, t("Le montant"))}
-          <div className={styles.deux}>
-            <label className={styles.champ}>
-              <span>{t("Montant (facial, FCFA)")}</span>
-              <input inputMode="numeric" value={montantAffiche} onChange={(e) => maj({ mt: e.target.value, source: "montant" })} aria-invalid={Boolean(c.eMultiple)} />
-            </label>
-            <label className={styles.champ}>
-              <span>
-                {b.sens === "vend" ? t("ou nombre de titres") : t("ou nombre de titres recherchés")} {b.source === "montant" && c.nbTitres > 0 && <small>({t("calculé")})</small>}
-              </span>
-              <input inputMode="numeric" value={titresAffiches} onChange={(e) => maj({ nb: e.target.value, source: "titres" })} />
-            </label>
-          </div>
-          <label className={styles.champ}>
-            <span>{t("Valeur d'un titre (FCFA)")}</span>
-            <input inputMode="numeric" value={b.nominal} onChange={(e) => maj({ nominal: e.target.value })} />
-          </label>
-          {c.eMultiple && <p className={styles.erreur}>{t("Le montant doit être un multiple de la valeur d'un titre ({n} FCFA).", { n: fmt(c.eMultiple.nominal) })}</p>}
-          {detenu != null && b.sens === "vend" && c.nbTitres > detenu && (
-            <p className={styles.avis}>{t("Vous détenez {n} titres de cette ligne au Guichet : votre annonce en porte davantage. La maison le vérifiera auprès de votre teneur de compte.", { n: fmt(detenu) })}</p>
-          )}
-        </section>
-
-        <section className={styles.section} aria-label={t("Le prix")}>
-          {section(2, t("Le prix"))}
-          <label className={styles.champ}>
-            <span>{b.sens === "vend" ? t("Prix (% du nominal)") : t("Prix maximum (% du nominal)")}</span>
-            <input inputMode="decimal" value={b.prix} onChange={(e) => maj({ prix: e.target.value })} />
-          </label>
-          {c.valeur > 0 && (
-            <div className={styles.valeur}>
-              <span>{t("Valeur de l'échange")}</span>
-              <b>{fmt(c.valeur)} FCFA</b>
-            </div>
-          )}
-          {c.repere != null ? (
-            <p className={styles.aide}>
-              {t("Repère du marché pour ce titre")} : <b>{tauxEnClair(c.repere)} %</b>
-              {c.ecart != null && (
-                <>
-                  {" · "}
-                  {t("votre prix s'en écarte de")} {c.ecart > 0 ? "+" : ""}
-                  {tauxEnClair(Math.round(c.ecart * 10) / 10)} %
-                </>
-              )}
-              .
-            </p>
-          ) : (
-            <p className={styles.aide}>{valide.ok ? t("Pas de prix de repère connu pour ce titre : la maison jugera votre prix.") : t("Le repère du marché s'affiche dès que le titre est décrit.")}</p>
-          )}
-        </section>
-
         <section className={styles.section} aria-label={t("Le titre")}>
-          {section(3, t("Le titre"))}
+          {section(1, t("Le titre"))}
           <fieldset className={styles.champ}>
             <legend>{t("Trésor émetteur")}</legend>
             <div className={styles.pastilles}>
@@ -199,7 +146,57 @@ function Saisie({ mesTitres, reperes, facialMinimum, aujourdhui, titrePage, init
           </label>
           {c.eIsin && <p className={styles.erreur}>{t(c.eIsin)}</p>}
         </section>
-
+        <section className={styles.section} aria-label={t("Le montant")}>
+          {section(2, t("Le montant"))}
+          <label className={styles.champ}>
+            <span>{t("Valeur d'un titre (FCFA)")}</span>
+            <input inputMode="numeric" value={b.nominal} onChange={(e) => maj({ nominal: e.target.value })} />
+          </label>
+          <div className={styles.deux}>
+            <label className={styles.champ}>
+              <span>{t("Montant (facial, FCFA)")}</span>
+              <input inputMode="numeric" value={montantAffiche} onChange={(e) => maj({ mt: e.target.value, source: "montant" })} aria-invalid={Boolean(c.eMultiple)} />
+            </label>
+            <label className={styles.champ}>
+              <span>
+                {b.sens === "vend" ? t("ou nombre de titres") : t("ou nombre de titres recherchés")} {b.source === "montant" && c.nbTitres > 0 && <small>({t("calculé")})</small>}
+              </span>
+              <input inputMode="numeric" value={titresAffiches} onChange={(e) => maj({ nb: e.target.value, source: "titres" })} />
+            </label>
+          </div>
+          {c.eMultiple && <p className={styles.erreur}>{t("Le montant doit être un multiple de la valeur d'un titre ({n} FCFA).", { n: fmt(c.eMultiple.nominal) })}</p>}
+          {detenu != null && b.sens === "vend" && c.nbTitres > detenu && (
+            <p className={styles.avis}>{t("Vous détenez {n} titres de cette ligne au Guichet : votre annonce en porte davantage.", { n: fmt(detenu) })}</p>
+          )}
+        </section>
+        <section className={styles.section} aria-label={t("Le prix")}>
+          {section(3, t("Le prix"))}
+          <label className={styles.champ}>
+            <span>{b.sens === "vend" ? t("Prix (% du nominal)") : t("Prix maximum (% du nominal)")}</span>
+            <input inputMode="decimal" value={b.prix} onChange={(e) => maj({ prix: e.target.value })} />
+          </label>
+          {c.valeur > 0 && (
+            <div className={styles.valeur}>
+              <span>{t("Valeur de l'échange")}</span>
+              <b>{fmt(c.valeur)} FCFA</b>
+            </div>
+          )}
+          {c.repere != null ? (
+            <p className={styles.aide}>
+              {t("Repère du marché pour ce titre")} : <b>{tauxEnClair(c.repere)} %</b>
+              {c.ecart != null && (
+                <>
+                  {" · "}
+                  {t("votre prix s'en écarte de")} {c.ecart > 0 ? "+" : ""}
+                  {tauxEnClair(Math.round(c.ecart * 10) / 10)} %
+                </>
+              )}
+              .
+            </p>
+          ) : (
+            <p className={styles.aide}>{valide.ok ? t("Pas de prix de repère connu pour ce titre : la maison jugera votre prix.") : t("Le repère du marché s'affiche dès que le titre est décrit.")}</p>
+          )}
+        </section>
         <section className={styles.section} aria-label={t("Les conditions")}>
           {section(4, t("Les conditions"))}
           <label className={styles.interrupteur}>
@@ -210,13 +207,6 @@ function Saisie({ mesTitres, reperes, facialMinimum, aujourdhui, titrePage, init
                 : t("On peut m'en vendre une partie, à partir de {m} de facial.", { m: `${facialLisible(facialMinimum)} FCFA` })}
             </span>
           </label>
-          <label className={styles.champ}>
-            <span>
-              {t("Votre teneur de compte")} {b.sens === "achete" && <small>({t("facultatif")})</small>} <span className={styles.prive}>· {t("la maison seule le lit")}</span>
-            </span>
-            <input value={b.teneur} onChange={(e) => maj({ teneur: e.target.value })} placeholder={b.sens === "vend" ? t("Nom et numéro de compte") : t("Où livrer les titres")} />
-          </label>
-          {b.sens === "vend" && <p className={styles.aide}>{t("La maison vérifie auprès de lui que vous détenez ces titres, avant de publier.")}</p>}
         </section>
       </div>
 

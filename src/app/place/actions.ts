@@ -27,7 +27,6 @@ const depot = z.object({
   titres: z.preprocess(chiffres, z.number({ message: "Indiquez le nombre de titres." }).min(1, "Indiquez le nombre de titres.")),
   prix: z.preprocess(chiffres, z.number({ message: "Indiquez le prix." }).positive("Indiquez le prix.")),
   decoupage: z.preprocess((v) => v === "on", z.boolean()),
-  teneur: z.string().optional(),
   arrangeur: z.literal("on", { message: "Acceptez le rôle d'arrangeur de Purpose pour déposer." }),
 });
 
@@ -48,7 +47,6 @@ export async function deposer(_prev: PlaceResult | null, form: FormData): Promis
     titres: d.titres,
     decoupage: d.decoupage,
     prix: d.prix,
-    teneur: d.teneur,
   });
   if (!r.ok) return { ok: false, error: r.erreur };
   revalidatePath("/place");

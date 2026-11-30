@@ -5,7 +5,7 @@ import { brouillonDe } from "@/app/place/deposer/brouillon";
 
 const lire = (f: string) => readFileSync(f, "utf8");
 const AUJOURDHUI = "2026-11-30";
-const complet: Brouillon = { ...BROUILLON_VIDE, tresor: "République centrafricaine", instrument: "OTA", remb: "in_fine", taux: "6,5", date: "14/02/2028", nominal: "10000", nb: "500", source: "titres", prix: "97,5", teneur: "Banque X · 0012" };
+const complet: Brouillon = { ...BROUILLON_VIDE, tresor: "République centrafricaine", instrument: "OTA", remb: "in_fine", taux: "6,5", date: "14/02/2028", nominal: "10000", nb: "500", source: "titres", prix: "97,5" };
 
 /**
  * LE FORMULAIRE D'ANNONCE (30 novembre 2026, planche « Cinq retouches », 1A) : un seul écran de saisie, une page « Relire et confirmer » à part ; le montant ou le nombre de titres, l'autre se calcule ; aucune liste
@@ -36,11 +36,11 @@ describe("le calcul d'une annonce : le montant ou le nombre de titres, l'autre s
     expect(c.nbTitres).toBe(0);
     expect(c.facial).toBe(0);
   });
-  it("l'écran dit ce qui reste : un vendeur doit donner son teneur de compte, un acheteur non", () => {
-    expect(calculer({ ...complet, teneur: "" }, [], AUJOURDHUI).manque).toEqual(["teneur"]);
-    expect(calculer({ ...complet, teneur: "", sens: "achete" }, [], AUJOURDHUI).pret).toBe(true);
+  it("l'écran dit ce qui reste ; aucun numéro de compte n'est demandé, ni au vendeur ni à l'acheteur", () => {
+    expect(calculer(complet, [], AUJOURDHUI).pret).toBe(true);
+    expect(calculer({ ...complet, sens: "achete" }, [], AUJOURDHUI).pret).toBe(true);
     expect(calculer({ ...complet, prix: "" }, [], AUJOURDHUI).manque).toEqual(["prix"]);
-    expect(calculer(BROUILLON_VIDE, [], AUJOURDHUI).manque).toEqual(["montant", "prix", "titre", "teneur"]);
+    expect(calculer(BROUILLON_VIDE, [], AUJOURDHUI).manque).toEqual(["montant", "prix", "titre"]);
   });
   it("la date se masque au fil de la frappe et se range en ISO", () => {
     expect(masquerLaDate("14022031")).toBe("14/02/2031");
@@ -61,12 +61,18 @@ describe("le formulaire d'annonce de la Place : un seul écran", () => {
     expect(f).toMatch(/aria-pressed=\{b\.instrument === x\}/);
     expect(f).toMatch(/onChange=\{\(e\) => maj\(\{ date: masquerLaDate\(e\.target\.value\) \}\)\}/);
   });
-  it("tient sur un écran : quatre sections (montant, prix, titre, conditions), le montant en premier, un seul en-tête commun, plus d'étapes", () => {
-    const ordre = ["section(1, t(\"Le montant\"))", "section(2, t(\"Le prix\"))", "section(3, t(\"Le titre\"))", "section(4, t(\"Les conditions\"))"].map((x) => f.indexOf(x));
+  it("tient sur un écran : quatre sections (le titre d'abord, puis le montant, le prix, les conditions), un seul en-tête commun, plus d'étapes", () => {
+    const ordre = ["section(1, t(\"Le titre\"))", "section(2, t(\"Le montant\"))", "section(3, t(\"Le prix\"))", "section(4, t(\"Les conditions\"))"].map((x) => f.indexOf(x));
     expect(ordre.every((i) => i > 0), "une section manque").toBe(true);
     expect([...ordre].sort((a, b) => a - b)).toEqual(ordre);
     expect(f.match(/<EnTete /g)?.length).toBe(1);
     expect(f).not.toMatch(/Étape \d sur 3|setEtape/);
+  });
+  it("la valeur d'un titre est en tête de la section du montant, AU-DESSUS du montant facial et du nombre de titres", () => {
+    const iVal = f.indexOf('t("Valeur d\'un titre (FCFA)")');
+    expect(iVal).toBeGreaterThan(f.indexOf('section(2, t("Le montant"))'));
+    expect(iVal).toBeLessThan(f.indexOf('t("Montant (facial, FCFA)")'));
+    expect(iVal).toBeLessThan(f.indexOf('t("ou nombre de titres")'));
   });
   it("le montant et le nombre de titres sont deux champs liés : taper l'un règle `source`, l'autre se calcule", () => {
     expect(f).toMatch(/maj\(\{ mt: e\.target\.value, source: "montant" \}\)/);
@@ -81,10 +87,10 @@ describe("le formulaire d'annonce de la Place : un seul écran", () => {
     expect(f).toContain('b.instrument === "BTA" ? t("Taux d\'intérêt précompté (%)") : t("Taux facial (% par an)")');
     expect(f).toContain('b.instrument === "OTA" && (');
   });
-  it("dit la valeur de l'échange et le repère ; un vendeur donne son teneur de compte, que la maison seule lit", () => {
+  it("dit la valeur de l'échange et le repère ; aucun numéro de compte n'est demandé (le paiement et la livraison sont initiés par les parties)", () => {
     expect(f).toMatch(/\{c\.valeur > 0 && \(\s*<div className=\{styles\.valeur\}>/);
     expect(f).toContain("c.repere != null");
-    expect(f).toContain("la maison seule le lit");
+    expect(f, "un numéro de compte est demandé").not.toMatch(/Votre teneur de compte|b\.teneur|maj\(\{ teneur/);
     expect(lire("src/app/place/deposer/calcul.ts")).toContain("repereDuTitre(valide.titre, reperes)");
   });
   it("propose « Mes titres » seulement à qui en détient, préremplit montants compris, et ne l'impose pas", () => {
@@ -106,13 +112,13 @@ describe("la page « Relire et confirmer »", () => {
     expect(r).toMatch(/<EnTete retour=\{retour\}/);
     expect(r).toContain('href: "/place/deposer"');
   });
-  it("dit le facial en gros puis la valeur de l'échange, et n'écrit le teneur de compte que pour la maison seule", () => {
+  it("dit le facial en gros puis la valeur de l'échange, sans aucun numéro de compte", () => {
     expect(r.indexOf("styles.facial")).toBeLessThan(r.indexOf("Valeur de l'échange"));
-    expect(r).toContain("Pour la maison seule");
+    expect(r).not.toMatch(/teneur/i);
   });
   it("n'envoie rien avant « Déposer l'annonce », par l'action serveur existante, sans ligne choisie", () => {
     expect(r).toContain("useActionState<PlaceResult | null, FormData>(deposer, null)");
-    for (const champ of ["sens", "tresor", "instrument", "echeance", "taux", "remboursement", "nominal", "isin", "titres", "prix", "decoupage", "teneur", "arrangeur"]) expect(r, champ).toContain(`name="${champ}"`);
+    for (const champ of ["sens", "tresor", "instrument", "echeance", "taux", "remboursement", "nominal", "isin", "titres", "prix", "decoupage", "arrangeur"]) expect(r, champ).toContain(`name="${champ}"`);
     expect(r).not.toContain("offerId");
   });
   it("l'action serveur passe par le titre décrit, jamais par une ligne choisie, et le teneur n'entre pas au journal", () => {
