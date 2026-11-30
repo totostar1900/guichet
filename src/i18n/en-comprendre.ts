@@ -468,4 +468,6 @@ export const EN_COMPRENDRE: Record<string, string> = {
   "Huit éclairages de deux à trois minutes pour comprendre une fiche.": "Eight insights of two to three minutes to understand a line's page.",
   "Vous détenez {n} titres de cette ligne au Guichet : votre annonce en porte davantage.": "You hold {n} securities of this line at Guichet: your listing carries more.",
   "Le règlement : vos titres restent chez votre teneur de compte. Le paiement des fonds et la livraison des titres sont initiés par chacune des parties ; l'échange est réglé quand la livraison est confirmée.": "Settlement: your securities stay with your account keeper. Each party initiates its own payment of funds and delivery of securities; the exchange is settled when delivery is confirmed.",
+  "précompté": "pre-deducted",
+  "Un bon se rembourse à l'échéance et se cote en taux, pas en prix : pas de choix de remboursement, pas de prix à donner, et le taux est celui du communiqué.": "A bill is repaid at maturity and is quoted by rate, not by price: no choice of repayment, no price to give, and the rate is the one in the notice.",
 };

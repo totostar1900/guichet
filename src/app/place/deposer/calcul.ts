@@ -74,6 +74,7 @@ export function calculer(b: Brouillon, reperes: Repere[], aujourdhui: string) {
   const nbTitres = b.source === "titres" ? (titresTapes >= 1 ? titresTapes : 0) : multiple != null && Number.isInteger(multiple) ? multiple : 0;
   const facial = nominal > 0 && nbTitres >= 1 ? facialDe(nbTitres, nominal) : 0;
 
+  /* UN BON A UN PRIX EN MARCHÉ SECONDAIRE (30 novembre 2026, le client : « un BTA peut avoir un prix en marché secondaire »). Il se cote en taux à l'émission, mais s'échange entre clients à un prix, comme un OTA. */
   const prixNum = nombre(b.prix);
   const valeur = facial > 0 && prixNum > 0 ? (facial * prixNum) / 100 : 0;
   const repere = valide.ok ? repereDuTitre(valide.titre, reperes) : undefined;

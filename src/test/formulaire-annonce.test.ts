@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { BROUILLON_VIDE, calculer, enIso, masquerLaDate, type Brouillon } from "@/app/place/deposer/calcul";
 import { brouillonDe } from "@/app/place/deposer/brouillon";
+import { grouper } from "@/app/place/deposer/saisie";
 
 const lire = (f: string) => readFileSync(f, "utf8");
 const AUJOURDHUI = "2026-11-30";
@@ -53,6 +54,62 @@ describe("le calcul d'une annonce : le montant ou le nombre de titres, l'autre s
   });
 });
 
+describe("le séparateur de milliers pendant la frappe", () => {
+  it("regroupe par trois avec l'espace fine insécable, sans rien d'autre qu'un chiffre en entrée", () => {
+    expect(grouper("5000000")).toBe("5\u202f000\u202f000");
+    expect(grouper("10000")).toBe("10\u202f000");
+    expect(grouper("500")).toBe("500");
+    expect(grouper("5 000a000")).toBe("5\u202f000\u202f000");
+    expect(grouper("")).toBe("");
+  });
+  it("ce qui se tape en regroupé se relit en nombre : le calcul ne voit que des chiffres", () => {
+    const c = calculer({ ...complet, source: "montant", mt: grouper("5000000"), nb: "", nominal: grouper("10000") }, [], AUJOURDHUI);
+    expect(c.facial).toBe(5_000_000);
+    expect(c.nbTitres).toBe(500);
+  });
+  it("les trois champs de nombres entiers (valeur d'un titre, montant, nombre de titres) se regroupent à la frappe, pas le prix ni le taux", () => {
+    const f = lire("src/app/place/deposer/FormulaireDAnnonce.tsx");
+    expect(f).toMatch(/onChange=\{\(e\) => saisirUnNombre\(e, \(v\) => maj\(\{ nominal: v \}\)\)\}/);
+    expect(f).toMatch(/saisirUnNombre\(e, \(v\) => maj\(\{ mt: v, source: "montant" \}\)\)/);
+    expect(f).toMatch(/saisirUnNombre\(e, \(v\) => maj\(\{ nb: v, source: "titres" \}\)\)/);
+    expect(f).toMatch(/value=\{b\.prix\} onChange=\{\(e\) => maj\(\{ prix: e\.target\.value \}\)\}/);
+  });
+});
+
+describe("un bon a un prix en marché secondaire", () => {
+  const bon: Brouillon = { ...complet, instrument: "BTA", remb: "" };
+  it("il se cote en taux à l'émission, mais s'échange à un prix entre clients : prix demandé, valeur de l'échange comptée", () => {
+    const c = calculer(bon, [], AUJOURDHUI);
+    expect(c.pret).toBe(true);
+    expect(c.valeur).toBe(4_875_000);
+    expect(calculer({ ...bon, prix: "" }, [], AUJOURDHUI).manque).toContain("prix");
+  });
+  it("l'écran garde la section du prix pour un bon, sans condition sur l'instrument, et le serveur exige un prix", () => {
+    const f = lire("src/app/place/deposer/FormulaireDAnnonce.tsx");
+    expect(f).toMatch(/<section className=\{styles\.section\} aria-label=\{t\("Le prix"\)\}>/);
+    expect(f).not.toMatch(/sansPrix/);
+    expect(lire("src/app/place/actions.ts")).toMatch(/prix: z\.preprocess\(chiffres, z\.number\(\{ message: "Indiquez le prix\." \}\)\.positive\("Indiquez le prix\."\)\),/);
+  });
+});
+
+describe("les champs côte à côte ne se chevauchent pas (30 novembre 2026, le client : « Taux d'intérêt précompté / Échéance se chevauchent »)", () => {
+  const css = lire("src/app/place/deposer/page.module.css");
+  it("un champ déclare sa colonne : sans cela son entrée grandit jusqu'à sa largeur naturelle et déborde sur la voisine", () => {
+    expect(css).toMatch(/\.champ \{[^}]*grid-template-columns: minmax\(0, 1fr\);[^}]*min-width: 0;/);
+    expect(css).toMatch(/\.champ input:not\(\[type="checkbox"\]\) \{[^}]*min-width: 0;[^}]*width: 100%;/);
+  });
+  it("la rangée de deux champs a deux colonnes qui peuvent rétrécir, et un libellé long passe à la ligne", () => {
+    expect(css).toMatch(/\.deux \{[^}]*grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\);/);
+    expect(css).toMatch(/\.champ > span,\s*\.champ > legend \{[^}]*overflow-wrap: anywhere;/);
+  });
+});
+
+describe("la barre du bas ne recouvre plus le champ en cours de saisie", () => {
+  it("une marge de défilement égale à sa hauteur, sur les champs, boutons et libellés du formulaire", () => {
+    expect(lire("src/app/place/deposer/page.module.css")).toMatch(/\.form input,\s*\.form button,\s*\.form label \{\s*scroll-margin-bottom: calc\(var\(--s-4\) \* 2 \+ 64px \+ env\(safe-area-inset-bottom, 0px\)\);/);
+  });
+});
+
 describe("le formulaire d'annonce de la Place : un seul écran", () => {
   const f = lire("src/app/place/deposer/FormulaireDAnnonce.tsx");
   it("n'a plus de liste déroulante : le Trésor et l'instrument se touchent, la date et le taux se tapent", () => {
@@ -75,8 +132,8 @@ describe("le formulaire d'annonce de la Place : un seul écran", () => {
     expect(iVal).toBeLessThan(f.indexOf('t("ou nombre de titres")'));
   });
   it("le montant et le nombre de titres sont deux champs liés : taper l'un règle `source`, l'autre se calcule", () => {
-    expect(f).toMatch(/maj\(\{ mt: e\.target\.value, source: "montant" \}\)/);
-    expect(f).toMatch(/maj\(\{ nb: e\.target\.value, source: "titres" \}\)/);
+    expect(f).toMatch(/maj\(\{ mt: v, source: "montant" \}\)/);
+    expect(f).toMatch(/maj\(\{ nb: v, source: "titres" \}\)/);
   });
   it("une barre collante dit le facial et la valeur de l'échange, et mène à la page de relecture", () => {
     expect(f).toContain("styles.synthese");
@@ -96,7 +153,7 @@ describe("le formulaire d'annonce de la Place : un seul écran", () => {
   it("propose « Mes titres » seulement à qui en détient, préremplit montants compris, et ne l'impose pas", () => {
     expect(f).toContain("mesTitres.length > 0");
     expect(f).toMatch(/onClick=\{\(\) => preremplir\(m\)\}/);
-    expect(f).toMatch(/nb: String\(m\.detenus\), source: "titres"/);
+    expect(f).toMatch(/nb: grouper\(String\(m\.detenus\)\), source: "titres"/);
   });
   it("le brouillon se garde dans l'onglet, jamais envoyé avant « Déposer l'annonce », et s'efface une fois l'annonce déposée", () => {
     expect(f).toContain("ecrireLeBrouillon(b)");

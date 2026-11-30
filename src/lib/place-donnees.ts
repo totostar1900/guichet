@@ -491,7 +491,8 @@ export async function noterLeTeneur(s: Session, id: string, partie: "vendeur" | 
 /** Un client dépose une annonce en décrivant lui-même le titre (30 novembre 2026). Le facial s'en déduit (titres × nominal). Aucun numéro de compte : le paiement des fonds et la livraison des titres sont initiés par les parties elles-mêmes. */
 export async function deposerUneAnnonceDeclaree(s: Session, d: { sens: Sens; titre: TitreDeclare; titres: number; decoupage: boolean; prix: number }): Promise<Gest> {
   const id = randomUUID();
-  const c = creerUneAnnonce({ id, sens: d.sens, titre: d.titre, porteur: s.userId, quantite: d.titres, nominal: d.titre.nominal, decoupage: d.decoupage, prix: d.prix, unite: "pct", le: new Date().toISOString() });
+  const le = new Date().toISOString();
+  const c = creerUneAnnonce({ id, sens: d.sens, titre: d.titre, porteur: s.userId, quantite: d.titres, nominal: d.titre.nominal, decoupage: d.decoupage, prix: d.prix, unite: "pct", le });
   if (!c.ok) return { ok: false, erreur: c.erreur };
   await ecrire(KIND_ANNONCE, id, c.annonce, s.email ?? s.name);
   /* LE TENEUR DE COMPTE N'ENTRE PAS AU JOURNAL : il n'est lu que par la maison, et le journal circule plus largement. */

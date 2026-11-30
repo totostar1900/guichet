@@ -177,6 +177,16 @@ describe("les réglages de la direction", () => {
 /* 30 novembre 2026 : le dépôt d'une annonce par un titre décrit, de bout en bout. */
 import { attentesDeLaPlace, deposerUneAnnonceDeclaree, mesTitresPourLAnnonce, reperesDuCatalogue } from "@/lib/place-donnees";
 
+describe("l'annonce d'un bon : un prix en marché secondaire", () => {
+  it("se dépose avec un prix, comme un OTA", async () => {
+    const bon = { tresor: "Cameroun" as const, instrument: "BTA" as const, echeance: "2031-02-14", taux: 5, nominal: 10_000 };
+    const depot = await deposerUneAnnonceDeclaree(moi("u-bta"), { sens: "vend", titre: bon, titres: 10, decoupage: false, prix: 96.5 });
+    if (!depot.ok) throw new Error(depot.erreur);
+    const a = (await annoncesAModerer()).find((x) => x.id === depot.id)!;
+    expect(a.prix).toBe(96.5);
+  });
+});
+
 describe("l'annonce d'un titre décrit", () => {
   const ota = { tresor: "Cameroun" as const, instrument: "OTA" as const, echeance: "2031-02-14", taux: 6.25, remboursement: "in_fine" as const, nominal: 10_000 };
   it("se dépose sans ligne du catalogue ni numéro de compte, passe à la modération, et se publie", async () => {

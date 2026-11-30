@@ -8,6 +8,7 @@ import { fmt } from "@/lib/format";
 import { facialLisible } from "@/lib/domain/facial-lisible";
 import { LIBELLE_DU_REMBOURSEMENT, TRESORS, libelleDuTitre, tauxEnClair, type Repere } from "@/lib/domain/place-de-marche";
 import type { MonTitre } from "@/lib/place-donnees";
+import { grouper, saisirUnNombre } from "./saisie";
 import { brouillonDe, ecrireLeBrouillon, lireLeBrut, lireLeBrutDuServeur, sAbonner } from "./brouillon";
 import { BROUILLON_VIDE, calculer, enJourMoisAnnee, masquerLaDate, type Brouillon, type Manque } from "./calcul";
 import styles from "./page.module.css";
@@ -41,11 +42,11 @@ function Saisie({ mesTitres, reperes, facialMinimum, aujourdhui, titrePage, init
   const { valide } = c;
   const detenu = valide.ok ? mesTitres.find((m) => m.titre.tresor === valide.titre.tresor && m.titre.instrument === valide.titre.instrument && m.titre.echeance === valide.titre.echeance)?.detenus : undefined;
   /* Le champ qu'on n'a pas tapé montre ce qu'on en déduit. */
-  const montantAffiche = b.source === "montant" ? b.mt : c.facial > 0 ? fmt(c.facial) : "";
-  const titresAffiches = b.source === "titres" ? b.nb : c.nbTitres > 0 ? String(c.nbTitres) : "";
+  const montantAffiche = b.source === "montant" ? b.mt : c.facial > 0 ? grouper(String(c.facial)) : "";
+  const titresAffiches = b.source === "titres" ? b.nb : c.nbTitres > 0 ? grouper(String(c.nbTitres)) : "";
 
   const preremplir = (m: MonTitre) =>
-    setB((x) => ({ ...x, tresor: m.titre.tresor, instrument: m.titre.instrument, taux: tauxEnClair(m.titre.taux), date: enJourMoisAnnee(m.titre.echeance), nominal: String(m.titre.nominal), isin: m.titre.isin ?? "", remb: "", nb: String(m.detenus), source: "titres" }));
+    setB((x) => ({ ...x, tresor: m.titre.tresor, instrument: m.titre.instrument, taux: tauxEnClair(m.titre.taux), date: enJourMoisAnnee(m.titre.echeance), nominal: grouper(String(m.titre.nominal)), isin: m.titre.isin ?? "", remb: "", nb: grouper(String(m.detenus)), source: "titres" }));
 
   const section = (n: number, nom: string) => (
     <h2 className={styles.rubrique}>
@@ -150,18 +151,18 @@ function Saisie({ mesTitres, reperes, facialMinimum, aujourdhui, titrePage, init
           {section(2, t("Le montant"))}
           <label className={styles.champ}>
             <span>{t("Valeur d'un titre (FCFA)")}</span>
-            <input inputMode="numeric" value={b.nominal} onChange={(e) => maj({ nominal: e.target.value })} />
+            <input inputMode="numeric" value={b.nominal} onChange={(e) => saisirUnNombre(e, (v) => maj({ nominal: v }))} />
           </label>
           <div className={styles.deux}>
             <label className={styles.champ}>
               <span>{t("Montant (facial, FCFA)")}</span>
-              <input inputMode="numeric" value={montantAffiche} onChange={(e) => maj({ mt: e.target.value, source: "montant" })} aria-invalid={Boolean(c.eMultiple)} />
+              <input inputMode="numeric" value={montantAffiche} onChange={(e) => saisirUnNombre(e, (v) => maj({ mt: v, source: "montant" }))} aria-invalid={Boolean(c.eMultiple)} />
             </label>
             <label className={styles.champ}>
               <span>
                 {b.sens === "vend" ? t("ou nombre de titres") : t("ou nombre de titres recherchés")} {b.source === "montant" && c.nbTitres > 0 && <small>({t("calculé")})</small>}
               </span>
-              <input inputMode="numeric" value={titresAffiches} onChange={(e) => maj({ nb: e.target.value, source: "titres" })} />
+              <input inputMode="numeric" value={titresAffiches} onChange={(e) => saisirUnNombre(e, (v) => maj({ nb: v, source: "titres" }))} />
             </label>
           </div>
           {c.eMultiple && <p className={styles.erreur}>{t("Le montant doit être un multiple de la valeur d'un titre ({n} FCFA).", { n: fmt(c.eMultiple.nominal) })}</p>}
@@ -197,6 +198,7 @@ function Saisie({ mesTitres, reperes, facialMinimum, aujourdhui, titrePage, init
             <p className={styles.aide}>{valide.ok ? t("Pas de prix de repère connu pour ce titre : la maison jugera votre prix.") : t("Le repère du marché s'affiche dès que le titre est décrit.")}</p>
           )}
         </section>
+
         <section className={styles.section} aria-label={t("Les conditions")}>
           {section(4, t("Les conditions"))}
           <label className={styles.interrupteur}>

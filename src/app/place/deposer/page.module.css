@@ -77,18 +77,26 @@
   font-size: var(--t-3);
   color: var(--ink-2);
 }
+/* UN CHAMP DÉCLARE SA COLONNE (30 novembre 2026, le client : « Taux d'intérêt précompté / Échéance se chevauchent ; Montant / ou nombre de titres aussi ») : une grille sans colonne nommée en crée une « auto », qui grandit jusqu'à la largeur
+   naturelle de l'entrée (une vingtaine de signes) et déborde sur la voisine. La colonne rétrécit (`minmax(0, 1fr)`), l'entrée prend la largeur du champ, et un libellé long passe à la ligne (skill espace-tuiles, leçon du 7 novembre). */
 .champ {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-2);
+  min-width: 0;
   font-size: var(--t-3);
 }
 .champ > span,
 .champ > legend {
   color: var(--ink-3);
   font-size: var(--t-2);
+  overflow-wrap: anywhere;
 }
 .champ input:not([type="checkbox"]) {
   min-height: 44px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
   padding: 0 var(--s-5);
   font: inherit;
 }
@@ -269,4 +277,12 @@ fieldset.champ {
 }
 .ligne span {
   color: var(--ink-3);
+}
+
+/* LA BARRE DU BAS NE RECOUVRE PLUS LE CHAMP EN COURS DE SAISIE (30 novembre 2026, le client : « certaines box se chevauchent ») : mesuré, le champ qu'on venait de toucher se retrouvait à demi sous la barre collante. Une marge de défilement
+   égale à sa hauteur (deux espaces de 12 px, une ligne de chiffres et un bouton de 44 px, la zone de sécurité du bas) fait remonter tout champ, bouton ou case au-dessus d'elle quand le navigateur le met en vue. */
+.form input,
+.form button,
+.form label {
+  scroll-margin-bottom: calc(var(--s-4) * 2 + 64px + env(safe-area-inset-bottom, 0px));
 }
