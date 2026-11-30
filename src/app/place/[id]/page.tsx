@@ -3,6 +3,7 @@ import { requireSession } from "@/lib/auth";
 import { getT } from "@/i18n/server";
 import { fmt, fmtDate } from "@/lib/format";
 import { facialLisible } from "@/lib/domain/facial-lisible";
+import { LIBELLE_DU_REMBOURSEMENT, dateEnClair, tauxEnClair } from "@/lib/domain/place-de-marche";
 import { annoncesPubliees, peutParticiper, placeOuverte, propositionsRecues } from "@/lib/place-donnees";
 import { Glissement } from "@/components/mobile/Glissement";
 import { EnTete } from "@/components/EnTete";
@@ -26,12 +27,23 @@ export default async function AnnoncePage({ params }: { params: Promise<{ id: st
   return (
     <Glissement>
       <div className="pile">
-        <EnTete titre={a.titre} phrase={`${a.sens === "vend" ? t("À vendre") : t("Recherché")} · ${fmtDate(a.deposeeLe)}`} />
+        <EnTete titre={a.nom} phrase={`${a.sens === "vend" ? t("À vendre") : t("Recherché")} · ${fmtDate(a.deposeeLe)}`} />
         <section className={styles.resume}>
           <strong className={styles.facial}>{facialLisible(a.facialOffert)} FCFA</strong>
           <span>{fmt(a.titresOfferts)} {t("titres")} · {a.decoupage ? t("découpage permis") : t("tout ou rien")}</span>
           <span className={styles.prix}>{prix}</span>
         </section>
+        {a.titre && (
+          <dl className={styles.detail}>
+            <div><dt>{t("Trésor émetteur")}</dt><dd>{a.titre.tresor}</dd></div>
+            <div><dt>{t("Instrument")}</dt><dd>{a.titre.instrument}</dd></div>
+            <div><dt>{t("Échéance")}</dt><dd>{dateEnClair(a.titre.echeance)}</dd></div>
+            <div><dt>{a.titre.instrument === "BTA" ? t("Taux d'intérêt précompté") : t("Taux facial")}</dt><dd>{tauxEnClair(a.titre.taux)} %</dd></div>
+            {a.titre.remboursement && <div><dt>{t("Remboursement")}</dt><dd>{t(LIBELLE_DU_REMBOURSEMENT[a.titre.remboursement])}</dd></div>}
+            <div><dt>{t("Valeur nominale")}</dt><dd>{fmt(a.titre.nominal)} FCFA</dd></div>
+            {a.titre.isin && <div><dt>ISIN</dt><dd>{a.titre.isin}</dd></div>}
+          </dl>
+        )}
         {a.mienne ? (
           <section className={styles.recues}>
             <h2>{t("Propositions reçues")}</h2>

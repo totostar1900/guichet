@@ -59,7 +59,7 @@ export default async function PlacePage({ searchParams }: { searchParams: Promis
                 <Link className={styles.carte} href={`/place/${a.id}`}>
                   <span className={styles.sens}>{a.mienne ? t("Mon annonce") : a.sens === "vend" ? t("À vendre") : t("Recherché")}</span>
                   <strong className={styles.facial}>{facialLisible(a.facialOffert)} FCFA</strong>
-                  <span className={styles.titre}>{a.titre}</span>
+                  <span className={styles.titre}>{a.nom}</span>
                   <span className={styles.meta}>
                     {fmt(a.titresOfferts)} {t("titres")} · {a.decoupage ? t("découpage permis") : t("tout ou rien")}
                   </span>

@@ -6,6 +6,11 @@ import { positionsFrom } from "@/lib/positions";
 import {
   accepter,
   annuler,
+  libelleDuTitre,
+  memeTitre,
+  tresorDuPays,
+  type Repere,
+  type TitreDeclare,
   ecartAuRepere,
   prixDansLEcart,
   bloquer,
@@ -34,6 +39,7 @@ import {
   type UnitePrix,
 } from "@/lib/domain/place-de-marche";
 import type { Offer } from "@/lib/domain/types";
+import type { Attente } from "@/lib/domain/services";
 import { isResponsable, peutTitres, type Session } from "@/lib/auth/types";
 
 /**
@@ -63,6 +69,13 @@ export const accords = async (maintenant = new Date().toISOString()): Promise<Ac
 /** Les lignes que la place admet : toutes, cotées ou non, sauf les parts de fonds (elles ont leur valeur liquidative) et ce qui n'a pas de nominal. */
 export const ligneAdmise = (o: Offer): boolean => o.kind !== "FONDS" && o.nominal > 0 && !o.hidden;
 
+/** Le nom d'une annonce ou d'un accord : le titre que l'annonceur a décrit, sinon la ligne du catalogue qu'elle désigne. */
+const nomDe = (x: { titre?: TitreDeclare; offerId?: string }, offres: Offer[]): string => (x.titre ? libelleDuTitre(x.titre) : (offres.find((o) => o.id === x.offerId)?.title ?? x.offerId ?? ""));
+
+/** La ligne du catalogue qu'une annonce désigne, ou que son titre décrit reconnaît : c'est elle qui donne le prix de repère. */
+export const ligneDeLAnnonce = (x: { titre?: TitreDeclare; offerId?: string }, offres: Offer[]): Offer | undefined =>
+  x.offerId ? offres.find((o) => o.id === x.offerId) : x.titre ? offres.find((o) => memeTitre(x.titre!, o)) : undefined;
+
 /** L'unité du prix : un pourcentage du nominal pour la dette, une somme en francs par titre pour une action. */
 export const unitePourLaLigne = (o: Offer): UnitePrix => (o.kind === "MARCHE" && o.instrument === "action") || o.kind === "ACTIONS" ? "fcfa" : "pct";
 
@@ -75,7 +88,8 @@ export async function titresDetenus(userId: string): Promise<Map<string, number>
 }
 
 export interface AnnonceEnVue extends AnnoncePublique {
-  titre: string;
+  /** Le nom de l'annonce : « OTA Cameroun 6,25 % · échéance 14 févr. 2031 ». Le titre décrit, lui, est `titre`. */
+  nom: string;
   /** Vrai quand c'est l'annonce du lecteur : l'identité ne sort jamais, ce drapeau seul le dit. */
   mienne: boolean;
 }
@@ -84,11 +98,10 @@ export interface AnnonceEnVue extends AnnoncePublique {
 export async function annoncesPubliees(userId: string): Promise<AnnonceEnVue[]> {
   const maintenant = new Date().toISOString();
   const [liste, acc, offres] = await Promise.all([annonces(), accords(maintenant), repo().listOffers()]);
-  const titres = new Map(offres.map((o) => [o.id, o.title]));
   return mettreAJourLesAnnonces(liste, acc, maintenant)
     .filter((a) => a.etat === "publiee")
     .sort((a, b) => b.deposeeLe.localeCompare(a.deposeeLe))
-    .map((a) => ({ ...vuePublique(a, acc), titre: titres.get(a.offerId) ?? a.offerId, mienne: a.porteur === userId }));
+    .map((a) => ({ ...vuePublique(a, acc), nom: nomDe(a, offres), mienne: a.porteur === userId }));
 }
 
 export type Gest = { ok: true; id: string } | { ok: false; erreur: string };
@@ -133,7 +146,7 @@ export async function repondre(s: Session, annonceId: string, d: { facial?: numb
   const titres = a.decoupage ? (d.facial ?? 0) / a.nominal : restant;
   if (!Number.isInteger(titres)) return { ok: false, erreur: `Le facial doit être un multiple du nominal d'un titre (${a.nominal} FCFA).` };
   const id = randomUUID();
-  const [offre, reglages] = await Promise.all([repo().listOffers().then((l) => l.find((o) => o.id === a.offerId)), parametres()]);
+  const [offre, reglages] = await Promise.all([repo().listOffers().then((l) => ligneDeLAnnonce(a, l)), parametres()]);
   const r = proposer(a, acc, { id, porteur: s.userId, quantite: titres, prix: d.prix, le: maintenant }, offre ? repereDeLaLigne(offre, a.unite) : undefined, reglages.ecartMaxPct, reglages.facialMinimum);
   if (!r.ok) return { ok: false, erreur: r.erreur };
   await ecrire(KIND_PROPOSITION, id, r.proposition, s.email ?? s.name);
@@ -191,17 +204,16 @@ export async function refuserUneProposition(s: Session, annonceId: string, propo
 }
 
 /** Les annonces à modérer, pour le desk. */
-export async function annoncesAModerer(): Promise<(Annonce & { titre: string; ecartPct?: number; horsEcart: boolean })[]> {
+export async function annoncesAModerer(): Promise<(Annonce & { nom: string; ecartPct?: number; horsEcart: boolean; reconnu: boolean; sansRepere: boolean })[]> {
   const [liste, offres, reglages] = await Promise.all([annonces(), repo().listOffers(), parametres()]);
-  const parId = new Map(offres.map((o) => [o.id, o]));
   return liste
     .filter((a) => a.etat === "en_moderation")
     .sort((a, b) => a.deposeeLe.localeCompare(b.deposeeLe))
     .map((a) => {
-      const o = parId.get(a.offerId);
+      const o = ligneDeLAnnonce(a, offres);
       const repere = o ? repereDeLaLigne(o, a.unite) : undefined;
       const ecartPct = ecartAuRepere(a.prix, repere);
-      return { ...a, titre: o?.title ?? a.offerId, ecartPct, horsEcart: !prixDansLEcart(a.prix, repere, reglages.ecartMaxPct) };
+      return { ...a, nom: nomDe(a, offres), ecartPct, horsEcart: !prixDansLEcart(a.prix, repere, reglages.ecartMaxPct), reconnu: Boolean(o), sansRepere: repere == null };
     });
 }
 
@@ -277,6 +289,8 @@ export interface AccordEnVue {
   creeLe: string;
   expireLe: string;
   mesFrais?: number;
+  /** Le titre décrit par l'annonceur, quand il l'a décrit : le Trésor, l'instrument, l'échéance, le taux, le nominal. */
+  declare?: TitreDeclare;
   jAiSigne: boolean;
   lAutreASigne: boolean;
   peutSigner: boolean;
@@ -296,6 +310,7 @@ const enVue = (x: Accord, userId: string, titre: string, sequestre: boolean): Ac
     id: x.id,
     annonceId: x.annonceId,
     titre,
+    declare: x.titre,
     role,
     quantite: x.quantite,
     facial: facialDe(x.quantite, x.nominal),
@@ -320,11 +335,10 @@ const enVue = (x: Accord, userId: string, titre: string, sequestre: boolean): Ac
 /** Les accords d'un participant, les plus récents d'abord. */
 export async function mesAccords(userId: string): Promise<AccordEnVue[]> {
   const [liste, offres, reglages] = await Promise.all([accords(), repo().listOffers(), parametres()]);
-  const titres = new Map(offres.map((o) => [o.id, o.title]));
   return liste
     .filter((x) => x.vendeur === userId || x.acheteur === userId)
     .sort((a, b) => b.creeLe.localeCompare(a.creeLe))
-    .map((x) => enVue(x, userId, titres.get(x.offerId) ?? x.offerId, reglages.sequestre));
+    .map((x) => enVue(x, userId, nomDe(x, offres), reglages.sequestre));
 }
 
 export async function monAccord(userId: string, id: string): Promise<AccordEnVue | undefined> {
@@ -352,6 +366,8 @@ export async function signerMonAccord(s: Session, id: string, pin: string): Prom
 export interface AccordPourLeDesk {
   id: string;
   titre: string;
+  /** Le titre décrit par l'annonceur, quand il l'a décrit. */
+  declare?: TitreDeclare;
   vendeur: string;
   acheteur: string;
   quantite: number;
@@ -379,14 +395,14 @@ async function nomDuClient(userId: string): Promise<string> {
 
 export async function accordsDuDesk(): Promise<AccordPourLeDesk[]> {
   const [liste, offres, four, reglages] = await Promise.all([accords(), repo().listOffers(), fourchette(), parametres()]);
-  const titres = new Map(offres.map((o) => [o.id, o.title]));
   const noms = new Map<string, string>();
   for (const id of new Set(liste.flatMap((x) => [x.vendeur, x.acheteur]))) noms.set(id, await nomDuClient(id));
   return liste
     .sort((a, b) => b.creeLe.localeCompare(a.creeLe))
     .map((x) => ({
       id: x.id,
-      titre: titres.get(x.offerId) ?? x.offerId,
+      titre: nomDe(x, offres),
+      declare: x.titre,
       vendeur: noms.get(x.vendeur) ?? "",
       acheteur: noms.get(x.acheteur) ?? "",
       quantite: x.quantite,
@@ -468,4 +484,74 @@ export async function noterLeTeneur(s: Session, id: string, partie: "vendeur" | 
   await ecrire(KIND_ACCORD, id, { ...x, teneurs: { ...(x.teneurs ?? {}), [partie]: t } }, s.email ?? s.name);
   await audit("place.teneur_note", KIND_ACCORD, id, { after: { partie } });
   return { ok: true, id };
+}
+
+/* ------------------------------------------------------------------ LE FORMULAIRE D'ANNONCE : le titre se décrit, il ne se choisit plus dans une liste ------------------------------------------------------------------ */
+
+/** Un client dépose une annonce en décrivant lui-même le titre (30 novembre 2026). Le facial s'en déduit (titres × nominal). Un vendeur donne son teneur de compte : la maison vérifie la détention auprès de lui. */
+export async function deposerUneAnnonceDeclaree(s: Session, d: { sens: Sens; titre: TitreDeclare; titres: number; decoupage: boolean; prix: number; teneur?: string }): Promise<Gest> {
+  const id = randomUUID();
+  const c = creerUneAnnonce({ id, sens: d.sens, titre: d.titre, teneur: d.teneur, porteur: s.userId, quantite: d.titres, nominal: d.titre.nominal, decoupage: d.decoupage, prix: d.prix, unite: "pct", le: new Date().toISOString() });
+  if (!c.ok) return { ok: false, erreur: c.erreur };
+  await ecrire(KIND_ANNONCE, id, c.annonce, s.email ?? s.name);
+  /* LE TENEUR DE COMPTE N'ENTRE PAS AU JOURNAL : il n'est lu que par la maison, et le journal circule plus largement. */
+  await audit("place.annonce_deposee", KIND_ANNONCE, id, { after: { sens: d.sens, titre: libelleDuTitre(c.annonce.titre!), titres: d.titres, decoupage: d.decoupage } });
+  return { ok: true, id };
+}
+
+/** Un titre que le client détient au Guichet, prêt à préremplir l'écran « Le titre » : tout sauf le mode de remboursement, que le catalogue ne porte pas. */
+export interface MonTitre {
+  offerId: string;
+  nom: string;
+  detenus: number;
+  titre: Omit<TitreDeclare, "remboursement">;
+}
+
+/** Les OTA et BTA que le client détient : le raccourci « Mes titres ». Un client qui n'en détient aucun ne le voit pas. */
+export async function mesTitresPourLAnnonce(userId: string): Promise<MonTitre[]> {
+  const [detenus, offres] = await Promise.all([titresDetenus(userId), repo().listOffers()]);
+  const out: MonTitre[] = [];
+  for (const o of offres) {
+    const n = detenus.get(o.id) ?? 0;
+    const tresor = tresorDuPays(o.countryName);
+    const taux = o.kind === "OTA" ? o.couponRate : o.kind === "BTA" ? o.precountRate : undefined;
+    if (n < 1 || !tresor || taux == null || !o.maturityOn || (o.kind !== "OTA" && o.kind !== "BTA")) continue;
+    out.push({ offerId: o.id, nom: o.title, detenus: n, titre: { tresor, instrument: o.kind, echeance: o.maturityOn, taux, nominal: o.nominal, ...(o.isin ? { isin: o.isin } : {}) } });
+  }
+  return out;
+}
+
+/** Les prix de repère du catalogue, pour l'écran « L'annonce » : les OTA et BTA dont un prix est connu. Données publiques (les offres publiées le sont). */
+export async function reperesDuCatalogue(): Promise<Repere[]> {
+  const offres = await repo().listOffers();
+  const out: Repere[] = [];
+  for (const o of offres) {
+    const tresor = tresorDuPays(o.countryName);
+    const repere = o.servedPricePct ?? o.pricePct;
+    if (!tresor || !repere || !o.maturityOn || o.hidden || (o.kind !== "OTA" && o.kind !== "BTA")) continue;
+    out.push({ tresor, instrument: o.kind, echeance: o.maturityOn, repere, ...(o.isin ? { isin: o.isin } : {}) });
+  }
+  return out;
+}
+
+/**
+ * LES ACCORDS QUI ATTENDENT LA SIGNATURE DU CLIENT, COMME DES ATTENTES (30 novembre 2026) : ils rejoignent « Ce qui m'attend » et le début de la feuille du « + » (« Ici, maintenant »). Une seule lecture
+ * (les accords), puisque le gabarit de l'application la fait à chaque page : ni les offres, ni les réglages.
+ */
+export async function attentesDeLaPlace(userId: string, maintenant = new Date().toISOString()): Promise<Attente[]> {
+  const liste = await accords(maintenant);
+  return liste
+    .filter((x) => (x.vendeur === userId || x.acheteur === userId) && x.etat === "accord_de_principe" && x.frais.vendeur && x.frais.acheteur && !x.signatures[x.vendeur === userId ? "vendeur" : "acheteur"])
+    .map((x) => {
+      const heures = Math.max(0, Math.floor((Date.parse(x.expireLe) - Date.parse(maintenant)) / 3_600_000));
+      return {
+        cle: `accord-${x.id}`,
+        quand: { key: "Accord à signer", params: {} },
+        chiffre: { key: "Accord à signer · {h} h", params: { h: String(heures) } },
+        quoi: { key: "Votre accord de principe sur la Place attend votre signature : il reste {h} heures.", params: { h: String(heures) } },
+        geste: "Signer mon accord",
+        href: `/place/accord/${x.id}`,
+        ton: "annonce" as const,
+      };
+    });
 }

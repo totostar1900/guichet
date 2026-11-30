@@ -241,7 +241,7 @@ describe("grand écran : les mêmes raccourcis, là où la barre du téléphone 
     const u = sansNotes(lire("src/components/UserMenu.tsx"));
     expect(u, "l'en-tête de bureau n'a plus les trois boutons du client").toMatch(/!account\.desk && dock !== "bottom-left" \? <BarreDuHaut /);
     expect(u, "le desk ou le pied de colonne ont perdu la feuille du compte").toMatch(/: <BarreDuCompte \{\.\.\.account\} dock=\{dock\} \/>/);
-    expect(sansNotes(lire("src/app/layout.tsx")), "le nombre de l'horloge n'arrive plus à l'en-tête de bureau").toMatch(/attentes: deskUi \? \[\] : attentes, echeances: echeances \?\? 0/);
+    expect(sansNotes(lire("src/app/layout.tsx")), "le nombre de l'horloge n'arrive plus à l'en-tête de bureau").toMatch(/attentes: deskUi \? \[\] : \[\.\.\.attentes, \.\.\.attentesPlace\], echeances: echeances \?\? 0/);
   });
 
   it("à partir de 1041 px, la colonne du client porte l'horloge et l'étoile, sous l'enseigne", () => {

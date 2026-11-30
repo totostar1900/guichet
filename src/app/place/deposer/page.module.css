@@ -1,37 +1,221 @@
+/* Le dépôt d'une annonce : trois écrans. Aucun écart en dur : les jetons de la maison. */
 .form {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--bloc-gap);
   max-width: 560px;
 }
+.etapes {
+  display: flex;
+  gap: var(--s-2);
+}
+.etapes b {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.etapes .on {
+  background: var(--gold);
+}
+.etat {
+  font-size: var(--t-2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+.phrase {
+  margin: 0;
+  font-size: var(--t-3);
+  color: var(--ink-2);
+}
 .champ {
   display: grid;
   gap: var(--s-2);
   font-size: var(--t-3);
 }
-.champ input:not([type="hidden"]) {
+.champ > span,
+.champ > legend {
+  color: var(--ink-3);
+  font-size: var(--t-2);
+}
+.champ input:not([type="checkbox"]) {
   min-height: 44px;
   padding: 0 var(--s-5);
   font: inherit;
 }
-.sens {
+.deux {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-4);
+}
+.pastilles {
   display: flex;
-  gap: var(--s-6);
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.pastille {
+  min-height: 40px;
+  padding: 0 var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--tuile-fond);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.pastille[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+.segment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: var(--tuile-rayon);
+  overflow: hidden;
+}
+.segment button {
+  min-height: 44px;
+  border: 0;
+  background: var(--tuile-fond);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.segment button[aria-pressed="true"] {
+  color: var(--gold-ink);
+  box-shadow: inset 0 -2px 0 var(--gold);
+}
+.aide {
+  margin: 0;
+  font-size: var(--t-2);
+  color: var(--ink-3);
+}
+.aide b {
+  color: var(--ink-2);
+}
+.erreur {
+  margin: 0;
+  font-size: var(--t-2);
+  color: var(--crit);
+}
+.avis {
+  margin: 0;
+  font-size: var(--t-2);
+  color: var(--warn);
+}
+.facial {
+  font-size: var(--t-6);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.valeur {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-4);
+  background: var(--tuile-fond);
+  border: var(--tuile-bord);
+  border-radius: var(--tuile-rayon);
+  padding: var(--s-4) var(--s-5);
   font-size: var(--t-3);
 }
-.case {
+.interrupteur {
   display: flex;
-  gap: var(--s-3);
+  gap: var(--s-4);
   align-items: flex-start;
   font-size: var(--t-3);
 }
-.pied {
-  display: flex;
-  align-items: center;
-  gap: var(--s-5);
-  flex-wrap: wrap;
+.prive {
+  color: var(--warn);
+  font-size: var(--t-2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
-.ko {
-  color: var(--crit);
+.mes {
+  display: grid;
+  gap: var(--tuiles-gap);
+}
+.monTitre {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+  align-items: center;
+  text-align: left;
+  min-height: 44px;
+  padding: var(--tuile-pad-y) var(--tuile-pad-x);
+  background: var(--tuile-fond);
+  border: var(--tuile-bord);
+  border-radius: var(--tuile-rayon);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.monTitre small {
+  color: var(--ink-3);
+}
+.carte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-2) var(--s-5);
+  background: var(--tuile-fond);
+  border: var(--tuile-bord);
+  border-bottom: var(--tuile-trait);
+  border-radius: var(--tuile-rayon);
+  padding: var(--tuile-pad-y) var(--tuile-pad-x);
+}
+.carte .sens {
+  grid-column: 1 / -1;
+  font-size: var(--t-2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+.carte .prix {
+  justify-self: end;
+  font-weight: 600;
+  font-size: var(--t-4);
+}
+.carte .nom {
+  grid-column: 1 / -1;
   font-size: var(--t-3);
+  color: var(--ink-2);
+}
+.carte .meta {
+  grid-column: 1 / -1;
+  font-size: var(--t-2);
+  color: var(--ink-3);
+}
+.bloc {
+  display: grid;
+  gap: var(--s-2);
+  background: var(--tuile-fond);
+  border: var(--tuile-bord);
+  border-radius: var(--tuile-rayon);
+  padding: var(--tuile-pad-y) var(--tuile-pad-x);
+  font-size: var(--t-3);
+}
+.pied {
+  display: grid;
+  gap: var(--s-4);
+}
+.lien {
+  background: none;
+  border: 0;
+  padding: var(--s-3);
+  color: var(--ink-3);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+fieldset.champ {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
 }

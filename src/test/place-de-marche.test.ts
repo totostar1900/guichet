@@ -325,3 +325,76 @@ describe("les références du règlement", () => {
     expect(r.ok && r.accord.references).toMatchObject({ titres: "INSTR-1", livraison: "LIV-5" });
   });
 });
+
+/* 30 novembre 2026 : le titre décrit par l'annonceur (planche « Formulaire d'annonce »). */
+import { TRESORS, dateEnClair, dureeRestante, erreurDIsin, libelleDuTitre, memeTitre, repereDuTitre, tauxEnClair, tresorDuPays, validerLeTitre, type TitreDeclare } from "@/lib/domain/place-de-marche";
+
+describe("le titre décrit par l'annonceur", () => {
+  const AUJ = "2026-11-30";
+  const ota: TitreDeclare = { tresor: "Cameroun", instrument: "OTA", echeance: "2031-02-14", taux: 6.25, remboursement: "in_fine", nominal: 10_000, isin: "CM0000000014" };
+  const bta: TitreDeclare = { tresor: "Gabon", instrument: "BTA", echeance: "2027-06-09", taux: 5.4, nominal: 1_000_000 };
+
+  it("se nomme comme un communiqué : instrument, Trésor, taux, échéance", () => {
+    expect(libelleDuTitre(ota)).toBe("OTA Cameroun 6,25 % · échéance 14 févr. 2031");
+    expect(libelleDuTitre({ ...ota, tresor: "République centrafricaine", taux: 7 })).toBe("OTA Centrafrique 7 % · échéance 14 févr. 2031");
+    expect(dateEnClair("2031-02-14")).toBe("14 févr. 2031");
+    expect(tauxEnClair(5.4)).toBe("5,4");
+  });
+  it("a les six Trésors de la zone, avec le préfixe de leur ISIN", () => {
+    expect(TRESORS.map((t) => t.isin)).toEqual(["CM", "CG", "GA", "GQ", "CF", "TD"]);
+    expect(tresorDuPays("République centrafricaine")).toBe("République centrafricaine");
+    expect(tresorDuPays("Guinée Équatoriale")).toBe("Guinée équatoriale");
+    expect(tresorDuPays("Maroc")).toBeUndefined();
+  });
+  it("un OTA et un BTA bien formés passent ; le BTA n'a pas de mode de remboursement", () => {
+    expect(validerLeTitre(ota, AUJ).ok).toBe(true);
+    expect(validerLeTitre(bta, AUJ).ok).toBe(true);
+    expect(validerLeTitre({ ...bta, remboursement: "in_fine" }, AUJ).ok).toBe(false);
+    expect(validerLeTitre({ ...ota, remboursement: undefined }, AUJ).ok).toBe(false);
+  });
+  it("refuse, à l'endroit du champ : taux hors de 0 à 30 %, échéance passée, nominal nul, ISIN mal formé ou d'un autre Trésor", () => {
+    const e = (t: TitreDeclare) => {
+      const r = validerLeTitre(t, AUJ);
+      return r.ok ? "" : r.erreur;
+    };
+    expect(e({ ...ota, taux: 65 })).toMatch(/0 à 30/);
+    expect(e({ ...ota, echeance: "2025-02-14" })).toMatch(/passée/);
+    expect(e({ ...ota, echeance: "14/02/2031" })).toMatch(/jour, mois, année/);
+    expect(e({ ...ota, nominal: 0 })).toMatch(/nominale/);
+    expect(e({ ...ota, isin: "CM12" })).toMatch(/12 signes/);
+    expect(e({ ...ota, isin: "GA0000000014" })).toMatch(/commence par CM/);
+    expect(erreurDIsin("", "Cameroun")).toBeUndefined();
+  });
+  it("dit le temps qui reste avant l'échéance, et rien quand la date est passée", () => {
+    expect(dureeRestante("2031-02-14", AUJ)).toEqual({ ans: 4, mois: 2 });
+    expect(dureeRestante("2027-06-09", AUJ)).toEqual({ ans: 0, mois: 6 });
+    expect(dureeRestante("2025-01-01", AUJ)).toBeUndefined();
+    expect(dureeRestante("n'importe quoi", AUJ)).toBeUndefined();
+  });
+  it("une annonce décrite se crée sans ligne du catalogue ; un vendeur doit donner son teneur de compte", () => {
+    const base = { id: "t1", sens: "vend" as const, titre: ota, porteur: "p-v", quantite: 50_000, nominal: 1, decoupage: true, prix: 98.5, unite: "pct" as const, le: `${AUJ}T08:00:00Z` };
+    expect(creerUneAnnonce({ ...base }).ok).toBe(false);
+    expect(creerUneAnnonce({ ...base, teneur: "x" }).ok).toBe(false);
+    const ok = creerUneAnnonce({ ...base, teneur: "Banque Alpha · compte 0123" });
+    expect(ok.ok && ok.annonce.nominal).toBe(10_000);
+    expect(ok.ok && ok.annonce.offerId).toBeUndefined();
+    expect(creerUneAnnonce({ ...base, sens: "achete" }).ok).toBe(true);
+    expect(creerUneAnnonce({ ...base, titre: undefined, teneur: "Banque Alpha" }).ok).toBe(false);
+  });
+  it("la vue publique porte le titre décrit et jamais le teneur de compte", () => {
+    const c = creerUneAnnonce({ id: "t2", sens: "vend", titre: ota, teneur: "Banque Alpha · compte 0123", porteur: "p-v", quantite: 100, nominal: 1, decoupage: false, prix: 98, unite: "pct", le: `${AUJ}T08:00:00Z` });
+    if (!c.ok) throw new Error(c.erreur);
+    const v = vuePublique(c.annonce, []);
+    expect(v.titre?.tresor).toBe("Cameroun");
+    expect(JSON.stringify(v)).not.toMatch(/Banque Alpha|0123|p-v/);
+  });
+  it("reconnaît une ligne du catalogue par l'ISIN, ou par le Trésor, l'instrument et l'échéance ; le repère suit", () => {
+    expect(memeTitre(ota, { isin: "CM0000000014" })).toBe(true);
+    expect(memeTitre(ota, { countryName: "Cameroun", kind: "OTA", maturityOn: "2031-02-14" })).toBe(true);
+    expect(memeTitre(ota, { countryName: "Gabon", kind: "OTA", maturityOn: "2031-02-14" })).toBe(false);
+    expect(memeTitre(ota, { countryName: "Cameroun", kind: "BTA", maturityOn: "2031-02-14" })).toBe(false);
+    const reperes = [{ tresor: "Cameroun" as const, instrument: "OTA" as const, echeance: "2031-02-14", repere: 98 }];
+    expect(repereDuTitre(ota, reperes)).toBe(98);
+    expect(repereDuTitre(bta, reperes)).toBeUndefined();
+  });
+});

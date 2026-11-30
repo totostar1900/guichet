@@ -13,6 +13,7 @@ import { estRacine } from "@/lib/nav-profondeur";
 import { BarreDuCompte } from "./BarreDuCompte";
 import { BarreDuHaut } from "./BarreDuHaut";
 import { MarketFab } from "./MarketFab";
+import { BoutonPlus } from "./BoutonPlus";
 import { reculer } from "./retour";
 import { parentDe } from "@/lib/nav-parent";
 import { majPile, precedentDe } from "@/lib/nav-pile";
@@ -141,7 +142,7 @@ function fallbackFor(path: string): string {
   return "/";
 }
 
-export function MobileShell({ signedIn, name, desk, deskHost = false, attentes = [], echeances = 0, favoris = false, place = false, menu }: { signedIn: boolean; name?: string; desk: boolean; /** the desk's own host: no client tab bar */ deskHost?: boolean; /** Ce qui attend le client, pour la pastille de la barre : voir BarreProps. */ attentes?: Attente[]; /** Les lignes qui ferment sous sept jours : le nombre de l'horloge. */ echeances?: number; /** Le client a un favori : l'étoile paraît. */ favoris?: boolean; /** La place de marché est ouverte à ce client : sa sixième icône paraît dans la barre du bas. */ place?: boolean; menu?: React.ReactNode }) {
+export function MobileShell({ signedIn, name, desk, deskHost = false, attentes = [], echeances = 0, favoris = false, place = false, titres = false, menu }: { signedIn: boolean; name?: string; desk: boolean; /** the desk's own host: no client tab bar */ deskHost?: boolean; /** Ce qui attend le client, pour la pastille de la barre : voir BarreProps. */ attentes?: Attente[]; /** Les lignes qui ferment sous sept jours : le nombre de l'horloge. */ echeances?: number; /** Le client a un favori : l'étoile paraît. */ favoris?: boolean; /** La place de marché est ouverte à ce client : sa sixième icône paraît dans la barre du bas. */ place?: boolean; /** Le client peut investir : le « + » propose souscrire, acheter, répondre à une adjudication. */ titres?: boolean; menu?: React.ReactNode }) {
   const path = usePathname();
   const router = useRouter();
   /* LES RACINES N'ONT PAS DE FLÈCHE ET GARDENT LES DEUX BARRES (10 novembre 2026, option A) : sept entrées (nav-profondeur). Dans une page, la barre du bas glisse hors de l'écran, la flèche apparaît, et la barre du haut porte les boutons de la page. */
@@ -331,6 +332,8 @@ export function MobileShell({ signedIn, name, desk, deskHost = false, attentes =
           où l'on cherche le titre de la page qu'on vient d'ouvrir, et n'en
           montrait que deux à la fois sur sept. Voir « MarketFab ». */}
       {!deskHost && <MarketFab />}
+      {/* LE « + » : un rond flottant sur les racines, pour un client connecté (30 novembre 2026). */}
+      {!deskHost && signedIn && !desk && racine && <BoutonPlus attentes={attentes} place={place} titres={titres} />}
       {/* LES PAGES OUVERTES PAR « PLUS » portent le même menu en bouton flottant (9 novembre 2026) : on passe de l'une à l'autre sans repasser par l'Accueil. */}
 
       {/* Le dock ne parait qu a qui est entre. Tout ce qu il porte demande une

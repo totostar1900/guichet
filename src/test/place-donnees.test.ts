@@ -173,3 +173,58 @@ describe("les réglages de la direction", () => {
     expect(Math.round(vue.ecartPct!)).toBe(50);
   });
 });
+
+/* 30 novembre 2026 : le dépôt d'une annonce par un titre décrit, de bout en bout. */
+import { attentesDeLaPlace, deposerUneAnnonceDeclaree, mesTitresPourLAnnonce, reperesDuCatalogue } from "@/lib/place-donnees";
+
+describe("l'annonce d'un titre décrit", () => {
+  const ota = { tresor: "Cameroun" as const, instrument: "OTA" as const, echeance: "2031-02-14", taux: 6.25, remboursement: "in_fine" as const, nominal: 10_000 };
+  it("se dépose sans ligne du catalogue, passe à la modération avec son teneur, et publie sans lui", async () => {
+    const sans = await deposerUneAnnonceDeclaree(moi("u-d1"), { sens: "vend", titre: ota, titres: 500, decoupage: true, prix: 98.5 });
+    expect(sans.ok).toBe(false);
+    const depot = await deposerUneAnnonceDeclaree(moi("u-d1"), { sens: "vend", titre: ota, titres: 500, decoupage: true, prix: 98.5, teneur: "Banque Alpha · compte 0123" });
+    if (!depot.ok) throw new Error(depot.erreur);
+    const mod = (await annoncesAModerer()).find((a) => a.id === depot.id)!;
+    expect(mod.nom).toBe("OTA Cameroun 6,25 % · échéance 14 févr. 2031");
+    expect(mod.teneur).toBe("Banque Alpha · compte 0123");
+    expect(typeof mod.reconnu).toBe("boolean");
+    expect((await modererUneAnnonce(desk, depot.id, "publier")).ok).toBe(true);
+    const vues = await annoncesPubliees("u-lecteur");
+    const v = vues.find((a) => a.id === depot.id)!;
+    expect(v).toMatchObject({ nom: "OTA Cameroun 6,25 % · échéance 14 févr. 2031", facial: 5_000_000, titres: 500, mienne: false });
+    expect(v.titre?.nominal).toBe(10_000);
+    expect(JSON.stringify(vues)).not.toMatch(/Banque Alpha|0123|u-d1/);
+  });
+  it("une réponse, un accord : le titre décrit suit, avec son nom, dans le contrat des deux parties", async () => {
+    const depot = await deposerUneAnnonceDeclaree(moi("u-d2"), { sens: "achete", titre: { ...ota, echeance: "2032-03-01" }, titres: 300, decoupage: false, prix: 97 });
+    if (!depot.ok) throw new Error(depot.erreur);
+    await modererUneAnnonce(desk, depot.id, "publier");
+    const rep = await repondre(moi("u-d3"), depot.id, { prix: 97 });
+    if (!rep.ok) throw new Error(rep.erreur);
+    const acc = await accepterUneProposition(moi("u-d2"), depot.id, rep.id);
+    if (!acc.ok) throw new Error(acc.erreur);
+    const [mien] = await mesAccords("u-d3");
+    expect(mien.titre).toBe("OTA Cameroun 6,25 % · échéance 1 mars 2032");
+    expect(mien.declare?.nominal).toBe(10_000);
+    expect(JSON.stringify(mien)).not.toMatch(/u-d2|u-d3/);
+  });
+  it("un accord prêt à signer devient une attente du client ; pas avant que les frais soient convenus", async () => {
+    const avant = await attentesDeLaPlace("u-d3");
+    expect(avant).toHaveLength(0);
+    const [x] = await accordsDuDesk();
+    const mon = (await accordsDuDesk()).find((a) => a.titre.includes("1 mars 2032"))!;
+    expect(x).toBeTruthy();
+    await poserLaFourchette(direction, { pctMin: 0, pctMax: 100, plancher: 0, plafond: 1e12 });
+    await convenirLesFrais(desk, mon.id, "vendeur", { montant: 1000, motif: "accord par téléphone" });
+    await convenirLesFrais(desk, mon.id, "acheteur", { montant: 1000, motif: "accord par téléphone" });
+    const apres = await attentesDeLaPlace("u-d3");
+    expect(apres).toHaveLength(1);
+    expect(apres[0]).toMatchObject({ geste: "Signer mon accord", ton: "annonce" });
+    expect(apres[0].href).toMatch(/^\/place\/accord\//);
+  });
+  it("« Mes titres » et les repères viennent du catalogue, sans exposer personne", async () => {
+    const reperes = await reperesDuCatalogue();
+    for (const r of reperes) expect(r.repere).toBeGreaterThan(0);
+    expect(await mesTitresPourLAnnonce("u-sans-rien")).toEqual([]);
+  });
+});

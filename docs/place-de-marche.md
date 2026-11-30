@@ -14,6 +14,22 @@ Chaque participant lit le contrat sur sa page d'accord, puis le signe avec le co
 
 À rédiger par le juriste : le bloc 5, les conditions générales de la place de marché, la définition du rôle d'arrangeur, la clause d'exclusivité (proposition au § 3), le traitement d'un accord tombé (72 heures écoulées) et d'un échec de règlement.
 
+## 1 bis. Le formulaire d'annonce (30 novembre 2026)
+
+L'annonceur ne choisit plus une ligne du catalogue : il **décrit le titre** en trois écrans, comme sur le communiqué d'un Trésor.
+
+- **Le titre** : Trésor émetteur (six pays), instrument (OTA ou BTA), taux (facial pour un OTA, précompté pour un BTA, de 0 à 30 %), échéance (future), mode de remboursement (OTA seulement : in fine ou amortissable), valeur nominale, code d'émission ou ISIN (facultatif, 12 signes, préfixe du pays).
+- **L'annonce** : je vends ou je cherche, nombre de titres (le facial = nombre × nominal s'écrit en direct), prix en % du nominal (prix maximum à l'achat), découpage permis ou non.
+- **Pour la maison seule** : le teneur de compte (nom et numéro de compte). **Obligatoire pour un vendeur** : c'est ce qui permet à la maison de vérifier la détention des titres avant de publier ; facultatif pour un acheteur. Jamais montré aux autres clients, jamais au journal.
+- **Reconnaissance du catalogue** : un titre décrit qui correspond à une ligne du catalogue (même ISIN, ou même Trésor, instrument et échéance) a un prix de repère et l'écart permis s'applique ; sinon la modération le signale « sans repère de prix ».
+- **Vérification de la détention** : hors catalogue, l'application ne peut pas la calculer. La maison la fait à la modération, auprès du teneur de compte. À décider : faut-il en plus une pièce jointe (relevé) ? Recommandation : non au départ, on l'ajoute si la conformité l'exige.
+
+À faire écrire par le juriste : le bloc 2 du contrat (« Objet ») reprend désormais la description complète du titre ; l'attestation de détention du vendeur ; la responsabilité de l'annonceur quant à l'exactitude de la description.
+
+## 1 ter. Le bouton « + »
+
+Un rond flottant en bas à droite des huit racines, pour un client connecté. Il ouvre la feuille « Que voulez-vous faire ? » : d'abord ce qui attend déjà le client (un accord ou un ordre à signer), puis les gestes de création : verser, épargner, nouveau prélèvement, souscrire ou acheter, répondre à une adjudication, déposer une annonce, écrire au conseiller. Aucun libellé d'urgence. À examiner par la conformité : un bouton « Souscrire ou acheter » toujours à portée du pouce peut se lire comme une incitation.
+
 ## 2. Teneur de compte des titres non cotés : propositions
 
 Aujourd'hui le règlement est un **constat saisi par le desk** : l'application ne déplace aucun titre. Trois façons de le rendre réel, à faire valider par la conformité :

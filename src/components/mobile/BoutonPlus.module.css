@@ -1,0 +1,85 @@
+/* ── Le bouton « + » ─────────────────────────────────────────────────────────
+   Un rond de 52 px en bas à droite, au-dessus de la barre du téléphone, sur les racines seulement. Il vit sur le « body » : la page peut glisser sous un doigt, le bouton ne doit pas.
+   « Haut de page » se pose au-dessus de lui (voir BackToTop.module.css, `data-plus`). */
+.fab {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .fab {
+    position: fixed;
+    right: 16px;
+    bottom: calc(var(--dock-h, 56px) + 16px + env(safe-area-inset-bottom, 0px));
+    z-index: 38;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--fill);
+    color: var(--fill-ink);
+    box-shadow: 0 4px 14px rgba(11, 37, 69, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .fab svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+  }
+  .fab:active {
+    transform: scale(0.96);
+  }
+  :global(html[data-profondeur="page"]) .fab {
+    display: none;
+  }
+}
+
+.feuille {
+  display: grid;
+  gap: var(--sections-gap);
+}
+.groupe {
+  display: grid;
+  gap: var(--titre-gap);
+}
+.groupe h3 {
+  margin: 0;
+  font-size: var(--t-2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold-ink);
+}
+.tuiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--tuiles-gap);
+}
+.tuile {
+  display: grid;
+  gap: var(--s-1);
+  align-content: start;
+  min-height: 56px;
+  text-decoration: none;
+  color: inherit;
+  background: var(--tuile-fond);
+  border: var(--tuile-bord);
+  border-bottom: var(--tuile-trait);
+  border-radius: var(--tuile-rayon);
+  padding: var(--tuile-pad-y) var(--tuile-pad-x);
+}
+.tuile b {
+  font-size: var(--t-3);
+}
+.tuile small {
+  font-size: var(--t-2);
+  color: var(--ink-3);
+}
+.ici {
+  border-color: var(--gold);
+}

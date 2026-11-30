@@ -3,6 +3,7 @@ import { requireSession } from "@/lib/auth";
 import { getT } from "@/i18n/server";
 import { fmt, fmtDateTime } from "@/lib/format";
 import { facialLisible } from "@/lib/domain/facial-lisible";
+import { LIBELLE_DU_REMBOURSEMENT, dateEnClair, tauxEnClair } from "@/lib/domain/place-de-marche";
 import { monAccord, peutParticiper, placeOuverte } from "@/lib/place-donnees";
 import { Glissement } from "@/components/mobile/Glissement";
 import { EnTete } from "@/components/EnTete";
@@ -58,6 +59,12 @@ export default async function AccordPage({ params }: { params: Promise<{ id: str
           </div>
           <div className={styles.bloc}>
             <h3>{t("2. Objet")}</h3>
+            {a.declare && (
+              <p>
+                {t("Trésor")} {a.declare.tresor} · {a.declare.instrument} · {t("échéance")} {dateEnClair(a.declare.echeance)} · {a.declare.instrument === "BTA" ? t("taux précompté") : t("taux facial")} {tauxEnClair(a.declare.taux)} %
+                {a.declare.remboursement ? ` · ${t(LIBELLE_DU_REMBOURSEMENT[a.declare.remboursement])}` : ""} · {t("nominal")} {fmt(a.declare.nominal)} FCFA{a.declare.isin ? ` · ISIN ${a.declare.isin}` : ""}
+              </p>
+            )}
             <p>{fmt(a.quantite)} {t("titres")} · {t("facial")} {facialLisible(a.facial)} FCFA · {prix} · {t("valeur")} {fmt(a.valeur)} FCFA</p>
           </div>
           <div className={styles.bloc}>

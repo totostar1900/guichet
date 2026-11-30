@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireSession } from "@/lib/auth";
-import { accepterUneProposition, deposerUneAnnonce, peutParticiper, placeOuverte, refuserUneProposition, repondre, signerMonAccord } from "@/lib/place-donnees";
+import { TRESORS } from "@/lib/domain/place-de-marche";
+import { accepterUneProposition, deposerUneAnnonceDeclaree, peutParticiper, placeOuverte, refuserUneProposition, repondre, signerMonAccord } from "@/lib/place-donnees";
 
 /**
  * LES GESTES DU CLIENT SUR LA PLACE DE MARCHÉ (28 novembre 2026) : déposer, répondre, accepter ou refuser une proposition. Chacun vérifie l'interrupteur et que le client peut participer ; aucun ne reçoit ni
@@ -16,10 +17,17 @@ const chiffres = (v: unknown): number => Number(String(v ?? "").replace(/[^\d.,]
 
 const depot = z.object({
   sens: z.enum(["vend", "achete"]),
-  offerId: z.string().min(1, "Choisissez une ligne."),
-  facial: z.preprocess(chiffres, z.number().min(1, "Indiquez le facial.")),
-  prix: z.preprocess(chiffres, z.number().positive("Indiquez le prix.")),
+  tresor: z.enum(TRESORS.map((x) => x.pays) as [string, ...string[]], { message: "Choisissez le Trésor émetteur." }),
+  instrument: z.enum(["OTA", "BTA"], { message: "Choisissez l'instrument : OTA ou BTA." }),
+  echeance: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "L'échéance s'écrit jour, mois, année."),
+  taux: z.preprocess(chiffres, z.number({ message: "Indiquez le taux." })),
+  remboursement: z.enum(["in_fine", "amortissable"]).optional().catch(undefined),
+  nominal: z.preprocess(chiffres, z.number({ message: "Indiquez la valeur nominale." }).positive("Indiquez la valeur nominale.")),
+  isin: z.string().optional(),
+  titres: z.preprocess(chiffres, z.number({ message: "Indiquez le nombre de titres." }).min(1, "Indiquez le nombre de titres.")),
+  prix: z.preprocess(chiffres, z.number({ message: "Indiquez le prix." }).positive("Indiquez le prix.")),
   decoupage: z.preprocess((v) => v === "on", z.boolean()),
+  teneur: z.string().optional(),
   arrangeur: z.literal("on", { message: "Acceptez le rôle d'arrangeur de Purpose pour déposer." }),
 });
 
@@ -33,7 +41,15 @@ export async function deposer(_prev: PlaceResult | null, form: FormData): Promis
   const s = await participant();
   const p = depot.safeParse(Object.fromEntries(form));
   if (!p.success) return { ok: false, error: p.error.issues[0]?.message ?? "Saisie invalide." };
-  const r = await deposerUneAnnonce(s, { sens: p.data.sens, offerId: p.data.offerId, facial: p.data.facial, prix: p.data.prix, decoupage: p.data.decoupage });
+  const d = p.data;
+  const r = await deposerUneAnnonceDeclaree(s, {
+    sens: d.sens,
+    titre: { tresor: d.tresor as (typeof TRESORS)[number]["pays"], instrument: d.instrument, echeance: d.echeance, taux: d.taux, nominal: d.nominal, ...(d.instrument === "OTA" && d.remboursement ? { remboursement: d.remboursement } : {}), ...(d.isin?.trim() ? { isin: d.isin } : {}) },
+    titres: d.titres,
+    decoupage: d.decoupage,
+    prix: d.prix,
+    teneur: d.teneur,
+  });
   if (!r.ok) return { ok: false, error: r.erreur };
   revalidatePath("/place");
   redirect("/place?depose=1");

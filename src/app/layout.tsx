@@ -51,7 +51,7 @@ import { attentesPourLaBarre } from "@/lib/domain/contexte-client";
 import { aDesFavoris } from "@/lib/domain/favoris";
 import { RaccourcisColonne } from "@/components/RaccourcisColonne";
 import { echeancesProches } from "@/lib/domain/echeances";
-import { peutParticiper, placeOuverte } from "@/lib/place-donnees";
+import { attentesDeLaPlace, peutParticiper, placeOuverte } from "@/lib/place-donnees";
 
 // One family for everything, display, text and figures, with tabular numerals; see globals.css.
 const ui = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-ui", display: "swap" });
@@ -168,7 +168,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
    * affiché derrière un clic : c'est le genre de ligne qui ne se retire que le
    * jour où son seul lecteur disparaît.
    */
-  const [account, attentes, consent, poste, echeances, favoris, codeDuCompte] = session
+  const placeOk = Boolean(session && !deskUi && placeOuverte() && peutParticiper(session));
+  const [account, attentes, consent, poste, echeances, favoris, codeDuCompte, attentesPlace] = session
     ? await Promise.all([
         accountLine(session.userId),
         deskUi ? [] : attentesPourLaBarre(session.userId),
@@ -181,8 +182,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         deskUi ? false : Promise.all([repo().listWatches(session.userId), repo().listOffers(), repo().listFavoris(session.userId)]).then(([w, o, p]) => aDesFavoris(w, o, p)).catch(() => false),
         /* LE CODE DU COMPTE (19 novembre 2026) : tout compte client en a un, sinon le verrou en fait poser un avant tout. En cas de doute (lecture en échec) on suppose qu'il existe : une panne ne doit pas enfermer un client. */
         !desk ? repo().listDevices(session.userId).then((d) => d.some((x) => x.kind === "code")).catch(() => true) : true,
+        /* LES ACCORDS DE LA PLACE À SIGNER (30 novembre 2026) : une lecture, seulement quand la place est ouverte à ce client. */
+        placeOk ? attentesDeLaPlace(session.userId).catch(() => []) : [],
       ])
-    : [undefined, [], undefined, undefined, 0, false, true];
+    : [undefined, [], undefined, undefined, 0, false, true, []];
   /* LA CRÉATION DE COMPTE PORTE SA PROPRE ACCEPTATION (« Avant d'entrer ») : la fenêtre générale se tait sur cette seule adresse, et reprend partout ailleurs. */
   const creation = (hdrs.get("x-chemin") ?? "").startsWith("/connexion/creer");
   const needsConsent = Boolean(session && !desk && !creation && consent?.version !== LEGAL_VERSION);
@@ -261,13 +264,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   {t("démo · mémoire")}
                 </span>
               )}
-              <UserMenu session={session} deskUi={deskUi} account={session ? { name: session.name, desk: deskUi, attentes: deskUi ? [] : attentes, echeances: echeances ?? 0, favoris: Boolean(favoris) } : undefined} />
+              <UserMenu session={session} deskUi={deskUi} account={session ? { name: session.name, desk: deskUi, attentes: deskUi ? [] : [...attentes, ...attentesPlace], echeances: echeances ?? 0, favoris: Boolean(favoris) } : undefined} />
               {menu}
             </div>
           </div>
         </header>
         {deskUi && <RelectureDuDesk />}
-        <MobileShell signedIn={Boolean(session)} name={session?.name} attentes={deskUi ? [] : attentes} echeances={echeances ?? 0} favoris={Boolean(favoris)} desk={deskUi} deskHost={onDeskHost} place={Boolean(session && !deskUi && placeOuverte() && peutParticiper(session))} menu={menu} />
+        <MobileShell signedIn={Boolean(session)} name={session?.name} attentes={deskUi ? [] : [...attentes, ...attentesPlace]} echeances={echeances ?? 0} favoris={Boolean(favoris)} desk={deskUi} deskHost={onDeskHost} place={placeOk} titres={Boolean(session && !deskUi && peutParticiper(session))} menu={menu} />
         {needsConsent ? <ConsentGate previous={consent?.version} /> : null}
         {/* LE VERROU : les clients seulement, le desk a son second facteur (19 novembre 2026). */}
         {session && !desk ? <VerrouDeLApp aUnCode={Boolean(codeDuCompte)} prenom={session.name} /> : null}
@@ -325,7 +328,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                    gauche. Ancrée en haut à droite, elle s'ouvrait à douze cents
                    pixels de l'avatar qu'on venait de toucher. */
                 dock="bottom-left"
-                account={session ? { name: session.name, desk: deskUi, attentes: deskUi ? [] : attentes } : undefined}
+                account={session ? { name: session.name, desk: deskUi, attentes: deskUi ? [] : [...attentes, ...attentesPlace] } : undefined}
               />
               )
             }

@@ -35,10 +35,133 @@ export const HEURES_D_UN_ACCORD = 72;
 /** La durée d'une annonce publiée, en jours. À CONFIRMER avec le client : paramètre, jamais une règle écrite deux fois. */
 export const JOURS_D_UNE_ANNONCE = 30;
 
+/**
+ * LE TITRE, DÉCRIT PAR L'ANNONCEUR (30 novembre 2026, le client : « l'annonceur remplit un formulaire en désignant manuellement tous les éléments nécessaires, du Trésor émetteur à la maturité du titre »).
+ *
+ * Les champs sont ceux que les Trésors impriment dans leurs communiqués d'émission : le Trésor émetteur, l'instrument (OTA ou BTA), l'échéance, le taux (facial pour un OTA, précompté pour un BTA), le
+ * mode de remboursement (un OTA seulement : un bon se rembourse à l'échéance), la valeur nominale, et le code de l'émission ou ISIN quand on le connaît. Un titre hors du catalogue de Guichet peut ainsi
+ * être annoncé ; il reste reconnu du catalogue quand il y figure (même ISIN, ou même Trésor, instrument et échéance), et c'est alors seulement qu'il a un prix de repère.
+ */
+export const TRESORS = [
+  { pays: "Cameroun", court: "Cameroun", isin: "CM" },
+  { pays: "Congo", court: "Congo", isin: "CG" },
+  { pays: "Gabon", court: "Gabon", isin: "GA" },
+  { pays: "Guinée équatoriale", court: "Guinée éq.", isin: "GQ" },
+  { pays: "République centrafricaine", court: "Centrafrique", isin: "CF" },
+  { pays: "Tchad", court: "Tchad", isin: "TD" },
+] as const;
+export type Tresor = (typeof TRESORS)[number]["pays"];
+export type InstrumentDuTresor = "OTA" | "BTA";
+export type Remboursement = "in_fine" | "amortissable";
+export const LIBELLE_DU_REMBOURSEMENT: Record<Remboursement, string> = { in_fine: "in fine", amortissable: "amortissable" };
+
+export interface TitreDeclare {
+  tresor: Tresor;
+  instrument: InstrumentDuTresor;
+  /** AAAA-MM-JJ. */
+  echeance: string;
+  /** En % par an : le taux facial d'un OTA, le taux d'intérêt précompté d'un BTA. */
+  taux: number;
+  /** Un OTA seulement. */
+  remboursement?: Remboursement;
+  /** La valeur nominale d'un titre en francs. */
+  nominal: number;
+  isin?: string;
+}
+
+const MOIS_COURTS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+const ISIN = /^[A-Z]{2}[A-Z0-9]{9}[0-9]$/;
+
+/** « 14 févr. 2031 » : une date AAAA-MM-JJ, écrite comme la maison l'écrit. */
+export const dateEnClair = (iso: string): string => {
+  const [a, m, j] = iso.split("-").map(Number);
+  return `${j} ${MOIS_COURTS[(m ?? 1) - 1] ?? ""} ${a}`;
+};
+
+/** Un taux comme on l'écrit : « 6,25 », « 5,4 », « 7 ». */
+export const tauxEnClair = (t: number): string => String(Math.round(t * 1000) / 1000).replace(".", ",");
+
+/** Le nom d'un titre déclaré : « OTA Cameroun 6,25 % · échéance 14 févr. 2031 ». */
+export const libelleDuTitre = (t: TitreDeclare): string => `${t.instrument} ${TRESORS.find((x) => x.pays === t.tresor)?.court ?? t.tresor} ${tauxEnClair(t.taux)} % · échéance ${dateEnClair(t.echeance)}`;
+
+/** Le temps qui reste avant l'échéance, en années et en mois entiers ; absent si la date est passée ou mal écrite. */
+export function dureeRestante(echeance: string, aujourdhui: string): { ans: number; mois: number } | undefined {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(echeance) || !/^\d{4}-\d{2}-\d{2}/.test(aujourdhui)) return undefined;
+  const [a1, m1, j1] = aujourdhui.slice(0, 10).split("-").map(Number);
+  const [a2, m2, j2] = echeance.split("-").map(Number);
+  let mois = (a2 - a1) * 12 + (m2 - m1) - (j2 < j1 ? 1 : 0);
+  if (mois < 0 || echeance <= aujourdhui.slice(0, 10)) return undefined;
+  const ans = Math.floor(mois / 12);
+  mois -= ans * 12;
+  return { ans, mois };
+}
+
+/** Les défauts d'un champ, dits à l'endroit du champ : le formulaire et le serveur lisent les mêmes. */
+export const erreurDEcheance = (echeance: string, aujourdhui: string): string | undefined =>
+  !/^\d{4}-\d{2}-\d{2}$/.test(echeance) || Number.isNaN(Date.parse(echeance)) ? "L'échéance s'écrit jour, mois, année." : echeance <= aujourdhui.slice(0, 10) ? "Cette date est passée." : undefined;
+export const erreurDeTaux = (taux: number): string | undefined => (!Number.isFinite(taux) || taux < 0 || taux > 30 ? "Un taux va de 0 à 30 %." : undefined);
+export function erreurDIsin(isin: string, tresor: Tresor | ""): string | undefined {
+  const v = isin.trim().toUpperCase();
+  if (!v) return undefined;
+  if (!ISIN.test(v)) return "Un ISIN compte 12 signes et commence par le pays (CM, CG, GA, GQ, CF, TD).";
+  const pays = TRESORS.find((x) => x.pays === tresor);
+  return pays && !v.startsWith(pays.isin) ? `Un ISIN du Trésor ${pays.court} commence par ${pays.isin}.` : undefined;
+}
+
+/** Le titre décrit est-il bien formé ? Le premier défaut est dit, à l'endroit du champ. */
+export function validerLeTitre(t: TitreDeclare, aujourdhui: string): Resultat<{ titre: TitreDeclare }> {
+  const pays = TRESORS.find((x) => x.pays === t.tresor);
+  if (!pays) return non("Choisissez le Trésor émetteur.");
+  if (t.instrument !== "OTA" && t.instrument !== "BTA") return non("Choisissez l'instrument : OTA ou BTA.");
+  const eEch = erreurDEcheance(t.echeance, aujourdhui);
+  if (eEch) return non(eEch);
+  const eTaux = erreurDeTaux(t.taux);
+  if (eTaux) return non(eTaux);
+  if (!Number.isFinite(t.nominal) || t.nominal <= 0 || !Number.isInteger(t.nominal)) return non("La valeur nominale d'un titre est un nombre entier de francs, supérieur à zéro.");
+  if (t.instrument === "OTA" && t.remboursement !== "in_fine" && t.remboursement !== "amortissable") return non("Choisissez le remboursement : in fine ou amortissable.");
+  if (t.instrument === "BTA" && t.remboursement) return non("Un bon du Trésor se rembourse à l'échéance : pas de mode de remboursement.");
+  const eIsin = erreurDIsin(t.isin ?? "", t.tresor);
+  if (eIsin) return non(eIsin);
+  const isin = t.isin?.trim().toUpperCase();
+  return { ok: true, titre: { ...t, isin: isin || undefined } };
+}
+
+const sansAccent = (s: string): string => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/** Le Trésor que désigne un nom de pays du catalogue (« République centrafricaine », « Guinée équatoriale »…), ou rien. */
+export const tresorDuPays = (nom: string | undefined): Tresor | undefined => (nom ? TRESORS.find((x) => sansAccent(nom).startsWith(sansAccent(x.pays).slice(0, 5)))?.pays : undefined);
+
+/** Une ligne du catalogue réduite à ce qui sert de repère : le titre qu'elle décrit et le prix de référence (le dernier prix servi, ou le prix du desk). */
+export interface Repere {
+  isin?: string;
+  tresor: Tresor;
+  instrument: InstrumentDuTresor;
+  echeance: string;
+  repere: number;
+}
+
+/** Le prix de repère d'un titre décrit, quand le catalogue le porte : même ISIN, ou même Trésor, même instrument et même échéance. */
+export function repereDuTitre(t: TitreDeclare, reperes: readonly Repere[]): number | undefined {
+  const r = reperes.find((x) => (t.isin && x.isin && t.isin.toUpperCase() === x.isin.toUpperCase()) || (x.tresor === t.tresor && x.instrument === t.instrument && x.echeance === t.echeance));
+  return r?.repere;
+}
+
+/** Ce titre déclaré est-il cette ligne du catalogue ? Même ISIN, ou même Trésor, même instrument et même échéance. */
+export function memeTitre(t: TitreDeclare, o: { isin?: string; countryName?: string; kind?: string; maturityOn?: string }): boolean {
+  if (t.isin && o.isin && t.isin.toUpperCase() === o.isin.toUpperCase()) return true;
+  if (!o.countryName || o.kind !== t.instrument || o.maturityOn !== t.echeance) return false;
+  return sansAccent(o.countryName).startsWith(sansAccent(t.tresor).slice(0, 5));
+}
+
 export interface Annonce {
   id: string;
   sens: Sens;
-  offerId: string;
+  /** Une ligne du catalogue de Guichet, ou rien quand l'annonceur a décrit son titre lui-même. */
+  offerId?: string;
+  /** Le titre décrit par l'annonceur. */
+  titre?: TitreDeclare;
+  /** Le teneur de compte de l'annonceur (nom et numéro) : pour la maison seule, jamais montré. */
+  teneur?: string;
   /** Le porteur qui annonce : interne, jamais montré. */
   porteur: string;
   quantite: number;
@@ -80,7 +203,8 @@ export interface Accord {
   id: string;
   annonceId: string;
   propositionId: string;
-  offerId: string;
+  offerId?: string;
+  titre?: TitreDeclare;
   vendeur: string;
   acheteur: string;
   quantite: number;
@@ -115,11 +239,20 @@ const plusDHeures = (iso: string, h: number): string => new Date(Date.parse(iso)
 /** Le facial : le montant nominal de `quantite` titres. C'est lui que le marché lit. */
 export const facialDe = (quantite: number, nominal: number): number => Math.round(quantite * nominal);
 
-export function creerUneAnnonce(a: { id: string; sens: Sens; offerId: string; porteur: string; quantite: number; nominal: number; decoupage: boolean; prix: number; unite: UnitePrix; le: string }): Resultat<{ annonce: Annonce }> {
+export function creerUneAnnonce(a: { id: string; sens: Sens; offerId?: string; titre?: TitreDeclare; teneur?: string; porteur: string; quantite: number; nominal: number; decoupage: boolean; prix: number; unite: UnitePrix; le: string }): Resultat<{ annonce: Annonce }> {
+  if (!a.offerId && !a.titre) return non("Décrivez le titre : le Trésor, l'instrument, l'échéance, le taux et la valeur nominale.");
+  let titre: TitreDeclare | undefined;
+  if (a.titre) {
+    const v = validerLeTitre(a.titre, a.le);
+    if (!v.ok) return non(v.erreur);
+    titre = v.titre;
+    a = { ...a, nominal: titre.nominal };
+    if (a.sens === "vend" && (a.teneur ?? "").trim().length < 3) return non("Indiquez votre teneur de compte : la maison vérifie auprès de lui que vous détenez ces titres.");
+  }
   if (!Number.isFinite(a.quantite) || a.quantite < 1 || !Number.isInteger(a.quantite)) return non("La quantité est un nombre entier de titres, au moins un.");
   if (!Number.isFinite(a.nominal) || a.nominal <= 0) return non("Le nominal d'un titre doit être positif.");
   if (!Number.isFinite(a.prix) || a.prix <= 0) return non("Le prix doit être positif.");
-  return { ok: true, annonce: { id: a.id, sens: a.sens, offerId: a.offerId, porteur: a.porteur, quantite: a.quantite, nominal: a.nominal, decoupage: a.decoupage, prix: a.prix, unite: a.unite, etat: "en_moderation", deposeeLe: a.le } };
+  return { ok: true, annonce: { id: a.id, sens: a.sens, ...(a.offerId ? { offerId: a.offerId } : {}), ...(titre ? { titre } : {}), ...(a.teneur?.trim() ? { teneur: a.teneur.trim() } : {}), porteur: a.porteur, quantite: a.quantite, nominal: a.nominal, decoupage: a.decoupage, prix: a.prix, unite: a.unite, etat: "en_moderation", deposeeLe: a.le } };
 }
 
 /** Le desk publie : l'annonce vit `JOURS_D_UNE_ANNONCE` jours. */
@@ -145,7 +278,9 @@ export function quantiteOfferte(a: Annonce, accords: Accord[]): number {
 export interface AnnoncePublique {
   id: string;
   sens: Sens;
-  offerId: string;
+  offerId?: string;
+  /** Le titre décrit par l'annonceur, quand il l'a décrit. Jamais son teneur de compte. */
+  titre?: TitreDeclare;
   /** Le facial total de l'annonce, et ce qui en reste offert. */
   facial: number;
   facialOffert: number;
@@ -161,7 +296,7 @@ export interface AnnoncePublique {
 }
 export const vuePublique = (a: Annonce, accords: Accord[]): AnnoncePublique => {
   const offerts = quantiteOfferte(a, accords);
-  return { id: a.id, sens: a.sens, offerId: a.offerId, facial: facialDe(a.quantite, a.nominal), facialOffert: facialDe(offerts, a.nominal), titres: a.quantite, titresOfferts: offerts, decoupage: a.decoupage, prix: a.prix, unite: a.unite, deposeeLe: a.deposeeLe, expireLe: a.expireLe };
+  return { id: a.id, sens: a.sens, offerId: a.offerId, titre: a.titre, facial: facialDe(a.quantite, a.nominal), facialOffert: facialDe(offerts, a.nominal), titres: a.quantite, titresOfferts: offerts, decoupage: a.decoupage, prix: a.prix, unite: a.unite, deposeeLe: a.deposeeLe, expireLe: a.expireLe };
 };
 
 /** Le prix s'écarte-t-il du repère de plus que le permis ? Sans repère ou sans écart posé, il n'est pas encadré. */
@@ -202,6 +337,7 @@ export function accepter(a: Annonce, accords: Accord[], p: Proposition, id: stri
     annonceId: a.id,
     propositionId: p.id,
     offerId: a.offerId,
+    titre: a.titre,
     vendeur: a.sens === "vend" ? a.porteur : p.porteur,
     acheteur: a.sens === "vend" ? p.porteur : a.porteur,
     quantite: p.quantite,

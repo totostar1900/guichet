@@ -37,3 +37,10 @@
   color: var(--crit);
   font-weight: 600;
 }
+.meta {
+  color: var(--ink-3);
+  font-size: var(--t-2);
+}
+.prive {
+  color: var(--warn);
+}

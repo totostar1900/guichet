@@ -177,7 +177,8 @@ describe("où la liste se lit", () => {
     expect(lire("src/components/mobile/Attentes.tsx"), "le panneau ne déroule plus une ligne par attente").toMatch(/attentes\.map\(\(a\) =>/);
     expect(lire("src/components/mobile/Attentes.tsx"), "une attente du panneau ne porte plus son propre geste").toMatch(/href=\{a\.href\}/);
     const layout = lire("src/app/layout.tsx");
-    expect(layout).toContain("attentes={deskUi ? [] : attentes}");
+    /* les accords de la Place à signer (30 novembre 2026) rejoignent les attentes du client */
+    expect(layout).toContain("attentes={deskUi ? [] : [...attentes, ...attentesPlace]}");
   });
 
   it("l'assemblage lit le dossier, et ne suppose plus le compte ouvert", () => {
