@@ -50,3 +50,12 @@ describe("le bouton « + »", () => {
     expect(l).toContain("attentes={deskUi ? [] : [...attentes, ...attentesPlace]}");
   });
 });
+
+describe("le « + » est plus discret (30 novembre 2026, planche « Cinq retouches », 2A)", () => {
+  it("44 px : la cible minimale de la maison, plus les 52 px d'avant ; « Haut de page » se pose 44 px + 12 px au-dessus", () => {
+    const css = lire("src/components/mobile/BoutonPlus.module.css");
+    expect(css).toMatch(/width: 44px;\s*height: 44px;/);
+    expect(css).not.toMatch(/width: 52px/);
+    expect(lire("src/components/BackToTop.module.css")).toMatch(/16px \+ 44px \+ 12px/);
+  });
+});

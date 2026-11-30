@@ -76,3 +76,35 @@
   min-height: 100%;
   touch-action: pan-y;
 }
+
+/* LES TROIS RUBRIQUES, EN TÊTE DE L'ONGLET (30 novembre 2026, 3.1A) : un titre à plat par rubrique, le texte dessous ; --bloc-gap entre deux rubriques, --titre-gap entre un titre et son texte. */
+.rubriques {
+  display: grid;
+  gap: var(--sections-gap);
+  margin-bottom: var(--sections-gap);
+}
+.lecture {
+  display: grid;
+  gap: var(--bloc-gap);
+}
+.nomDeLecture {
+  color: var(--ink);
+  font-size: var(--t-4);
+}
+.rubrique {
+  display: grid;
+  gap: var(--titre-gap);
+}
+.rubrique h3 {
+  margin: 0;
+  font-size: var(--t-1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.rubrique p {
+  margin: 0;
+  font-size: var(--t-3);
+  line-height: 1.55;
+  color: var(--ink-2);
+}

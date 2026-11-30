@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { COMPRENDRE } from "@/data/comprendre-investir";
 import { cleDeLaPhrase, enClairDe } from "@/lib/domain/en-clair";
-import { CHIFFRES, GAGNER, PHRASE, RECUPERER, RISQUER } from "@/lib/domain/en-clair-textes";
+import { CHIFFRES, GAGNER, PHRASE, RECUPERER, RISQUER, TITRES_DES_CURSEURS } from "@/lib/domain/en-clair-textes";
 import type { Offer } from "@/lib/domain/types";
 
 /* LA LISIBILITÉ POUR LE NOVICE (28 novembre 2026) : « En clair » dans l'extension et la fiche, « Comprendre l'investissement », le bandeau et la carte annotée. */
@@ -108,6 +108,47 @@ describe("les chiffres de la ligne, expliqués avec leurs valeurs", () => {
   });
   it("aucun mot de frais ni de commission dans les chiffres : une seule ligne « Frais », ailleurs", () => {
     expect(JSON.stringify(CHIFFRES)).not.toMatch(/commission|frais/i);
+  });
+});
+
+describe("« En clair » dit la ligne ; le « i » dit le général (30 novembre 2026, planche « Cinq retouches », 3.1A et 3.2A)", () => {
+  const ec = lire("src/components/EnClair.tsx");
+  const bi = lire("src/components/EnBrefInstruments.tsx");
+  it("la fenêtre d'une ligne n'a plus les trois rubriques générales : sa phrase et ses chiffres, une carte par chiffre, et un lien vers le « i »", () => {
+    expect(ec).not.toMatch(/GAGNER|RECUPERER|RISQUER/);
+    expect(ec).toContain("styles.libelle");
+    expect(ec).toContain("styles.valeur");
+    expect(ec).toContain("TITRES_DES_CURSEURS.lienVersLeI");
+    expect(ec).toMatch(/FeuilleDesInstruments/);
+  });
+  it("le « i » porte les trois rubriques de chaque onglet, dans l'ordre : gagner, récupérer, surveiller", () => {
+    expect(bi).toMatch(/<TroisRubriques onglet=\{onglet\} \/>/);
+    const i = (m: string) => bi.indexOf(m);
+    expect(i('["gagner"')).toBeGreaterThan(0);
+    expect(i('["gagner"')).toBeLessThan(i('["recuperer"'));
+    expect(i('["recuperer"')).toBeLessThan(i('["surveiller"'));
+    expect(bi, "les trois onglets ont leur lecture").toMatch(/titres: \[[\s\S]*?action[\s\S]*?dette[\s\S]*?\],\s*fonds: \[[\s\S]*?fonds[\s\S]*?\],\s*adjudications: \[[\s\S]*?dette[\s\S]*?bon/);
+  });
+  it("la troisième rubrique s'appelle « Ce qu'il faut surveiller », dit les deux sens et garde les mentions : capital non garanti, performances passées, émetteur qui peut ne pas honorer", () => {
+    expect(TITRES_DES_CURSEURS.risquer).toBe("Ce qu'il faut surveiller");
+    expect(RISQUER.action).toMatch(/dans les deux sens/);
+    expect(RISQUER.action).toMatch(/capital n'est pas garanti/);
+    expect(RISQUER.fonds).toMatch(/performances passées ne préjugent pas/);
+    expect(RISQUER.dette).toMatch(/peut ne pas honorer/);
+    expect(RISQUER.bon).toMatch(/peut ne pas rembourser/);
+  });
+  it("chaque ligne sait quel onglet du « i » l'explique", () => {
+    expect(enClairDe(offre({ kind: "FONDS" }))?.onglet).toBe("fonds");
+    expect(enClairDe(offre({ kind: "BTA" }))?.onglet).toBe("adjudications");
+    expect(enClairDe(offre({ kind: "OTA" }))?.onglet).toBe("adjudications");
+    expect(enClairDe(offre({ kind: "MARCHE", instrument: "action" }))?.onglet).toBe("titres");
+  });
+  it("les chiffres sont dits en libellé + valeur : ni faux anglicisme ni clef de traduction faite d'un simple trou", () => {
+    for (const [cle, c] of Object.entries(CHIFFRES)) {
+      expect(c.libelle.length, cle).toBeGreaterThan(2);
+      expect(Boolean(c.valeur) !== Boolean(c.nombre), `${cle} : une valeur à traduire OU un nombre, pas les deux`).toBe(true);
+      if (c.valeur) expect(c.valeur.replace(/\{[^}]+\}/g, "").trim().length, `${cle} : trop peu de lettres pour une clef de traduction`).toBeGreaterThan(2);
+    }
   });
 });
 

@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { GAGNER, RECUPERER, RISQUER, TITRES_DES_CURSEURS } from "@/lib/domain/en-clair-textes";
+import type { FamilleEnClair } from "@/lib/domain/en-clair";
 import { useT } from "@/i18n/client";
 import { Sheet } from "@/components/mobile/Sheet";
 import { BoutonBrief, CorpsDeBrief } from "@/components/EnBref";
@@ -28,6 +30,51 @@ const LIGNES: { quoi: string; vals: Record<Instrument, string> }[] = [
   { quoi: "Délai", vals: { titres: "en séance, en continu", fonds: "à la prochaine valeur liquidative", adjudications: "à la clôture du dépôt" } },
   { quoi: "Rendement", vals: { titres: "dividende ou coupon", fonds: "variation de la valeur liquidative", adjudications: "taux actuariel de l'adjudication" } },
 ];
+
+/**
+ * LES TROIS RUBRIQUES, EN TÊTE DE L'ONGLET (30 novembre 2026, planche « Cinq retouches », 3.1A, le client : « le "i" est général ; il embarque ce que je peux gagner, quand je récupère, les risques, reformulés en moins
+ * négatif »). Elles étaient dans « En clair », écrites par famille donc identiques pour toutes les lignes d'une famille : elles ne reflétaient pas la ligne. Elles sont ici, une fois par famille, avec les mêmes
+ * mots (`en-clair-textes.ts`). « En clair » garde ce qui est propre à la ligne : sa phrase et ses chiffres.
+ *
+ * Un onglet porte une ou deux lectures : les titres (une action, une obligation cotée), les adjudications (une obligation du Trésor, un bon du Trésor), les fonds (une seule : pas de sous-titre).
+ */
+const LECTURES: Record<Instrument, { famille: FamilleEnClair; nom: string }[]> = {
+  titres: [
+    { famille: "action", nom: "Une action" },
+    { famille: "dette", nom: "Une obligation cotée" },
+  ],
+  fonds: [{ famille: "fonds", nom: "Un fonds" }],
+  adjudications: [
+    { famille: "dette", nom: "Une obligation du Trésor (OTA)" },
+    { famille: "bon", nom: "Un bon du Trésor (BTA)" },
+  ],
+};
+
+function TroisRubriques({ onglet }: { onglet: Instrument }) {
+  const t = useT();
+  const lectures = LECTURES[onglet];
+  return (
+    <div className={styles.rubriques} data-rubriques={onglet}>
+      {lectures.map(({ famille, nom }) => (
+        <div key={famille} className={styles.lecture}>
+          {lectures.length > 1 && <b className={styles.nomDeLecture}>{t(nom)}</b>}
+          {(
+            [
+              ["gagner", TITRES_DES_CURSEURS.gagner, GAGNER[famille]],
+              ["recuperer", TITRES_DES_CURSEURS.recuperer, RECUPERER[famille]],
+              ["surveiller", TITRES_DES_CURSEURS.risquer, RISQUER[famille]],
+            ] as const
+          ).map(([cle, titre, texte]) => (
+            <section key={cle} className={styles.rubrique}>
+              <h3>{t(titre)}</h3>
+              <p>{t(texte)}</p>
+            </section>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
 
 /**
  * LA VARIATION AFFICHÉE ET CE QU'IL EST BON DE SAVOIR (6 novembre 2026, choix 4·1) : la variation d'une action est une performance passée ; la liquidité vient en
@@ -79,10 +126,12 @@ function VariationEtRisques() {
   );
 }
 
-export function EnBrefInstruments({ page, className }: { page: Instrument; className?: string }) {
+/**
+ * LA FEUILLE, SANS SON BOUTON : le « i » de la barre du haut l'ouvre, et le lien de « En clair » aussi (la fiche d'une ligne n'a pas de « i » dans sa barre). Un seul composant, l'onglet est choisi par
+ * l'appelant.
+ */
+export function FeuilleDesInstruments({ open, onClose, onglet, setOnglet }: { open: boolean; onClose: () => void; onglet: Instrument; setOnglet: (o: Instrument) => void }) {
   const t = useT();
-  const [open, setOpen] = useState(false);
-  const [onglet, setOnglet] = useState<Instrument>(page);
   const ordre: Instrument[] = ["titres", "fonds", "adjudications"];
   const titre = t("Les instruments en bref");
   /* LES ONGLETS SE PARCOURENT AU DOIGT (7 novembre 2026) : un glissement horizontal d'au moins 60 px, plus large que haut, passe à l'onglet voisin (vers la gauche : le suivant). Un geste vertical reste un défilement. */
@@ -93,26 +142,16 @@ export function EnBrefInstruments({ page, className }: { page: Instrument; class
     if (i >= 0 && i < ordre.length) setOnglet(ordre[i]);
   };
   return (
-    <>
-      <BoutonBrief
-        titre={titre}
-        coach={`enbref-${BRIEF[page]}`}
-        onClick={() => {
-          setOnglet(page);
-          setOpen(true);
+    <Sheet open={open} onClose={onClose} title={titre} plein tabs={ordre.map((k) => ({ key: k, label: t(NOM[k]), on: k === onglet, pick: () => setOnglet(k) }))}>
+      <div
+        className={styles.glisse}
+        onTouchStart={(e) => (depart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
+        onTouchEnd={(e) => {
+          const d = depart.current;
+          depart.current = null;
+          if (d) glisser(e.changedTouches[0].clientX - d.x, e.changedTouches[0].clientY - d.y);
         }}
-        className={className}
-      />
-      <Sheet open={open} onClose={() => setOpen(false)} title={titre} plein tabs={ordre.map((k) => ({ key: k, label: t(NOM[k]), on: k === onglet, pick: () => setOnglet(k) }))}>
-        <div
-          className={styles.glisse}
-          onTouchStart={(e) => (depart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
-          onTouchEnd={(e) => {
-            const d = depart.current;
-            depart.current = null;
-            if (d) glisser(e.changedTouches[0].clientX - d.x, e.changedTouches[0].clientY - d.y);
-          }}
-        >
+      >
         <div className={styles.glance} role="table" aria-label={t("En un coup d'œil")}>
           <span role="row" className={styles.ligne}>
             <span role="columnheader" />
@@ -135,10 +174,30 @@ export function EnBrefInstruments({ page, className }: { page: Instrument; class
             </span>
           ))}
         </div>
+        <TroisRubriques onglet={onglet} />
         <CorpsDeBrief brief={BRIEF[onglet]} />
         {onglet === "titres" && <VariationEtRisques />}
-        </div>
-      </Sheet>
+      </div>
+    </Sheet>
+  );
+}
+
+export function EnBrefInstruments({ page, className }: { page: Instrument; className?: string }) {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  const [onglet, setOnglet] = useState<Instrument>(page);
+  return (
+    <>
+      <BoutonBrief
+        titre={t("Les instruments en bref")}
+        coach={`enbref-${BRIEF[page]}`}
+        onClick={() => {
+          setOnglet(page);
+          setOpen(true);
+        }}
+        className={className}
+      />
+      <FeuilleDesInstruments open={open} onClose={() => setOpen(false)} onglet={onglet} setOnglet={setOnglet} />
     </>
   );
 }

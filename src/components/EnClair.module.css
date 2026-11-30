@@ -1,10 +1,17 @@
+/* « EN CLAIR » (30 novembre 2026, planche « Cinq retouches », 3.2A) : l'en-tête et la phrase, puis UNE CARTE PAR CHIFFRE (libellé en petit, valeur en gras une marche au-dessus, ce que le chiffre veut dire dessous),
+   puis le pied. Trois blocs séparés par --bloc-gap ; dans le bloc des chiffres, --titre-gap sous le titre et --tuiles-gap entre deux cartes. Aucune valeur écrite en dur. */
 .fenetre {
   display: grid;
   gap: var(--bloc-gap);
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
 }
-.ligneDeTitre {
+.tete {
+  display: grid;
+  gap: var(--titre-gap);
+}
+.ligneDeTitre,
+.chiffres h3 {
   margin: 0;
   font-size: var(--t-1);
   letter-spacing: 0.06em;
@@ -13,27 +20,8 @@
 }
 .phrase {
   margin: 0;
-  font-size: var(--t-4);
+  font-size: var(--t-5);
   color: var(--ink);
-  line-height: 1.45;
-}
-.curseurs {
-  display: grid;
-  gap: var(--tuiles-gap);
-  margin: 0;
-}
-.curseurs dt,
-.chiffres h3 {
-  margin: 0;
-  font-size: var(--t-1);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-.curseurs dd {
-  margin: 2px 0 0;
-  font-size: var(--t-3);
-  color: var(--ink-2);
   line-height: 1.45;
 }
 .chiffres {
@@ -49,23 +37,46 @@
 }
 .chiffres li {
   display: grid;
-  gap: 2px;
-  padding-top: var(--tuiles-gap);
-  border-top: 1px solid var(--line);
+  gap: 3px;
+  padding: var(--tuile-pad-y) var(--tuile-pad-x);
+  background: var(--tuile-fond);
+  border: var(--tuile-bord);
+  border-bottom: var(--tuile-trait);
+  border-radius: var(--tuile-rayon);
 }
-.chiffres b {
-  font-size: var(--t-3);
+.libelle {
+  font-size: var(--t-2);
+  color: var(--ink-3);
+}
+.valeur {
+  font-size: var(--t-7);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
   color: var(--ink);
 }
-.chiffres span {
+.valeur::first-letter {
+  text-transform: uppercase;
+}
+.texte {
   font-size: var(--t-3);
   color: var(--ink-2);
   line-height: 1.45;
 }
+.pied {
+  display: grid;
+  gap: var(--titre-gap);
+}
 .lien {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
   font-size: var(--t-3);
   font-weight: 600;
+  text-align: left;
   color: var(--ink);
+  cursor: pointer;
 }
 .mention {
   margin: 0;

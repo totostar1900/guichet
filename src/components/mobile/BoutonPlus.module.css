@@ -1,5 +1,5 @@
 /* ── Le bouton « + » ─────────────────────────────────────────────────────────
-   Un rond de 52 px en bas à droite, au-dessus de la barre du téléphone, sur les racines seulement. Il vit sur le « body » : la page peut glisser sous un doigt, le bouton ne doit pas.
+   Un rond de 44 px (la cible minimale de la maison ; 52 px jusqu'au 30 novembre 2026, jugé trop présent : planche « Cinq retouches », 2A) en bas à droite, au-dessus de la barre du téléphone, sur les racines seulement. Il vit sur le « body » : la page peut glisser sous un doigt, le bouton ne doit pas.
    « Haut de page » se pose au-dessus de lui (voir BackToTop.module.css, `data-plus`). */
 .fab {
   display: none;
@@ -11,13 +11,13 @@
     right: 16px;
     bottom: calc(var(--dock-h, 56px) + 16px + env(safe-area-inset-bottom, 0px));
     z-index: 38;
-    width: 52px;
-    height: 52px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     border: 0;
     background: var(--fill);
     color: var(--fill-ink);
-    box-shadow: 0 4px 14px rgba(11, 37, 69, 0.25);
+    box-shadow: 0 2px 8px rgba(11, 37, 69, 0.25);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -25,8 +25,8 @@
     padding: 0;
   }
   .fab svg {
-    width: 26px;
-    height: 26px;
+    width: 22px;
+    height: 22px;
     fill: none;
     stroke: currentColor;
     stroke-width: 2.4;

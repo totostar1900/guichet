@@ -7,6 +7,7 @@ import { facialLisible } from "@/lib/domain/facial-lisible";
 import { annoncesPubliees, mesAccords, peutParticiper, placeOuverte } from "@/lib/place-donnees";
 import { Glissement } from "@/components/mobile/Glissement";
 import { EnTete } from "@/components/EnTete";
+import { EffacerLeBrouillon } from "./deposer/EffacerLeBrouillon";
 import styles from "./page.module.css";
 
 const ETAT: Record<string, string> = { accord_de_principe: "Accord de principe", signe: "Signé", bloque: "Fonds et titres bloqués", regle: "Réglé", expire: "Tombé", annule: "Annulé", echec: "Échec du règlement" };
@@ -27,6 +28,7 @@ export default async function PlacePage({ searchParams }: { searchParams: Promis
     <Glissement>
       <div className="pile">
         <EnTete titre={t("Place de marché")} phrase={t("Des titres du Trésor non cotés, de gré à gré : vous déposez, on vous propose un prix, Purpose arrange l'échange.")} />
+        {sp.depose && <EffacerLeBrouillon />}
         {sp.depose && <p className={styles.ok}>{t("Annonce reçue. Elle est publiée après relecture par la maison.")}</p>}
         <div>
           <Link className="btn" href="/place/deposer">

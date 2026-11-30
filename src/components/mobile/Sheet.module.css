@@ -42,6 +42,7 @@
 .head {
   flex: none;
   padding: 10px 14px 8px;
+  position: relative;
   border-bottom: 1px solid var(--line);
   /* LA TÊTE GÈRE SON PROPRE GESTE. C'est la zone du tiré : la barrette, le
      titre, la croix. Sans cela le navigateur reconnaît d'abord SON geste, le
@@ -103,13 +104,19 @@
   .drag {
     transition: none;
   }
+  /* LE TRAIT DE FERMETURE (30 novembre 2026, planche « Cinq retouches », 4A) : posé DANS la marge du haut de la tête (6 px du bord, la tête a 10 px de marge), au milieu, sans rien pousser :
+     la fenêtre ne grandit pas. Toute fenêtre de ce composant se ferme en tirant vers le bas, centrée ou pleine page comprises ; seule celle qui tombe du haut (« dockUnder ») se ferme vers le haut et n'en a pas. */
   .grab {
     display: block;
+    position: absolute;
+    top: 6px;
+    left: 50%;
     width: 36px;
     height: 4px;
     border-radius: 2px;
     background: var(--line-2);
-    margin: 0 auto 10px;
+    transform: translateX(-50%);
+    pointer-events: none;
   }
   .body {
     padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
@@ -267,10 +274,6 @@
     max-height: 100dvh;
     border-radius: 0;
   }
-  /* La barrette dit « tirez-moi », et une page entière ne se tire pas. */
-  .tall .grab {
-    display: none;
-  }
   .tall .body {
     flex: 1 1 auto;
   }
@@ -366,9 +369,6 @@
   border-radius: 0;
   transform: none;
 }
-.plein .grab {
-  display: none;
-}
 .plein .body {
   flex: 1 1 auto;
 }
@@ -397,9 +397,6 @@
 .sheet.centre.sheetOpen {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
-}
-.sheet.centre .grab {
-  display: none;
 }
 .sheet.centre .body {
   padding-bottom: 16px;

@@ -2,21 +2,69 @@
 .form {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--bloc-gap);
+  gap: var(--sections-gap);
   max-width: 560px;
 }
-.etapes {
+/* LA SAISIE SUR UN ÉCRAN (30 novembre 2026, 1A) : quatre sections séparées par --sections-gap, chacune avec son titre à plat (un numéro, un nom) ; entre deux champs d'une section, --tuiles-gap. */
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--tuiles-gap);
+}
+.rubrique {
   display: flex;
-  gap: var(--s-2);
+  align-items: center;
+  gap: var(--s-4);
+  margin: 0;
+  font-size: var(--t-4);
+  font-weight: 700;
+  color: var(--ink);
 }
-.etapes b {
-  flex: 1;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--line);
-}
-.etapes .on {
+.numero {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
   background: var(--gold);
+  color: var(--navy);
+  font-size: var(--t-1);
+  font-weight: 800;
+}
+.ecran {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sections-gap);
+  max-width: 560px;
+}
+/* La barre du bas colle à l'écran : le facial et la valeur de l'échange restent sous les yeux, et le bouton mène à la relecture. */
+.synthese {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-5);
+  padding: var(--s-4) 0 calc(var(--s-4) + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.chiffresDeSynthese {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.chiffresDeSynthese b {
+  font-size: var(--t-6);
+  font-variant-numeric: tabular-nums;
+}
+.chiffresDeSynthese small {
+  font-size: var(--t-2);
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .etat {
   font-size: var(--t-2);
@@ -218,4 +266,13 @@ fieldset.champ {
   margin: 0;
   padding: 0;
   min-width: 0;
+}
+.ligne {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-4);
+}
+.ligne span {
+  color: var(--ink-3);
 }

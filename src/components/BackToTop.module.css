@@ -63,7 +63,7 @@
 /* LE « + » TIENT LE COIN BAS DROIT (30 novembre 2026) : « Haut de page » se pose au-dessus de lui sur téléphone. */
 @media (max-width: 760px) {
   :global(html[data-plus]) .btn {
-    right: 24px;
-    bottom: calc(var(--dock-h, 56px) + 16px + 52px + 12px + env(safe-area-inset-bottom, 0px));
+    right: 20px;
+    bottom: calc(var(--dock-h, 56px) + 16px + 44px + 12px + env(safe-area-inset-bottom, 0px));
   }
 }

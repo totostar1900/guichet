@@ -41,6 +41,8 @@ export interface Chiffre {
 
 export interface EnClair {
   famille: FamilleEnClair;
+  /** L'onglet du « i » (« Les instruments en bref ») qui explique la famille de cette ligne : le lien de la fenêtre y mène. */
+  onglet: "titres" | "fonds" | "adjudications";
   /** Les paramètres de la phrase et des trois lignes. */
   params: Record<string, string>;
   /** Les chiffres de CETTE ligne, dans l'ordre où on les lit. */
@@ -99,7 +101,8 @@ export function enClairDe(o: FaitsDeLigne): EnClair | undefined {
     if (o.fund.frequency !== "?") chiffres.push({ cle: "frequence", params: { ...params, frequence: o.fund.frequency } });
     if (o.fund.category === "M" || o.fund.category === "O" || o.fund.category === "D" || o.fund.category === "A") chiffres.push({ cle: `categorie_${o.fund.category}`, params });
   }
-  return { famille, params, chiffres };
+  const onglet = o.kind === "FONDS" ? "fonds" : o.kind === "MARCHE" || o.kind === "ACTIONS" ? "titres" : "adjudications";
+  return { famille, onglet, params, chiffres };
 }
 
 /** La clef du texte d'une ligne : la phrase est plus précise quand l'échéance et le coupon sont connus. */
