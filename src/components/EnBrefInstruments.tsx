@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { GAGNER, RECUPERER, RISQUER, TITRES_DES_CURSEURS } from "@/lib/domain/en-clair-textes";
 import type { FamilleEnClair } from "@/lib/domain/en-clair";
 import { useT } from "@/i18n/client";
 import { Sheet } from "@/components/mobile/Sheet";
 import { BoutonBrief, CorpsDeBrief } from "@/components/EnBref";
+import { AnatomieDAdjudication, AnatomieDeCarte, AnatomieDeFonds } from "@/components/LireUneCarte";
 import styles from "./EnBrefInstruments.module.css";
 
 /**
@@ -30,6 +31,50 @@ const LIGNES: { quoi: string; vals: Record<Instrument, string> }[] = [
   { quoi: "Délai", vals: { titres: "en séance, en continu", fonds: "à la prochaine valeur liquidative", adjudications: "à la clôture du dépôt" } },
   { quoi: "Rendement", vals: { titres: "dividende ou coupon", fonds: "variation de la valeur liquidative", adjudications: "taux actuariel de l'adjudication" } },
 ];
+
+/**
+ * « LIRE UNE CARTE » ET « ALLER PLUS LOIN » (30 novembre 2026, planche « Le i et la période », 2A et P5 : le « i » rassemble les premières informations de formation). Chaque onglet a SA carte annotée : les trois pages n'ont pas la même.
+ * « Aller plus loin » est en pied de feuille : au plus trois portes, vers ce qui est déjà écrit ailleurs.
+ */
+const ANATOMIE: Record<Instrument, () => React.ReactElement> = { titres: AnatomieDeCarte, fonds: AnatomieDeFonds, adjudications: AnatomieDAdjudication };
+
+function LireUneCarteDeLOnglet({ onglet }: { onglet: Instrument }) {
+  const t = useT();
+  const Carte = ANATOMIE[onglet];
+  return (
+    <section className={styles.rubrique} data-lire-une-carte={onglet}>
+      <h3>{t("Lire une carte")}</h3>
+      <Carte />
+    </section>
+  );
+}
+
+function AllerPlusLoin() {
+  const t = useT();
+  const portes: [string, string, string][] = [
+    ["/info/investir", "Comprendre l'investissement", "Ce que l'on peut acheter, comment lire une carte, comment se passe un ordre."],
+    ["/info/lire-une-ota", "Lire une ligne en trente secondes", "Huit éclairages de deux à trois minutes pour comprendre une fiche."],
+    ["/info/glossaire", "Les mots de Guichet", "Le vocabulaire du marché, défini une fois."],
+  ];
+  return (
+    <section className={styles.rubrique} data-aller-plus-loin>
+      <h3>{t("Aller plus loin")}</h3>
+      <ul className={styles.portes}>
+        {portes.map(([href, titre, phrase]) => (
+          <li key={href}>
+            <Link href={href} className={styles.porte}>
+              <span>
+                <b>{t(titre)}</b>
+                <small>{t(phrase)}</small>
+              </span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 /**
  * LES TROIS RUBRIQUES, EN TÊTE DE L'ONGLET (30 novembre 2026, planche « Cinq retouches », 3.1A, le client : « le "i" est général ; il embarque ce que je peux gagner, quand je récupère, les risques, reformulés en moins
@@ -174,28 +219,67 @@ export function FeuilleDesInstruments({ open, onClose, onglet, setOnglet }: { op
             </span>
           ))}
         </div>
+        <div className={styles.rubriques}>
+          <LireUneCarteDeLOnglet onglet={onglet} />
+        </div>
         <TroisRubriques onglet={onglet} />
         <CorpsDeBrief brief={BRIEF[onglet]} />
         {onglet === "titres" && <VariationEtRisques />}
+        <div className={styles.rubriques} style={{ marginTop: "var(--sections-gap)" }}>
+          <AllerPlusLoin />
+        </div>
       </div>
     </Sheet>
   );
 }
 
-export function EnBrefInstruments({ page, className }: { page: Instrument; className?: string }) {
+/**
+ * LE « i » APPELLE JUSQU'À SA PREMIÈRE OUVERTURE (30 novembre 2026, planche « Le i et la période », 3A, « arrêt après première ouverture : oui »). Une icône qui bouge pour toujours devient du bruit : l'anneau pulse tant que le client n'a pas ouvert
+ * le « i » de CET onglet (Titres lu, Fonds pas encore : c'est Fonds qui continue d'appeler). L'état est celui de l'appareil ; côté serveur il est « déjà ouvert », donc rien ne bouge avant l'hydratation.
+ */
+const clefDeLOuverture = (p: Instrument) => `guichet:i-ouvert:${p}`;
+const ouvertsEnMemoire = new Set<Instrument>();
+const abonnes = new Set<() => void>();
+const sAbonner = (f: () => void) => {
+  abonnes.add(f);
+  return () => {
+    abonnes.delete(f);
+  };
+};
+function dejaOuvert(p: Instrument): boolean {
+  if (ouvertsEnMemoire.has(p)) return true;
+  try {
+    return window.localStorage.getItem(clefDeLOuverture(p)) === "1";
+  } catch {
+    return false;
+  }
+}
+function marquerOuvert(p: Instrument) {
+  ouvertsEnMemoire.add(p);
+  try {
+    window.localStorage.setItem(clefDeLOuverture(p), "1");
+  } catch {
+    /* sans stockage, il rappellera à la prochaine visite : rien d'autre à faire */
+  }
+  abonnes.forEach((f) => f());
+}
+
+export function EnBrefInstruments({ page, className, ouvrirSur }: { page: Instrument; className?: string; /** L'onglet à ouvrir quand ce n'est pas celui de la page (le « i » de la fiche d'une ligne s'ouvre sur la famille de la ligne). */ ouvrirSur?: Instrument }) {
   const t = useT();
   const [open, setOpen] = useState(false);
-  const [onglet, setOnglet] = useState<Instrument>(page);
+  const [onglet, setOnglet] = useState<Instrument>(ouvrirSur ?? page);
+  const ouvert = useSyncExternalStore(sAbonner, () => dejaOuvert(ouvrirSur ?? page), () => true);
   return (
     <>
       <BoutonBrief
         titre={t("Les instruments en bref")}
         coach={`enbref-${BRIEF[page]}`}
         onClick={() => {
-          setOnglet(page);
+          setOnglet(ouvrirSur ?? page);
           setOpen(true);
+          marquerOuvert(ouvrirSur ?? page);
         }}
-        className={className}
+        className={`${className ?? ""} ${ouvert ? "" : styles.appelle}`.trim()}
       />
       <FeuilleDesInstruments open={open} onClose={() => setOpen(false)} onglet={onglet} setOnglet={setOnglet} />
     </>

@@ -85,6 +85,11 @@
   left: 0;
   top: 2px;
 }
+.pied .voir .repere {
+  position: static;
+  margin-right: 6px;
+  vertical-align: middle;
+}
 .etat {
   display: inline-flex;
   align-items: center;

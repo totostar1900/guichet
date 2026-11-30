@@ -95,7 +95,7 @@ function Variation({ pct, court = false, grande = false, periode = "3m" }: { pct
   const flèche = sens === "hausse" ? "▲ " : sens === "baisse" ? "▼ " : "";
   const signe = sens === "hausse" ? "+" : sens === "baisse" ? "−" : "";
   return (
-    <span className={`${styles.variation} ${grande ? styles.variationGrande : ""}`}>
+    <span data-variation className={`${styles.variation} ${grande ? styles.variationGrande : ""}`}>
       <em className={`${styles.variationNb} ${sens === "hausse" ? styles.hausseC : sens === "baisse" ? styles.baisseC : ""}`}>
         {flèche && <i className={styles.fleche}>{flèche}</i>}
         {signe}
@@ -295,7 +295,7 @@ export function OfferCard({ o, s, suivi = false, courbe, extension = false, sans
     </>
   );
   const detaillee = () => (
-        <article data-coach="titres-carte" className={`${styles.card} ${s.past ? styles.past : ""}`} style={{ ["--card-c" as string]: `var(--fam-${s.family}, ${famVars(s.family)["--fam-c"] ?? "var(--line-2)"})` }}>
+        <article data-flip={o.id} data-coach="titres-carte" className={`${styles.card} ${s.past ? styles.past : ""}`} style={{ ["--card-c" as string]: `var(--fam-${s.family}, ${famVars(s.family)["--fam-c"] ?? "var(--line-2)"})` }}>
       {corps(false)}
     </article>
   );
@@ -310,7 +310,7 @@ export function OfferCard({ o, s, suivi = false, courbe, extension = false, sans
     );
   }
   const carte = (
-        <article data-coach="titres-carte" className={`${styles.card} ${styles.compact} ${s.past ? styles.past : ""}`} style={{ ["--card-c" as string]: `var(--fam-${s.family}, ${famVars(s.family)["--fam-c"] ?? "var(--line-2)"})` }}>
+        <article data-flip={o.id} data-coach="titres-carte" className={`${styles.card} ${styles.compact} ${s.past ? styles.past : ""}`} style={{ ["--card-c" as string]: `var(--fam-${s.family}, ${famVars(s.family)["--fam-c"] ?? "var(--line-2)"})` }}>
           <Link href={href} className={styles.cLink}>
             <span className={styles.cId}>
               {tresor ? (

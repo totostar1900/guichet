@@ -124,7 +124,7 @@ export function FundCard({ r, sansExtension = false }: { r: FundRow; /** La cart
           <b className={cls(ytd)}>{signed(ytd)}</b>
           {ytd == null && <em>{t("année incomplète")}</em>}
         </div>
-        <div title={depuisQuand(r, fenetre)}>
+        <div title={depuisQuand(r, fenetre)} data-variation>
           <span>{noms[fenetre]}</span>
           <b className={cls(perf)}>{signed(perf)}</b>
           {/* Trois appels littéraux, et non un ternaire dans t() : le scanner de
@@ -169,14 +169,14 @@ export function FundCard({ r, sansExtension = false }: { r: FundRow; /** La cart
   if (!compact)
     return (
       <SwipeActions key="pleine" id={r.id}>
-        <article className={styles.card} style={{ ["--card-c" as string]: "var(--info)" }}>
+        <article data-flip={r.id} className={styles.card} style={{ ["--card-c" as string]: "var(--info)" }}>
           {corps(false)}
         </article>
       </SwipeActions>
     );
 
   const carte = (
-        <article className={`${styles.card} ${propres.compacte}`} style={{ ["--card-c" as string]: "var(--info)" }}>
+        <article data-flip={r.id} className={`${styles.card} ${propres.compacte}`} style={{ ["--card-c" as string]: "var(--info)" }}>
           <Link href={href} className={propres.cLien}>
             <span className={propres.cNom}>
               <b>{r.title}</b>
@@ -185,7 +185,7 @@ export function FundCard({ r, sansExtension = false }: { r: FundRow; /** La cart
                 {t(FUND_CATEGORY_LABEL[r.category])}
               </small>
             </span>
-            <span className={propres.cPerf}>
+            <span className={propres.cPerf} data-variation>
               <b className={cls(perf)}>{signed(perf)}</b>
               <em>{noms[fenetre]}</em>
             </span>

@@ -108,3 +108,104 @@
   line-height: 1.55;
   color: var(--ink-2);
 }
+
+/* « ALLER PLUS LOIN » : au plus trois portes, des liens vers ce qui est déjà écrit ailleurs. */
+.portes {
+  display: grid;
+  gap: var(--tuiles-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.porte {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tuiles-gap);
+  min-height: 44px;
+  padding: var(--tuile-pad-y) var(--tuile-pad-x);
+  background: var(--tuile-fond);
+  border: var(--tuile-bord);
+  border-bottom: var(--tuile-trait);
+  border-radius: var(--tuile-rayon);
+  color: var(--ink);
+  text-decoration: none;
+}
+.porte span:first-child {
+  display: grid;
+  gap: 2px;
+}
+.porte b {
+  font-size: var(--t-3);
+}
+.porte small {
+  font-size: var(--t-2);
+  color: var(--ink-3);
+}
+
+/* L'APPEL DU « i » (30 novembre 2026, 3A) : un anneau qui s'élargit et s'efface, DEUX FOIS à l'arrivée sur la page puis une fois toutes les 15 s, jusqu'à la première ouverture. La bulle des statuts respire d'abord (toutes les 8 s) :
+   le « i » commence 4,5 s plus tard, jamais deux appels au même instant. Sous « réduire les animations » : aucun mouvement, un point doré seul. */
+.appelle::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: appel-du-i 1.6s ease-out 4.5s 2, appel-du-i-rare 15s ease-out 12s infinite;
+}
+@keyframes appel-du-i {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+@keyframes appel-du-i-rare {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  10.67% {
+    opacity: 0;
+    transform: scale(2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* le filet de la barre est le ::after du « i » : le point doré prend donc le ::before, immobile */
+  .appelle::before {
+    animation: none;
+    opacity: 1;
+    left: auto;
+    top: 6px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    margin: 0;
+    background: var(--gold);
+    border: 2px solid var(--navy);
+  }
+}
+
+/* LES ÉTAPES D'UNE FEUILLE (la Place) : une liste numérotée à la mesure du texte courant. */
+.etapes {
+  display: grid;
+  gap: var(--tuiles-gap);
+  margin: 0;
+  padding-left: var(--s-8);
+  font-size: var(--t-3);
+  line-height: 1.55;
+  color: var(--ink-2);
+}

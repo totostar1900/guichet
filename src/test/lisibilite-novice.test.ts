@@ -173,8 +173,8 @@ describe("où le novice le trouve : une fenêtre qui s'ajoute, sans rien déplac
     expect(lire("src/app/offres/[id]/FicheReading.tsx")).not.toMatch(/styles\.aide/);
     expect(ec).not.toMatch(/export function (PhraseEnClair|Curseur|EnBrefDeLaFiche)/);
   });
-  it("le bandeau est sur Investir et sur l'Accueil, et se ferme pour de bon", () => {
-    expect(lire("src/components/market/OngletsMarche.tsx")).toMatch(/<BandeauComprendre \/>/);
+  it("le bandeau est sur l'Accueil seulement (le « i » d'Investir l'a remplacé), et se ferme pour de bon", () => {
+    expect(lire("src/components/market/OngletsMarche.tsx")).not.toMatch(/<BandeauComprendre \/>/);
     expect(lire("src/app/Console.tsx")).toMatch(/<BandeauComprendre \/>/);
     const b = lire("src/components/BandeauComprendre.tsx");
     expect(b).toMatch(/localStorage\.setItem\(CLEF, "1"\)/);

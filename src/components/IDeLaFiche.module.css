@@ -1,0 +1,27 @@
+/* Le « i » d'une fiche : le même rond que celui de la barre des pages d'instruments (cible de la barre, bleu clair, trait fin). */
+.i {
+  position: relative;
+  width: var(--barre-icones-cible);
+  height: var(--barre-icones-cible);
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #8db6ff;
+  cursor: pointer;
+}
+.i svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.i:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}

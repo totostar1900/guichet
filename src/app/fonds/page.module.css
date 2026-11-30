@@ -212,7 +212,10 @@
 .barre {
   display: flex;
   align-items: center;
-  gap: var(--s-4);
+  /* LA MÊME RANGÉE QUE SUR TITRES (30 novembre 2026, le client : « repositionner la ligne de paramétrage de Fonds de la même manière que celle de Titres ») : l'espace de 8 px et le retour à la ligne. Recherche, Filtrer et Affichage tiennent ensemble ;
+     la période descend à la ligne quand elle ne tient plus, au lieu de réduire le champ à « Recherc ». */
+  gap: 8px;
+  flex-wrap: wrap;
   padding: var(--s-2) 0 var(--s-3);
 }
 /* Le champ garde sa largeur de lecture : seul sur sa ligne, il prenait les

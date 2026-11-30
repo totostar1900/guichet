@@ -1,0 +1,38 @@
+/* LA PASTILLE DE LA PÉRIODE : posée sous la barre du haut, sur la page (aucun saut de mise en page), deux secondes. Elle ne reçoit pas le doigt. */
+.pastille {
+  position: fixed;
+  top: calc(var(--mobile-bar, 52px) + env(safe-area-inset-top, 0px) + 8px);
+  left: 50%;
+  z-index: 45;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--gold-ink);
+  font-size: var(--t-2);
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: pastille-de-periode 2.2s ease both;
+}
+@keyframes pastille-de-periode {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -4px);
+  }
+  12%,
+  80% {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pastille {
+    animation: none;
+  }
+}

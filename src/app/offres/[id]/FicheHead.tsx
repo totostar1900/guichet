@@ -13,6 +13,7 @@ import { cadenceDuSuivi } from "@/lib/domain/sections";
 import { getT } from "@/i18n/server";
 import { enClairDe } from "@/lib/domain/en-clair";
 import { EnClairBouton } from "@/components/EnClair";
+import { IDeLaFiche } from "@/components/IDeLaFiche";
 import styles from "./page.module.css";
 
 /**
@@ -86,6 +87,7 @@ export async function FicheHead({
               <WatchButton offerId={o.id} initial={watching} signedIn={signedIn} cadence={cadence} />
             ) : (
               <DansLaBarre>
+                {enClair && <IDeLaFiche onglet={enClair.onglet} />}
                 <AlertesDeLaLigne offerId={o.id} signedIn={signedIn} serie={alertes?.serie} seuil={alertes?.seuil} />
                 <WatchButton offerId={o.id} initial={watching} signedIn={signedIn} cadence={cadence} />
               </DansLaBarre>

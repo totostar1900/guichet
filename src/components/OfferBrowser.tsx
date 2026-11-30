@@ -12,6 +12,7 @@ import { parseDate } from "@/lib/finance";
 import { syntheseDesSeances } from "@/lib/domain/synthese-seances";
 import { OfferCard, type CourbeDuTitre } from "./OfferCard";
 import { ChoixPeriode } from "./ChoixPeriode";
+import { AnimerLaPeriode, signalerUnChangementDePeriode } from "./AnimerLaPeriode";
 import { estPeriodeDeLaListe, PERIODE_DE_LA_LISTE_PAR_DEFAUT, PERIODES_DE_LA_LISTE, type PeriodeDeLaListe } from "@/lib/market/periodes";
 import type { LueSurPeriode } from "@/lib/market/performe";
 import { TitresHead } from "./MarketToggles";
@@ -377,7 +378,7 @@ function TableRow({ o, s, featured, avertir, cols, variation, periode }: { perio
   const href = useLineHref();
   const desk = useDeskView();
   return (
-        <tr className={`${s.past ? styles.past : ""} ${featured ? styles.pick : ""}`}>
+        <tr data-flip={o.id} className={`${s.past ? styles.past : ""} ${featured ? styles.pick : ""}`}>
           <td className={styles.line}>
             <LineIdentity o={o} s={s} href={href(o.id)} />
             {featured && <NoteDeSelection o={o} avertir={avertir} />}
@@ -386,7 +387,7 @@ function TableRow({ o, s, featured, avertir, cols, variation, periode }: { perio
             <StatusPill s={s} />
           </td>
           {cols.variation && (
-            <td className={`${styles.r} num`}>
+            <td className={`${styles.r} num`} data-variation>
               {variation == null ? (
                 <span className={styles.sans}>{t("non connue")}</span>
               ) : (
@@ -1402,11 +1403,18 @@ export function OfferBrowser({ offers, nowIso, fundsCount, lieu = "cote", suivis
           )}
           {/* LA PÉRIODE, SUR LA MÊME LIGNE (28 novembre 2026) : une seule commande pour la courbe, la variation, le filtre et le tri. Une période que la cote ne couvre pas reste, éteinte, avec sa raison. */}
           {!minimal && peutChoisirLaPeriode && (
+            <>
             <ChoixPeriode
               valeur={periode}
               options={PERIODES_DE_LA_LISTE.map((p) => ({ valeur: p.cle, libelle: t(p.libelle), indisponible: periodesServies[p.cle] ? undefined : t("historique insuffisant") }))}
-              onChange={(v) => update({ periode: v === PERIODE_DE_LA_LISTE_PAR_DEFAUT ? undefined : v })}
+              onChange={(v) => {
+                const p = PERIODES_DE_LA_LISTE.find((x) => x.cle === v);
+                signalerUnChangementDePeriode(p ? t(p.libelle) : v);
+                update({ periode: v === PERIODE_DE_LA_LISTE_PAR_DEFAUT ? undefined : v });
+              }}
             />
+            <AnimerLaPeriode />
+            </>
           )}
           {repli && repli.ids.length > 1 && <FoldAll group={repli.group} ids={repli.ids} />}
           <div className={styles.filters}>

@@ -153,7 +153,7 @@ describe("choix de la planche du 4 novembre 2026 : Affichage, grille, drapeaux, 
   it("le « i » ouvre une seule feuille à trois onglets, avec le tableau en un coup d'œil, et sans lien vers une page", () => {
     const e = lire("src/components/EnBrefInstruments.tsx");
     expect(e, "les trois onglets ne sont plus dans la feuille").toMatch(/tabs=\{ordre\.map\(/);
-    expect(e, "la feuille ne s'ouvre plus sur l'onglet de la page courante").toMatch(/setOnglet\(page\);/);
+    expect(e, "la feuille ne s'ouvre plus sur l'onglet de la page courante").toMatch(/setOnglet\(ouvrirSur \?\? page\);/);
     expect(e, "le tableau « en un coup d'œil » a disparu").toMatch(/aria-label=\{t\("En un coup d'œil"\)\}/);
     for (const k of ["Prix", "Délai", "Rendement"]) expect(e, `la ligne « ${k} » a disparu du tableau`).toMatch(new RegExp(`quoi: "${k}"`));
     /* Les onglets ne mènent nulle part pour changer de page (choix 2A). Un seul lien existe, depuis le 6 novembre 2026 : « Risques et limites », demandé pour l'onglet Titres. */

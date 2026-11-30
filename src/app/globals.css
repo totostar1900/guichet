@@ -1998,3 +1998,28 @@ html[data-accent="bleu"][data-theme="dark"] :is(main, [aria-current="page"], [da
   --select: var(--info);
   --on-select: #0b2545;
 }
+
+/* LES CASES QUI CHANGENT AVEC LA PÉRIODE (30 novembre 2026, 1B) : elles entrent d'un cran et s'éclairent en or, puis s'éteignent en 1 s. La classe est posée par `AnimerLaPeriode` ; sous « réduire les animations », rien ne bouge. */
+@keyframes periode-entree {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes periode-surbrille {
+  from {
+    background: color-mix(in srgb, var(--gold) 38%, transparent);
+  }
+  to {
+    background: transparent;
+  }
+}
+.periode-change {
+  border-radius: 6px;
+  animation: periode-entree 0.26s ease both, periode-surbrille 1s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .periode-change {
+    animation: none;
+  }
+}

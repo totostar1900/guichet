@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useT } from "@/i18n/client";
 import { estIci, ongletsDuSiege } from "@/lib/nav-onglets";
-import { BandeauComprendre } from "@/components/BandeauComprendre";
 import styles from "./OngletsMarche.module.css";
 
 /**
@@ -58,8 +57,8 @@ export function OngletsMarche() {
         </Link>
       ))}
     </nav>
-    {/* « NOUVEAU SUR INVESTIR ? » (28 novembre 2026) : un bandeau qui se ferme pour de bon, sous les trois cartes. */}
-    <BandeauComprendre />
+    {/* LE BANDEAU « NOUVEAU SUR INVESTIR ? » A QUITTÉ INVESTIR (30 novembre 2026, planche « Le i et la période », B1) : le « i » de la barre, qui appelle jusqu'à sa première ouverture, rassemble les premières informations de formation (lire une carte, les trois rubriques, aller plus loin).
+        Il reste sur l'Accueil. La page gagne 148 px. */}
     </>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { EnBrefInstruments, type Instrument } from "@/components/EnBrefInstruments";
+import { EnBrefPlace } from "@/components/EnBrefPlace";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
@@ -196,6 +197,7 @@ export function BarreDuHaut({ attentes, echeances, favoris }: BarreDuHautProps) 
       {/* LE « i » DES TROIS PAGES D'INSTRUMENTS EST DANS LA BARRE (4 novembre 2026, choix 1A) ET À GAUCHE DU GROUPE (7 novembre 2026) : en tête de rangée, avec son filet à droite, il se lit comme l'explication de la page et non comme une commande de plus entre l'horloge et la loupe : sans grand titre, il n'a plus de « face » où se poser, et il suit la page quand on défile. */}
       <div className={styles.groupe} data-racine={racine ? "oui" : "non"} inert={!racine}>
       {BRIEF_DE_LA_PAGE[chemin] && <EnBrefInstruments page={BRIEF_DE_LA_PAGE[chemin]} className={`${styles.ic} ${styles.info}`} />}
+      {chemin === "/place" && <EnBrefPlace className={`${styles.ic} ${styles.info}`} />}
       {echeances > 0 && (
         <Link href="/echeances" className={`${styles.ic} ${styles.ambre}`} aria-label={t("Ce qui ferme bientôt · {n} à venir", { n: String(echeances) })} title={t("Ce qui ferme bientôt")}>
           <Trace d={ICONE.horloge} />

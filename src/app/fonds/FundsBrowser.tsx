@@ -23,6 +23,7 @@ import { FundCard } from "./FundCard";
 import { BandeFonds } from "./BandeFonds";
 import { FenetreCtx, useDepuisQuand, useFenetre, useNomFenetre, sansChiffreEnBas, valeurFenetre } from "./fenetre";
 import { ChoixPeriode } from "@/components/ChoixPeriode";
+import { AnimerLaPeriode, signalerUnChangementDePeriode } from "@/components/AnimerLaPeriode";
 import { BandeauRepliable } from "@/components/market/BandeauRepliable";
 import { LineMenu } from "@/components/mobile/LineMenu";
 import { rememberList, useListScroll } from "@/components/ListNav";
@@ -209,7 +210,7 @@ function FundTr({ r }: { r: FundRow }) {
   const href = useLineHref()(r.id);
   const desk = useDeskView();
   return (
-    <tr>
+    <tr data-flip={r.id}>
       <td className={styles.name}>
         <Link href={href}>{r.title}</Link>
         <small>
@@ -228,7 +229,7 @@ function FundTr({ r }: { r: FundRow }) {
         <small className="muted">{fmtDate(r.navDate)}</small>
       </td>
       <td className={`${styles.r} ${styles.nw} ${cls(r.variationPct)}`}>{signed(r.variationPct)}</td>
-      <td className={`${styles.r} ${cls(valeurFenetre(r, fenetre))}`} title={douze.titre}>
+      <td className={`${styles.r} ${cls(valeurFenetre(r, fenetre))}`} title={douze.titre} data-variation>
         {douze.mention ? <small className={styles.mention}>{douze.texte}</small> : douze.texte}
       </td>
       <td className={styles.r}>{r.managementFeePct != null ? fmtPct(r.managementFeePct, 2) : <span className="muted" title={t("Frais de gestion non renseignés : demandez le prospectus au desk.")}>—</span>}</td>
@@ -900,8 +901,12 @@ export function FundsBrowser({ rows, suivis }: { rows: FundRow[]; /** Les fonds 
           <ChoixPeriode
             valeur={fenetre}
             options={FENETRES.map((f) => ({ valeur: f.id, libelle: noms[f.id], indisponible: comptes[f.id] === 0 ? t("historique insuffisant") : undefined }))}
-            onChange={(v) => update({ periode: v === FENETRE_PAR_DEFAUT ? undefined : v, perf: undefined })}
+            onChange={(v) => {
+              signalerUnChangementDePeriode(noms[v as FenetreId] ?? v);
+              update({ periode: v === FENETRE_PAR_DEFAUT ? undefined : v, perf: undefined });
+            }}
           />
+          <AnimerLaPeriode />
           {groupe && vue !== "table" && blocs.length > 1 && <FoldAll group="blocs" ids={blocs.filter((b) => b.clef).map((b) => `sec-${b.clef}`)} />}
         </div>
         {/* TROIS LIGNES SOUS LE CHAMP, ET PAS UNE DE PLUS.

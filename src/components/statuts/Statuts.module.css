@@ -1,4 +1,4 @@
-/* LA BULLE : un rond dans la barre du haut, à gauche (21 novembre 2026, planche « Plaisir d'usage », 6A : 44 px, la cible du doigt, au lieu de 36). Tant qu'un statut n'est pas vu, l'anneau respire quatre fois puis se fixe ; l'étiquette « Nouveautés » le dit jusqu'à la première ouverture. */
+/* LA BULLE : un rond dans la barre du haut, à gauche (21 novembre 2026, planche « Plaisir d'usage », 6A : 44 px, la cible du doigt, au lieu de 36). Tant qu'un statut n'est pas vu, l'anneau respire (une respiration toutes les 8 s) ; l'étiquette « Nouveautés » le dit jusqu'à la première ouverture. */
 .bulle {
   position: relative;
   flex: none;
@@ -31,10 +31,16 @@
   transform: rotate(-90deg);
 }
 .bulle[data-nouveau] .anneau {
-  animation: bulle-respire 2.6s ease-in-out 4;
+  /* RESPIRE TANT QU'UN STATUT N'EST PAS VU (30 novembre 2026, planche « Le i et la période », 3A : avant, quatre fois puis plus rien) : une respiration de 2,6 s toutes les 8 s. Vu : immobile. La bulle appelle la première ; le « i » commence 4,5 s après. */
+  animation: bulle-respire 8s ease-in-out infinite;
 }
 @keyframes bulle-respire {
-  50% {
+  0%,
+  32%,
+  100% {
+    transform: rotate(-90deg);
+  }
+  16% {
     transform: rotate(-90deg) scale(1.07);
   }
 }

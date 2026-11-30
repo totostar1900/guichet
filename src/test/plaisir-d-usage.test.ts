@@ -39,9 +39,9 @@ describe("l'appareil reconnu survit à un stockage effacé (5A)", () => {
 
 describe("la bulle de statut (6A)", () => {
   const css = sansNotes(lire("src/components/statuts/Statuts.module.css"));
-  it("mesure 44 px, respire quatre fois tant que rien n'est vu, et se tait si le téléphone demande moins de mouvement", () => {
+  it("mesure 44 px, respire (toutes les 8 s) tant que rien n'est vu, et se tait si le téléphone demande moins de mouvement", () => {
     expect(css).toMatch(/\.bulle \{[^}]*width: 44px;[^}]*height: 44px;/);
-    expect(css).toMatch(/\.bulle\[data-nouveau\] \.anneau \{\s*animation: bulle-respire 2\.6s ease-in-out 4;/);
+    expect(css).toMatch(/\.bulle\[data-nouveau\] \.anneau \{\s*animation: bulle-respire 8s ease-in-out infinite;/);
     expect(css).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.bulle,\s*\.bulle\[data-nouveau\] \.anneau \{\s*animation: none;/);
   });
   it("porte l'étiquette « Nouveautés » jusqu'à la première ouverture", () => {
