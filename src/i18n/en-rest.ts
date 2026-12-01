@@ -1265,7 +1265,6 @@ export const EN_REST: Record<string, string> = {
   "remboursement": "redemption",
   "produit de cession": "sale proceeds",
   "attendu, pas promis": "expected, not promised",
-  "La connexion est lente, un instant…": "The connection is slow, one moment…",
   "Ça prend plus de temps que prévu.": "This is taking longer than expected.",
   "Réessayer": "Try again",
   "La Bourse de l'Afrique Centrale, séance après séance : l'indice, les sociétés cotées, les adjudications et les notes de marché.": "The Central African stock exchange, session by session: the index, the listed companies, the auctions and the market notes.",

@@ -71,7 +71,7 @@ describe("le robot : une série", () => {
     const f = await memoryRepository.addSerieFollow(userId, { country: "Gabon", kind: "OTA", label: "OTA · Gabon" });
     // armée « avant » : on recule la date d'armement pour que la séance de demain soit « la prochaine »
     (await memoryRepository.listSerieFollows(userId)).forEach(() => undefined);
-    const prochaine = seance({ opensAt: "2026-12-01T09:00:00", deadlineAt: "2026-12-08T12:00:00.000Z" });
+    const prochaine = seance({ opensAt: "2099-01-05T09:00:00", deadlineAt: "2099-01-12T12:00:00.000Z" });
     await memoryRepository.upsertOffer(prochaine);
     const deja = seance({ opensAt: "2020-01-01T09:00:00" }); // déjà ouverte avant l'armement
     await memoryRepository.upsertOffer(deja);

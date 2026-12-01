@@ -5,6 +5,7 @@ import { useState, useSyncExternalStore } from "react";
 import { useT } from "@/i18n/client";
 import { Sheet } from "@/components/mobile/Sheet";
 import { BoutonBrief } from "@/components/EnBref";
+import { EnveloppeDeTitre, iconeDuTitre } from "@/components/EnveloppeDeTitre";
 import styles from "./EnBrefInstruments.module.css";
 
 /**
@@ -65,11 +66,17 @@ export function EnBrefPlace({ className }: { className?: string }) {
       <Sheet open={ouvrir} onClose={() => setOuvrir(false)} title={titre} plein>
         <div className={styles.rubriques} data-i-place>
           <section className={styles.rubrique}>
-            <h3>{t("Ce que c'est")}</h3>
+            <h3 className="titre-avec-enveloppe">
+              <EnveloppeDeTitre icone={iconeDuTitre("Ce que c'est")} petite />
+              {t("Ce que c'est")}
+            </h3>
             <p>{t("Un lieu où des clients déposent une annonce pour vendre ou acheter des titres non cotés du Trésor, et reçoivent des propositions de prix. Purpose arrange l'échange : elle rapproche les deux parties et les suit jusqu'au règlement. Personne ne voit qui vous êtes.")}</p>
           </section>
           <section className={styles.rubrique}>
-            <h3>{t("Comment ça se passe")}</h3>
+            <h3 className="titre-avec-enveloppe">
+              <EnveloppeDeTitre icone={iconeDuTitre("Comment ça se passe")} petite />
+              {t("Comment ça se passe")}
+            </h3>
             <ol className={styles.etapes}>
               {etapes.map((e) => (
                 <li key={e}>{t(e)}</li>
@@ -77,14 +84,20 @@ export function EnBrefPlace({ className }: { className?: string }) {
             </ol>
           </section>
           <section className={styles.rubrique}>
-            <h3>{t("Ce qu'il faut surveiller")}</h3>
+            <h3 className="titre-avec-enveloppe">
+              <EnveloppeDeTitre icone={iconeDuTitre("Ce qu'il faut surveiller")} petite />
+              {t("Ce qu'il faut surveiller")}
+            </h3>
             <p>{t("Peu de titres non cotés s'échangent : prévoyez un délai, une annonce peut ne recevoir aucune proposition, et aucun prix n'est garanti. Le capital n'est pas garanti.")}</p>
             <Link className={styles.lien} href="/info/risques#risques">
               {t("Tout savoir sur les risques et les limites")} →
             </Link>
           </section>
           <section className={styles.rubrique}>
-            <h3>{t("Aller plus loin")}</h3>
+            <h3 className="titre-avec-enveloppe">
+              <EnveloppeDeTitre icone={iconeDuTitre("Aller plus loin")} petite />
+              {t("Aller plus loin")}
+            </h3>
             <ul className={styles.portes}>
               <li>
                 <Link href="/info/aide/place" className={styles.porte}>

@@ -10,7 +10,7 @@ Les passages marqués **[à valider]** dépendent d'une décision encore ouverte
 
 À remplacer dans la réponse : « La barre du bas donne cinq sièges : Accueil, Activité, Investir, Marché, Aide. »
 
-> La barre du bas donne six sièges : Accueil, Activité, Investir, Marché, Place, Aide.
+> La barre du bas donne six sièges : Accueil, Activité, Investir, Place, Marché, Aide.
 
 *EN, pour mémoire :* « The bottom bar gives six seats: Home, Activity, Invest, Market, Exchange, Help. »
 
@@ -58,7 +58,7 @@ Titre du chapitre : « The Exchange » ; promesse : « sell or buy between clien
 
 1. Faire valider le français ci-dessus par vous, et les passages **[à valider]** par la conformité et le juriste.
 2. Remplacer la ligne des sièges et insérer le chapitre dans `src/data/docs/aide.ts` (avec l'anglais).
-3. Dans `src/test/aide-dit-vrai.test.ts`, retirer le filtre de la sixième icône (fonction `siegesDuDock`) et passer l'attendu à `["Accueil", "Activité", "Investir", "Marché", "Place", "Aide"]`.
+3. Dans `src/test/aide-dit-vrai.test.ts`, retirer le filtre de la sixième icône (fonction `siegesDuDock`) et passer l'attendu à `["Accueil", "Activité", "Investir", "Place", "Marché", "Aide"]`.
 4. Porter `checkedOn` de la page au jour de l'ouverture (`docs-exactes`).
 5. Vérifier que le moteur de recherche du guide trouve le chapitre (`src/lib/guide-index.ts`) et que la page ne contient aucun détail interne (test de la page publique).
 6. `npm run typecheck && npm run lint && npm test`, puis poser `PLACE_DE_MARCHE=on`.

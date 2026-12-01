@@ -143,21 +143,50 @@
   .tabs button[aria-current="page"] {
     color: var(--gold-ink);
   }
-  .tabs a[aria-current="page"]::after,
-  .tabs button[aria-current="page"]::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    width: 22px;
-    height: 2px;
-    background: var(--gold);
-    border-radius: 0 0 2px 2px;
-  }
+  /* L'ENVELOPPE DOUCE DE LA PAGE ACTIVE (30 novembre 2026, planche « Enveloppe douce », 1A : « le surlignage de l'icône de la page dans l'application Claude, un habillage discret de l'icône »). Elle remplace le trait de 2 px du bord haut : une pastille de 52 × 28 px,
+     la couleur de l'onglet actif à 16 % (donc l'accent de la famille, or ou bleu), derrière l'icône seule, qui se pose avec un petit rebond de 0,45 s. */
   .icon {
     position: relative;
+    isolation: isolate;
     display: block;
     width: 22px;
     height: 22px;
+  }
+  .icon::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: -1;
+    width: 52px;
+    height: 28px;
+    margin: -14px 0 0 -26px;
+    border-radius: 14px;
+    background: transparent;
+  }
+  .tabs a[aria-current="page"] .icon::before,
+  .tabs button[aria-current="page"] .icon::before {
+    background: color-mix(in srgb, currentColor 16%, transparent);
+    animation: enveloppe-de-la-page 0.45s ease both;
+  }
+  @keyframes enveloppe-de-la-page {
+    0% {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+    60% {
+      transform: scale(1.06);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tabs a[aria-current="page"] .icon::before,
+    .tabs button[aria-current="page"] .icon::before {
+      animation: none;
+    }
   }
   .icon svg {
     width: 22px;

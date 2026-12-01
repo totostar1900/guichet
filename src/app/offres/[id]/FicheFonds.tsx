@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Carte } from "@/components/Carte";
 import { CourbeDeLaVL } from "@/components/CourbeDeLaVL";
 import { Info } from "@/components/Info";
+import { EnveloppeDeTitre, iconeDuTitre, type NomDIcone } from "@/components/EnveloppeDeTitre";
 import Link from "next/link";
 import { LienDeDocument } from "@/components/LienDeDocument";
 import { Majeur, Mosaique } from "@/components/Mosaique";
@@ -27,10 +28,11 @@ import fa from "./FicheAction.module.css";
  */
 const signe = (v: number) => `${v > 0 ? "+" : ""}${fmtPct(v, 2)}`;
 
-function Bloc({ pane, titre, children, plat = false, fin, info }: { pane: string; titre: string; children: ReactNode; plat?: boolean; fin?: ReactNode; info?: string }) {
+function Bloc({ pane, titre, icone, children, plat = false, fin, info }: { pane: string; titre: string; /** L'icône de l'enveloppe : `iconeDuTitre` du titre français. */ icone: NomDIcone; children: ReactNode; plat?: boolean; fin?: ReactNode; info?: string }) {
   return (
     <section className={styles.sec} data-pane={pane}>
-      <h3>
+      <h3 className="titre-avec-enveloppe">
+        <EnveloppeDeTitre icone={icone} />
         {titre}
         {info && <Info text={info} label={titre} />}
       </h3>
@@ -72,11 +74,11 @@ export async function FicheFonds({ o, data }: { o: Offer; data: FicheData }) {
   return (
     <>
       {/* ESSENTIEL : la VL et sa courbe, les chiffres clés, « Investir ». */}
-      <Bloc pane="essentiel" titre={t("Évolution")} info={t("La valeur liquidative du fonds et sa courbe. Un commutateur choisit ce que la courbe mesure : la valeur, le rendement annualisé ou ce que vaudraient 1 000 000 FCFA placés ; « Comparatif » classe le fonds parmi ceux de sa catégorie, avec les mêmes chiffres que la liste des fonds ; le chiffre du haut suit ce choix. La période se choisit dans la liste : la performance et l'annualisée des tuiles sont calculées sur nos VL publiées entre les deux dates écrites sous la courbe. Les performances passées ne préjugent pas des performances futures.")}>
+      <Bloc pane="essentiel" titre={t("Évolution")} icone={iconeDuTitre("Évolution")} info={t("La valeur liquidative du fonds et sa courbe. Un commutateur choisit ce que la courbe mesure : la valeur, le rendement annualisé ou ce que vaudraient 1 000 000 FCFA placés ; « Comparatif » classe le fonds parmi ceux de sa catégorie, avec les mêmes chiffres que la liste des fonds ; le chiffre du haut suit ce choix. La période se choisit dans la liste : la performance et l'annualisée des tuiles sont calculées sur nos VL publiées entre les deux dates écrites sous la courbe. Les performances passées ne préjugent pas des performances futures.")}>
         {series.length > 1 ? <CourbeDeLaVL series={series} comparaison={comparaison} /> : <Majeur etiquette={t("Dernière VL · {d}", { d: fmtDate(f.navDate) })} valeur={fmt(f.nav)} unite="FCFA" sous={f.variationPct != null ? <PastilleVariation v={f.variationPct} periode={t("dernière VL")} /> : undefined} />}
       </Bloc>
 
-      <Bloc pane="essentiel" titre={t("Chiffres clés")} info={t("La performance du fonds sur douze mois, telle que le bulletin la publie, puis les faits qui l'accompagnent. Le rendement annualisé ramène à un an la performance depuis la création, pour comparer deux fonds d'âges différents ; il ne paraît qu'au-delà de six mois de vie. Chiffres bruts, avant droits d'entrée et de sortie et fiscalité.")}>
+      <Bloc pane="essentiel" titre={t("Chiffres clés")} icone={iconeDuTitre("Chiffres clés")} info={t("La performance du fonds sur douze mois, telle que le bulletin la publie, puis les faits qui l'accompagnent. Le rendement annualisé ramène à un an la performance depuis la création, pour comparer deux fonds d'âges différents ; il ne paraît qu'au-delà de six mois de vie. Chiffres bruts, avant droits d'entrée et de sortie et fiscalité.")}>
         <Mosaique majeur={<Majeur etiquette={perf.etiquette} valeur={signe(perf.v)} or sous={f.perf1yPct != null ? t("sur les 12 mois jusqu'au {d} · chiffre du bulletin", { d: fmtDate(f.navDate) }) : t("chiffre du bulletin, jusqu'au {d}", { d: fmtDate(f.navDate) })} />} tuiles={tuilesCles} deux />
       </Bloc>
 
@@ -109,7 +111,7 @@ export async function FicheFonds({ o, data }: { o: Offer; data: FicheData }) {
       )}
 
       {/* SOCIÉTÉ DE GESTION : tient la place de l'émetteur. Puis les autres fonds de cette société et les autres sociétés de gestion (10 novembre 2026). */}
-      <Bloc pane="emetteur" titre={t("Société de gestion")} fin={fondsDeLaSociete.length === 0 && autresSocietes.length === 0 ? mention : undefined} info={t("La société qui gère le fonds, son dépositaire, et le moment jusqu'où un ordre est pris pour la prochaine valeur liquidative.")}>
+      <Bloc pane="emetteur" titre={t("Société de gestion")} icone={iconeDuTitre("Société de gestion")} fin={fondsDeLaSociete.length === 0 && autresSocietes.length === 0 ? mention : undefined} info={t("La société qui gère le fonds, son dépositaire, et le moment jusqu'où un ordre est pris pour la prochaine valeur liquidative.")}>
         <Mosaique
           majeur={
             <div className={fa.identite}>
@@ -130,7 +132,7 @@ export async function FicheFonds({ o, data }: { o: Offer; data: FicheData }) {
       </Bloc>
 
       {fondsDeLaSociete.length > 0 && (
-        <Bloc pane="emetteur" titre={t("Autres fonds de cette société")} fin={autresSocietes.length === 0 ? mention : undefined} info={t("Les autres fonds que cette société de gestion propose à Guichet, avec leur performance sur douze mois quand le bulletin la donne, sinon depuis leur création.")}>
+        <Bloc pane="emetteur" titre={t("Autres fonds de cette société")} icone={iconeDuTitre("Autres fonds de cette société")} fin={autresSocietes.length === 0 ? mention : undefined} info={t("Les autres fonds que cette société de gestion propose à Guichet, avec leur performance sur douze mois quand le bulletin la donne, sinon depuis leur création.")}>
           <div className={fa.rangees}>
             {fondsDeLaSociete.map((x) => {
               const perfX = x.fund!.perf1yPct != null ? { v: x.fund!.perf1yPct, p: t("sur 12 mois") } : { v: x.fund!.perfSinceInceptionPct, p: t("depuis la création") };
@@ -151,7 +153,7 @@ export async function FicheFonds({ o, data }: { o: Offer; data: FicheData }) {
       )}
 
       {autresSocietes.length > 0 && (
-        <Bloc pane="emetteur" titre={t("Autres sociétés de gestion")} fin={mention} info={t("Les autres sociétés de gestion dont Guichet propose des fonds, la plus fournie d'abord. Un toucher ouvre la liste de leurs fonds.")}>
+        <Bloc pane="emetteur" titre={t("Autres sociétés de gestion")} icone={iconeDuTitre("Autres sociétés de gestion")} fin={mention} info={t("Les autres sociétés de gestion dont Guichet propose des fonds, la plus fournie d'abord. Un toucher ouvre la liste de leurs fonds.")}>
           <div className={fa.rangees}>
             {autresSocietes.map((s2) => (
               <Link key={s2.nom} className={fa.rangee} href={`/fonds?gestion=${encodeURIComponent(s2.nom)}`}>

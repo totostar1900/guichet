@@ -13,11 +13,12 @@ const lire = (f: string) => readFileSync(f, "utf8");
  */
 describe("le ruban du balayage : cinq places, Investir n'en compte qu'une (planche « Le balayage », 2A)", () => {
   it("les sept racines gardent leur ordre pour les barres ; le ruban n'a que cinq places", () => {
-    expect([...RACINES]).toEqual(["/", "/activite", "/titres", "/fonds", "/calendrier", "/marche", "/place", "/aide"]);
+    expect([...RACINES]).toEqual(["/", "/activite", "/titres", "/fonds", "/calendrier", "/place", "/marche", "/aide"]);
     expect(RACINES.map((r) => rangDe(r))).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
-    expect([...PLACES]).toEqual(["/", "/activite", "/titres", "/marche", "/place", "/aide"]);
+    expect([...PLACES]).toEqual(["/", "/activite", "/titres", "/place", "/marche", "/aide"]);
     expect([...SECTIONS_INVESTIR].map((r) => placeDe(r))).toEqual([2, 2, 2]);
-    expect(placeDe("/marche")).toBe(3);
+    expect(placeDe("/place")).toBe(3);
+    expect(placeDe("/marche")).toBe(4);
     expect(placeDe("/offres/x")).toBe(-1);
   });
   it("avancer glisse en avant, revenir glisse en arrière, et une page qui n'est pas une racine ne glisse pas", () => {
@@ -32,13 +33,14 @@ describe("le ruban du balayage : cinq places, Investir n'en compte qu'une (planc
   it("UN geste suffit pour quitter Investir, de n'importe laquelle de ses trois sections", () => {
     for (const s of SECTIONS_INVESTIR) {
       expect(racineVoisine(s, -1), s).toBe("/activite");
-      expect(racineVoisine(s, 1), s).toBe("/marche");
+      expect(racineVoisine(s, 1), s).toBe("/place");
     }
     expect(racineVoisine("/", -1)).toBeUndefined();
     expect(racineVoisine("/aide", 1)).toBeUndefined();
     /* la place de marché : à plat dans le ruban quand elle est ouverte, sautée quand elle est fermée */
-    expect(racineVoisine("/marche", 1)).toBe("/place");
-    expect(racineVoisine("/place", 1)).toBe("/aide");
+    expect(racineVoisine("/marche", 1)).toBe("/aide");
+    expect(racineVoisine("/place", 1)).toBe("/marche");
+    expect(racineVoisine("/place", -1)).toBe("/titres");
     expect(racineVoisine("/marche", 1, undefined, false)).toBe("/aide");
     expect(racineVoisine("/aide", -1, undefined, false)).toBe("/marche");
     expect(racineVoisine("/place", 1, undefined, false)).toBeUndefined();
@@ -47,8 +49,10 @@ describe("le ruban du balayage : cinq places, Investir n'en compte qu'une (planc
   it("en arrivant dans Investir, la dernière section vue ; Titres à défaut ou si la mémoire est fausse", () => {
     expect(racineVoisine("/activite", 1)).toBe("/titres");
     expect(racineVoisine("/activite", 1, "/fonds")).toBe("/fonds");
-    expect(racineVoisine("/marche", -1, "/calendrier")).toBe("/calendrier");
-    expect(racineVoisine("/marche", -1, "/aide")).toBe("/titres");
+    expect(racineVoisine("/place", -1, "/calendrier")).toBe("/calendrier");
+    expect(racineVoisine("/place", -1, "/aide")).toBe("/titres");
+    /* la place fermée : on saute à côté, Marché devient la voisine d'Investir */
+    expect(racineVoisine("/marche", -1, "/calendrier", false)).toBe("/calendrier");
   });
   it("la rangée d'onglets change de section d'un balayage, et s'arrête aux bouts", () => {
     expect(sectionVoisine("/titres", 1)).toBe("/fonds");

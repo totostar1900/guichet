@@ -247,9 +247,9 @@ export function MobileShell({ signedIn, name, desk, deskHost = false, attentes =
     { href: "/activite", label: t("Activité"), icon: I.moi, match: isTraderSection },
     /* « INVESTIR » EST L'ENTRÉE DES LIGNES EN UN TOUCHER (10 novembre 2026) : Titres, Fonds et Adjudications. Trade garde sa page et ses services, et ne s'allume plus sur les listes ni sur les fiches. Le siège ouvre « /titres », dont les trois tuiles du haut mènent aux deux autres familles. */
     { href: "/titres", label: t("Investir"), icon: I.trader, match: isInstrumentsSection },
-    { href: "/marche", label: t("Marché"), icon: I.bourse, match: isMarcheSection },
-    /* LA SIXIÈME ENTRÉE, À PLAT (28 novembre 2026, le client : « le marché secondaire aura son menu à plat, une sixième icône dans le menu de bas »). Elle ne paraît que si la place est ouverte à ce client : l'interrupteur `PLACE_DE_MARCHE` et un dossier qui peut investir. */
+    /* LA PLACE EST AVANT LE MARCHÉ (1er décembre 2026, le client : « échanger l'emplacement des pages Marché et Place »). Avant : LA SIXIÈME ENTRÉE, À PLAT (28 novembre 2026, le client : « le marché secondaire aura son menu à plat, une sixième icône dans le menu de bas »). Elle ne paraît que si la place est ouverte à ce client : l'interrupteur `PLACE_DE_MARCHE` et un dossier qui peut investir. */
     ...(place ? [{ href: "/place", label: t("Place"), icon: I.echange, match: isPlaceSection }] : []),
+    { href: "/marche", label: t("Marché"), icon: I.bourse, match: isMarcheSection },
     /* LE CINQUIÈME SIÈGE : DEMANDER, ET TROUVER SOI-MÊME. Quatre onglets
        menaient à ce qu'on possède, ce qu'on achète, ce qu'on fait et ce
        qu'on lit du marché ; aucun à la maison elle-même. Le conseiller et

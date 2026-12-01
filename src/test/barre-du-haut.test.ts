@@ -97,7 +97,7 @@ describe("la barre du haut", () => {
 describe("les racines et les pages", () => {
   it("n'a que huit racines, et les connaît avant la première image", () => {
     const n = lire("src/lib/nav-profondeur.ts");
-    expect(n).toMatch(/RACINES = \["\/", "\/activite", "\/titres", "\/fonds", "\/calendrier", "\/marche", "\/place", "\/aide"\] as const/);
+    expect(n).toMatch(/RACINES = \["\/", "\/activite", "\/titres", "\/fonds", "\/calendrier", "\/place", "\/marche", "\/aide"\] as const/);
     expect(sansNotes(lire("src/app/layout.tsx")), "le script de profondeur n'est plus dans le <head>").toMatch(/__html: PROFONDEUR_BOOT/);
   });
   it("le dock glisse hors de l'écran dans une page et revient sur une racine, à la même courbe que la variable de hauteur", () => {

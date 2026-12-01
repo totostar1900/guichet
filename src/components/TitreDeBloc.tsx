@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getT } from "@/i18n/server";
+import { EnveloppeDeTitre, type NomDIcone } from "./EnveloppeDeTitre";
 import styles from "./TitreDeBloc.module.css";
 
 /**
@@ -9,10 +10,11 @@ import styles from "./TitreDeBloc.module.css";
  *
  * Le titre EST le lien. « Tout voir › » en or à droite dit la porte pour qui ne devine pas qu'un titre se touche : la cible du doigt est la ligne entière, d'au moins 44 px.
  */
-export async function TitreDeBloc({ id, titre, href, tout = "Tout voir", etiquette, fort = false }: { id?: string; titre: string; href?: string; tout?: string; /** Une pastille après le titre (« à signer »). */ etiquette?: React.ReactNode; /** Le titre d'une section de la fiche (sans le trait jaune de l'Accueil). */ fort?: boolean }) {
+export async function TitreDeBloc({ id, titre, href, tout = "Tout voir", etiquette, fort = false, icone }: { id?: string; /** L'enveloppe douce avant le titre (fiche, 30 novembre 2026) : le nom d'icône de `iconeDuTitre`. */ icone?: NomDIcone; titre: string; href?: string; tout?: string; /** Une pastille après le titre (« à signer »). */ etiquette?: React.ReactNode; /** Le titre d'une section de la fiche (sans le trait jaune de l'Accueil). */ fort?: boolean }) {
   const t = await getT();
   const titreNu = (
-    <h2 id={id} className={`${styles.titre} ${fort ? styles.fort : ""}`}>
+    <h2 id={id} className={`${styles.titre} ${fort ? styles.fort : ""} ${icone ? "titre-avec-enveloppe" : ""}`.trim()}>
+      {icone && <EnveloppeDeTitre icone={icone} />}
       {t(titre)}
     </h2>
   );

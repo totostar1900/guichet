@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BlocDeLignes, lignesDeBloc } from "@/components/accueil/BlocDeLignes";
 import { PastilleEtat } from "@/components/PastilleEtat";
 import { PastilleVariation } from "@/components/PastilleVariation";
+import { iconeDuTitre } from "@/components/EnveloppeDeTitre";
 import { TitreDeBloc } from "@/components/TitreDeBloc";
 import { getT } from "@/i18n/server";
 import { repo } from "@/lib/data";
@@ -42,7 +43,7 @@ export async function LignesSimilaires({ o }: { o: Offer }) {
     <div className={styles.similaires} data-pane="essentiel">
       {enCartes ? (
         <section className={cartes.bloc} aria-labelledby="lignes-similaires">
-          <TitreDeBloc id="lignes-similaires" titre="Lignes similaires" href={liste.href} tout={t("Voir toutes les lignes")} fort />
+          <TitreDeBloc id="lignes-similaires" titre="Lignes similaires" icone={iconeDuTitre("Lignes similaires")} href={liste.href} tout={t("Voir toutes les lignes")} fort />
           <ul className={cartes.rail}>
             {lignes.map((l) => (
               <li key={l.id}>

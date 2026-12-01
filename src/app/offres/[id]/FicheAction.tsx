@@ -20,6 +20,7 @@ import { getT } from "@/i18n/server";
 import { GraphesDeValorisation } from "./GraphesDeValorisation";
 import { SeancesDeLAction } from "./SeancesDeLAction";
 import { Info } from "@/components/Info";
+import { EnveloppeDeTitre, iconeDuTitre, type NomDIcone } from "@/components/EnveloppeDeTitre";
 import { actionnariatTotal } from "@/lib/domain/actionnariat";
 import { IssuerCard } from "./IssuerCard";
 import type { FicheData } from "./FicheReading";
@@ -37,10 +38,11 @@ import fa from "./FicheAction.module.css";
  * Le desk garde la lecture d'avant : cette fiche est celle du client seulement.
  */
 
-function Bloc({ pane, titre, children, plat = false, fin, info }: { pane: string; titre: string; children: ReactNode; plat?: boolean; /** Sous la carte, dans la même section : la mention courte du dernier bloc d'un onglet. */ fin?: ReactNode; /** Le « i » du titre : ce que la section dit, en une bulle au milieu de l'écran (§ 8.9). */ info?: string }) {
+function Bloc({ pane, titre, icone, children, plat = false, fin, info }: { pane: string; titre: string; /** L'icône de l'enveloppe : `iconeDuTitre` du titre français. */ icone: NomDIcone; children: ReactNode; plat?: boolean; /** Sous la carte, dans la même section : la mention courte du dernier bloc d'un onglet. */ fin?: ReactNode; /** Le « i » du titre : ce que la section dit, en une bulle au milieu de l'écran (§ 8.9). */ info?: string }) {
   return (
     <section className={styles.sec} data-pane={pane}>
-      <h3>
+      <h3 className="titre-avec-enveloppe">
+        <EnveloppeDeTitre icone={icone} />
         {titre}
         {info && <Info text={info} label={titre} />}
       </h3>
@@ -120,7 +122,7 @@ export async function FicheAction({ o, data }: { o: Offer; data: FicheData }) {
   return (
     <>
       {/* ESSENTIEL (Chiffres y est regroupé, 9 novembre 2026) : le cours et sa courbe, les chiffres clés, les séances, la simulation, la cotation. */}
-      <Bloc pane="essentiel" titre={t("Cours")} info={t("Le dernier cours de clôture, et sa courbe. La variation écrite est celle de la période choisie, dividendes non compris. Sur ce marché beaucoup de séances n'ont aucun échange : une courbe plate veut dire « pas d'échange », pas « stable ».")}>
+      <Bloc pane="essentiel" titre={t("Cours")} icone={iconeDuTitre("Cours")} info={t("Le dernier cours de clôture, et sa courbe. La variation écrite est celle de la période choisie, dividendes non compris. Sur ce marché beaucoup de séances n'ont aucun échange : une courbe plate veut dire « pas d'échange », pas « stable ».")}>
         <Majeur
           etiquette={coursLe ? t("Cours · clôture {d}", { d: fmtDate(coursLe) }) : t("Dernier cours")}
           valeur={cours != null ? fmt(cours) : "—"}
@@ -140,13 +142,13 @@ export async function FicheAction({ o, data }: { o: Offer; data: FicheData }) {
         {o.priceSource !== "boc" && <p className={fa.note}>{t(stamp)}</p>}
       </Bloc>
 
-      <Bloc pane="essentiel" titre={t("Chiffres clés")} info={infoChiffresCles}>
+      <Bloc pane="essentiel" titre={t("Chiffres clés")} icone={iconeDuTitre("Chiffres clés")} info={infoChiffresCles}>
         <Mosaique majeur={<Majeur etiquette={t("Rendement du dernier dividende")} valeur={yTxt} or />} tuiles={tuilesCles} />
         <CrossSignal o={o} facing={facing} />
       </Bloc>
 
       {versements.length > 0 && (
-        <Bloc pane="essentiel" titre={t("Dividendes versés")} info={t("Le dividende brut par action que la société publie pour chaque exercice, et la date de paiement lue sur le bulletin de la bourse. La date de détachement n'est pas publiée dans les bulletins : elle n'est donc pas écrite.")}>
+        <Bloc pane="essentiel" titre={t("Dividendes versés")} icone={iconeDuTitre("Dividendes versés")} info={t("Le dividende brut par action que la société publie pour chaque exercice, et la date de paiement lue sur le bulletin de la bourse. La date de détachement n'est pas publiée dans les bulletins : elle n'est donc pas écrite.")}>
           <table className={fa.seances}>
             <thead>
               <tr>
@@ -170,13 +172,13 @@ export async function FicheAction({ o, data }: { o: Offer; data: FicheData }) {
       )}
 
       {dernier && (
-        <Bloc pane="essentiel" titre={t("Séances")} info={t("La dernière séance de cotation : clôture, seuils de variation permis, volume échangé et référence de la prochaine séance. Le tableau liste les cinq dernières séances.")}>
+        <Bloc pane="essentiel" titre={t("Séances")} icone={iconeDuTitre("Séances")} info={t("La dernière séance de cotation : clôture, seuils de variation permis, volume échangé et référence de la prochaine séance. Le tableau liste les cinq dernières séances.")}>
           <SeancesDeLAction quotes={quotes} />
         </Bloc>
       )}
 
       {contre.length > 0 && (
-        <Bloc pane="essentiel" titre={t("Contre l'indice")} info={t("La variation des clôtures de l'action et celle de l'indice de la place (BVMAC All Share) sur la même période, dividendes non compris. L'écart est la différence, en points de pourcentage : positif, l'action a monté plus que l'indice. L'indice bouge peu sur ce marché : un écart ne dit pas à lui seul si l'action est chère ou bon marché.")}>
+        <Bloc pane="essentiel" titre={t("Contre l'indice")} icone={iconeDuTitre("Contre l'indice")} info={t("La variation des clôtures de l'action et celle de l'indice de la place (BVMAC All Share) sur la même période, dividendes non compris. L'écart est la différence, en points de pourcentage : positif, l'action a monté plus que l'indice. L'indice bouge peu sur ce marché : un écart ne dit pas à lui seul si l'action est chère ou bon marché.")}>
           <table className={fa.seances}>
             <thead>
               <tr>
@@ -204,7 +206,7 @@ export async function FicheAction({ o, data }: { o: Offer; data: FicheData }) {
         </Bloc>
       )}
 
-      <Bloc pane="essentiel" titre={t("Cotation et règlement")} info={t("Où et comment l'action se négocie : la bourse, le mode de cotation et le délai de règlement (T+3 : le règlement a lieu trois jours ouvrés après la négociation).")}>
+      <Bloc pane="essentiel" titre={t("Cotation et règlement")} icone={iconeDuTitre("Cotation et règlement")} info={t("Où et comment l'action se négocie : la bourse, le mode de cotation et le délai de règlement (T+3 : le règlement a lieu trois jours ouvrés après la négociation).")}>
         <Mosaique
           majeur={<Majeur etiquette={t("Règlement")} valeur={`T+${o.settlementDays ?? 3}`} />}
           tuiles={[
@@ -251,7 +253,7 @@ export async function FicheAction({ o, data }: { o: Offer; data: FicheData }) {
       {/* ÉMETTEUR : la société — identité, performance financière à deux axes, rapports, bilan, dividendes, actionnaires. */}
       {emetteur && (
         <>
-          <Bloc pane="emetteur" titre={t("L'émetteur")} fin={fin("identite")} info={t("La société qui a émis l'action : son siège, la date de cotation, son capital et son activité.")}>
+          <Bloc pane="emetteur" titre={t("L'émetteur")} icone={iconeDuTitre("L'émetteur")} fin={fin("identite")} info={t("La société qui a émis l'action : son siège, la date de cotation, son capital et son activité.")}>
             {company ? (
               <>
                 <Mosaique
@@ -287,13 +289,13 @@ export async function FicheAction({ o, data }: { o: Offer; data: FicheData }) {
           </Bloc>
 
           {company && others.length > 0 && (
-            <Bloc pane="emetteur" titre={t("Ses autres lignes à Guichet")} fin={fin("lignes")} info={t("Les autres lignes de cet émetteur proposées à Guichet, rangées par échéance.")}>
+            <Bloc pane="emetteur" titre={t("Ses autres lignes à Guichet")} icone={iconeDuTitre("Ses autres lignes à Guichet")} fin={fin("lignes")} info={t("Les autres lignes de cet émetteur proposées à Guichet, rangées par échéance.")}>
               <IssuerCard profile={profile} o={o} others={others} company={company} issuer={issuer} lignesSeulement />
             </Bloc>
           )}
 
           {dernierCompte && (
-            <Bloc pane="emetteur" titre={t("Performance financière")} fin={fin("perf")} info={t("Le chiffre d'affaires (ou les produits) et le résultat net de chaque exercice, sur deux axes : celui de gauche pour le chiffre d'affaires, celui de droite pour le résultat net, beaucoup plus petit.")}>
+            <Bloc pane="emetteur" titre={t("Performance financière")} icone={iconeDuTitre("Performance financière")} fin={fin("perf")} info={t("Le chiffre d'affaires (ou les produits) et le résultat net de chaque exercice, sur deux axes : celui de gauche pour le chiffre d'affaires, celui de droite pour le résultat net, beaucoup plus petit.")}>
               <Majeur etiquette={t("Résultat net · {y}", { y: String(dernierCompte.year) })} valeur={fmtScaled(dernierCompte.netIncome, echelleResultat.div, 1)} unite={echelleResultat.short} />
               <GrapheComptes
                 annees={annees}
@@ -315,7 +317,7 @@ export async function FicheAction({ o, data }: { o: Offer; data: FicheData }) {
           )}
 
           {rapportsLisibles && (
-            <Bloc pane="emetteur" titre={t("Marge et rentabilité")} fin={fin("rapports")} info={t("La rentabilité des fonds propres (résultat net ÷ capitaux propres) et la marge nette (résultat net ÷ chiffre d'affaires). Une marge n'est tracée que si tous les exercices la permettent.")}>
+            <Bloc pane="emetteur" titre={t("Marge et rentabilité")} icone={iconeDuTitre("Marge et rentabilité")} fin={fin("rapports")} info={t("La rentabilité des fonds propres (résultat net ÷ capitaux propres) et la marge nette (résultat net ÷ chiffre d'affaires). Une marge n'est tracée que si tous les exercices la permettent.")}>
               <GrapheComptes
                 annees={annees}
                 unite="%"
@@ -330,7 +332,7 @@ export async function FicheAction({ o, data }: { o: Offer; data: FicheData }) {
           )}
 
           {dernierCompte && parts.some((v) => v != null) && (
-            <Bloc pane="emetteur" titre={t("Bilan et capitaux propres")} fin={fin("bilan")} info={t("Le total du bilan et les capitaux propres, et la part des fonds propres dans le bilan (courbe, axe de droite) : plus elle est haute, plus la société se finance par ses propres moyens.")}>
+            <Bloc pane="emetteur" titre={t("Bilan et capitaux propres")} icone={iconeDuTitre("Bilan et capitaux propres")} fin={fin("bilan")} info={t("Le total du bilan et les capitaux propres, et la part des fonds propres dans le bilan (courbe, axe de droite) : plus elle est haute, plus la société se finance par ses propres moyens.")}>
               <Majeur etiquette={t("Capitaux propres / total bilan · {y}", { y: String(dernierCompte.year) })} valeur={fmtPct(parts[parts.length - 1] ?? 0, 1)} />
               <GrapheComptes
                 annees={annees}
@@ -346,7 +348,7 @@ export async function FicheAction({ o, data }: { o: Offer; data: FicheData }) {
           )}
 
           {dernierDiv && (
-            <Bloc pane="emetteur" titre={t("Dividende par action")} fin={fin("dividende")} info={t("Le dividende brut versé par action pour chaque exercice, tel que la société le publie, et le rendement que chacun donnerait au cours actuel (courbe, axe de droite). Un dividende n'est pas garanti : il peut baisser ou ne pas être versé.")}>
+            <Bloc pane="emetteur" titre={t("Dividende par action")} icone={iconeDuTitre("Dividende par action")} fin={fin("dividende")} info={t("Le dividende brut versé par action pour chaque exercice, tel que la société le publie, et le rendement que chacun donnerait au cours actuel (courbe, axe de droite). Un dividende n'est pas garanti : il peut baisser ou ne pas être versé.")}>
               <Majeur etiquette={t("Dernier dividende · exercice {y}", { y: String(dernierDiv.year) })} valeur={fmt(dernierDiv.dividendPerShare as number)} unite={t("FCFA par action")} sous={`${t("Rendement")} ${yTxt}`} />
               <GrapheComptes
                 annees={annees}
@@ -362,7 +364,7 @@ export async function FicheAction({ o, data }: { o: Offer; data: FicheData }) {
           {valorisation.length >= 2 && <GraphesDeValorisation serie={valorisation} resultatAuDessusDuChiffreDAffaires={comptes.some((f) => f.netIncome > f.revenue)} fin={fin("valorisation")} />}
 
           {company && company.coreShareholders.length > 0 && (
-            <Bloc pane="emetteur" titre={t("Actionnaires")} fin={fin("actionnaires")}>
+            <Bloc pane="emetteur" titre={t("Actionnaires")} icone={iconeDuTitre("Actionnaires")} fin={fin("actionnaires")}>
               <ul className={fa.actionnaires}>
                 {actionnariatTotal(company.coreShareholders, t("Flottant et autres")).map((a, _, tous) => (
                   <li key={a.name}>

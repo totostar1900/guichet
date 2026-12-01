@@ -14,7 +14,8 @@ const nettoyer = (chemin: string) => chemin.split("?")[0].replace(/(.)\/$/, "$1"
 /** Les trois sections de la place Investir, dans l'ordre des onglets. */
 export const SECTIONS_INVESTIR = ["/titres", "/fonds", "/calendrier"] as const;
 /** Les cinq places ; Investir est nommée par sa première section, que la barre du bas ouvre aussi. */
-export const PLACES = ["/", "/activite", "/titres", "/marche", "/place", "/aide"] as const;
+/* LA PLACE AVANT LE MARCHÉ (1er décembre 2026, le client : « échanger l'emplacement des pages Marché et Place ») : l'ordre du ruban est celui de la barre du bas. */
+export const PLACES = ["/", "/activite", "/titres", "/place", "/marche", "/aide"] as const;
 /** Les places que le ruban saute quand l'interrupteur de la place de marché est fermé : le balayage ne mène jamais à une page qui répond 404. */
 const SANS_PLACE = ["/place"];
 

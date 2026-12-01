@@ -18,7 +18,8 @@ describe("les paliers de l'attente", () => {
   it("dit chaque palier, et ne propose « Réessayer » qu'au dernier", () => {
     const m = sansNotes(lire("src/components/MessageDAttente.tsx"));
     expect(m).toMatch(/niveau === 1 && t\("Vérification…"\)/);
-    expect(m).toMatch(/niveau === 2 && t\("La connexion est lente, un instant…"\)/);
+    expect(m, "la phrase « La connexion est lente » est revenue").not.toMatch(/La connexion est lente/);
+    expect(m, "au palier 2 la ligne doit rester réservée : sinon le formulaire saute").toMatch(/\(!visible \|\| niveau === 2\) && <>&nbsp;<\/>/);
     expect(m).toMatch(/niveau === 3 && \([\s\S]*t\("Ça prend plus de temps que prévu\."\)[\s\S]*avecBouton[\s\S]*window\.location\.reload\(\)/);
   });
 });

@@ -459,7 +459,7 @@ describe("la fiche d'une action : des encadrés en relief, des graphes, des mosa
     expect(l, "le desk n'a plus sa lecture d'avant (Kpis)").toMatch(/<Kpis o=\{o\} base=\{base\}/);
   });
   it("le titre est À PLAT, au-dessus de l'encadré, jamais dedans", () => {
-    expect(action(), "le titre est entré dans la carte").toMatch(/<h3>\s*\{titre\}\s*\{info && <Info text=\{info\} label=\{titre\} \/>\}\s*<\/h3>\s*<Carte plat=\{plat\}>\{children\}<\/Carte>/);
+    expect(action(), "le titre est entré dans la carte").toMatch(/<h3 className="titre-avec-enveloppe">\s*<EnveloppeDeTitre icone=\{icone\} \/>\s*\{titre\}\s*\{info && <Info text=\{info\} label=\{titre\} \/>\}\s*<\/h3>\s*<Carte plat=\{plat\}>\{children\}<\/Carte>/);
     const c = bloc(lire("src/components/Carte.module.css"), ".carte");
     expect(c, "la carte n'a plus le fond de la surface").toMatch(/background: var\(--surface\);/);
     expect(c, "la carte n'a plus l'ombre de la maison").toMatch(/box-shadow:[^;]*var\(--shadow\);/);
@@ -606,9 +606,9 @@ describe("les graphes de la fiche : lecture au toucher, années sur l'axe, « i 
     const dir = "src/app/offres/[id]";
     const a = lire(`${dir}/FicheAction.tsx`);
     expect((a.match(/info=\{t\("/g) ?? []).length, "une section de l'action a perdu son « i »").toBeGreaterThanOrEqual(9);
-    expect(a, "les chiffres clés ont perdu le « i » qui porte aussi le calcul du rendement").toMatch(/<Bloc pane="essentiel" titre=\{t\("Chiffres clés"\)\} info=\{infoChiffresCles\}>/);
+    expect(a, "les chiffres clés ont perdu le « i » qui porte aussi le calcul du rendement").toMatch(/<Bloc pane="essentiel" titre=\{t\("Chiffres clés"\)\} icone=\{iconeDuTitre\("Chiffres clés"\)\} info=\{infoChiffresCles\}>/);
     expect(a, "le « i » des chiffres clés ne dit plus le calcul du rendement").toMatch(/\.\.\.calcul\.lines\.map\(\(\[k, v\]\) => `• \$\{t\(k\)\} : \$\{t\(v\)\}`\)/);
-    expect(a, "les actionnaires ont retrouvé un « i »").toMatch(/<Bloc pane="emetteur" titre=\{t\("Actionnaires"\)\} fin=\{fin\("actionnaires"\)\}>/);
+    expect(a, "les actionnaires ont retrouvé un « i »").toMatch(/<Bloc pane="emetteur" titre=\{t\("Actionnaires"\)\} icone=\{iconeDuTitre\("Actionnaires"\)\} fin=\{fin\("actionnaires"\)\}>/);
     expect(a, "les bulletins de la cote sont revenus dans les documents").toMatch(/const documents = o\.documents\.filter\(\(d\) => !\/\^bulletin\\b\/i\.test\(d\.name\)\);/);
     expect(a, "la section Documents n'a plus son « i »").toMatch(/<h3>\s*\{t\("Documents"\)\}\s*<Info text=/);
     const v = lire(`${dir}/GraphesDeValorisation.tsx`);

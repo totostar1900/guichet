@@ -2023,3 +2023,38 @@ html[data-accent="bleu"][data-theme="dark"] :is(main, [aria-current="page"], [da
     animation: none;
   }
 }
+
+/* L'ENVELOPPE DOUCE (30 novembre 2026, planche « Enveloppe douce », 1A et 2A). La tuile du titre d'une section : 30 px, coins de 9 px, l'accent de la famille à 14 %, icône au trait fin. Elle lit « --gold » et « --gold-ink », que « data-accent » redit pour le Marché : l'accent change, la forme non. */
+.enveloppe-de-titre {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  color: var(--gold-ink);
+}
+.enveloppe-de-titre svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.enveloppe-petite {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+}
+.enveloppe-petite svg {
+  width: 14px;
+  height: 14px;
+}
+.titre-avec-enveloppe {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}

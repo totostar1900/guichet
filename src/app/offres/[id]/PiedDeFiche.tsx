@@ -1,3 +1,4 @@
+import { EnveloppeDeTitre, iconeDuTitre } from "@/components/EnveloppeDeTitre";
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { Carte } from "@/components/Carte";
@@ -19,7 +20,10 @@ export async function PiedDeFiche({ carte = false }: { /** Les rangées dans un 
   ];
   return (
     <footer className={styles.pied} aria-labelledby="pied-fiche" data-pane={carte ? "essentiel" : undefined}>
-      <h2 id="pied-fiche">{t("Pour investir sereinement")}</h2>
+      <h2 id="pied-fiche" className="titre-avec-enveloppe">
+        <EnveloppeDeTitre icone={iconeDuTitre("Pour investir sereinement")} />
+        {t("Pour investir sereinement")}
+      </h2>
       {(() => {
         const liste = (
           <ul className={styles.piedListe}>

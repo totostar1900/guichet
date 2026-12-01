@@ -11,7 +11,7 @@ import styles from "./MessageDAttente.module.css";
  *
  *   niveau 0, avant 0,15 s : rien (une réponse rapide ne clignote pas) ;
  *   niveau 1, jusqu'à 4 s  : « Vérification… » ;
- *   niveau 2, jusqu'à 15 s : « La connexion est lente, un instant… » ;
+ *   niveau 2, jusqu'à 15 s : rien, la ligne reste réservée (30 novembre 2026, le client : « retirer la phrase "la connexion est lente" lors de la connexion » : elle inquiétait sans rien apprendre) ;
  *   niveau 3, au-delà      : « Ça prend plus de temps que prévu. », et une porte de sortie, « Réessayer » (recharge la page).
  *
  * Le composant n'existe QUE pendant l'attente : en le montant on lance la minuterie, en le démontant on la remet à zéro. Il remplace la ligne de message sous les ronds, qui existait déjà et que personne n'écrivait.
@@ -41,7 +41,6 @@ export function MessageDAttente({ avecBouton = true, depuis = 1 }: { /** « Rée
   return (
     <div className={styles.attente} role="status" aria-live="polite">
       {visible && niveau === 1 && t("Vérification…")}
-      {visible && niveau === 2 && t("La connexion est lente, un instant…")}
       {visible && niveau === 3 && (
         <>
           {t("Ça prend plus de temps que prévu.")}
@@ -52,7 +51,7 @@ export function MessageDAttente({ avecBouton = true, depuis = 1 }: { /** « Rée
           )}
         </>
       )}
-      {!visible && <>&nbsp;</>}
+      {(!visible || niveau === 2) && <>&nbsp;</>}
     </div>
   );
 }

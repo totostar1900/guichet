@@ -8,6 +8,7 @@ import { useT } from "@/i18n/client";
 import { Sheet } from "@/components/mobile/Sheet";
 import { BoutonBrief, CorpsDeBrief } from "@/components/EnBref";
 import { AnatomieDAdjudication, AnatomieDeCarte, AnatomieDeFonds } from "@/components/LireUneCarte";
+import { EnveloppeDeTitre, iconeDuTitre } from "@/components/EnveloppeDeTitre";
 import styles from "./EnBrefInstruments.module.css";
 
 /**
@@ -43,7 +44,10 @@ function LireUneCarteDeLOnglet({ onglet }: { onglet: Instrument }) {
   const Carte = ANATOMIE[onglet];
   return (
     <section className={styles.rubrique} data-lire-une-carte={onglet}>
-      <h3>{t("Lire une carte")}</h3>
+      <h3 className="titre-avec-enveloppe">
+        <EnveloppeDeTitre icone={iconeDuTitre("Lire une carte")} petite />
+        {t("Lire une carte")}
+      </h3>
       <Carte />
     </section>
   );
@@ -58,7 +62,10 @@ function AllerPlusLoin() {
   ];
   return (
     <section className={styles.rubrique} data-aller-plus-loin>
-      <h3>{t("Aller plus loin")}</h3>
+      <h3 className="titre-avec-enveloppe">
+        <EnveloppeDeTitre icone={iconeDuTitre("Aller plus loin")} petite />
+        {t("Aller plus loin")}
+      </h3>
       <ul className={styles.portes}>
         {portes.map(([href, titre, phrase]) => (
           <li key={href}>
@@ -111,7 +118,10 @@ function TroisRubriques({ onglet }: { onglet: Instrument }) {
             ] as const
           ).map(([cle, titre, texte]) => (
             <section key={cle} className={styles.rubrique}>
-              <h3>{t(titre)}</h3>
+              <h3 className="titre-avec-enveloppe">
+                <EnveloppeDeTitre icone={iconeDuTitre(titre)} petite />
+                {t(titre)}
+              </h3>
               <p>{t(texte)}</p>
             </section>
           ))}
