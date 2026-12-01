@@ -35,8 +35,11 @@ describe("le ruban du balayage : cinq places, Investir n'en compte qu'une (planc
       expect(racineVoisine(s, -1), s).toBe("/activite");
       expect(racineVoisine(s, 1), s).toBe("/place");
     }
-    expect(racineVoisine("/", -1)).toBeUndefined();
-    expect(racineVoisine("/aide", 1)).toBeUndefined();
+    /* LA BOUCLE (1er décembre 2026) : après Aide, Accueil ; avant Accueil, Aide */
+    expect(racineVoisine("/", -1)).toBe("/aide");
+    expect(racineVoisine("/aide", 1)).toBe("/");
+    expect(racineVoisine("/aide", 1, undefined, false), "place fermée : la boucle continue").toBe("/");
+    expect(racineVoisine("/", -1, undefined, false)).toBe("/aide");
     /* la place de marché : à plat dans le ruban quand elle est ouverte, sautée quand elle est fermée */
     expect(racineVoisine("/marche", 1)).toBe("/aide");
     expect(racineVoisine("/place", 1)).toBe("/marche");
@@ -53,6 +56,19 @@ describe("le ruban du balayage : cinq places, Investir n'en compte qu'une (planc
     expect(racineVoisine("/place", -1, "/aide")).toBe("/titres");
     /* la place fermée : on saute à côté, Marché devient la voisine d'Investir */
     expect(racineVoisine("/marche", -1, "/calendrier", false)).toBe("/calendrier");
+  });
+  it("au passage du bord de la boucle, la page garde le sens du doigt : Aide sort par la gauche, Accueil entre par la droite", () => {
+    expect(sensEntre("/aide", "/", 1)).toEqual(["nav-avant"]);
+    expect(sensEntre("/", "/aide", -1)).toEqual(["nav-retour"]);
+    expect(sensEntre("/titres", "/place", 1)).toEqual(["nav-avant"]);
+    expect(sensEntre("/aide", "/")).toEqual(["nav-retour"]);
+    expect(lire("src/components/mobile/BalayageDesMenus.tsx")).toMatch(/sensEntre\(chemin, vers, dx < 0 \? 1 : -1\)/);
+  });
+  it("tout l'espace libre de la page prend le geste : le contenu de « main » ET l'espace d'un parent de « main » ; les conflits restent exonérés par `geste`", () => {
+    const b = lire("src/components/mobile/BalayageDesMenus.tsx");
+    expect(b).toMatch(/if \(!main \|\| !\(main\.contains\(cible\) \|\| cible\.contains\(main\)\)\) return;/);
+    expect(b).toMatch(/if \(geste\(cible\)\) return;/);
+    expect(b).toMatch(/s\.overflowX === "auto" \|\| s\.overflowX === "scroll"/);
   });
   it("la rangée d'onglets change de section d'un balayage, et s'arrête aux bouts", () => {
     expect(sectionVoisine("/titres", 1)).toBe("/fonds");

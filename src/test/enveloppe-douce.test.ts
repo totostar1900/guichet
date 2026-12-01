@@ -7,17 +7,25 @@ const lire = (f: string) => readFileSync(f, "utf8");
 /**
  * L'ENVELOPPE DOUCE (30 novembre 2026, planche « Enveloppe douce », 1A et 2A : « le surlignage de l'icône de la page dans l'application Claude, un habillage discret de l'icône » ; le même sur les titres de section de la fiche, du « i » et de la Place).
  */
-describe("la page active de la barre du bas : une pastille douce derrière l'icône (1A)", () => {
+describe("la page active de la barre du bas : une pastille douce, qui voyage d'une icône à l'autre (1A, puis 2A du 1er décembre)", () => {
   const css = lire("src/components/mobile/MobileShell.module.css");
-  it("52 × 28 px, la couleur de l'onglet actif à 16 % (donc l'accent de la famille), qui se pose avec un rebond de 0,45 s", () => {
-    expect(css).toMatch(/\.icon::before \{[^}]*width: 52px;[^}]*height: 28px;[^}]*border-radius: 14px;/);
-    expect(css).toMatch(/\.tabs a\[aria-current="page"\] \.icon::before,\s*\.tabs button\[aria-current="page"\] \.icon::before \{\s*background: color-mix\(in srgb, currentColor 16%, transparent\);\s*animation: enveloppe-de-la-page 0\.45s ease both;/);
+  const tsx = lire("src/components/mobile/MobileShell.tsx");
+  it("UN seul élément, 52 × 28 px, la couleur de l'icône active à 16 % (donc l'accent de la famille), posé sous les sièges", () => {
+    expect(css).toMatch(/\.pastille \{[^}]*width: 52px;[^}]*height: 28px;[^}]*border-radius: 14px;[^}]*background: color-mix\(in srgb, var\(--pastille, var\(--gold-ink\)\) 16%, transparent\);/);
+    expect(css).toMatch(/\.tabs a,\s*\.tabs button \{[^}]*position: relative;\s*z-index: 1;/);
+    expect(css, "l'ancien fond par siège est revenu").not.toMatch(/\.icon::before/);
+    expect(tsx).toMatch(/<PastilleDeLaBarre cle=\{`\$\{path\}\|\$\{tabs\.length\}`\} \/>/);
+  });
+  it("elle va du siège quitté au siège atteint : 0,3 s, au plus 0,45 s, plus longue avec la distance, et elle passe sous les icônes intermédiaires", () => {
+    expect(tsx).toMatch(/const ms = Math\.min\(450, Math\.round\(260 \+ sieges \* 45\)\);/);
+    expect(tsx).toMatch(/el\.animate\(\[\{ transform: `translateX\(\$\{avant\}px\)` \}, \{ transform: `translateX\(\$\{x\}px\)` \}\], \{ duration: ms, easing: "cubic-bezier\(0\.32, 0\.72, 0, 1\)" \}\);/);
+  });
+  it("sous « réduire les animations », elle saute sans trajet ; elle prend la couleur du siège actif", () => {
+    expect(tsx).toMatch(/window\.matchMedia\("\(prefers-reduced-motion: reduce\)"\)\.matches\) \{\s*el\.style\.transform = `translateX\(\$\{x\}px\)`;\s*return;/);
+    expect(tsx).toMatch(/el\.style\.setProperty\("--pastille", getComputedStyle\(actif\)\.color\);/);
   });
   it("le trait de 2 px du bord haut a disparu", () => {
     expect(css).not.toMatch(/aria-current="page"\]::after/);
-  });
-  it("sous « réduire les animations », la pastille est là mais ne bouge pas", () => {
-    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.tabs a\[aria-current="page"\] \.icon::before,\s*\.tabs button\[aria-current="page"\] \.icon::before \{\s*animation: none;/);
   });
 });
 

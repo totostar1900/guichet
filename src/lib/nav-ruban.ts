@@ -29,19 +29,22 @@ export function placeDe(chemin: string): number {
   return (PLACES as readonly string[]).indexOf(c);
 }
 
-/** Le sens du glissement pour aller de `de` à `vers` : rien quand l'une des deux n'est pas une racine ou quand c'est la même. Entre deux sections d'Investir, l'ordre des onglets. */
-export function sensEntre(de: string, vers: string): string[] | undefined {
+/**
+ * Le sens du glissement pour aller de `de` à `vers` : rien quand l'une des deux n'est pas une racine ou quand c'est la même. Entre deux sections d'Investir, l'ordre des onglets.
+ * `pas` est le sens du DOIGT (+1 : vers la gauche, la place suivante) : au passage du bord de la boucle, d'Aide à Accueil, la page garde le sens du doigt (elle sort par la gauche, la suivante entre par la droite) au lieu de revenir en arrière.
+ */
+export function sensEntre(de: string, vers: string, pas?: 1 | -1): string[] | undefined {
   const a = placeDe(de);
   const b = placeDe(vers);
   if (a < 0 || b < 0) return undefined;
-  if (a !== b) return [b > a ? "nav-avant" : "nav-retour"];
+  if (a !== b) return [pas ? (pas > 0 ? "nav-avant" : "nav-retour") : b > a ? "nav-avant" : "nav-retour"];
   const ra = rangDe(de);
   const rb = rangDe(vers);
   return ra === rb ? undefined : [rb > ra ? "nav-avant" : "nav-retour"];
 }
 
 /**
- * La place voisine dans le ruban (+1 : la suivante, -1 : la précédente), ou rien aux deux bouts. Quand c'est Investir, la dernière section vue (`derniere`), Titres à défaut.
+ * La place voisine dans le ruban (+1 : la suivante, -1 : la précédente). Le ruban est une boucle : Aide a Accueil pour suivante, Accueil a Aide pour précédente. Quand c'est Investir, la dernière section vue (`derniere`), Titres à défaut.
  */
 export function racineVoisine(chemin: string, pas: 1 | -1, derniere?: string, placeOuverte = true): string | undefined {
   const i = placeDe(chemin);
@@ -49,7 +52,8 @@ export function racineVoisine(chemin: string, pas: 1 | -1, derniere?: string, pl
   const ruban = placeOuverte ? PLACES : PLACES.filter((p) => !SANS_PLACE.includes(p));
   const j = ruban.indexOf(PLACES[i]);
   if (j < 0) return undefined;
-  const v = ruban[j + pas];
+  /* LA BOUCLE (1er décembre 2026, le client : « permettre le passage de Aide à Accueil et vice versa via le glissement horizontal ») : après la dernière place, la première ; avant la première, la dernière. Seules les places bouclent : les sections d'Investir gardent leurs bouts. */
+  const v = ruban[(j + pas + ruban.length) % ruban.length];
   if (v === "/titres") return derniere && (SECTIONS_INVESTIR as readonly string[]).includes(derniere) ? derniere : "/titres";
   return v;
 }

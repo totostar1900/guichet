@@ -138,55 +138,33 @@
     color: var(--ink-2);
     text-decoration: none;
     position: relative;
+    z-index: 1;
+    transition: color 0.25s;
   }
   .tabs a[aria-current="page"],
   .tabs button[aria-current="page"] {
     color: var(--gold-ink);
   }
-  /* L'ENVELOPPE DOUCE DE LA PAGE ACTIVE (30 novembre 2026, planche « Enveloppe douce », 1A : « le surlignage de l'icône de la page dans l'application Claude, un habillage discret de l'icône »). Elle remplace le trait de 2 px du bord haut : une pastille de 52 × 28 px,
-     la couleur de l'onglet actif à 16 % (donc l'accent de la famille, or ou bleu), derrière l'icône seule, qui se pose avec un petit rebond de 0,45 s. */
+  /* L'ENVELOPPE DOUCE DE LA PAGE ACTIVE (30 novembre 2026, planche « Enveloppe douce », 1A), QUI VOYAGE (1er décembre 2026, planche « Balayage en boucle et pastille qui glisse », 2A) : une pastille de 52 × 28 px posée SOUS les sièges, la couleur de l'icône active à 16 %
+     (donc l'accent de la famille). Un seul élément : « PastilleDeLaBarre » la déplace du siège quitté au siège atteint. Les sièges sont au-dessus (« z-index: 1 »). */
+  .pastille {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 0;
+    width: 52px;
+    height: 28px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--pastille, var(--gold-ink)) 16%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
   .icon {
     position: relative;
-    isolation: isolate;
     display: block;
     width: 22px;
     height: 22px;
-  }
-  .icon::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: -1;
-    width: 52px;
-    height: 28px;
-    margin: -14px 0 0 -26px;
-    border-radius: 14px;
-    background: transparent;
-  }
-  .tabs a[aria-current="page"] .icon::before,
-  .tabs button[aria-current="page"] .icon::before {
-    background: color-mix(in srgb, currentColor 16%, transparent);
-    animation: enveloppe-de-la-page 0.45s ease both;
-  }
-  @keyframes enveloppe-de-la-page {
-    0% {
-      opacity: 0;
-      transform: scale(0.7);
-    }
-    60% {
-      transform: scale(1.06);
-    }
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .tabs a[aria-current="page"] .icon::before,
-    .tabs button[aria-current="page"] .icon::before {
-      animation: none;
-    }
   }
   .icon svg {
     width: 22px;

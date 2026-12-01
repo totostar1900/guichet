@@ -8,7 +8,7 @@ import { BalayageDesMenus } from "./BalayageDesMenus";
 import { Mouvement } from "@/components/mouvement/Mouvement";
 import { sensEntre } from "@/lib/nav-ruban";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { estRacine } from "@/lib/nav-profondeur";
 import { BarreDuCompte } from "./BarreDuCompte";
 import { BarreDuHaut } from "./BarreDuHaut";
@@ -140,6 +140,57 @@ function fallbackFor(path: string): string {
   if (path.startsWith("/moi") || path.startsWith("/ouvrir-un-compte")) return "/moi";
   if (path.startsWith("/info") || path.startsWith("/comparer")) return "/info";
   return "/";
+}
+
+/**
+ * LA PASTILLE VOYAGE D'UNE ICÔNE À L'AUTRE (1er décembre 2026, planche « Balayage en boucle et pastille qui glisse », 2A : « on veut le voir glisser d'une icône à l'autre, de la première à la quatrième, visuellement, comme un highlight qui se balade »).
+ * Avant : un fond derrière l'icône active, qui s'éteignait ici et reparaissait là. Maintenant : UN seul élément, posé sous les sièges, qui se déplace du siège quitté au siège atteint, en passant sous les icônes intermédiaires (0,3 s, au plus 0,45 s : la durée croît un peu
+ * avec la distance). D'Aide à Accueil, par la boucle, elle traverse toute la barre en sens inverse. Sous « réduire les animations », elle saute sans trajet. Sa couleur est celle de l'icône active (donc l'accent de la famille). La vue « nouvelle » de la barre est l'image vivante
+ * de l'élément (voir « globals.css ») : le trajet se voit pendant la transition de page.
+ */
+function PastilleDeLaBarre({ cle }: { cle: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const precedent = useRef<number | null>(null);
+  const anim = useRef<Animation | null>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const nav = el?.parentElement;
+    if (!el || !nav) return;
+    const poser = (animer: boolean) => {
+      const actif = nav.querySelector<HTMLElement>('a[aria-current="page"]');
+      const icone = actif?.querySelector<HTMLElement>("[data-icone-du-siege]");
+      if (!actif || !icone) {
+        el.style.opacity = "0";
+        precedent.current = null;
+        return;
+      }
+      const n = nav.getBoundingClientRect();
+      const r = icone.getBoundingClientRect();
+      const x = Math.round(r.left - n.left + r.width / 2 - el.offsetWidth / 2);
+      el.style.top = `${Math.round(r.top - n.top + r.height / 2 - el.offsetHeight / 2)}px`;
+      el.style.setProperty("--pastille", getComputedStyle(actif).color);
+      const avant = precedent.current;
+      precedent.current = x;
+      anim.current?.cancel();
+      el.style.opacity = "1";
+      if (!animer || avant == null || avant === x || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        el.style.transform = `translateX(${x}px)`;
+        return;
+      }
+      const sieges = Math.abs(x - avant) / Math.max(1, r.width + 24);
+      const ms = Math.min(450, Math.round(260 + sieges * 45));
+      el.style.transform = `translateX(${x}px)`;
+      anim.current = el.animate([{ transform: `translateX(${avant}px)` }, { transform: `translateX(${x}px)` }], { duration: ms, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
+    };
+    poser(true);
+    const surTaille = () => poser(false);
+    window.addEventListener("resize", surTaille);
+    return () => {
+      window.removeEventListener("resize", surTaille);
+      anim.current?.cancel();
+    };
+  }, [cle]);
+  return <span ref={ref} className={styles.pastille} aria-hidden="true" />;
 }
 
 export function MobileShell({ signedIn, name, desk, deskHost = false, attentes = [], echeances = 0, favoris = false, place = false, titres = false, menu }: { signedIn: boolean; name?: string; desk: boolean; /** the desk's own host: no client tab bar */ deskHost?: boolean; /** Ce qui attend le client, pour la pastille de la barre : voir BarreProps. */ attentes?: Attente[]; /** Les lignes qui ferment sous sept jours : le nombre de l'horloge. */ echeances?: number; /** Le client a un favori : l'étoile paraît. */ favoris?: boolean; /** La place de marché est ouverte à ce client : sa sixième icône paraît dans la barre du bas. */ place?: boolean; /** Le client peut investir : le « + » propose souscrire, acheter, répondre à une adjudication. */ titres?: boolean; menu?: React.ReactNode }) {
@@ -342,10 +393,11 @@ export function MobileShell({ signedIn, name, desk, deskHost = false, attentes =
           menu « ⋮ » et ses propres appels a l action. */}
       {!deskHost && signedIn && (
       <nav className={styles.tabs} aria-label="Navigation principale" inert={!racine} style={{ gridTemplateColumns: `repeat(${tabs.length}, 1fr)`, viewTransitionName: "barre-bas" }}>
+        <PastilleDeLaBarre cle={`${path}|${tabs.length}`} />
         {tabs.map((tab) => {
           const face = (
             <>
-              <span className={styles.icon}>
+              <span className={styles.icon} data-icone-du-siege>
                 {tab.icon}
                 {tab.badge ? <em>{tab.badge}</em> : null}
               </span>

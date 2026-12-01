@@ -152,7 +152,9 @@ export function BalayageDesMenus({ avecPlace = false }: { /** La place de march�
       if (t.clientX < BORD || t.clientX > window.innerWidth - BORD) return;
       const cible = e.target as Element;
       const main = contenu();
-      if (!main || !main.contains(cible)) return;
+      /* TOUT L'ESPACE LIBRE DE LA PAGE PREND LE GESTE (1er décembre 2026, le client : « la page est vide, le doigt pourrait glisser sur tous les espaces disponibles ; seuls les espaces en conflit, comme les tuiles glissantes d'Investir, en sont exonérés »).
+         L'espace sous un contenu court n'est pas dans « main » : c'est celui d'un parent de « main » (le corps, la mise en page). Les barres, le bouton rond et les feuilles ne sont ni l'un ni l'autre : ils gardent leur geste. Les zones en conflit sont toujours rendues par `geste`. */
+      if (!main || !(main.contains(cible) || cible.contains(main))) return;
       if (document.querySelector(FEUILLE_OUVERTE)) return;
       if (geste(cible)) return;
       clearTimeout(reprise);
@@ -203,7 +205,7 @@ export function BalayageDesMenus({ avecPlace = false }: { /** La place de march�
         return;
       }
       if (!g.tic) tic(8);
-      router.replace(vers, { transitionTypes: sensEntre(chemin, vers) });
+      router.replace(vers, { transitionTypes: sensEntre(chemin, vers, dx < 0 ? 1 : -1) });
       /* Si la page ne change pas (réseau, erreur), elle revient à sa place plutôt que de rester décalée. */
       reprise = setTimeout(() => {
         retireApercu();
