@@ -33,6 +33,8 @@ Ce skill décrit les quatre premières étapes ; `guichet-maquette` mène la pla
 
 | **Fiche d'une action** : prix, graphe, statistiques clés, états financiers | `docs/design-refs/concurrents/revolut/fiche-capture-longue-*.jpeg` et `fiche-action-finances-*.jpeg` | principes repris le 9 novembre 2026 (ETALON § 8.10) : prix en grand et variation avec sa période, graphe en tête avec pastilles de période, cartes de chiffres sous un titre à plat, barres annuelles, lignes proches en cartes qui défilent ; refusés : suggestion d'analystes, CFD, carnet d'ordres |
 
+| **Aide en questions fermées, prévention de la fraude, risques annoncés par leur nombre, fiche d'un fonds** | une banque en ligne française (BoursoBank) : 14 captures Android archivées, 2 écartées (données personnelles) + lecture de la page publique (2 décembre 2026) | `docs/design-refs/concurrents/boursobank/NOTES.md` : tableau des captures, six défauts de la référence, écart mesuré contre Guichet à 390 px, décisions ; faits : cinq questions en feuilles (`/aide`), feuille « Ce que Guichet ne fera jamais », « Trois points à garder en tête », VL de la carte d'un fonds ; **non codé : le caractère approprié par famille (à décider par la direction)** |
+
 Pour l'Accueil, partir de `references/revolut-accueil.md`, puis confronter à `references/yahoo-finance.md` (un second modèle : les deux se complètent, aucun des deux ne se copie) : les principes y sont déjà écrits, avec leurs réserves propres à Guichet.
 
 ## 1. Ce qu'il faut du client (et comment le demander)
@@ -169,3 +171,7 @@ Chaque option dit **ce que son application change** dans toute l'application qua
 ## Ce que le client a observé chez la référence, et qu'on mesure sur Guichet (11 novembre 2026)
 
 - **Le premier toucher d'une page prend un instant, ensuite elle revient d'un coup** (l'application de courtage de référence). La fluidité perçue vient du SECOND passage : une page déjà vue est gardée, et les suivantes sont préchargées. Ce n'est pas « tout est instantané » : c'est « le premier toucher est lisible (squelette) et le second est immédiat ». Sur Guichet : squelette à la racine (fait), page gardée quelques secondes (`staleTimes.dynamic`, à décider : fraîcheur des cours), précharge des listes. À comparer en chronométrant premier et second toucher sur la même page, à 390 px, réseau ralenti.
+
+## Leçon du 2 décembre 2026 (BoursoBank) : lire le code avant de proposer, et ne pas affirmer une règle de la maison que le code ne porte pas
+
+Deux propositions de l'audit étaient déjà tenues ou invérifiables une fois le code lu : la liste des pièces avant l'inscription existe (étape « Type de client »), et le « caractère approprié par famille » n'existe pas dans les textes (le profil est le même partout). **Avant de chiffrer un écart, chercher la décision antérieure ; avant d'écrire une règle de conformité, chercher qui la porte.** Une capture « compte actif » qui montre encore une section de saisie n'est pas un défaut si la page est conçue comme la lecture du dossier. Un chiffre qui se coupe sur deux lignes (« 10 82 / 0 ») se mesure : hauteur de la boîte du chiffre = une ligne.

@@ -37,6 +37,7 @@ import { PorteVitrine } from "@/components/PorteVitrine";
 import { BandeauDAnnonce } from "@/components/BandeauDAnnonce";
 import { SaufSurLaPorte } from "@/components/SaufSurLaPorte";
 import { ConsentGate } from "@/components/ConsentGate";
+import { PreventionFraude } from "@/components/PreventionFraude";
 import { VerrouDeLApp } from "@/components/VerrouDeLApp";
 import { TermSheetHost } from "@/components/TermSheet";
 import { PROFONDEUR_BOOT } from "@/lib/nav-profondeur";
@@ -272,6 +273,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {deskUi && <RelectureDuDesk />}
         <MobileShell signedIn={Boolean(session)} name={session?.name} attentes={deskUi ? [] : [...attentes, ...attentesPlace]} echeances={echeances ?? 0} favoris={Boolean(favoris)} desk={deskUi} deskHost={onDeskHost} place={placeOk} titres={Boolean(session && !deskUi && peutParticiper(session))} menu={menu} />
         {needsConsent ? <ConsentGate previous={consent?.version} /> : null}
+        {/* Une fois par appareil, après les mentions : ce que la maison ne demandera jamais. */}
+        {session && !desk && !creation && !needsConsent ? <PreventionFraude auto /> : null}
         {/* LE VERROU : les clients seulement, le desk a son second facteur (19 novembre 2026). */}
         {session && !desk ? <VerrouDeLApp aUnCode={Boolean(codeDuCompte)} prenom={session.name} /> : null}
         <Presentation visiteur={!session} />

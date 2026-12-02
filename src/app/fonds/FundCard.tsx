@@ -143,7 +143,7 @@ export function FundCard({ r, sansExtension = false }: { r: FundRow; /** La cart
           <b className={cls(r.perfSinceInceptionPct)}>{signed(r.perfSinceInceptionPct)}</b>
           {r.inceptionDate && <em>{fmtDate(r.inceptionDate)}</em>}
         </div>
-        <div>
+        <div className={propres.celluleVl}>
           <span>{t("VL")}</span>
           <b className={propres.vl}>{fmt(r.nav)}</b>
           <em>

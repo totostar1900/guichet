@@ -132,6 +132,15 @@
    rouge, qui sont réservés à ce qui monte et descend. */
 .vl {
   color: var(--gold-ink);
+  /* UN CHIFFRE NE SE COUPE PAS. « .facts b » autorise la coupe n'importe où
+     (un nom long ne doit pas déborder) ; la VL, elle, s'écrivait « 10 82 / 0 »
+     sur deux lignes à 390 px (capture du 2 décembre 2026). */
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+/* Sa colonne prend la largeur de la VL ; ce sont les autres qui cèdent. */
+.celluleVl {
+  flex: 0 0 auto !important;
 }
 
 /* LE DOS, QUI EST LA VUE NORMALE. La face arrière apporte déjà sa boîte, sa

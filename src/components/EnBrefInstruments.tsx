@@ -161,6 +161,8 @@ function VariationEtRisques() {
       </section>
       <section className={styles.ajout}>
         <h3>{t("Pour investir sereinement")}</h3>
+        {/* LE NOMBRE D'ABORD (principe lu chez un courtier, 2 décembre 2026) : on annonce trois points, puis chacun en gras ; la liquidité reste la première (ETALON § 10). */}
+        <p>{t("Trois points à garder en tête, le premier d'abord.")}</p>
         <ul>
           <li>
             <b>{t("Liquidité.")}</b> {t("Peu d'actions s'échangent à chaque séance : prévoyez un délai pour revendre, et gardez en tête que le prix de vente peut différer du dernier cours. L'âge du cours est affiché sur chaque carte.")}

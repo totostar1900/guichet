@@ -1,11 +1,15 @@
 import { requireSession } from "@/lib/auth";
-import { getT } from "@/i18n/server";
+import { getLang, getT } from "@/i18n/server";
 import { Rubriques } from "@/components/mobile/Rubriques";
 import { MenuRejouables } from "@/components/menu/Pieces";
 import { AIDE_PAGES } from "@/lib/nav-groups";
 import styles from "@/components/Feuillet.module.css";
 import { Glissement } from "@/components/mobile/Glissement";
 import { EnTete } from "@/components/EnTete";
+import { aideRows } from "@/lib/guide-index";
+import { QUESTIONS_DU_JOUR } from "@/lib/guide-index-shared";
+import { QuestionsDuJour } from "./QuestionsDuJour";
+import { PreventionFraude } from "@/components/PreventionFraude";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Aide" };
@@ -48,11 +52,18 @@ export const metadata = { title: "Aide" };
 export default async function AidePage() {
   await requireSession("/aide");
   const t = await getT();
+  const lang = await getLang();
+  const rows = aideRows(lang);
+  const duJour = QUESTIONS_DU_JOUR.map((s) => rows.find((r) => r.slug === s)).filter((r): r is NonNullable<typeof r> => Boolean(r));
 
   return (
     <Glissement>
         <div className={styles.page}>
           <EnTete titre={t("Aide")} phrase={t("Poser une question à la personne qui suit votre compte, ou trouver la réponse vous-même.")} />
+
+          <QuestionsDuJour rows={duJour} />
+
+          <PreventionFraude ligne />
 
           <Rubriques
             items={[
