@@ -4,12 +4,26 @@ import { cookies } from "next/headers";
 import type { Role, Session, Tier } from "./types";
 
 /**
+ * UN APPEL À SUPABASE NE PEUT PLUS TRAÎNER (3 décembre 2026) : au-delà de 4 s il est coupé.
+ * Sans cela, une réponse qui tarde laisse la page sans réponse, et l'application installée reste sur
+ * l'écran d'Android. Le délai vaut pour tout ce que fait ce client : le compte, le profil, le second facteur.
+ */
+const DELAI_SUPABASE_MS = 4000;
+const avecDelai: typeof fetch = (input, init) => {
+  const coupe = AbortSignal.timeout(DELAI_SUPABASE_MS);
+  return fetch(input, { ...init, signal: init?.signal ? AbortSignal.any([init.signal, coupe]) : coupe });
+};
+/** Une lecture coupée n'est pas une absence : « pas de compte » et « pas de réponse » ne se confondent pas. */
+const estUnDelai = (e: { name?: string; message?: string } | null | undefined) => Boolean(e) && /abort|timeout|timed out|fetch failed|retryable/i.test(`${e?.name ?? ""} ${e?.message ?? ""}`);
+
+/**
  * Supabase Auth on the server (App Router). Cookies are read here and written
  * back only where Next allows it (server actions, route handlers, proxy).
  */
 export async function supabaseAuthClient() {
   const jar = await cookies();
   return createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    global: { fetch: avecDelai },
     cookies: {
       getAll: () => jar.getAll(),
       setAll: (list) => {
@@ -35,10 +49,15 @@ export async function readSupabaseSession(): Promise<Session | null> {
   const sb = await supabaseAuthClient();
   const {
     data: { user },
+    error: erreurUtilisateur,
   } = await sb.auth.getUser();
+  /* Coupé par le délai : on le dit (page « Connexion lente »), on ne fait pas passer le client pour déconnecté. */
+  if (!user && estUnDelai(erreurUtilisateur)) throw new Error("Connexion lente : Supabase n'a pas répondu à temps.");
   if (!user) return null;
 
-  const { data } = await sb.from("profiles").select("role, display_name, segment, tier, phone, mfa_enrolled_at").eq("id", user.id).maybeSingle();
+  const { data, error: erreurProfil } = await sb.from("profiles").select("role, display_name, segment, tier, phone, mfa_enrolled_at").eq("id", user.id).maybeSingle();
+  /* Sans le profil, un desk passerait pour un client le temps de la page : on coupe plutôt que de se tromper de rôle. */
+  if (estUnDelai(erreurProfil)) throw new Error("Connexion lente : le profil n'a pas été lu à temps.");
   const p = (data ?? null) as ProfileRow | null;
   const email = user.email?.toLowerCase();
   let role: Role = p?.role === "desk" || p?.role === "responsable" ? p.role : "client";

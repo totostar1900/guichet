@@ -50,10 +50,27 @@ export async function proxy(req: NextRequest) {
         setAll: (list) => list.forEach(({ name, value, options }) => res.cookies.set(name, value, options)),
       },
     });
-    const {
-      data: { user },
-    } = await sb.auth.getUser();
-    if (ferme && !user) return redirectToLogin(req);
+    /* LA PORTE NE FAIT PLUS D'ALLER-RETOUR RÉSEAU (3 décembre 2026, le client : l'écran de
+       démarrage d'Android reste affiché, « il faut relancer plusieurs fois »). `getUser()`
+       interrogeait Supabase à chaque page, sans délai : une réponse qui tarde laissait la page
+       sans réponse, donc l'écran du système, sans rien d'autre. `getClaims()` vérifie la
+       signature du jeton sur place (clé publique du projet, ES256, gardée en mémoire) et ne sort
+       sur le réseau que pour renouveler un jeton expiré. La lecture complète du compte (profil,
+       rôle, second facteur) reste faite par la mise en page, qui interroge toujours Supabase.
+       Et si même ce renouvellement tarde plus de 4 s, la porte laisse passer qui porte un cookie
+       de session : la mise en page tranchera, avec son propre délai. */
+    let minuteur: ReturnType<typeof setTimeout> | undefined;
+    const verifie = sb.auth.getClaims().then(
+      ({ data }) => Boolean(data?.claims?.sub),
+      () => false,
+    );
+    const delai = new Promise<"lent">((r) => {
+      minuteur = setTimeout(() => r("lent"), 4000);
+    });
+    const verdict = await Promise.race([verifie, delai]);
+    clearTimeout(minuteur);
+    const connecte = verdict === "lent" ? req.cookies.getAll().some((c) => c.name.startsWith("sb-")) : verdict;
+    if (ferme && !connecte) return redirectToLogin(req);
     return res;
   }
 
