@@ -6,7 +6,10 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Guichet · Purpose Capital",
     short_name: "Guichet",
     description: "Opportunités et instruments financiers en CEMAC : titres publics, BVMAC, fonds.",
-    start_url: "/",
+    /* L'IDENTITÉ RESTE « / » (4 décembre 2026) : sans « id », elle suivrait le lancement et l'installation existante serait prise pour une autre application. */
+    id: "/",
+    /* LE LANCEMENT PASSE PAR UNE PAGE STATIQUE (public/lancement.html) : elle s'affiche à la première image, sans attendre le compte ni la base, puis ouvre « / ». */
+    start_url: "/lancement.html",
     display: "standalone",
     /* LE FOND DE L'ÉCRAN DE LANCEMENT D'ANDROID (28 novembre 2026) : le même que le fond sombre de l'application d'un client connecté (`--paper` en sombre, globals.css), pour que le passage du logo statique à l'écran animé ne clignote pas du clair au sombre. */
     background_color: "#0e1928",

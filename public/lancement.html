@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2545">
+<title>Guichet</title>
+<!-- LA PAGE DE LANCEMENT (4 décembre 2026, le client : l'icône ne s'ouvre pas, l'écran d'Android reste affiché ; « le lien devrait ouvrir la page d'accueil et attendre une connexion »).
+     Un fichier statique, servi par le CDN : aucune fonction, aucune session, aucune feuille de style de l'application. Elle s'affiche à la première image, puis ouvre « / » ; le navigateur la garde à l'écran jusqu'à ce que la vraie page réponde. Si « / » tarde, elle le dit et propose de réessayer. -->
+<style>
+html,body{margin:0;height:100%}
+body{display:grid;place-content:center;justify-items:center;gap:24px;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f6f7f9;color:#4a5568;text-align:center;padding:0 24px}
+img{width:120px;height:120px;border-radius:26px;box-shadow:0 8px 24px rgba(0,0,0,.18);animation:r 2.4s ease-in-out infinite}
+p{margin:0;letter-spacing:.04em;font-size:14px}
+#lent{display:none;max-width:320px;gap:16px;justify-items:center}
+#lent p{letter-spacing:0;font-size:15px}
+button,a.b{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 22px;background:#0b2545;color:#fff;text-decoration:none;cursor:pointer}
+body.l #ch{display:none}body.l #lent{display:grid}body.l img{animation:none}
+@keyframes r{0%,100%{transform:scale(.96)}50%{transform:scale(1)}}
+@media (prefers-color-scheme:dark){body{background:#0e1928;color:#aab4c3}}
+@media (prefers-reduced-motion:reduce){img{animation:none}}
+</style>
+</head>
+<body>
+<img src="/icons/icon-192.png" width="120" height="120" alt="Guichet">
+<p id="ch" role="status">Connexion en cours…</p>
+<div id="lent" role="status">
+<p>La connexion est lente. Votre compte n'est pas touché : vous pouvez réessayer.</p>
+<button id="re" type="button">Réessayer</button>
+</div>
+<noscript><p><a class="b" href="/">Ouvrir Guichet</a></p></noscript>
+<script>
+(function(){
+  function go(){document.body.classList.remove("l");clearTimeout(t);t=setTimeout(function(){document.body.classList.add("l")},8000);location.replace("/")}
+  var t;
+  document.getElementById("re").addEventListener("click",go);
+  go();
+})();
+</script>
+</body>
+</html>
