@@ -472,4 +472,9 @@ export const EN_COMPRENDRE: Record<string, string> = {
   "Cinq étapes, des mots simples, rien ne presse.": "Five steps, plain words, no rush.",
   "Vous vous demandez peut-être…": "You may be wondering…",
   "Toutes les questions": "All the questions",
+  "Sens du parcours": "Direction of the journey",
+  "L'argent part": "Your money goes out",
+  "Ce qui revient": "What comes back",
+  "Le chemin de votre argent": "The path of your money",
+  "Pour chaque opération : où part votre argent, puis ce qui vous revient.": "For each operation: where your money goes, then what comes back to you.",
 };

@@ -1,0 +1,132 @@
+/* Le parcours de l'argent : l'aller se lit à l'encre d'accent or, le retour à l'encre d'information ; une seule direction est visible. */
+.carte {
+  --sens: var(--gold);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--titre-gap);
+  background: var(--tuile-fond);
+  border: var(--tuile-bord);
+  border-radius: var(--tuile-rayon);
+  padding: var(--tuile-pad-y) var(--tuile-pad-x);
+}
+.carte[data-sens="retour"] {
+  --sens: var(--info);
+}
+.titre {
+  margin: 0;
+  font-size: var(--t-6);
+  font-weight: 700;
+  color: var(--ink);
+}
+.interrupteur {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+  padding: var(--s-2);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.interrupteur button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-3);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.interrupteur button[aria-pressed="true"] {
+  background: var(--sens);
+  color: var(--paper);
+}
+.chaine {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.etape {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  column-gap: var(--s-6);
+  align-items: center;
+}
+.pastille {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.pastille svg {
+  width: 28px;
+  height: 28px;
+}
+.texte {
+  display: grid;
+  min-width: 0;
+}
+.texte b {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-5);
+  color: var(--ink);
+}
+.texte small {
+  font-size: var(--t-2);
+  color: var(--ink-3);
+}
+/* Le lien : un trait vertical sous la pastille, une flèche au bout, et ce qui passe écrit à côté. */
+.lien {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  column-gap: var(--s-6);
+  align-items: center;
+  min-height: 44px;
+}
+.trait {
+  justify-self: center;
+  position: relative;
+  width: 2.5px;
+  height: 100%;
+  min-height: 44px;
+  background: var(--sens);
+  transform-origin: top;
+  animation: tracer 0.45s ease-out both;
+  animation-delay: calc(var(--i) * 0.14s);
+}
+.trait::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 9px;
+  height: 9px;
+  border-right: 2.5px solid var(--sens);
+  border-bottom: 2.5px solid var(--sens);
+  transform: translateX(-50%) rotate(45deg);
+}
+.etiquette {
+  font-size: var(--t-3);
+  color: var(--sens);
+}
+@keyframes tracer {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trait {
+    animation: none;
+  }
+}

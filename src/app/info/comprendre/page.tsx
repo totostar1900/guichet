@@ -4,6 +4,7 @@ import { aideRows } from "@/lib/guide-index";
 import { PARCOURS_COMPRENDRE } from "@/lib/guide-index-shared";
 import { EnTete } from "@/components/EnTete";
 import { Glissement } from "@/components/mobile/Glissement";
+import { ParcoursDeLArgent } from "@/components/parcours/ParcoursDeLArgent";
 import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
@@ -46,6 +47,12 @@ export default async function ComprendrePage() {
             </section>
           ))}
         </div>
+        {/* LE CHEMIN DE VOTRE ARGENT (planche « Parcours de l'argent », B) : quatre trajets, une direction à la fois. */}
+        <section className={styles.etape}>
+          <h2 className={styles.titre}>{t("Le chemin de votre argent")}</h2>
+          <p className={styles.pied}>{t("Pour chaque opération : où part votre argent, puis ce qui vous revient.")}</p>
+          <ParcoursDeLArgent />
+        </section>
         <p className={styles.pied}>
           <Link href="/info/aide">{t("Toutes les questions")}</Link>
           {" · "}
