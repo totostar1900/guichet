@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useActionState, useState, useSyncExternalStore } from "react";
 import { useT } from "@/i18n/client";
 import { EnTete } from "@/components/EnTete";
+import { FluxDeLAnnonce } from "@/components/FluxDeLAnnonce";
 import { fmt } from "@/lib/format";
 import { facialLisible } from "@/lib/domain/facial-lisible";
-import { LIBELLE_DU_REMBOURSEMENT, libelleDuTitre, tauxEnClair, type Repere } from "@/lib/domain/place-de-marche";
+import { LIBELLE_DE_LA_PERIODICITE, LIBELLE_DU_REMBOURSEMENT, libelleDuTitre, tauxEnClair, type Repere } from "@/lib/domain/place-de-marche";
 import { deposer, type PlaceResult } from "../../actions";
 import { brouillonDe, lireLeBrut, lireLeBrutDuServeur, sAbonner } from "../brouillon";
 import { calculer } from "../calcul";
@@ -47,6 +48,7 @@ export function RelireUneAnnonce({ reperes, facialMinimum, aujourdhui, titrePage
         <span className={styles.nom}>
           {libelleDuTitre(titre)}
           {titre.remboursement ? ` · ${t(LIBELLE_DU_REMBOURSEMENT[titre.remboursement])}` : ""}
+          {titre.periodicite ? ` · ${t("coupon")} ${t(LIBELLE_DE_LA_PERIODICITE[titre.periodicite])}` : ""}
         </span>
         <span className={styles.meta}>
           {fmt(c.nbTitres)} {t("titres de")} {fmt(titre.nominal)} FCFA · {b.decoupage ? t("découpage permis") : t("tout ou rien")}
@@ -57,6 +59,24 @@ export function RelireUneAnnonce({ reperes, facialMinimum, aujourdhui, titrePage
         <span>{t("Valeur de l'échange")}</span>
         <b>{fmt(c.valeur)} FCFA</b>
       </div>
+      {c.flux?.couru && (
+        <div className={styles.bloc}>
+          <div className={styles.ligne}>
+            <span>{t("Coupon couru")} ({t("{n} jours, calculé", { n: String(c.flux.couru.jours) })})</span>
+            <b>+ {fmt(c.flux.couru.total)} FCFA</b>
+          </div>
+          <div className={styles.ligne}>
+            <span>{t("À régler par l'acheteur")}</span>
+            <b>{fmt(c.flux.aRegler)} FCFA</b>
+          </div>
+        </div>
+      )}
+      {c.flux?.rendement != null && (
+        <p className={styles.phrase}>
+          {t("Rendement à ce prix")} : <b>{tauxEnClair(Math.round(c.flux.rendement * 100) / 100)} %</b> {t("par an, brut, coupon couru compris. Un calcul, pas une promesse.")}
+        </p>
+      )}
+      {c.flux && <FluxDeLAnnonce flux={c.flux} aujourdhui={aujourdhui} />}
       {c.repere != null && (
         <div className={styles.bloc}>
           <div className={styles.ligne}>
@@ -74,7 +94,7 @@ export function RelireUneAnnonce({ reperes, facialMinimum, aujourdhui, titrePage
           )}
         </div>
       )}
-      <p className={styles.phrase}>{t("Sans votre nom : personne ne verra qui vous êtes. La maison la relit avant de la publier ; vous pouvez ne pas être publié, et un motif vous est alors donné.")}</p>
+      <p className={styles.phrase}>{t("Sans votre nom : personne ne verra qui vous êtes. L'annonce est publiée dès que vous la déposez ; la maison la lit ensuite et peut la retirer, avec un motif que vous lisez.")}</p>
       <label className={styles.interrupteur}>
         <input type="checkbox" name="arrangeur" checked={arrangeur} onChange={(e) => setArrangeur(e.target.checked)} />
         <span>{t("J'accepte que Purpose arrange l'échange si une proposition est acceptée.")}</span>
@@ -85,6 +105,7 @@ export function RelireUneAnnonce({ reperes, facialMinimum, aujourdhui, titrePage
       <input type="hidden" name="echeance" value={titre.echeance} />
       <input type="hidden" name="taux" value={titre.taux} />
       <input type="hidden" name="remboursement" value={titre.remboursement ?? ""} />
+      <input type="hidden" name="periodicite" value={titre.periodicite ?? ""} />
       <input type="hidden" name="nominal" value={titre.nominal} />
       <input type="hidden" name="isin" value={titre.isin ?? ""} />
       <input type="hidden" name="titres" value={c.nbTitres} />

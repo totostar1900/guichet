@@ -6,7 +6,7 @@
  * au cas par cas, DANS UNE FOURCHETTE posée par la direction ; hors fourchette, une dérogation de la direction est nécessaire.
  *
  * LES RÈGLES, LES UNES APRÈS LES AUTRES :
- *  - UNE ANNONCE N'EST PUBLIÉE QU'APRÈS LE DESK (modération). Elle est anonyme : la vue publique ne porte jamais l'identité de l'annonceur.
+ *  - UNE ANNONCE DÉCRITE PAR SON TITRE EST PUBLIÉE TOUT DE SUITE (7 décembre 2026, le client : « le dépôt doit être immédiat, pas besoin de validation par le desk »). Le desk la lit après coup et peut la RETIRER avec un motif (`retirer`). Seule l'annonce d'une ligne du catalogue passe encore par la modération. Elle est anonyme : la vue publique ne porte jamais l'identité de l'annonceur.
  *  - IL N'Y A PAS DE MESSAGERIE. La seule interaction est une PROPOSITION : une quantité (partielle permise) et un PRIX. L'annonceur l'accepte, ou non ; répondre au prix de l'annonce vaut accord dès qu'il est accepté.
  *  - ON PARLE EN FACIAL, COMME LE MARCHÉ : le montant nominal total (titres × nominal) est ce qu'on lit d'abord, avec le nombre de titres à côté. Le marché est habitué aux montants, pas aux quantités.
  *  - LE DÉCOUPAGE EST UN CHOIX DE L'ANNONCEUR. Permis, on peut échanger une partie du facial (un nombre entier de titres). Non permis, tout ou rien : une proposition porte sur la totalité encore offerte.
@@ -53,6 +53,9 @@ export const TRESORS = [
 export type Tresor = (typeof TRESORS)[number]["pays"];
 export type InstrumentDuTresor = "OTA" | "BTA";
 export type Remboursement = "in_fine" | "amortissable";
+/** Combien de coupons par an : annuel, semestriel, trimestriel. Un OTA seulement ; sans choix, annuel (7 décembre 2026 : « ça peut varier »). */
+export type Periodicite = 1 | 2 | 4;
+export const LIBELLE_DE_LA_PERIODICITE: Record<Periodicite, string> = { 1: "annuel", 2: "semestriel", 4: "trimestriel" };
 export const LIBELLE_DU_REMBOURSEMENT: Record<Remboursement, string> = { in_fine: "in fine", amortissable: "amortissable" };
 
 export interface TitreDeclare {
@@ -64,6 +67,8 @@ export interface TitreDeclare {
   taux: number;
   /** Un OTA seulement. */
   remboursement?: Remboursement;
+  /** Un OTA seulement : le nombre de coupons par an. Absent = annuel. Les dates de coupon se déduisent de l'échéance : on ne les demande jamais. */
+  periodicite?: Periodicite;
   /** La valeur nominale d'un titre en francs. */
   nominal: number;
   isin?: string;
@@ -120,6 +125,8 @@ export function validerLeTitre(t: TitreDeclare, aujourdhui: string): Resultat<{ 
   if (!Number.isFinite(t.nominal) || t.nominal <= 0 || !Number.isInteger(t.nominal)) return non("La valeur nominale d'un titre est un nombre entier de francs, supérieur à zéro.");
   if (t.instrument === "OTA" && t.remboursement !== "in_fine" && t.remboursement !== "amortissable") return non("Choisissez le remboursement : in fine ou amortissable.");
   if (t.instrument === "BTA" && t.remboursement) return non("Un bon du Trésor se rembourse à l'échéance : pas de mode de remboursement.");
+  if (t.periodicite != null && t.periodicite !== 1 && t.periodicite !== 2 && t.periodicite !== 4) return non("Choisissez la périodicité des coupons : annuelle, semestrielle ou trimestrielle.");
+  if (t.instrument === "BTA" && t.periodicite != null) return non("Un bon du Trésor ne verse pas de coupon : pas de périodicité.");
   const eIsin = erreurDIsin(t.isin ?? "", t.tresor);
   if (eIsin) return non(eIsin);
   const isin = t.isin?.trim().toUpperCase();
@@ -259,6 +266,13 @@ export function creerUneAnnonce(a: { id: string; sens: Sens; offerId?: string; t
 export function publier(a: Annonce, par: string, le: string): Resultat<{ annonce: Annonce }> {
   if (a.etat !== "en_moderation") return non("Seule une annonce en attente de modération peut être publiée.");
   return { ok: true, annonce: { ...a, etat: "publiee", expireLe: plusDeJours(le, JOURS_D_UNE_ANNONCE), moderation: { par, le } } };
+}
+
+/** Le desk retire une annonce publiée : un motif est obligatoire, l'annonceur le lit. Les accords déjà pris ne sont pas touchés. */
+export function retirer(a: Annonce, par: string, le: string, motif: string): Resultat<{ annonce: Annonce }> {
+  if (a.etat !== "publiee") return non("Seule une annonce publiée peut être retirée.");
+  if (motif.trim().length < 3) return non("Un motif est obligatoire pour retirer une annonce.");
+  return { ok: true, annonce: { ...a, etat: "retiree", moderation: { par, le, motif: motif.trim() } } };
 }
 
 /** Le desk refuse : un motif est obligatoire, l'annonceur le lit. */

@@ -29,7 +29,7 @@ export default async function PlacePage({ searchParams }: { searchParams: Promis
       <div className="pile">
         <EnTete titre={t("Place de marché")} phrase={t("Des titres du Trésor non cotés, de gré à gré : vous déposez, on vous propose un prix, Purpose arrange l'échange.")} />
         {sp.depose && <EffacerLeBrouillon />}
-        {sp.depose && <p className={styles.ok}>{t("Annonce reçue. Elle est publiée après relecture par la maison.")}</p>}
+        {sp.depose && <p className={styles.ok}>{t("Annonce publiée. La maison la lit ensuite et peut la retirer, avec un motif.")}</p>}
         <div>
           <Link className="btn" href="/place/deposer">
             {t("Déposer une annonce")}

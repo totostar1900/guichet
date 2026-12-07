@@ -22,6 +22,7 @@ const depot = z.object({
   echeance: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "L'échéance s'écrit jour, mois, année."),
   taux: z.preprocess(chiffres, z.number({ message: "Indiquez le taux." })),
   remboursement: z.enum(["in_fine", "amortissable"]).optional().catch(undefined),
+  periodicite: z.preprocess((v) => (v === "" || v == null ? undefined : chiffres(v)), z.union([z.literal(1), z.literal(2), z.literal(4)]).optional()).catch(undefined),
   nominal: z.preprocess(chiffres, z.number({ message: "Indiquez la valeur nominale." }).positive("Indiquez la valeur nominale.")),
   isin: z.string().optional(),
   titres: z.preprocess(chiffres, z.number({ message: "Indiquez le nombre de titres." }).min(1, "Indiquez le nombre de titres.")),
@@ -43,7 +44,7 @@ export async function deposer(_prev: PlaceResult | null, form: FormData): Promis
   const d = p.data;
   const r = await deposerUneAnnonceDeclaree(s, {
     sens: d.sens,
-    titre: { tresor: d.tresor as (typeof TRESORS)[number]["pays"], instrument: d.instrument, echeance: d.echeance, taux: d.taux, nominal: d.nominal, ...(d.instrument === "OTA" && d.remboursement ? { remboursement: d.remboursement } : {}), ...(d.isin?.trim() ? { isin: d.isin } : {}) },
+    titre: { tresor: d.tresor as (typeof TRESORS)[number]["pays"], instrument: d.instrument, echeance: d.echeance, taux: d.taux, nominal: d.nominal, ...(d.instrument === "OTA" && d.remboursement ? { remboursement: d.remboursement } : {}), ...(d.instrument === "OTA" && d.periodicite ? { periodicite: d.periodicite } : {}), ...(d.isin?.trim() ? { isin: d.isin } : {}) },
     titres: d.titres,
     decoupage: d.decoupage,
     prix: d.prix,

@@ -6,7 +6,8 @@ import { useT } from "@/i18n/client";
 import { EnTete } from "@/components/EnTete";
 import { fmt } from "@/lib/format";
 import { facialLisible } from "@/lib/domain/facial-lisible";
-import { LIBELLE_DU_REMBOURSEMENT, TRESORS, libelleDuTitre, tauxEnClair, type Repere } from "@/lib/domain/place-de-marche";
+import { FluxDeLAnnonce } from "@/components/FluxDeLAnnonce";
+import { LIBELLE_DE_LA_PERIODICITE, LIBELLE_DU_REMBOURSEMENT, TRESORS, libelleDuTitre, tauxEnClair, type Repere } from "@/lib/domain/place-de-marche";
 import type { MonTitre } from "@/lib/place-donnees";
 import { grouper, saisirUnNombre } from "./saisie";
 import { brouillonDe, ecrireLeBrouillon, lireLeBrut, lireLeBrutDuServeur, sAbonner } from "./brouillon";
@@ -46,7 +47,7 @@ function Saisie({ mesTitres, reperes, facialMinimum, aujourdhui, titrePage, init
   const titresAffiches = b.source === "titres" ? b.nb : c.nbTitres > 0 ? grouper(String(c.nbTitres)) : "";
 
   const preremplir = (m: MonTitre) =>
-    setB((x) => ({ ...x, tresor: m.titre.tresor, instrument: m.titre.instrument, taux: tauxEnClair(m.titre.taux), date: enJourMoisAnnee(m.titre.echeance), nominal: grouper(String(m.titre.nominal)), isin: m.titre.isin ?? "", remb: "", nb: grouper(String(m.detenus)), source: "titres" }));
+    setB((x) => ({ ...x, tresor: m.titre.tresor, instrument: m.titre.instrument, taux: tauxEnClair(m.titre.taux), date: enJourMoisAnnee(m.titre.echeance), nominal: grouper(String(m.titre.nominal)), isin: m.titre.isin ?? "", remb: "in_fine", periodicite: 1, nb: grouper(String(m.detenus)), source: "titres" }));
 
   const section = (n: number, nom: string) => (
     <h2 className={styles.rubrique}>
@@ -103,7 +104,7 @@ function Saisie({ mesTitres, reperes, facialMinimum, aujourdhui, titrePage, init
             <legend>{t("Instrument")}</legend>
             <div className={styles.pastilles}>
               {(["OTA", "BTA"] as const).map((x) => (
-                <button type="button" key={x} className={styles.pastille} aria-pressed={b.instrument === x} onClick={() => maj(x === "BTA" ? { instrument: x, remb: "" } : { instrument: x })}>
+                <button type="button" key={x} className={styles.pastille} aria-pressed={b.instrument === x} onClick={() => maj(x === "BTA" ? { instrument: x, remb: "" } : { instrument: x, remb: b.remb || "in_fine" })}>
                   {x}
                 </button>
               ))}
@@ -131,11 +132,24 @@ function Saisie({ mesTitres, reperes, facialMinimum, aujourdhui, titrePage, init
               <legend>{t("Remboursement")}</legend>
               <div className={styles.pastilles}>
                 {(["in_fine", "amortissable"] as const).map((x) => (
-                  <button type="button" key={x} className={styles.pastille} aria-pressed={b.remb === x} onClick={() => maj({ remb: x })}>
+                  <button type="button" key={x} className={styles.pastille} aria-pressed={(b.remb || "in_fine") === x} onClick={() => maj({ remb: x })}>
                     {t(LIBELLE_DU_REMBOURSEMENT[x])}
                   </button>
                 ))}
               </div>
+            </fieldset>
+          )}
+          {b.instrument === "OTA" && (
+            <fieldset className={styles.champ}>
+              <legend>{t("Coupons")}</legend>
+              <div className={styles.pastilles}>
+                {([1, 2, 4] as const).map((x) => (
+                  <button type="button" key={x} className={styles.pastille} aria-pressed={b.periodicite === x} onClick={() => maj({ periodicite: x })}>
+                    {t(LIBELLE_DE_LA_PERIODICITE[x])}
+                  </button>
+                ))}
+              </div>
+              <small>{t("Les dates des coupons se déduisent de l'échéance.")}</small>
             </fieldset>
           )}
           {b.instrument === "BTA" && <p className={styles.aide}>{t("Un bon se rembourse à l'échéance : pas de choix de remboursement, et le taux est celui du communiqué.")}</p>}
@@ -182,6 +196,24 @@ function Saisie({ mesTitres, reperes, facialMinimum, aujourdhui, titrePage, init
               <b>{fmt(c.valeur)} FCFA</b>
             </div>
           )}
+          {c.flux?.couru && (
+            <>
+              <div className={styles.valeur}>
+                <span>{t("Coupon couru")} <small>({t("{n} jours, calculé", { n: String(c.flux.couru.jours) })})</small></span>
+                <b>+ {fmt(c.flux.couru.total)} FCFA</b>
+              </div>
+              <div className={styles.valeur}>
+                <span>{t("À régler par l'acheteur")}</span>
+                <b>{fmt(c.flux.aRegler)} FCFA</b>
+              </div>
+              <p className={styles.aide}>{t("Calculé au jour de l'annonce, recalculé à la date de règlement : le coupon court jusqu'au règlement.")}</p>
+            </>
+          )}
+          {c.flux?.rendement != null && (
+            <p className={styles.aide}>
+              {t("Rendement à ce prix")} : <b>{tauxEnClair(Math.round(c.flux.rendement * 100) / 100)} %</b> {t("par an, brut, coupon couru compris. Un calcul, pas une promesse.")}
+            </p>
+          )}
           {c.repere != null ? (
             <p className={styles.aide}>
               {t("Repère du marché pour ce titre")} : <b>{tauxEnClair(c.repere)} %</b>
@@ -199,6 +231,11 @@ function Saisie({ mesTitres, reperes, facialMinimum, aujourdhui, titrePage, init
           )}
         </section>
 
+        {c.flux && (
+          <section className={styles.section} aria-label={t("Ce que le titre verse")}>
+            <FluxDeLAnnonce flux={c.flux} aujourdhui={aujourdhui} />
+          </section>
+        )}
         <section className={styles.section} aria-label={t("Les conditions")}>
           {section(4, t("Les conditions"))}
           <label className={styles.interrupteur}>

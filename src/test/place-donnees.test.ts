@@ -175,28 +175,29 @@ describe("les réglages de la direction", () => {
 });
 
 /* 30 novembre 2026 : le dépôt d'une annonce par un titre décrit, de bout en bout. */
-import { attentesDeLaPlace, deposerUneAnnonceDeclaree, mesTitresPourLAnnonce, reperesDuCatalogue } from "@/lib/place-donnees";
+import { retirerUneAnnonce } from "@/lib/place-donnees";
+import { annoncesEnLigne, attentesDeLaPlace, deposerUneAnnonceDeclaree, mesTitresPourLAnnonce, reperesDuCatalogue } from "@/lib/place-donnees";
 
 describe("l'annonce d'un bon : un prix en marché secondaire", () => {
   it("se dépose avec un prix, comme un OTA", async () => {
     const bon = { tresor: "Cameroun" as const, instrument: "BTA" as const, echeance: "2031-02-14", taux: 5, nominal: 10_000 };
     const depot = await deposerUneAnnonceDeclaree(moi("u-bta"), { sens: "vend", titre: bon, titres: 10, decoupage: false, prix: 96.5 });
     if (!depot.ok) throw new Error(depot.erreur);
-    const a = (await annoncesAModerer()).find((x) => x.id === depot.id)!;
+    const a = (await annoncesEnLigne()).find((x) => x.id === depot.id)!;
     expect(a.prix).toBe(96.5);
   });
 });
 
 describe("l'annonce d'un titre décrit", () => {
   const ota = { tresor: "Cameroun" as const, instrument: "OTA" as const, echeance: "2031-02-14", taux: 6.25, remboursement: "in_fine" as const, nominal: 10_000 };
-  it("se dépose sans ligne du catalogue ni numéro de compte, passe à la modération, et se publie", async () => {
+  it("se dépose sans ligne du catalogue ni numéro de compte, et se publie tout de suite (7 décembre 2026)", async () => {
     const depot = await deposerUneAnnonceDeclaree(moi("u-d1"), { sens: "vend", titre: ota, titres: 500, decoupage: true, prix: 98.5 });
     if (!depot.ok) throw new Error(depot.erreur);
-    const mod = (await annoncesAModerer()).find((a) => a.id === depot.id)!;
+    expect((await annoncesAModerer()).some((a) => a.id === depot.id), "le dépôt n'attend plus le desk").toBe(false);
+    const mod = (await annoncesEnLigne()).find((a) => a.id === depot.id)!;
     expect(mod.nom).toBe("OTA Cameroun 6,25 % · échéance 14 févr. 2031");
     expect(mod.teneur, "aucun numéro de compte à la publication").toBeUndefined();
     expect(typeof mod.reconnu).toBe("boolean");
-    expect((await modererUneAnnonce(desk, depot.id, "publier")).ok).toBe(true);
     const vues = await annoncesPubliees("u-lecteur");
     const v = vues.find((a) => a.id === depot.id)!;
     expect(v).toMatchObject({ nom: "OTA Cameroun 6,25 % · échéance 14 févr. 2031", facial: 5_000_000, titres: 500, mienne: false });
@@ -206,7 +207,6 @@ describe("l'annonce d'un titre décrit", () => {
   it("une réponse, un accord : le titre décrit suit, avec son nom, dans le contrat des deux parties", async () => {
     const depot = await deposerUneAnnonceDeclaree(moi("u-d2"), { sens: "achete", titre: { ...ota, echeance: "2032-03-01" }, titres: 300, decoupage: false, prix: 97 });
     if (!depot.ok) throw new Error(depot.erreur);
-    await modererUneAnnonce(desk, depot.id, "publier");
     const rep = await repondre(moi("u-d3"), depot.id, { prix: 97 });
     if (!rep.ok) throw new Error(rep.erreur);
     const acc = await accepterUneProposition(moi("u-d2"), depot.id, rep.id);
@@ -234,5 +234,16 @@ describe("l'annonce d'un titre décrit", () => {
     const reperes = await reperesDuCatalogue();
     for (const r of reperes) expect(r.repere).toBeGreaterThan(0);
     expect(await mesTitresPourLAnnonce("u-sans-rien")).toEqual([]);
+  });
+});
+
+describe("le desk retire après coup une annonce publiée tout de suite", () => {
+  it("avec un motif obligatoire, et l'annonce quitte la vue publique", async () => {
+    const ota = { tresor: "Cameroun" as const, instrument: "OTA" as const, echeance: "2031-02-14", taux: 6.25, remboursement: "in_fine" as const, nominal: 10_000 };
+    const depot = await deposerUneAnnonceDeclaree(moi("u-r1"), { sens: "vend", titre: ota, titres: 10, decoupage: false, prix: 98 });
+    if (!depot.ok) throw new Error(depot.erreur);
+    expect((await retirerUneAnnonce(desk, depot.id, "")).ok, "sans motif").toBe(false);
+    expect((await retirerUneAnnonce(desk, depot.id, "Titre inconnu du Trésor")).ok).toBe(true);
+    expect((await annoncesPubliees("u-lecteur")).some((a) => a.id === depot.id)).toBe(false);
   });
 });

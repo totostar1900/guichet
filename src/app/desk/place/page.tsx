@@ -5,8 +5,8 @@ import { getT } from "@/i18n/server";
 import { fmt, fmtDate } from "@/lib/format";
 import { facialLisible } from "@/lib/domain/facial-lisible";
 import { LIBELLE_DU_REMBOURSEMENT, dateEnClair, tauxEnClair } from "@/lib/domain/place-de-marche";
-import { annoncesAModerer } from "@/lib/place-donnees";
-import { moderer } from "./actions";
+import { annoncesAModerer, annoncesEnLigne } from "@/lib/place-donnees";
+import { moderer, retirer } from "./actions";
 import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
@@ -16,13 +16,13 @@ export const metadata = { title: "Place de marché" };
 export default async function DeskPlacePage() {
   await requireDesk("/desk/place");
   const t = await getT();
-  const liste = await annoncesAModerer();
+  const [liste, enLigne] = await Promise.all([annoncesAModerer(), annoncesEnLigne()]);
   return (
     <div className={styles.page}>
       <DeskNav current="/desk/place" />
       <header>
         <h1>{t("Place de marché : modération")}</h1>
-        <p>{t("Une annonce n'est publiée qu'après relecture. Un refus s'écrit avec son motif.")}</p>
+        <p>{t("Une annonce décrite par son titre est publiée dès son dépôt : vous la lisez après coup et vous pouvez la retirer, avec un motif que l'annonceur lit.")}</p>
         <Link href="/desk/place/accords">{t("Accords en cours")}</Link>
         <Link href="/place">{t("Voir la place de marché côté client")}</Link>
       </header>
@@ -54,6 +54,32 @@ export default async function DeskPlacePage() {
                 <input name="motif" placeholder={t("Motif (obligatoire pour un refus)")} />
                 <button className="btn primary sm" name="decision" value="publier" type="submit">{t("Publier")}</button>
                 <button className="btn sm" name="decision" value="refuser" type="submit">{t("Refuser")}</button>
+              </form>
+            </li>
+          ))}
+        </ul>
+      )}
+      <h2>{t("En ligne")}</h2>
+      {enLigne.length === 0 ? (
+        <p className={styles.vide}>{t("Aucune annonce en ligne.")}</p>
+      ) : (
+        <ul className={styles.liste}>
+          {enLigne.map((a) => (
+            <li key={a.id} className={styles.ligne}>
+              <span>
+                <strong>{a.nom}</strong> · {a.sens === "vend" ? t("vend") : t("cherche")} · {facialLisible(a.quantite * a.nominal)} FCFA · {a.prix.toLocaleString("fr-FR")} {a.unite === "pct" ? "%" : "FCFA"} · {fmtDate(a.deposeeLe)}
+                {a.ecartPct != null && <> · <span className={a.horsEcart ? styles.hors : undefined}>{t("écart au repère")} {a.ecartPct > 0 ? "+" : ""}{a.ecartPct.toFixed(1)} %{a.horsEcart ? ` · ${t("hors de l'écart permis")}` : ""}</span></>}
+                {a.sansRepere ? ` · ${t("sans repère de prix")}` : ""}
+              </span>
+              {a.teneur && (
+                <span className={styles.meta}>
+                  <b className={styles.prive}>{t("Pour la maison seule")}</b> · {t("Teneur du vendeur")} : {a.teneur}
+                </span>
+              )}
+              <form action={retirer} className={styles.gestes}>
+                <input type="hidden" name="id" value={a.id} />
+                <input name="motif" placeholder={t("Motif (obligatoire)")} />
+                <button className="btn sm" type="submit">{t("Retirer")}</button>
               </form>
             </li>
           ))}

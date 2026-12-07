@@ -26,6 +26,15 @@ L'annonceur ne choisit plus une ligne du catalogue : il **décrit le titre** en 
 
 À faire écrire par le juriste : le bloc 2 du contrat (« Objet ») reprend désormais la description complète du titre ; l'attestation de détention du vendeur ; la responsabilité de l'annonceur quant à l'exactitude de la description.
 
+## 1 bis bis. Dépôt immédiat, coupons et flux (7 décembre 2026, planche « Annonces du secondaire »)
+
+- **Le dépôt est immédiat** : une annonce décrite par son titre est publiée dès qu'on la dépose, sans validation du desk. Le desk la lit après coup (page « En ligne ») et peut la **retirer avec un motif** que l'annonceur lit. **À faire valider par la conformité** : la vérification de la détention et de l'écart au repère se fait désormais après la publication.
+- **Mode de remboursement** : un OTA est « in fine » d'office (modifiable) ; le client n'est plus bloqué par un champ vide.
+- **Périodicité des coupons** : annuelle par défaut, semestrielle ou trimestrielle au choix, pour un OTA. Les dates de coupon ne se demandent pas : ce sont les anniversaires de l'échéance.
+- **Coupon couru** : calculé (jours depuis le dernier coupon, sur la période) et montré à la saisie, à la relecture et au rendement ; il court jusqu'au règlement et est recalculé à cette date. Un bon n'en a pas.
+- **Ce que le titre verse** : graphique (barres coupon / capital) et tableau des versements, à la saisie, à la relecture et sur la page de l'annonce. Un amortissable est supposé amorti en parts égales : la page le dit.
+- **Rendement à ce prix** : brut, coupon couru compris, dit « un calcul, pas une promesse ». **À relire par la conformité.**
+
 ## 1 ter. Le bouton « + »
 
 Un rond flottant en bas à droite des huit racines, pour un client connecté. Il ouvre la feuille « Que voulez-vous faire ? » : d'abord ce qui attend déjà le client (un accord ou un ordre à signer), puis les gestes de création : verser, épargner, nouveau prélèvement, souscrire ou acheter, répondre à une adjudication, déposer une annonce, écrire au conseiller. Aucun libellé d'urgence. À examiner par la conformité : un bouton « Souscrire ou acheter » toujours à portée du pouce peut se lire comme une incitation.

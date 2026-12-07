@@ -1,3 +1,4 @@
+import { fluxDeLAnnonce } from "@/lib/domain/annonce-flux";
 import {
   dureeRestante,
   erreurDEcheance,
@@ -7,6 +8,7 @@ import {
   repereDuTitre,
   validerLeTitre,
   type InstrumentDuTresor,
+  type Periodicite,
   type Remboursement,
   type Repere,
   type Sens,
@@ -27,6 +29,8 @@ export interface Brouillon {
   taux: string;
   date: string;
   remb: Remboursement | "";
+  /** Coupons par an, un OTA seulement : annuel tant qu'on n'a pas choisi autre chose. */
+  periodicite: Periodicite;
   nominal: string;
   isin: string;
   /** Le nombre de titres tel que tapé. */
@@ -39,7 +43,7 @@ export interface Brouillon {
   decoupage: boolean;
 }
 
-export const BROUILLON_VIDE: Brouillon = { sens: "vend", tresor: "", instrument: "", taux: "", date: "", remb: "", nominal: "", isin: "", nb: "", mt: "", source: "montant", prix: "", decoupage: false };
+export const BROUILLON_VIDE: Brouillon = { sens: "vend", tresor: "", instrument: "", taux: "", date: "", remb: "", periodicite: 1, nominal: "", isin: "", nb: "", mt: "", source: "montant", prix: "", decoupage: false };
 
 export const nombre = (v: string): number => Number(v.replace(/[^\d.,]/g, "").replace(",", "."));
 /** « 14022031 » devient « 14/02/2031 » au fil de la frappe. */
@@ -57,7 +61,7 @@ export function calculer(b: Brouillon, reperes: Repere[], aujourdhui: string) {
   const iso = enIso(b.date);
   const titre: TitreDeclare | null =
     b.tresor && b.instrument
-      ? { tresor: b.tresor, instrument: b.instrument, echeance: iso, taux: nombre(b.taux), nominal: nombre(b.nominal), ...(b.instrument === "OTA" && b.remb ? { remboursement: b.remb } : {}), ...(b.isin.trim() ? { isin: b.isin } : {}) }
+      ? { tresor: b.tresor, instrument: b.instrument, echeance: iso, taux: nombre(b.taux), nominal: nombre(b.nominal), ...(b.instrument === "OTA" ? { remboursement: b.remb || ("in_fine" as const), periodicite: b.periodicite } : {}), ...(b.isin.trim() ? { isin: b.isin } : {}) }
       : null;
   const valide = titre ? validerLeTitre(titre, aujourdhui) : { ok: false as const, erreur: "" };
   const eTaux = b.taux !== "" ? erreurDeTaux(nombre(b.taux)) : undefined;
@@ -80,11 +84,14 @@ export function calculer(b: Brouillon, reperes: Repere[], aujourdhui: string) {
   const repere = valide.ok ? repereDuTitre(valide.titre, reperes) : undefined;
   const ecart = repere && prixNum > 0 ? ((prixNum - repere) / repere) * 100 : undefined;
 
+  /* CE QUE LE TITRE VERSE, LE COUPON COURU ET LE RENDEMENT : une seule fonction (`annonce-flux.ts`), la même à la saisie, à la relecture et sur l'annonce. */
+  const flux = valide.ok && nbTitres >= 1 && prixNum > 0 ? fluxDeLAnnonce(valide.titre, nbTitres, prixNum, aujourdhui) : undefined;
+
   const manque: Manque[] = [];
   if (facial <= 0) manque.push("montant");
   if (!(prixNum > 0)) manque.push("prix");
   if (!valide.ok) manque.push("titre");
   /* Ce qui empêche le titre d'être complet, dit par le domaine : la barre du bas le répète, pour qu'on sache quoi toucher. */
   const detail = titre && !valide.ok ? valide.erreur : "";
-  return { titre, valide, detail, eTaux, eDate, eIsin, duree, nominal, nbTitres, facial, eMultiple, prixNum, valeur, repere, ecart, manque, pret: manque.length === 0 };
+  return { titre, valide, detail, eTaux, eDate, eIsin, duree, nominal, nbTitres, facial, eMultiple, prixNum, valeur, repere, ecart, flux, manque, pret: manque.length === 0 };
 }

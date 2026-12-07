@@ -30,6 +30,7 @@ import {
   publier,
   quantiteOfferte,
   refuser,
+  retirer,
   vuePublique,
   type Accord,
   type Annonce,
@@ -203,11 +204,28 @@ export async function refuserUneProposition(s: Session, annonceId: string, propo
   return { ok: true, id: p.id };
 }
 
+/** Le desk retire une annonce publiée, avec un motif que l'annonceur lit. */
+export async function retirerUneAnnonce(s: Session, id: string, motif: string): Promise<Gest> {
+  const a = (await annonces()).find((x) => x.id === id);
+  if (!a) return { ok: false, erreur: "Annonce introuvable." };
+  const r = retirer(a, s.email ?? s.name, new Date().toISOString(), motif);
+  if (!r.ok) return { ok: false, erreur: r.erreur };
+  await ecrire(KIND_ANNONCE, id, r.annonce, s.email ?? s.name);
+  await audit("place.annonce_retiree", KIND_ANNONCE, id, { after: { etat: r.annonce.etat }, reason: motif });
+  return { ok: true, id };
+}
+
+export type AnnonceDuDesk = Annonce & { nom: string; ecartPct?: number; horsEcart: boolean; reconnu: boolean; sansRepere: boolean };
+
 /** Les annonces à modérer, pour le desk. */
-export async function annoncesAModerer(): Promise<(Annonce & { nom: string; ecartPct?: number; horsEcart: boolean; reconnu: boolean; sansRepere: boolean })[]> {
+export const annoncesAModerer = (): Promise<AnnonceDuDesk[]> => annoncesDuDesk("en_moderation");
+/** Les annonces en ligne, que le desk lit après coup et peut retirer. */
+export const annoncesEnLigne = (): Promise<AnnonceDuDesk[]> => annoncesDuDesk("publiee");
+
+async function annoncesDuDesk(etat: "en_moderation" | "publiee"): Promise<AnnonceDuDesk[]> {
   const [liste, offres, reglages] = await Promise.all([annonces(), repo().listOffers(), parametres()]);
   return liste
-    .filter((a) => a.etat === "en_moderation")
+    .filter((a) => a.etat === etat)
     .sort((a, b) => a.deposeeLe.localeCompare(b.deposeeLe))
     .map((a) => {
       const o = ligneDeLAnnonce(a, offres);
@@ -494,9 +512,12 @@ export async function deposerUneAnnonceDeclaree(s: Session, d: { sens: Sens; tit
   const le = new Date().toISOString();
   const c = creerUneAnnonce({ id, sens: d.sens, titre: d.titre, porteur: s.userId, quantite: d.titres, nominal: d.titre.nominal, decoupage: d.decoupage, prix: d.prix, unite: "pct", le });
   if (!c.ok) return { ok: false, erreur: c.erreur };
-  await ecrire(KIND_ANNONCE, id, c.annonce, s.email ?? s.name);
+  /* PUBLIÉE TOUT DE SUITE (7 décembre 2026, le client : « le dépôt doit être immédiat, pas besoin de validation par le desk »). Le desk la lit après coup et peut la retirer, avec un motif. */
+  const p = publier(c.annonce, "dépôt immédiat", le);
+  if (!p.ok) return { ok: false, erreur: p.erreur };
+  await ecrire(KIND_ANNONCE, id, p.annonce, s.email ?? s.name);
   /* LE TENEUR DE COMPTE N'ENTRE PAS AU JOURNAL : il n'est lu que par la maison, et le journal circule plus largement. */
-  await audit("place.annonce_deposee", KIND_ANNONCE, id, { after: { sens: d.sens, titre: libelleDuTitre(c.annonce.titre!), titres: d.titres, decoupage: d.decoupage } });
+  await audit("place.annonce_deposee", KIND_ANNONCE, id, { after: { sens: d.sens, titre: libelleDuTitre(c.annonce.titre!), titres: d.titres, decoupage: d.decoupage, etat: p.annonce.etat } });
   return { ok: true, id };
 }
 
