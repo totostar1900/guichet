@@ -4,7 +4,7 @@ import { getT } from "@/i18n/server";
 import { fmt, fmtDateTime } from "@/lib/format";
 import { facialLisible } from "@/lib/domain/facial-lisible";
 import { LIBELLE_DU_REMBOURSEMENT, dateEnClair, tauxEnClair } from "@/lib/domain/place-de-marche";
-import { monAccord, peutParticiper, placeOuverte } from "@/lib/place-donnees";
+import { monAccord, peutAllerSurLaPlace, placeOuverte } from "@/lib/place-donnees";
 import { Glissement } from "@/components/mobile/Glissement";
 import { EnTete } from "@/components/EnTete";
 import { Decompte } from "./Decompte";
@@ -23,7 +23,7 @@ type Pas = { cle: string; titre: string; detail: string; etat: "fait" | "en_cour
 export default async function AccordPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const s = await requireSession(`/place/accord/${id}`);
-  if (!placeOuverte() || !peutParticiper(s)) notFound();
+  if (!placeOuverte() || !peutAllerSurLaPlace(s)) notFound();
   const t = await getT();
   const a = await monAccord(s.userId, id);
   if (!a) notFound();

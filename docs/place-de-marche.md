@@ -44,6 +44,10 @@ L'annonceur ne choisit plus une ligne du catalogue : il **décrit le titre** en 
 - **Annonce d'achat** : dite en **montant** (facial) et en **maturité**, sans valeur du titre ni nombre de titres ; le découpage est permis d'office.
 - **Plus de case « arrangeur »** au dépôt : le rôle d'arrangeur reste écrit dans le contrat d'échange (article 1), signé à l'accord. **À faire relire par la conformité.**
 
+## 1 quater. Accès (7 décembre 2026)
+
+La Place est ouverte à **tout client connecté** (règle `peutAllerSurLaPlace`), dossier approuvé ou non ; le desk n'y entre pas. Avant : dossier approuvé, convention à jour et sous-compte rendu. **À faire valider par la conformité** : un client sans dossier approuvé peut lire, déposer et répondre ; l'échange passe toujours par l'accord de principe et le contrat signé avec le code du compte. L'interrupteur `PLACE_DE_MARCHE=on` reste la porte générale.
+
 ## 1 ter. Le bouton « + »
 
 Un rond flottant en bas à droite des huit racines, pour un client connecté. Il ouvre la feuille « Que voulez-vous faire ? » : d'abord ce qui attend déjà le client (un accord ou un ordre à signer), puis les gestes de création : verser, épargner, nouveau prélèvement, souscrire ou acheter, répondre à une adjudication, déposer une annonce, écrire au conseiller. Aucun libellé d'urgence. À examiner par la conformité : un bouton « Souscrire ou acheter » toujours à portée du pouce peut se lire comme une incitation.

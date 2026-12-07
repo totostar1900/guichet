@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { requireSession } from "@/lib/auth";
 import { getT } from "@/i18n/server";
-import { parametres, peutParticiper, placeOuverte, reperesDuCatalogue } from "@/lib/place-donnees";
+import { parametres, peutAllerSurLaPlace, placeOuverte, reperesDuCatalogue } from "@/lib/place-donnees";
 import { Glissement } from "@/components/mobile/Glissement";
 import { RelireUneAnnonce } from "./RelireUneAnnonce";
 
@@ -14,7 +14,7 @@ export const metadata = { title: "Relire et confirmer" };
  */
 export default async function RelirePage() {
   const s = await requireSession("/place/deposer");
-  if (!placeOuverte() || !peutParticiper(s)) notFound();
+  if (!placeOuverte() || !peutAllerSurLaPlace(s)) notFound();
   const t = await getT();
   const [reperes, reglages] = await Promise.all([reperesDuCatalogue(), parametres()]);
   return (

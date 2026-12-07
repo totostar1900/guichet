@@ -52,7 +52,7 @@ import { attentesPourLaBarre } from "@/lib/domain/contexte-client";
 import { aDesFavoris } from "@/lib/domain/favoris";
 import { RaccourcisColonne } from "@/components/RaccourcisColonne";
 import { echeancesProches } from "@/lib/domain/echeances";
-import { attentesDeLaPlace, peutParticiper, placeOuverte } from "@/lib/place-donnees";
+import { attentesDeLaPlace, peutAllerSurLaPlace, peutParticiper, placeOuverte } from "@/lib/place-donnees";
 
 // One family for everything, display, text and figures, with tabular numerals; see globals.css.
 const ui = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-ui", display: "swap" });
@@ -169,7 +169,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
    * affiché derrière un clic : c'est le genre de ligne qui ne se retire que le
    * jour où son seul lecteur disparaît.
    */
-  const placeOk = Boolean(session && !deskUi && placeOuverte() && peutParticiper(session));
+  const placeOk = Boolean(session && !deskUi && placeOuverte() && peutAllerSurLaPlace(session));
   const [account, attentes, consent, poste, echeances, favoris, codeDuCompte, attentesPlace] = session
     ? await Promise.all([
         accountLine(session.userId),

@@ -6,7 +6,7 @@ import { facialLisible } from "@/lib/domain/facial-lisible";
 import { FluxDeLAnnonce } from "@/components/FluxDeLAnnonce";
 import { fluxDeLAnnonce } from "@/lib/domain/annonce-flux";
 import { LIBELLE_DE_LA_PERIODICITE, LIBELLE_DU_REMBOURSEMENT, dateEnClair, tauxEnClair } from "@/lib/domain/place-de-marche";
-import { annoncesPubliees, peutParticiper, placeOuverte, propositionsRecues } from "@/lib/place-donnees";
+import { annoncesPubliees, peutAllerSurLaPlace, placeOuverte, propositionsRecues } from "@/lib/place-donnees";
 import { Glissement } from "@/components/mobile/Glissement";
 import { EnTete } from "@/components/EnTete";
 import { accepterAction, refuserAction } from "../actions";
@@ -20,7 +20,7 @@ export const metadata = { title: "Annonce" };
 export default async function AnnoncePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const s = await requireSession(`/place/${id}`);
-  if (!placeOuverte() || !peutParticiper(s)) notFound();
+  if (!placeOuverte() || !peutAllerSurLaPlace(s)) notFound();
   const t = await getT();
   const a = (await annoncesPubliees(s.userId)).find((x) => x.id === id);
   if (!a) notFound();

@@ -125,8 +125,9 @@ describe("de l'accord de principe au règlement", () => {
     const apresTeneurs = [(await mesAccords("u-v2"))[0], (await mesAccords("u-a2"))[0]];
     expect(apresTeneurs[0].monTeneur).toBe("Banque Alpha · compte 111");
     expect(apresTeneurs[1].monTeneur).toBe("Banque Beta · compte 222");
-    expect(JSON.stringify(apresTeneurs[0])).not.toMatch(/Beta|222/);
-    expect(JSON.stringify(apresTeneurs[1])).not.toMatch(/Alpha|111/);
+    /* les identifiants sont des UUID au hasard : « 222 » peut s'y trouver, le numéro de compte n'y est jamais entre « compte » et les chiffres */
+    expect(JSON.stringify(apresTeneurs[0])).not.toMatch(/Beta|compte 222/);
+    expect(JSON.stringify(apresTeneurs[1])).not.toMatch(/Alpha|compte 111/);
 
     /* option B « avec séquestre » : quand la direction l'exige, les fonds demandent la référence du virement au séquestre */
     await poserLesParametresDeLaPlace(direction, { ...PARAMETRES_PAR_DEFAUT, sequestre: true });
@@ -309,5 +310,27 @@ describe("mes annonces", () => {
     if (!depot.ok) throw new Error(depot.erreur);
     expect(await modeleDeDepot("u-m9", depot.id)).toMatchObject({ sens: "vend", titres: 250, prix: 98.5, titre: { instrument: "OTA", taux: 6.25 } });
     expect(await modeleDeDepot("u-autre", depot.id)).toBeNull();
+  });
+});
+
+/* 7 décembre 2026 : la Place est ouverte à tout client connecté (le client : « disponible à tous »). */
+import fs from "node:fs";
+import path from "node:path";
+import { peutAllerSurLaPlace } from "@/lib/place-donnees";
+
+describe("l'accès à la Place", () => {
+  it("tout client connecté y entre, dossier approuvé ou non ; le desk et le visiteur non", () => {
+    expect(peutAllerSurLaPlace({ ...moi("u-sans-dossier"), kycStatus: "en_cours", conventionAccepted: false, tier: 0 } as Session)).toBe(true);
+    expect(peutAllerSurLaPlace(moi("u-client"))).toBe(true);
+    expect(peutAllerSurLaPlace(desk)).toBe(false);
+    expect(peutAllerSurLaPlace(null)).toBe(false);
+  });
+  it("les pages, les gestes et le dock lisent cette règle, et plus celle des ordres sur titres", () => {
+    const lire = (f: string) => fs.readFileSync(path.resolve(__dirname, "../..", f), "utf8");
+    for (const f of ["src/app/place/page.tsx", "src/app/place/actions.ts", "src/app/place/[id]/page.tsx", "src/app/place/deposer/page.tsx", "src/app/place/deposer/relire/page.tsx", "src/app/place/accord/[id]/page.tsx"]) {
+      expect(lire(f), f).toMatch(/peutAllerSurLaPlace\(s\)/);
+      expect(lire(f), f).not.toMatch(/peutParticiper/);
+    }
+    expect(lire("src/app/layout.tsx")).toMatch(/placeOuverte\(\) && peutAllerSurLaPlace\(session\)/);
   });
 });

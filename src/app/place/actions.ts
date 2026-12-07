@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireSession } from "@/lib/auth";
 import { TRESORS } from "@/lib/domain/place-de-marche";
-import { accepterUneProposition, deposerUneAnnonceDeclaree, peutParticiper, placeOuverte, refuserUneProposition, renouvelerMonAnnonce, repondre, retirerMonAnnonce, signerMonAccord } from "@/lib/place-donnees";
+import { accepterUneProposition, deposerUneAnnonceDeclaree, peutAllerSurLaPlace, placeOuverte, refuserUneProposition, renouvelerMonAnnonce, repondre, retirerMonAnnonce, signerMonAccord } from "@/lib/place-donnees";
 
 /**
  * LES GESTES DU CLIENT SUR LA PLACE DE MARCHÉ (28 novembre 2026) : déposer, répondre, accepter ou refuser une proposition. Chacun vérifie l'interrupteur et que le client peut participer ; aucun ne reçoit ni
@@ -32,7 +32,7 @@ const depot = z.object({
 
 async function participant() {
   const s = await requireSession("/place");
-  if (!placeOuverte() || !peutParticiper(s)) redirect("/");
+  if (!placeOuverte() || !peutAllerSurLaPlace(s)) redirect("/");
   return s;
 }
 

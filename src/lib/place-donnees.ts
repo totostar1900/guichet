@@ -60,8 +60,14 @@ export const KIND_ACCORD = "place_accord";
 
 export const placeOuverte = (): boolean => process.env.PLACE_DE_MARCHE === "on" || backendName() === "memory";
 
-/** Qui peut participer : un client au dossier approuvé et à la convention à jour ; en démonstration, tout client. */
+/** Qui peut passer des ordres sur des titres : un client au dossier approuvé, à la convention à jour et au sous-compte rendu ; en démonstration, tout client. Ce n'est plus la règle d'accès à la Place (voir `peutAllerSurLaPlace`). */
 export const peutParticiper = (s: Session): boolean => peutTitres(s) || backendName() === "memory";
+
+/**
+ * QUI ENTRE SUR LA PLACE : TOUT CLIENT CONNECTÉ (7 décembre 2026, le client : « rendre l'accès au marché secondaire disponible à tous »). Avant : dossier approuvé, convention à jour et sous-compte rendu (`peutTitres`). Le desk n'y entre pas.
+ * **À faire valider par la conformité** : un client dont le dossier n'est pas approuvé peut désormais lire les annonces, en déposer et répondre. L'échange lui-même passe toujours par un accord de principe et un contrat signé avec le code du compte.
+ */
+export const peutAllerSurLaPlace = (s: Session | null | undefined): boolean => !!s && s.role === "client";
 
 const lire = async <T,>(kind: string): Promise<T[]> => (await repo().listPrive(kind)).map((r) => r.data as T);
 const ecrire = (kind: string, id: string, data: unknown, par: string) => repo().upsertPrive(kind, id, data, par);

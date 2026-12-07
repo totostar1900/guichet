@@ -4,7 +4,7 @@ import { requireSession } from "@/lib/auth";
 import { getT } from "@/i18n/server";
 import { fmt, fmtDate } from "@/lib/format";
 import { facialLisible } from "@/lib/domain/facial-lisible";
-import { annoncesPubliees, mesAccords, mesAnnonces, peutParticiper, placeOuverte, propositionsATraiter } from "@/lib/place-donnees";
+import { annoncesPubliees, mesAccords, mesAnnonces, peutAllerSurLaPlace, placeOuverte, propositionsATraiter } from "@/lib/place-donnees";
 import { PastilleEtat } from "@/components/PastilleEtat";
 import { Glissement } from "@/components/mobile/Glissement";
 import { EnTete } from "@/components/EnTete";
@@ -23,7 +23,7 @@ export const metadata = { title: "Place de marché" };
  */
 export default async function PlacePage({ searchParams }: { searchParams: Promise<{ depose?: string; vue?: string }> }) {
   const s = await requireSession("/place");
-  if (!placeOuverte() || !peutParticiper(s)) notFound();
+  if (!placeOuverte() || !peutAllerSurLaPlace(s)) notFound();
   const t = await getT();
   const [liste, sp, accords, miennes, aTraiter] = await Promise.all([annoncesPubliees(s.userId), searchParams, mesAccords(s.userId), mesAnnonces(s.userId), propositionsATraiter(s.userId)]);
   const mes = sp.vue === "mes";

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { requireSession } from "@/lib/auth";
 import { getT } from "@/i18n/server";
-import { modeleDeDepot, mesTitresPourLAnnonce, parametres, peutParticiper, placeOuverte, reperesDuCatalogue } from "@/lib/place-donnees";
+import { modeleDeDepot, mesTitresPourLAnnonce, parametres, peutAllerSurLaPlace, placeOuverte, reperesDuCatalogue } from "@/lib/place-donnees";
 import { Glissement } from "@/components/mobile/Glissement";
 import { enJourMoisAnnee, type Brouillon } from "./calcul";
 import { FormulaireDAnnonce } from "./FormulaireDAnnonce";
@@ -18,7 +18,7 @@ export const metadata = { title: "Déposer une annonce" };
  */
 export default async function DeposerPage({ searchParams }: { searchParams: Promise<{ depuis?: string }> }) {
   const s = await requireSession("/place/deposer");
-  if (!placeOuverte() || !peutParticiper(s)) notFound();
+  if (!placeOuverte() || !peutAllerSurLaPlace(s)) notFound();
   const t = await getT();
   const [mesTitres, reperes, reglages, sp] = await Promise.all([mesTitresPourLAnnonce(s.userId), reperesDuCatalogue(), parametres(), searchParams]);
   /* « Redéposer » / « Dupliquer » (planche « Mes annonces », 3A) : le formulaire reprend l'annonce de l'annonceur, pour en changer le prix. */
