@@ -208,7 +208,7 @@ describe("le mouvement tiré au hasard", () => {
     const c = lire("src/app/Console.tsx");
     expect(c).toMatch(/<b data-anim="montant">/);
     expect(c).toMatch(/data-anim="courbe"/);
-    for (const f of ["src/components/accueil/BlocPlat.tsx", "src/components/accueil/BlocDeLignes.tsx", "src/components/accueil/BlocDeCartes.tsx", "src/components/IndexPulse.tsx"]) expect(lire(f), f).toContain('data-anim="bloc"');
+    for (const f of ["src/components/accueil/BlocPlat.tsx", "src/components/accueil/BlocDeLignes.tsx", "src/components/IndexPulse.tsx"]) expect(lire(f), f).toContain('data-anim="bloc"');
   });
   it("le point vivant ne pulse que sur ce qui est ouvert", () => {
     expect(lire("src/app/globals.css")).toMatch(/@media \(prefers-reduced-motion: no-preference\) \{\s*\.pill\.open::before/);

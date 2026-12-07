@@ -110,6 +110,9 @@
   border-radius: var(--tuile-rayon);
   overflow: hidden;
 }
+.groupe > li + li {
+  border-top: 1px solid var(--line);
+}
 .groupe .ligne {
   background: none;
   border: 0;

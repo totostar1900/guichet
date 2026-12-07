@@ -99,9 +99,7 @@
   }
 }
 
-/* L'ALLURE « SOBRE » DE L'ACCUEIL (12 novembre 2026, planche 1C) : une carte PAR ligne mise à la une, chacune cernée d'un filet
-   d'or tout autour, qui défilent côte à côte. La carte suivante dépasse du bord (86 % de large) : le geste se devine. Une seule
-   ligne prend toute la largeur. Le fond reste celui de la page (--tuile-fond) : l'or est le seul signe, pas un second fond. */
+/* L'ALLURE « SOBRE » DE L'ACCUEIL, DEPUIS LE 7 DÉCEMBRE 2026 (planche « Prévention et Accueil », 4A) : UN bloc sur les jetons de tuile, une rangée par ligne, un filet de 1 px entre deux rangées. C'était une carte par ligne cernée d'or, qui défilait de côté (12 novembre, 1C) : l'Accueil avait cinq formes de bloc ; il n'en a plus qu'une. */
 .sobre {
   min-width: 0;
   display: flex;
@@ -109,30 +107,22 @@
   gap: var(--titre-gap);
 }
 .groupe {
-  flex-direction: row;
-  gap: var(--tuiles-gap);
-  padding: 0;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
+  gap: 0;
+  padding: var(--s-3) 0;
+  background: var(--tuile-fond);
+  border: var(--tuile-bord);
+  border-radius: var(--tuile-rayon);
+  overflow: hidden;
 }
-.groupe::-webkit-scrollbar {
-  display: none;
-}
-.groupe > li {
-  flex: 0 0 86%;
-  display: flex;
-  scroll-snap-align: start;
-}
-.groupe > li:only-child {
-  flex-basis: 100%;
+.groupe > li + li {
+  border-top: 1px solid var(--line);
 }
 .groupe .lien {
   width: 100%;
   align-items: center;
-  background: var(--tuile-fond);
-  border: 1px solid var(--gold);
-  border-radius: var(--tuile-rayon);
+  background: none;
+  border: 0;
+  border-radius: 0;
 }
 .groupe .nom {
   font-size: var(--accueil-nom, var(--t-4));

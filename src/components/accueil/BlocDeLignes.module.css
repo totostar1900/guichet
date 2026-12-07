@@ -29,6 +29,10 @@
 .plat .ligne {
   padding-inline: 0;
 }
+/* UN FILET DE 1 PX ENTRE DEUX RANGÉES (7 décembre 2026, planche « Prévention et Accueil », 4A) : le même geste dans tous les blocs de l'Accueil. */
+.carte li + li {
+  border-top: 1px solid var(--line);
+}
 /* La rangée entière est la cible : au moins 64 px, bien au-delà des 44 px d'un doigt. */
 .ligne {
   display: flex;

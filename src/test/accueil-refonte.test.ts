@@ -106,7 +106,7 @@ describe("les composants de l'Accueil", () => {
 
   it("ne posent le bloc des adjudications que s'il y a du contenu : les séances ouvertes, sinon les annoncées, sinon rien", () => {
     expect(grille, "les séances annoncées ne se prennent plus qu'à défaut d'ouvertes").toMatch(/const prevues = ouvertes\.length \? \[\] : seancesPrevues\(offres, now, NB_CARTES_PAR_BLOC\);/);
-    expect(grille, "le bloc des adjudications ne lit plus ouvertes puis prévues").toMatch(/\(ouvertes\.length \? ouvertes : prevues\)\.map\(/);
+    expect(grille, "le bloc des adjudications ne lit plus ouvertes puis prévues").toMatch(/lignesDeBloc\(ouvertes\.length \? ouvertes : prevues, /);
     expect(code("src/components/accueil/BlocDeLignes.tsx"), "un bloc sans ligne doit se taire, pas dire « rien »").toMatch(/if \(!lignes\.length\) return null;/);
     /* L'INVITATION À PROPOSER PASSE DANS « VOUS POUVEZ AUSSI » quand le bloc se tait : plus de tuile « Proposer » dans Investir. */
     expect(grille, "la tuile « Proposer une adjudication » est revenue dans Investir").not.toContain('href="/sondage"');

@@ -8,11 +8,11 @@
    seule demande un geste. Vide, le composant ne rend rien et elle n'occupe
    aucune place. */
 .bande {
-  background: var(--gold-soft);
-  border: 1px solid var(--gold-line);
-  border-left: 3px solid var(--gold);
-  border-radius: var(--radius);
-  padding: var(--s-6) var(--s-7);
+  /* 7 décembre 2026 (planche « Prévention et Accueil », 5B) : la bande prend les jetons de tuile comme les autres blocs ; ce qui demande un geste se dit par la pastille ambre du compte, plus par un fond or. */
+  background: var(--tuile-fond);
+  border: var(--tuile-bord);
+  border-radius: var(--tuile-rayon);
+  padding: var(--tuile-pad-y) var(--tuile-pad-x);
 }
 .titre {
   margin: 0 0 var(--titre-gap);
@@ -20,7 +20,10 @@
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--gold-ink);
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
 }
 .liste {
   list-style: none;
@@ -38,7 +41,7 @@
 /* Une ligne par action, séparée par un filet et non par une carte : ce sont
    trois phrases d'une même liste, pas trois objets. */
 .ligne + .ligne {
-  border-top: 1px solid var(--gold-line);
+  border-top: 1px solid var(--line);
   padding-top: var(--s-4);
 }
 .quoi {
@@ -79,7 +82,7 @@
   display: inline-block;
   margin-top: var(--s-5);
   font-size: var(--t-2);
-  color: var(--gold-ink);
+  color: var(--ink-2);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

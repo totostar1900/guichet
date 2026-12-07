@@ -42,6 +42,8 @@ export const EN_TRADE: Record<string, string> = {
   "Vous presser.": "Rush you.",
   "Un conseiller peut vous rappeler pour confirmer un ordre que vous avez déclaré ; rien n'est engagé sans votre confirmation.": "An adviser may call you back to confirm an order you declared; nothing is committed without your confirmation.",
   "J'ai lu ces trois points.": "I have read these three points.",
+  "Validé le {date} sur cet appareil.": "Confirmed on {date} on this device.",
+  "Validé sur cet appareil.": "Confirmed on this device.",
   "Trois points à garder en tête, le premier d'abord.": "Three points to keep in mind, the first one first.",
   "Les 5 questions du jour": "Today's 5 questions",
   "Voir tout le chapitre": "See the whole chapter",

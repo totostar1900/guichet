@@ -48,12 +48,15 @@ describe("les en-têtes de l'Accueil", () => {
     expect(css("src/components/accueil/BlocPlat.module.css"), "BlocPlat : la section porte de nouveau le fond").not.toMatch(/\.bloc \{[^}]*background/);
   });
 
-  it("À la une de l'Accueil : une carte par ligne, filet d'or tout autour, qui défilent côte à côte", () => {
+  it("À la une de l'Accueil : UN bloc sur les jetons de tuile, un filet de 1 px entre deux rangées (4A, 7 décembre 2026)", () => {
     const c = css("src/components/SelectionDuDesk.module.css");
-    expect(c).toMatch(/\.groupe \{[^}]*flex-direction: row[^}]*overflow-x: auto[^}]*scroll-snap-type: x mandatory/);
-    expect(c).toMatch(/\.groupe > li \{[^}]*flex: 0 0 86%/);
-    expect(c).toMatch(/\.groupe \.lien \{[^}]*border: 1px solid var\(--gold\)/);
-    expect(c).not.toMatch(/\.sobre \{[^}]*background/);
+    expect(c).toMatch(/\.groupe \{[^}]*background: var\(--tuile-fond\)[^}]*border: var\(--tuile-bord\)[^}]*border-radius: var\(--tuile-rayon\)/);
+    expect(c).toMatch(/\.groupe > li \+ li \{[^}]*border-top: 1px solid var\(--line\)/);
+    expect(c, "la rangée a repris un bord d'or ou défile de côté").not.toMatch(/scroll-snap-type|border: 1px solid var\(--gold\)/);
+    expect(css("src/components/accueil/BlocDeLignes.module.css")).toMatch(/\.carte li \+ li \{[^}]*border-top: 1px solid var\(--line\)/);
+    expect(css("src/components/accueil/DossierAccueil.module.css")).toMatch(/\.rang \+ \.rang \{[^}]*border-top: 1px solid var\(--line\)/);
+    expect(css("src/components/CeQuiFermeBientot.module.css")).toMatch(/\.groupe > li \+ li \{[^}]*border-top: 1px solid var\(--line\)/);
+    expect(css("src/components/CeQuiVousAttend.module.css"), "la bande a repris un fond or (5B)").toMatch(/\.bande \{[^}]*background: var\(--tuile-fond\)/);
   });
 
   it("les « ··· » d'une tuile Titres ou Fonds tombent sur la marge de droite des autres tuiles", () => {

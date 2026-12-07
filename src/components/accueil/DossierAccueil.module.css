@@ -9,6 +9,10 @@
   color: inherit;
   text-decoration: none;
 }
+/* Un filet de 1 px entre deux rangées d'un bloc (7 décembre 2026, 4A). */
+.rang + .rang {
+  border-top: 1px solid var(--line);
+}
 .rang:hover,
 .rang:focus-visible {
   background: var(--neutral-soft);

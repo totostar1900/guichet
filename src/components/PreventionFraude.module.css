@@ -1,0 +1,137 @@
+/* « Ce que Guichet ne fera jamais » : une page entière (7 décembre 2026, planche « Prévention et Accueil », 1A · 2A · 3A).
+   Deux formes d'une même page : la PORTE (première ouverture : aucune sortie avant « Valider ») et la LECTURE (depuis l'Aide : flèche de retour, sans case).
+   Les trois points sont trois cartes lues aux jetons de tuile, séparées par --tuiles-gap ; le pied reste fixe. */
+.page {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+}
+.tete {
+  flex: none;
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-7) var(--s-7) var(--s-5);
+  padding-top: calc(var(--s-7) + env(safe-area-inset-top, 0px));
+}
+.retour {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tete h2 {
+  margin: 0;
+  font-size: var(--t-7, 1.4rem);
+  line-height: 1.2;
+}
+.corps {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sections-gap);
+  padding: var(--s-5) var(--s-7);
+}
+.phrase {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--tuiles-gap);
+}
+.point {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--s-6);
+  align-items: start;
+  background: var(--tuile-fond);
+  border: var(--tuile-bord);
+  border-bottom: var(--tuile-trait);
+  border-radius: var(--tuile-rayon);
+  padding: var(--tuile-pad-y) var(--tuile-pad-x);
+}
+.icone {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+}
+.icone svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.point b {
+  display: block;
+  font-size: var(--t-4);
+  line-height: 1.3;
+}
+.point p {
+  margin: var(--s-2) 0 0;
+  color: var(--ink-2);
+  font-size: var(--t-3);
+  line-height: 1.5;
+}
+.date {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--t-2);
+}
+.pied {
+  flex: none;
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-5) var(--s-7) calc(var(--s-6) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.case {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+  min-height: 52px;
+  padding: 0 var(--s-6);
+  background: var(--tuile-fond);
+  border: 1px solid var(--line);
+  border-radius: var(--tuile-rayon);
+  cursor: pointer;
+}
+.case input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--select);
+}
+.valider {
+  min-height: 48px;
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}

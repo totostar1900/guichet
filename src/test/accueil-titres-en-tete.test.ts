@@ -14,7 +14,7 @@ describe("le bloc Titres de l'accueil", () => {
     expect(bloc, "l'ancien titre est revenu").not.toMatch(/titre="Ce qui performe"/);
   });
   it("est à sa place d'origine, en première place d'« Investir », et « Ce qui performe » n'est plus posé ailleurs", () => {
-    expect(grille).toMatch(/\{trois \? <CeQuiPerforme classement=\{trois\} \/> : <BlocDeCartes id="investir-titres"/);
+    expect(grille).toMatch(/\{trois \? <CeQuiPerforme classement=\{trois\} \/> : <BlocDeLignes id="investir-titres"/);
     expect(grille.indexOf("<CeQuiPerforme"), "le bloc Titres n'est plus avant Fonds").toBeLessThan(grille.indexOf('id="investir-fonds"'));
     expect(console_, "Ce qui performe est reposé sur l'accueil").not.toMatch(/<CeQuiPerforme/);
     expect(console_, "le bloc est repassé en tête de page").not.toMatch(/import \{ CeQuiPerforme \}/);

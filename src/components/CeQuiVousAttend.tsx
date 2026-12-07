@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PastilleEtat } from "@/components/PastilleEtat";
 import { getT } from "@/i18n/server";
 import { fmt } from "@/lib/format";
 import { attentesDuClient } from "@/lib/domain/services";
@@ -85,7 +86,9 @@ export async function CeQuiVousAttend({
   const reste = attentes.length - montrees.length;
   return (
     <section className={styles.bande} id="a-decider" aria-label={t("Ce qui vous attend")}>
-      <h2 className={styles.titre}>{t("Ce qui vous attend")} · {attentes.length}</h2>
+      <h2 className={styles.titre}>
+        {t("Ce qui vous attend")} <PastilleEtat ton="attention">{attentes.length}</PastilleEtat>
+      </h2>
       <ul className={styles.liste}>
         {montrees.map((a) => (
           <li key={a.cle} className={styles.ligne} data-ton={a.ton}>
