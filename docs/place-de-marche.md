@@ -35,6 +35,15 @@ L'annonceur ne choisit plus une ligne du catalogue : il **décrit le titre** en 
 - **Ce que le titre verse** : graphique (barres coupon / capital) et tableau des versements, à la saisie, à la relecture et sur la page de l'annonce. Un amortissable est supposé amorti en parts égales : la page le dit.
 - **Rendement à ce prix** : brut, coupon couru compris, dit « un calcul, pas une promesse ». **À relire par la conformité.**
 
+## 1 bis ter. Mes annonces (7 décembre 2026, planche « Mes annonces » : 1B · 2A · 3A · 4A)
+
+- **Deux onglets** sur la Place : « Le marché » (sans mes annonces) et « Mes annonces ». L'onglet porte le nombre de propositions à traiter ; le même nombre alimente « Ce qui m'attend » (une seule lecture, `propositionsATraiter`).
+- **À traiter** : les propositions ouvertes, acceptées ou refusées sur place, sans nom. Accepter lance l'accord de principe de 72 heures.
+- **Chaque annonce** dit son état (en ligne, sous accord, expirée, retirée), ce qui reste, les propositions et les jours avant l'expiration. Une annonce retirée par la maison montre son **motif** ; retirée ou expirée, elle reste lisible **une semaine**.
+- **Gestes** : **retirer** (confirmation ; les propositions ouvertes sont refusées et leurs auteurs avisés ; impossible sous accord), **renouveler** (trente jours de plus, **sans plafond**), **redéposer / dupliquer** (le formulaire prérempli). Pas de modification en place.
+- **Annonce d'achat** : dite en **montant** (facial) et en **maturité**, sans valeur du titre ni nombre de titres ; le découpage est permis d'office.
+- **Plus de case « arrangeur »** au dépôt : le rôle d'arrangeur reste écrit dans le contrat d'échange (article 1), signé à l'accord. **À faire relire par la conformité.**
+
 ## 1 ter. Le bouton « + »
 
 Un rond flottant en bas à droite des huit racines, pour un client connecté. Il ouvre la feuille « Que voulez-vous faire ? » : d'abord ce qui attend déjà le client (un accord ou un ordre à signer), puis les gestes de création : verser, épargner, nouveau prélèvement, souscrire ou acheter, répondre à une adjudication, déposer une annonce, écrire au conseiller. Aucun libellé d'urgence. À examiner par la conformité : un bouton « Souscrire ou acheter » toujours à portée du pouce peut se lire comme une incitation.

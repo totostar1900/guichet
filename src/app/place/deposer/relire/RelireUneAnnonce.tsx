@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState, useSyncExternalStore } from "react";
+import { useActionState, useSyncExternalStore } from "react";
 import { useT } from "@/i18n/client";
 import { EnTete } from "@/components/EnTete";
+import { RendementDeLAnnonce } from "@/components/RendementDeLAnnonce";
 import { FluxDeLAnnonce } from "@/components/FluxDeLAnnonce";
 import { fmt } from "@/lib/format";
 import { facialLisible } from "@/lib/domain/facial-lisible";
@@ -22,7 +23,6 @@ export function RelireUneAnnonce({ reperes, facialMinimum, aujourdhui, titrePage
   const brut = useSyncExternalStore(sAbonner, lireLeBrut, lireLeBrutDuServeur);
   const b = brouillonDe(brut);
   const [etat, action, enCours] = useActionState<PlaceResult | null, FormData>(deposer, null);
-  const [arrangeur, setArrangeur] = useState(false);
   const retour = { href: "/place/deposer", mot: t("Modifier l'annonce") };
 
   const c = b ? calculer(b, reperes, aujourdhui) : null;
@@ -46,13 +46,14 @@ export function RelireUneAnnonce({ reperes, facialMinimum, aujourdhui, titrePage
         <strong className={styles.facial}>{facialLisible(c.facial)} FCFA</strong>
         <span className={styles.prix}>{tauxEnClair(c.prixNum)} %</span>
         <span className={styles.nom}>
-          {libelleDuTitre(titre)}
+          {libelleDuTitre(titre, c.achat ? "maturité" : "échéance")}
           {titre.remboursement ? ` · ${t(LIBELLE_DU_REMBOURSEMENT[titre.remboursement])}` : ""}
           {titre.periodicite ? ` · ${t("coupon")} ${t(LIBELLE_DE_LA_PERIODICITE[titre.periodicite])}` : ""}
         </span>
         <span className={styles.meta}>
-          {fmt(c.nbTitres)} {t("titres de")} {fmt(titre.nominal)} FCFA · {b.decoupage ? t("découpage permis") : t("tout ou rien")}
-          {b.decoupage ? ` ${t("dès {m} de facial", { m: `${facialLisible(facialMinimum)} FCFA` })}` : ""}
+          {c.achat ? "" : `${fmt(c.nbTitres)} ${t("titres de")} ${fmt(titre.nominal)} FCFA · `}
+          {c.decoupage ? t("découpage permis") : t("tout ou rien")}
+          {c.decoupage ? ` ${t("dès {m} de facial", { m: `${facialLisible(facialMinimum)} FCFA` })}` : ""}
         </span>
       </div>
       <div className={styles.valeur}>
@@ -71,11 +72,7 @@ export function RelireUneAnnonce({ reperes, facialMinimum, aujourdhui, titrePage
           </div>
         </div>
       )}
-      {c.flux?.rendement != null && (
-        <p className={styles.phrase}>
-          {t("Rendement à ce prix")} : <b>{tauxEnClair(Math.round(c.flux.rendement * 100) / 100)} %</b> {t("par an, brut, coupon couru compris. Un calcul, pas une promesse.")}
-        </p>
-      )}
+      {c.flux?.rendement != null && <RendementDeLAnnonce rendement={c.flux.rendement} />}
       {c.flux && <FluxDeLAnnonce flux={c.flux} aujourdhui={aujourdhui} />}
       {c.repere != null && (
         <div className={styles.bloc}>
@@ -95,10 +92,6 @@ export function RelireUneAnnonce({ reperes, facialMinimum, aujourdhui, titrePage
         </div>
       )}
       <p className={styles.phrase}>{t("Sans votre nom : personne ne verra qui vous êtes. L'annonce est publiée dès que vous la déposez ; la maison la lit ensuite et peut la retirer, avec un motif que vous lisez.")}</p>
-      <label className={styles.interrupteur}>
-        <input type="checkbox" name="arrangeur" checked={arrangeur} onChange={(e) => setArrangeur(e.target.checked)} />
-        <span>{t("J'accepte que Purpose arrange l'échange si une proposition est acceptée.")}</span>
-      </label>
       <input type="hidden" name="sens" value={b.sens} />
       <input type="hidden" name="tresor" value={titre.tresor} />
       <input type="hidden" name="instrument" value={titre.instrument} />
@@ -110,19 +103,21 @@ export function RelireUneAnnonce({ reperes, facialMinimum, aujourdhui, titrePage
       <input type="hidden" name="isin" value={titre.isin ?? ""} />
       <input type="hidden" name="titres" value={c.nbTitres} />
       <input type="hidden" name="prix" value={c.prixNum} />
-      {b.decoupage && <input type="hidden" name="decoupage" value="on" />}
+      {c.decoupage && <input type="hidden" name="decoupage" value="on" />}
       <div className={styles.pied}>
-        <button className="btn primary" type="submit" disabled={enCours}>
-          {t("Déposer l'annonce")}
-        </button>
         {etat && !etat.ok && (
           <p className={styles.erreur} role="alert">
             {t(etat.error)}
           </p>
         )}
-        <Link className={styles.lien} href="/place/deposer">
-          {t("Modifier")}
-        </Link>
+        <div className={styles.gestes}>
+          <Link className="btn" href="/place/deposer">
+            {t("Modifier")}
+          </Link>
+          <button className="btn primary" type="submit" disabled={enCours}>
+            {t("Déposer l'annonce")}
+          </button>
+        </div>
       </div>
     </form>
   );

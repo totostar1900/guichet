@@ -6,6 +6,7 @@ import { useT } from "@/i18n/client";
 import { EnTete } from "@/components/EnTete";
 import { fmt } from "@/lib/format";
 import { facialLisible } from "@/lib/domain/facial-lisible";
+import { RendementDeLAnnonce } from "@/components/RendementDeLAnnonce";
 import { FluxDeLAnnonce } from "@/components/FluxDeLAnnonce";
 import { LIBELLE_DE_LA_PERIODICITE, LIBELLE_DU_REMBOURSEMENT, TRESORS, libelleDuTitre, tauxEnClair, type Repere } from "@/lib/domain/place-de-marche";
 import type { MonTitre } from "@/lib/place-donnees";
@@ -16,18 +17,18 @@ import styles from "./page.module.css";
 
 /**
  * LE DÉPÔT D'UNE ANNONCE, SUR UN SEUL ÉCRAN (30 novembre 2026, planche « Cinq retouches », 1A : « les montants sont primordiaux ; le client rentre le montant ou le nombre de titres ; une vue globale sur le même
- * écran avec des sections dédiées »). Quatre sections : le montant, le prix, le titre, les conditions. Une barre collante en bas dit le facial et la valeur de l'échange pendant la saisie, et mène à la page
+ * écran avec des sections dédiées »). Trois sections : le titre, le montant (le découpage permis s'y règle, à côté du facial), le prix. Une barre collante en bas dit le facial et la valeur de l'échange pendant la saisie, et mène à la page
  * « Relire et confirmer » (`/place/deposer/relire`). Le brouillon vit dans l'onglet : le retour de la relecture retrouve tout.
  *
  * Le titre se décrit comme sur le communiqué d'un Trésor : on touche le Trésor et l'instrument, on tape l'échéance et le taux. Aucune liste déroulante. Un vendeur qui détient déjà des lignes au Guichet les
  * voit en tête (« Mes titres ») : un toucher préremplit, montants compris, modifiable.
  */
-type Props = { mesTitres: MonTitre[]; reperes: Repere[]; facialMinimum: number; aujourdhui: string; titrePage: string };
+type Props = { modele?: Brouillon; mesTitres: MonTitre[]; reperes: Repere[]; facialMinimum: number; aujourdhui: string; titrePage: string };
 
 export function FormulaireDAnnonce(props: Props) {
   /* Le brouillon se lit dans l'onglet : le serveur n'en a pas, la saisie repart donc de lui une fois l'écran monté. */
   const brut = useSyncExternalStore(sAbonner, lireLeBrut, lireLeBrutDuServeur);
-  return <Saisie key={brut ? "reprise" : "neuf"} {...props} initial={brouillonDe(brut) ?? BROUILLON_VIDE} />;
+  return <Saisie key={props.modele ? "modele" : brut ? "reprise" : "neuf"} {...props} initial={props.modele ?? brouillonDe(brut) ?? BROUILLON_VIDE} />;
 }
 
 const LIBELLE_DU_MANQUE: Record<Manque, string> = { montant: "le montant", prix: "le prix", titre: "le titre" };
@@ -116,7 +117,7 @@ function Saisie({ mesTitres, reperes, facialMinimum, aujourdhui, titrePage, init
               <input inputMode="decimal" value={b.taux} onChange={(e) => maj({ taux: e.target.value })} aria-invalid={Boolean(c.eTaux)} />
             </label>
             <label className={styles.champ}>
-              <span>{t("Échéance")}</span>
+              <span>{c.achat ? t("Maturité") : t("Échéance")}</span>
               <input inputMode="numeric" placeholder={t("jj/mm/aaaa")} value={b.date} onChange={(e) => maj({ date: masquerLaDate(e.target.value) })} aria-invalid={Boolean(c.eDate)} />
             </label>
           </div>
@@ -124,7 +125,7 @@ function Saisie({ mesTitres, reperes, facialMinimum, aujourdhui, titrePage, init
           {c.eDate && <p className={styles.erreur}>{t(c.eDate)}</p>}
           {c.duree && (
             <p className={styles.aide}>
-              {t("Il reste")} <b>{c.duree.ans > 0 ? `${c.duree.ans} ${c.duree.ans > 1 ? t("ans") : t("an")}` : ""}{c.duree.ans > 0 && c.duree.mois > 0 ? ` ${t("et")} ` : ""}{c.duree.mois > 0 || c.duree.ans === 0 ? `${c.duree.mois} ${t("mois")}` : ""}</b> {t("avant l'échéance.")}
+              {t("Il reste")} <b>{c.duree.ans > 0 ? `${c.duree.ans} ${c.duree.ans > 1 ? t("ans") : t("an")}` : ""}{c.duree.ans > 0 && c.duree.mois > 0 ? ` ${t("et")} ` : ""}{c.duree.mois > 0 || c.duree.ans === 0 ? `${c.duree.mois} ${t("mois")}` : ""}</b> {c.achat ? t("avant la maturité.") : t("avant l'échéance.")}
             </p>
           )}
           {b.instrument === "OTA" && (
@@ -163,22 +164,32 @@ function Saisie({ mesTitres, reperes, facialMinimum, aujourdhui, titrePage, init
         </section>
         <section className={styles.section} aria-label={t("Le montant")}>
           {section(2, t("Le montant"))}
-          <label className={styles.champ}>
-            <span>{t("Valeur d'un titre (FCFA)")}</span>
-            <input inputMode="numeric" value={b.nominal} onChange={(e) => saisirUnNombre(e, (v) => maj({ nominal: v }))} />
-          </label>
-          <div className={styles.deux}>
+          <div className={c.achat ? undefined : styles.facialEtCoupe}>
             <label className={styles.champ}>
               <span>{t("Montant (facial, FCFA)")}</span>
               <input inputMode="numeric" value={montantAffiche} onChange={(e) => saisirUnNombre(e, (v) => maj({ mt: v, source: "montant" }))} aria-invalid={Boolean(c.eMultiple)} />
             </label>
-            <label className={styles.champ}>
-              <span>
-                {b.sens === "vend" ? t("ou nombre de titres") : t("ou nombre de titres recherchés")} {b.source === "montant" && c.nbTitres > 0 && <small>({t("calculé")})</small>}
-              </span>
-              <input inputMode="numeric" value={titresAffiches} onChange={(e) => saisirUnNombre(e, (v) => maj({ nb: v, source: "titres" }))} />
-            </label>
+            {!c.achat && (
+              <label className={styles.interrupteur}>
+                <input type="checkbox" checked={b.decoupage} onChange={(e) => maj({ decoupage: e.target.checked })} />
+                <span>{t("On peut m'en prendre une partie, à partir de {m} de facial.", { m: `${facialLisible(facialMinimum)} FCFA` })}</span>
+              </label>
+            )}
           </div>
+          {!c.achat && (
+            <div className={styles.deux}>
+              <label className={styles.champ}>
+                <span>{t("Valeur d'un titre (FCFA)")}</span>
+                <input inputMode="numeric" value={b.nominal} onChange={(e) => saisirUnNombre(e, (v) => maj({ nominal: v }))} />
+              </label>
+              <label className={styles.champ}>
+                <span>
+                  {t("Nombre de titres")} {b.source === "montant" && c.nbTitres > 0 && <small>({t("calculé")})</small>}
+                </span>
+                <input inputMode="numeric" value={titresAffiches} onChange={(e) => saisirUnNombre(e, (v) => maj({ nb: v, source: "titres" }))} />
+              </label>
+            </div>
+          )}
           {c.eMultiple && <p className={styles.erreur}>{t("Le montant doit être un multiple de la valeur d'un titre ({n} FCFA).", { n: fmt(c.eMultiple.nominal) })}</p>}
           {detenu != null && b.sens === "vend" && c.nbTitres > detenu && (
             <p className={styles.avis}>{t("Vous détenez {n} titres de cette ligne au Guichet : votre annonce en porte davantage.", { n: fmt(detenu) })}</p>
@@ -209,11 +220,7 @@ function Saisie({ mesTitres, reperes, facialMinimum, aujourdhui, titrePage, init
               <p className={styles.aide}>{t("Calculé au jour de l'annonce, recalculé à la date de règlement : le coupon court jusqu'au règlement.")}</p>
             </>
           )}
-          {c.flux?.rendement != null && (
-            <p className={styles.aide}>
-              {t("Rendement à ce prix")} : <b>{tauxEnClair(Math.round(c.flux.rendement * 100) / 100)} %</b> {t("par an, brut, coupon couru compris. Un calcul, pas une promesse.")}
-            </p>
-          )}
+          {c.flux?.rendement != null && <RendementDeLAnnonce rendement={c.flux.rendement} />}
           {c.repere != null ? (
             <p className={styles.aide}>
               {t("Repère du marché pour ce titre")} : <b>{tauxEnClair(c.repere)} %</b>
@@ -236,17 +243,6 @@ function Saisie({ mesTitres, reperes, facialMinimum, aujourdhui, titrePage, init
             <FluxDeLAnnonce flux={c.flux} aujourdhui={aujourdhui} />
           </section>
         )}
-        <section className={styles.section} aria-label={t("Les conditions")}>
-          {section(4, t("Les conditions"))}
-          <label className={styles.interrupteur}>
-            <input type="checkbox" checked={b.decoupage} onChange={(e) => maj({ decoupage: e.target.checked })} />
-            <span>
-              {b.sens === "vend"
-                ? t("On peut m'en prendre une partie, à partir de {m} de facial.", { m: `${facialLisible(facialMinimum)} FCFA` })
-                : t("On peut m'en vendre une partie, à partir de {m} de facial.", { m: `${facialLisible(facialMinimum)} FCFA` })}
-            </span>
-          </label>
-        </section>
       </div>
 
       {/* LA BARRE DE SYNTHÈSE : les deux chiffres qui comptent ne quittent pas l'écran pendant la saisie. */}

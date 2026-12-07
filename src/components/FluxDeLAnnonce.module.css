@@ -20,12 +20,61 @@
   border-radius: var(--tuile-rayon);
   min-width: 0;
 }
+.graphe {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: stretch;
+}
+.axeY {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 110px;
+  color: var(--ink-3);
+  font-size: var(--t-1);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  line-height: 1;
+}
+.zone {
+  min-width: 0;
+}
 .barres {
   display: flex;
   align-items: flex-end;
   gap: 3px;
   height: 110px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--ink-3);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px);
+  background-size: 100% 50%;
+  background-repeat: repeat-y;
+}
+.axeX {
+  display: flex;
+  gap: 3px;
+  height: 18px;
+  margin-top: var(--s-2);
+  color: var(--ink-3);
+  font-size: var(--t-1);
+}
+.axeX span {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+.axeX em {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-style: normal;
+  white-space: nowrap;
+}
+.lecture {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-2);
+  line-height: 1.5;
 }
 .col {
   flex: 1;
@@ -43,13 +92,6 @@
   display: block;
   background: var(--ink-3);
   border-radius: 2px 2px 0 0;
-}
-.axe {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--s-4);
-  color: var(--ink-3);
-  font-size: var(--t-1);
 }
 .legende {
   display: flex;

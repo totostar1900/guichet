@@ -1,0 +1,27 @@
+/* Le rendement : une tuile à part, le chiffre dominant. Jetons de tuile, l'or vient du jeton de la marque. */
+.tuile {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--tuile-pad-y) var(--tuile-pad-x);
+  background: var(--tuile-fond);
+  border: var(--tuile-bord);
+  border-radius: var(--tuile-rayon);
+}
+.etiquette {
+  color: var(--ink-3);
+  font-size: var(--t-1);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.chiffre {
+  color: var(--gold);
+  font-size: var(--t-8);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.phrase {
+  color: var(--ink-2);
+  font-size: var(--t-2);
+  line-height: 1.5;
+}

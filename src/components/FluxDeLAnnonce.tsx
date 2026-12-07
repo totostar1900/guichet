@@ -14,6 +14,9 @@ import styles from "./FluxDeLAnnonce.module.css";
  */
 const mois = (j: string): string => j.slice(0, 7);
 
+/** Un montant d'axe, court : « 5,3 M », « 325 k ». */
+const court = (n: number): string => (n >= 1e6 ? `${(n / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} M` : n >= 1e3 ? `${Math.round(n / 1e3).toLocaleString("fr-FR")} k` : String(Math.round(n)));
+
 function colonnes(v: Flux["versements"], depuis: string) {
   const dernier = v[v.length - 1]?.date ?? depuis;
   const mensuel = (Number(dernier.slice(0, 4)) - Number(depuis.slice(0, 4))) * 12 + Number(dernier.slice(5, 7)) - Number(depuis.slice(5, 7)) <= 24;
@@ -46,23 +49,44 @@ export function FluxDeLAnnonce({ flux, aujourdhui }: { flux: Flux; aujourdhui: s
   const cols = colonnes(flux.versements, aujourdhui.slice(0, 10));
   const haut = Math.max(...cols.map((c) => c.coupon + c.capital), 1);
   const total = flux.versements.reduce((s, x) => s + x.coupon + x.capital, 0);
+  const dernier = flux.versements[flux.versements.length - 1];
+  const libelle = (cle: string) => (cle.length === 4 ? cle : fmtDate(`${cle}-15`).replace(/^\d+ /, ""));
+  const avecVersement = cols.flatMap((c, k) => (c.coupon + c.capital > 0 ? [k] : []));
+  /* Les étiquettes de l'axe : chaque versement quand ils sont peu nombreux, sinon un sur k, le dernier toujours. */
+  const pas = Math.max(1, Math.ceil(avecVersement.length / 5));
+  const etiquetees = new Set(avecVersement.filter((_, i) => i % pas === 0 || i === avecVersement.length - 1));
   const sansCoupon = flux.versements.every((x) => x.coupon === 0);
   return (
     <section className={styles.bloc} aria-label={t("Ce que le titre verse")}>
       <h3 className={styles.titre}>{t("Ce que le titre verse")}</h3>
       <div className={styles.carte}>
-        <div className={styles.barres} role="img" aria-label={t("Versements du titre : {n} au total", { n: `${fmt(total)} FCFA` })}>
-          {cols.map((c) => (
-            <span key={c.cle} className={styles.col} title={c.coupon + c.capital ? `${c.cle} : ${fmt(c.coupon + c.capital)} FCFA` : undefined}>
-              <i style={{ height: `${(c.coupon / haut) * 100}%`, minHeight: c.coupon ? 3 : 0 }} />
-              <b style={{ height: `${(c.capital / haut) * 100}%` }} />
-            </span>
-          ))}
+        <div className={styles.graphe}>
+          <div className={styles.axeY} aria-hidden="true">
+            <span>{court(haut)}</span>
+            <span>{court(haut / 2)}</span>
+            <span>0</span>
+          </div>
+          <div className={styles.zone}>
+            <div className={styles.barres} role="img" aria-label={t("Versements du titre : {n} au total", { n: `${fmt(total)} FCFA` })}>
+              {cols.map((c) => (
+                <span key={c.cle} className={styles.col} title={c.coupon + c.capital ? `${c.cle} : ${fmt(c.coupon + c.capital)} FCFA` : undefined}>
+                  <i style={{ height: `${(c.coupon / haut) * 100}%`, minHeight: c.coupon ? 3 : 0 }} />
+                  <b style={{ height: `${(c.capital / haut) * 100}%` }} />
+                </span>
+              ))}
+            </div>
+            <div className={styles.axeX} aria-hidden="true">
+              {cols.map((c, k) => (
+                <span key={c.cle}>{etiquetees.has(k) && <em>{libelle(c.cle)}</em>}</span>
+              ))}
+            </div>
+          </div>
         </div>
-        <div className={styles.axe}>
-          <span>{fmtDate(flux.versements[0].date)}</span>
-          <span>{fmtDate(flux.versements[flux.versements.length - 1].date)} : {fmt(flux.versements[flux.versements.length - 1].coupon + flux.versements[flux.versements.length - 1].capital)} FCFA</span>
-        </div>
+        <p className={styles.lecture}>
+          {t("Lecture : chaque barre est un versement de l'émetteur, à la date écrite dessous ; sa hauteur est le montant en FCFA (axe de gauche).")}
+          {" "}
+          {t("Dernier versement : {d}, {n} FCFA.", { d: fmtDate(dernier.date), n: fmt(dernier.coupon + dernier.capital) })}
+        </p>
         <div className={styles.legende}>
           {!sansCoupon && <span>{t("Coupon")}</span>}
           <span>{t("Capital")}</span>

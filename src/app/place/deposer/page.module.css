@@ -254,14 +254,14 @@
   display: grid;
   gap: var(--s-4);
 }
-.lien {
-  background: none;
-  border: 0;
-  padding: var(--s-3);
-  color: var(--ink-3);
-  font: inherit;
-  cursor: pointer;
-  text-decoration: underline;
+.gestes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--s-4);
+}
+.gestes :global(.btn) {
+  justify-content: center;
+  text-align: center;
 }
 fieldset.champ {
   border: 0;
@@ -285,4 +285,17 @@ fieldset.champ {
 .form button,
 .form label {
   scroll-margin-bottom: calc(var(--s-4) * 2 + 64px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Le montant : le facial en tête avec l'interrupteur à côté, puis la valeur d'un titre et le nombre de titres côte à côte (31 décembre : retouche du 7 décembre 2026, planche « Mes annonces »). */
+.facialEtCoupe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: end;
+}
+.facialEtCoupe .interrupteur {
+  font-size: var(--t-2);
+  min-height: 44px;
+  align-items: center;
 }

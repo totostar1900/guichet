@@ -4,10 +4,12 @@ import { requireSession } from "@/lib/auth";
 import { getT } from "@/i18n/server";
 import { fmt, fmtDate } from "@/lib/format";
 import { facialLisible } from "@/lib/domain/facial-lisible";
-import { annoncesPubliees, mesAccords, peutParticiper, placeOuverte } from "@/lib/place-donnees";
+import { annoncesPubliees, mesAccords, mesAnnonces, peutParticiper, placeOuverte, propositionsATraiter } from "@/lib/place-donnees";
+import { PastilleEtat } from "@/components/PastilleEtat";
 import { Glissement } from "@/components/mobile/Glissement";
 import { EnTete } from "@/components/EnTete";
 import { EffacerLeBrouillon } from "./deposer/EffacerLeBrouillon";
+import { MesAnnonces } from "./MesAnnonces";
 import styles from "./page.module.css";
 
 const ETAT: Record<string, string> = { accord_de_principe: "Accord de principe", signe: "Signé", bloque: "Fonds et titres bloqués", regle: "Réglé", expire: "Tombé", annule: "Annulé", echec: "Échec du règlement" };
@@ -19,11 +21,13 @@ export const metadata = { title: "Place de marché" };
  * LA PLACE DE MARCHÉ (28 novembre 2026, planche 1A) : une carte par annonce, le facial en gras avec le nombre de titres, le découpage dit, le prix. Anonyme : aucune identité n'est lue ici.
  * Fermée par défaut en production (`PLACE_DE_MARCHE=on`), jamais liée à la navigation tant que la conformité n'a pas rendu ses textes.
  */
-export default async function PlacePage({ searchParams }: { searchParams: Promise<{ depose?: string }> }) {
+export default async function PlacePage({ searchParams }: { searchParams: Promise<{ depose?: string; vue?: string }> }) {
   const s = await requireSession("/place");
   if (!placeOuverte() || !peutParticiper(s)) notFound();
   const t = await getT();
-  const [liste, sp, accords] = await Promise.all([annoncesPubliees(s.userId), searchParams, mesAccords(s.userId)]);
+  const [liste, sp, accords, miennes, aTraiter] = await Promise.all([annoncesPubliees(s.userId), searchParams, mesAccords(s.userId), mesAnnonces(s.userId), propositionsATraiter(s.userId)]);
+  const mes = sp.vue === "mes";
+  const autres = liste.filter((a) => !a.mienne);
   return (
     <Glissement>
       <div className="pile">
@@ -35,6 +39,15 @@ export default async function PlacePage({ searchParams }: { searchParams: Promis
             {t("Déposer une annonce")}
           </Link>
         </div>
+        <nav className={styles.onglets} aria-label={t("Place de marché")}>
+          <Link className={styles.onglet} href="/place" aria-current={mes ? undefined : "page"}>
+            {t("Le marché")}
+          </Link>
+          <Link className={styles.onglet} href="/place?vue=mes" aria-current={mes ? "page" : undefined}>
+            {t("Mes annonces")}
+            {aTraiter.length > 0 && <PastilleEtat ton="attention">{aTraiter.length}</PastilleEtat>}
+          </Link>
+        </nav>
         {accords.length > 0 && (
           <section className={styles.accords}>
             <h2>{t("Mes accords")}</h2>
@@ -52,18 +65,20 @@ export default async function PlacePage({ searchParams }: { searchParams: Promis
             </ul>
           </section>
         )}
-        {liste.length === 0 ? (
+        {mes ? (
+          <MesAnnonces annonces={miennes} aTraiter={aTraiter} />
+        ) : autres.length === 0 ? (
           <p className={styles.vide}>{t("Aucune annonce publiée pour le moment.")}</p>
         ) : (
           <ul className={styles.liste}>
-            {liste.map((a) => (
+            {autres.map((a) => (
               <li key={a.id}>
                 <Link className={styles.carte} href={`/place/${a.id}`}>
-                  <span className={styles.sens}>{a.mienne ? t("Mon annonce") : a.sens === "vend" ? t("À vendre") : t("Recherché")}</span>
+                  <span className={styles.sens}>{a.sens === "vend" ? t("À vendre") : t("Recherché")}</span>
                   <strong className={styles.facial}>{facialLisible(a.facialOffert)} FCFA</strong>
                   <span className={styles.titre}>{a.nom}</span>
                   <span className={styles.meta}>
-                    {fmt(a.titresOfferts)} {t("titres")} · {a.decoupage ? t("découpage permis") : t("tout ou rien")}
+                    {a.sens === "vend" ? `${fmt(a.titresOfferts)} ${t("titres")} · ${a.decoupage ? t("découpage permis") : t("tout ou rien")}` : ""}
                   </span>
                   <span className={styles.prix}>
                     {a.unite === "pct" ? `${a.prix.toLocaleString("fr-FR")} %` : `${fmt(a.prix)} FCFA`}

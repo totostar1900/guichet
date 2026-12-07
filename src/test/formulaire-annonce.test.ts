@@ -39,9 +39,18 @@ describe("le calcul d'une annonce : le montant ou le nombre de titres, l'autre s
   });
   it("l'écran dit ce qui reste ; aucun numéro de compte n'est demandé, ni au vendeur ni à l'acheteur", () => {
     expect(calculer(complet, [], AUJOURDHUI).pret).toBe(true);
-    expect(calculer({ ...complet, sens: "achete" }, [], AUJOURDHUI).pret).toBe(true);
+    expect(calculer({ ...complet, sens: "achete", source: "montant", mt: "5000000", nb: "" }, [], AUJOURDHUI).pret).toBe(true);
     expect(calculer({ ...complet, prix: "" }, [], AUJOURDHUI).manque).toEqual(["prix"]);
     expect(calculer(BROUILLON_VIDE, [], AUJOURDHUI).manque).toEqual(["montant", "prix", "titre"]);
+  });
+  it("une annonce d'achat se dit en montant seul : nominal du Trésor par défaut, nombre de titres déduit, découpage permis", () => {
+    const c = calculer({ ...complet, sens: "achete", nominal: "", nb: "", mt: "5000000", source: "titres", decoupage: false }, [], AUJOURDHUI);
+    expect(c.achat).toBe(true);
+    expect(c.nbTitres).toBe(500);
+    expect(c.facial).toBe(5_000_000);
+    expect(c.decoupage).toBe(true);
+    expect(c.pret).toBe(true);
+    expect(calculer(complet, [], AUJOURDHUI).achat).toBe(false);
   });
   it("la date se masque au fil de la frappe et se range en ISO", () => {
     expect(masquerLaDate("14022031")).toBe("14/02/2031");
@@ -118,18 +127,25 @@ describe("le formulaire d'annonce de la Place : un seul écran", () => {
     expect(f).toMatch(/aria-pressed=\{b\.instrument === x\}/);
     expect(f).toMatch(/onChange=\{\(e\) => maj\(\{ date: masquerLaDate\(e\.target\.value\) \}\)\}/);
   });
-  it("tient sur un écran : quatre sections (le titre d'abord, puis le montant, le prix, les conditions), un seul en-tête commun, plus d'étapes", () => {
-    const ordre = ["section(1, t(\"Le titre\"))", "section(2, t(\"Le montant\"))", "section(3, t(\"Le prix\"))", "section(4, t(\"Les conditions\"))"].map((x) => f.indexOf(x));
+  it("tient sur un écran : trois sections (le titre d'abord, puis le montant, le prix ; plus de section « conditions »), un seul en-tête commun, plus d'étapes", () => {
+    const ordre = ["section(1, t(\"Le titre\"))", "section(2, t(\"Le montant\"))", "section(3, t(\"Le prix\"))"].map((x) => f.indexOf(x));
     expect(ordre.every((i) => i > 0), "une section manque").toBe(true);
     expect([...ordre].sort((a, b) => a - b)).toEqual(ordre);
     expect(f.match(/<EnTete /g)?.length).toBe(1);
     expect(f).not.toMatch(/Étape \d sur 3|setEtape/);
   });
-  it("la valeur d'un titre est en tête de la section du montant, AU-DESSUS du montant facial et du nombre de titres", () => {
+  it("le montant facial est en tête de la section du montant, l'interrupteur du découpage à côté ; la valeur d'un titre et le nombre de titres sont dessous, côte à côte ; plus de section « conditions »", () => {
+    const iFacial = f.indexOf('t("Montant (facial, FCFA)")');
+    const iCoupe = f.indexOf("checked={b.decoupage}");
     const iVal = f.indexOf('t("Valeur d\'un titre (FCFA)")');
-    expect(iVal).toBeGreaterThan(f.indexOf('section(2, t("Le montant"))'));
-    expect(iVal).toBeLessThan(f.indexOf('t("Montant (facial, FCFA)")'));
-    expect(iVal).toBeLessThan(f.indexOf('t("ou nombre de titres")'));
+    const iNb = f.indexOf('t("Nombre de titres")');
+    expect(iFacial).toBeGreaterThan(f.indexOf('section(2, t("Le montant"))'));
+    expect(iFacial).toBeLessThan(iCoupe);
+    expect(iCoupe).toBeLessThan(iVal);
+    expect(iVal).toBeLessThan(iNb);
+    expect(f.slice(f.indexOf("styles.facialEtCoupe"), iVal)).toContain("styles.interrupteur");
+    expect(f.slice(iVal - 120, iNb)).toContain("styles.deux");
+    expect(f).not.toContain('t("Les conditions")');
   });
   it("le montant et le nombre de titres sont deux champs liés : taper l'un règle `source`, l'autre se calcule", () => {
     expect(f).toMatch(/maj\(\{ mt: v, source: "montant" \}\)/);
@@ -175,7 +191,7 @@ describe("la page « Relire et confirmer »", () => {
   });
   it("n'envoie rien avant « Déposer l'annonce », par l'action serveur existante, sans ligne choisie", () => {
     expect(r).toContain("useActionState<PlaceResult | null, FormData>(deposer, null)");
-    for (const champ of ["sens", "tresor", "instrument", "echeance", "taux", "remboursement", "nominal", "isin", "titres", "prix", "decoupage", "arrangeur"]) expect(r, champ).toContain(`name="${champ}"`);
+    for (const champ of ["sens", "tresor", "instrument", "echeance", "taux", "remboursement", "nominal", "isin", "titres", "prix", "decoupage"]) expect(r, champ).toContain(`name="${champ}"`);
     expect(r).not.toContain("offerId");
   });
   it("l'action serveur passe par le titre décrit, jamais par une ligne choisie, et le teneur n'entre pas au journal", () => {

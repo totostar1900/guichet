@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireSession } from "@/lib/auth";
 import { TRESORS } from "@/lib/domain/place-de-marche";
-import { accepterUneProposition, deposerUneAnnonceDeclaree, peutParticiper, placeOuverte, refuserUneProposition, repondre, signerMonAccord } from "@/lib/place-donnees";
+import { accepterUneProposition, deposerUneAnnonceDeclaree, peutParticiper, placeOuverte, refuserUneProposition, renouvelerMonAnnonce, repondre, retirerMonAnnonce, signerMonAccord } from "@/lib/place-donnees";
 
 /**
  * LES GESTES DU CLIENT SUR LA PLACE DE MARCHÉ (28 novembre 2026) : déposer, répondre, accepter ou refuser une proposition. Chacun vérifie l'interrupteur et que le client peut participer ; aucun ne reçoit ni
@@ -28,7 +28,6 @@ const depot = z.object({
   titres: z.preprocess(chiffres, z.number({ message: "Indiquez le nombre de titres." }).min(1, "Indiquez le nombre de titres.")),
   prix: z.preprocess(chiffres, z.number({ message: "Indiquez le prix." }).positive("Indiquez le prix.")),
   decoupage: z.preprocess((v) => v === "on", z.boolean()),
-  arrangeur: z.literal("on", { message: "Acceptez le rôle d'arrangeur de Purpose pour déposer." }),
 });
 
 async function participant() {
@@ -80,6 +79,23 @@ export async function refuserAction(form: FormData): Promise<void> {
   const annonceId = String(form.get("annonceId") ?? "");
   await refuserUneProposition(s, annonceId, String(form.get("propositionId") ?? ""));
   revalidatePath(`/place/${annonceId}`);
+  revalidatePath("/place");
+}
+
+/** L'annonceur retire son annonce (les propositions ouvertes tombent avec elle). */
+export async function retirerMonAnnonceAction(form: FormData): Promise<void> {
+  const s = await participant();
+  await retirerMonAnnonce(s, String(form.get("annonceId") ?? ""));
+  revalidatePath("/place");
+  redirect("/place?vue=mes");
+}
+
+/** L'annonceur renouvelle son annonce : trente jours de plus. */
+export async function renouvelerMonAnnonceAction(form: FormData): Promise<void> {
+  const s = await participant();
+  await renouvelerMonAnnonce(s, String(form.get("annonceId") ?? ""));
+  revalidatePath("/place");
+  redirect("/place?vue=mes");
 }
 
 /** Signer le contrat d'échange avec le code du compte. */

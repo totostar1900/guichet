@@ -247,3 +247,67 @@ describe("le desk retire après coup une annonce publiée tout de suite", () => 
     expect((await annoncesPubliees("u-lecteur")).some((a) => a.id === depot.id)).toBe(false);
   });
 });
+
+/* 7 décembre 2026, planche « Mes annonces » : l'annonceur lit ses annonces, traite les propositions, retire, renouvelle ; le retrait de la maison reste lisible une semaine. */
+import { mesAnnonces, modeleDeDepot, propositionsATraiter, renouvelerMonAnnonce, retirerMonAnnonce } from "@/lib/place-donnees";
+
+describe("mes annonces", () => {
+  const ota = { tresor: "Cameroun" as const, instrument: "OTA" as const, echeance: "2031-02-14", taux: 6.25, remboursement: "in_fine" as const, nominal: 10_000 };
+  const jours = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString();
+
+  it("une proposition ouverte est « à traiter » (sans nom), alimente « Ce qui m'attend », et la liste dit combien", async () => {
+    const depot = await deposerUneAnnonceDeclaree(moi("u-m1"), { sens: "vend", titre: ota, titres: 500, decoupage: true, prix: 98 });
+    if (!depot.ok) throw new Error(depot.erreur);
+    expect(await propositionsATraiter("u-m1")).toEqual([]);
+    const rep = await repondre(moi("u-m2"), depot.id, { facial: 1_000_000, prix: 97 });
+    if (!rep.ok) throw new Error(rep.erreur);
+    const [p] = await propositionsATraiter("u-m1");
+    expect(p).toMatchObject({ annonceId: depot.id, titres: 100, facial: 1_000_000, prix: 97 });
+    expect(JSON.stringify(p)).not.toMatch(/u-m2/);
+    expect(await propositionsATraiter("u-m2"), "l'auteur de la proposition n'a rien à traiter").toEqual([]);
+    const [a] = await mesAnnonces("u-m1");
+    expect(a).toMatchObject({ id: depot.id, etat: "publiee", ouvertes: 1 });
+    expect(a.joursRestants).toBeGreaterThan(28);
+    const att = (await attentesDeLaPlace("u-m1")).find((x) => x.cle === `proposition-${depot.id}`);
+    expect(att).toMatchObject({ geste: "Traiter les propositions", href: "/place?vue=mes" });
+    expect(await mesAnnonces("u-m2"), "l'autre partie ne lit pas l'annonce comme la sienne").toEqual([]);
+  });
+  it("retirer : les propositions ouvertes tombent, l'annonce quitte le marché mais reste lisible de son annonceur ; un accord en cours l'interdit", async () => {
+    const depot = await deposerUneAnnonceDeclaree(moi("u-m3"), { sens: "vend", titre: ota, titres: 100, decoupage: true, prix: 98 });
+    if (!depot.ok) throw new Error(depot.erreur);
+    await repondre(moi("u-m4"), depot.id, { facial: 1_000_000, prix: 97 });
+    expect((await retirerMonAnnonce(moi("u-m4"), depot.id)).ok, "pas la sienne").toBe(false);
+    expect((await retirerMonAnnonce(moi("u-m3"), depot.id)).ok).toBe(true);
+    expect(await propositionsATraiter("u-m3")).toEqual([]);
+    expect((await annoncesPubliees("u-lecteur")).some((a) => a.id === depot.id)).toBe(false);
+    const [a] = await mesAnnonces("u-m3");
+    expect(a).toMatchObject({ etat: "retiree", retrait: { par: "annonceur" } });
+    /* sous accord : impossible */
+    const d2 = await deposerUneAnnonceDeclaree(moi("u-m5"), { sens: "vend", titre: ota, titres: 100, decoupage: true, prix: 98 });
+    if (!d2.ok) throw new Error(d2.erreur);
+    const r2 = await repondre(moi("u-m6"), d2.id, { facial: 1_000_000, prix: 97 });
+    if (!r2.ok) throw new Error(r2.erreur);
+    expect((await accepterUneProposition(moi("u-m5"), d2.id, r2.id)).ok).toBe(true);
+    const refus = await retirerMonAnnonce(moi("u-m5"), d2.id);
+    expect(!refus.ok && refus.erreur).toMatch(/accord est en cours/);
+    expect((await mesAnnonces("u-m5"))[0].etat).toBe("sous_accord");
+  });
+  it("renouveler : trente jours de plus, sans plafond ; le retrait de la maison se lit avec son motif, une semaine seulement", async () => {
+    const depot = await deposerUneAnnonceDeclaree(moi("u-m7"), { sens: "vend", titre: ota, titres: 100, decoupage: true, prix: 98 });
+    if (!depot.ok) throw new Error(depot.erreur);
+    for (let i = 0; i < 4; i++) expect((await renouvelerMonAnnonce(moi("u-m7"), depot.id)).ok, `renouvellement ${i + 1}`).toBe(true);
+    expect((await renouvelerMonAnnonce(moi("u-m8"), depot.id)).ok, "pas la sienne").toBe(false);
+    expect((await retirerUneAnnonce(desk, depot.id, "Titre inconnu du Trésor")).ok).toBe(true);
+    const [a] = await mesAnnonces("u-m7");
+    expect(a).toMatchObject({ etat: "retiree", retrait: { par: "maison", motif: "Titre inconnu du Trésor" } });
+    expect((await renouvelerMonAnnonce(moi("u-m7"), depot.id)).ok, "une annonce retirée ne se renouvelle pas : on la redépose").toBe(false);
+    expect(await mesAnnonces("u-m7", jours(6))).toHaveLength(1);
+    expect(await mesAnnonces("u-m7", jours(8)), "au-delà d'une semaine, elle n'est plus lue").toEqual([]);
+  });
+  it("redéposer : le modèle reprend le titre, le nombre de titres et le prix, pour son annonceur seul", async () => {
+    const depot = await deposerUneAnnonceDeclaree(moi("u-m9"), { sens: "vend", titre: ota, titres: 250, decoupage: true, prix: 98.5 });
+    if (!depot.ok) throw new Error(depot.erreur);
+    expect(await modeleDeDepot("u-m9", depot.id)).toMatchObject({ sens: "vend", titres: 250, prix: 98.5, titre: { instrument: "OTA", taux: 6.25 } });
+    expect(await modeleDeDepot("u-autre", depot.id)).toBeNull();
+  });
+});

@@ -1,0 +1,99 @@
+/* Mes annonces : jetons de tuile et d'espace, aucun écart en dur (planche « Mes annonces », 7 décembre 2026). */
+.bloc {
+  display: grid;
+  gap: var(--titre-gap);
+}
+.bloc h2 {
+  margin: 0;
+  font-size: var(--t-6);
+}
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--tuiles-gap);
+}
+.ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  background: var(--tuile-fond);
+  border: var(--tuile-bord);
+  border-bottom: var(--tuile-trait);
+  border-radius: var(--tuile-rayon);
+  padding: var(--tuile-pad-y) var(--tuile-pad-x);
+}
+.tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  font-size: var(--t-2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+.facial {
+  font-size: var(--t-6);
+  font-variant-numeric: tabular-nums;
+}
+.nom {
+  font-size: var(--t-3);
+  color: var(--ink-2);
+}
+.meta {
+  margin: 0;
+  font-size: var(--t-2);
+  color: var(--ink-3);
+}
+.motif {
+  margin: 0;
+  font-size: var(--t-3);
+  color: var(--ink-2);
+  font-style: italic;
+}
+.lien {
+  color: inherit;
+  text-decoration: none;
+  display: grid;
+  gap: var(--s-3);
+}
+.gestes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+.gestesDeLigne {
+  display: grid;
+  gap: var(--s-3);
+}
+.confirmation {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border: var(--tuile-bord);
+  border-radius: var(--tuile-rayon);
+}
+.confirmation span {
+  color: var(--ink-2);
+  font-size: var(--t-3);
+}
+.proposition {
+  display: grid;
+  gap: var(--s-3);
+}
+.proposition b {
+  font-variant-numeric: tabular-nums;
+}
+.horloge {
+  margin: 0;
+  color: var(--gold-ink, var(--gold));
+  font-size: var(--t-3);
+  font-weight: 700;
+}
+.vide {
+  margin: 0;
+  color: var(--ink-3);
+}

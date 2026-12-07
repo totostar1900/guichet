@@ -86,8 +86,8 @@ export const dateEnClair = (iso: string): string => {
 /** Un taux comme on l'écrit : « 6,25 », « 5,4 », « 7 ». */
 export const tauxEnClair = (t: number): string => String(Math.round(t * 1000) / 1000).replace(".", ",");
 
-/** Le nom d'un titre déclaré : « OTA Cameroun 6,25 % · échéance 14 févr. 2031 ». */
-export const libelleDuTitre = (t: TitreDeclare): string => `${t.instrument} ${TRESORS.find((x) => x.pays === t.tresor)?.court ?? t.tresor} ${tauxEnClair(t.taux)} % · échéance ${dateEnClair(t.echeance)}`;
+/** Le nom d'un titre déclaré : « OTA Cameroun 6,25 % · échéance 14 févr. 2031 ». Qui cherche un titre parle de sa maturité (7 décembre 2026, le client). */
+export const libelleDuTitre = (t: TitreDeclare, mot: "échéance" | "maturité" = "échéance"): string => `${t.instrument} ${TRESORS.find((x) => x.pays === t.tresor)?.court ?? t.tresor} ${tauxEnClair(t.taux)} % · ${mot} ${dateEnClair(t.echeance)}`;
 
 /** Le temps qui reste avant l'échéance, en années et en mois entiers ; absent si la date est passée ou mal écrite. */
 export function dureeRestante(echeance: string, aujourdhui: string): { ans: number; mois: number } | undefined {
@@ -182,6 +182,8 @@ export interface Annonce {
   deposeeLe: string;
   expireLe?: string;
   moderation?: { par: string; le: string; motif?: string };
+  /** Le retrait : par l'annonceur lui-même, ou par la maison avec un motif que l'annonceur lit. Il reste lisible de lui une semaine. */
+  retrait?: { par: "annonceur" | "maison"; le: string; motif?: string };
 }
 
 export interface Proposition {
@@ -272,7 +274,32 @@ export function publier(a: Annonce, par: string, le: string): Resultat<{ annonce
 export function retirer(a: Annonce, par: string, le: string, motif: string): Resultat<{ annonce: Annonce }> {
   if (a.etat !== "publiee") return non("Seule une annonce publiée peut être retirée.");
   if (motif.trim().length < 3) return non("Un motif est obligatoire pour retirer une annonce.");
-  return { ok: true, annonce: { ...a, etat: "retiree", moderation: { par, le, motif: motif.trim() } } };
+  return { ok: true, annonce: { ...a, etat: "retiree", moderation: { par, le, motif: motif.trim() }, retrait: { par: "maison", le, motif: motif.trim() } } };
+}
+
+/** Combien de jours son annonceur lit encore une annonce retirée ou expirée (7 décembre 2026, le client : « oui, une semaine »). */
+export const JOURS_DE_LECTURE_APRES_LA_FIN = 7;
+
+/** L'annonceur retire son annonce : possible tant qu'aucun accord ne vit sur elle ; les propositions ouvertes tombent avec elle. */
+export function retirerParLAnnonceur(a: Annonce, accords: Accord[], le: string): Resultat<{ annonce: Annonce }> {
+  if (a.etat !== "publiee") return non("Seule une annonce en ligne peut être retirée.");
+  if (accords.some((x) => x.annonceId === a.id && (x.etat === "accord_de_principe" || x.etat === "signe" || x.etat === "bloque"))) return non("Un accord est en cours sur cette annonce : elle ne peut pas être retirée avant qu'il soit réglé ou tombé.");
+  return { ok: true, annonce: { ...a, etat: "retiree", retrait: { par: "annonceur", le } } };
+}
+
+/** L'annonceur renouvelle : trente jours de plus à compter d'aujourd'hui, sans plafond. Une annonce expirée de moins d'une semaine se renouvelle aussi. */
+export function renouveler(a: Annonce, le: string): Resultat<{ annonce: Annonce }> {
+  if (a.etat !== "publiee" && a.etat !== "expiree") return non("Seule une annonce en ligne ou expirée peut être renouvelée.");
+  if (a.etat === "expiree" && !lisibleParSonAnnonceur(a, le)) return non("Cette annonce a expiré depuis plus d'une semaine : déposez-la de nouveau.");
+  return { ok: true, annonce: { ...a, etat: "publiee", expireLe: plusDeJours(le, JOURS_D_UNE_ANNONCE) } };
+}
+
+/** Ce que son annonceur lit : ses annonces en ligne, et, une semaine, celles qui ont expiré ou que la maison ou lui ont retirées. */
+export function lisibleParSonAnnonceur(a: Annonce, maintenant: string): boolean {
+  const fin = a.etat === "retiree" ? (a.retrait?.le ?? a.moderation?.le) : a.etat === "expiree" ? a.expireLe : undefined;
+  if (a.etat === "publiee") return true;
+  if (!fin) return false;
+  return Date.parse(maintenant) - Date.parse(fin) <= JOURS_DE_LECTURE_APRES_LA_FIN * 86_400_000;
 }
 
 /** Le desk refuse : un motif est obligatoire, l'annonceur le lit. */

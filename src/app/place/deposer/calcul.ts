@@ -57,7 +57,15 @@ export const enJourMoisAnnee = (iso: string): string => `${iso.slice(8, 10)}/${i
 /** Ce qui reste à renseigner pour relire l'annonce : une clef par chose, dite par l'écran. */
 export type Manque = "montant" | "prix" | "titre";
 
-export function calculer(b: Brouillon, reperes: Repere[], aujourdhui: string) {
+/**
+ * L'ANNONCE D'ACHAT SE DIT EN MONTANT (7 décembre 2026, le client : « des montants facial sans la valeur du titre ni le nombre de titres », « les conditions en moins »). Qui cherche un titre dit combien de facial il veut :
+ * la valeur d'un titre prend celle du Trésor (10 000 FCFA, partout au catalogue), le nombre s'en déduit, et le découpage est permis (à partir du facial minimum de la maison).
+ */
+export const NOMINAL_PAR_DEFAUT = 10_000;
+
+export function calculer(b0: Brouillon, reperes: Repere[], aujourdhui: string) {
+  const achat = b0.sens === "achete";
+  const b: Brouillon = achat ? { ...b0, source: "montant", nominal: b0.nominal || String(NOMINAL_PAR_DEFAUT), decoupage: true } : b0;
   const iso = enIso(b.date);
   const titre: TitreDeclare | null =
     b.tresor && b.instrument
@@ -93,5 +101,5 @@ export function calculer(b: Brouillon, reperes: Repere[], aujourdhui: string) {
   if (!valide.ok) manque.push("titre");
   /* Ce qui empêche le titre d'être complet, dit par le domaine : la barre du bas le répète, pour qu'on sache quoi toucher. */
   const detail = titre && !valide.ok ? valide.erreur : "";
-  return { titre, valide, detail, eTaux, eDate, eIsin, duree, nominal, nbTitres, facial, eMultiple, prixNum, valeur, repere, ecart, flux, manque, pret: manque.length === 0 };
+  return { achat, decoupage: b.decoupage, titre, valide, detail, eTaux, eDate, eIsin, duree, nominal, nbTitres, facial, eMultiple, prixNum, valeur, repere, ecart, flux, manque, pret: manque.length === 0 };
 }

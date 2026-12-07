@@ -61,3 +61,29 @@
   margin: 0;
   font-size: var(--t-6);
 }
+
+/* Deux onglets : le marché, mes annonces (planche « Mes annonces », 1B). */
+.onglets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+  padding: var(--s-2);
+  background: var(--tuile-fond);
+  border-radius: var(--tuile-rayon);
+}
+.onglet {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  min-height: 44px;
+  border-radius: calc(var(--tuile-rayon) - 4px);
+  color: var(--ink-2);
+  font-size: var(--t-4);
+  text-decoration: none;
+}
+.onglet[aria-current="page"] {
+  background: var(--sel, var(--gold));
+  color: var(--selink, var(--navy));
+  font-weight: 700;
+}

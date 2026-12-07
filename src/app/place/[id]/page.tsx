@@ -32,18 +32,18 @@ export default async function AnnoncePage({ params }: { params: Promise<{ id: st
         <EnTete titre={a.nom} phrase={`${a.sens === "vend" ? t("À vendre") : t("Recherché")} · ${fmtDate(a.deposeeLe)}`} />
         <section className={styles.resume}>
           <strong className={styles.facial}>{facialLisible(a.facialOffert)} FCFA</strong>
-          <span>{fmt(a.titresOfferts)} {t("titres")} · {a.decoupage ? t("découpage permis") : t("tout ou rien")}</span>
+          {a.sens === "vend" && <span>{fmt(a.titresOfferts)} {t("titres")} · {a.decoupage ? t("découpage permis") : t("tout ou rien")}</span>}
           <span className={styles.prix}>{prix}</span>
         </section>
         {a.titre && (
           <dl className={styles.detail}>
             <div><dt>{t("Trésor émetteur")}</dt><dd>{a.titre.tresor}</dd></div>
             <div><dt>{t("Instrument")}</dt><dd>{a.titre.instrument}</dd></div>
-            <div><dt>{t("Échéance")}</dt><dd>{dateEnClair(a.titre.echeance)}</dd></div>
+            <div><dt>{a.sens === "achete" ? t("Maturité") : t("Échéance")}</dt><dd>{dateEnClair(a.titre.echeance)}</dd></div>
             <div><dt>{a.titre.instrument === "BTA" ? t("Taux d'intérêt précompté") : t("Taux facial")}</dt><dd>{tauxEnClair(a.titre.taux)} %</dd></div>
             {a.titre.remboursement && <div><dt>{t("Remboursement")}</dt><dd>{t(LIBELLE_DU_REMBOURSEMENT[a.titre.remboursement])}</dd></div>}
             {a.titre.periodicite && <div><dt>{t("Coupons")}</dt><dd>{t(LIBELLE_DE_LA_PERIODICITE[a.titre.periodicite])}</dd></div>}
-            <div><dt>{t("Valeur nominale")}</dt><dd>{fmt(a.titre.nominal)} FCFA</dd></div>
+            {a.sens === "vend" && <div><dt>{t("Valeur nominale")}</dt><dd>{fmt(a.titre.nominal)} FCFA</dd></div>}
             {a.titre.isin && <div><dt>ISIN</dt><dd>{a.titre.isin}</dd></div>}
           </dl>
         )}

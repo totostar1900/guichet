@@ -30,6 +30,9 @@ const ROOT = path.resolve(__dirname, "../..");
  */
 const SUR_PLACE = [
   "src/components/CeQuiVousAttend.tsx",
+  /* L'ONGLET « MES ANNONCES » PORTE LE NOMBRE DE PROPOSITIONS À TRAITER (7 décembre 2026, planche « Mes annonces », 4A : « le compteur partout »). Le client l'a voulu, et la règle de deux sources ne s'y applique pas :
+     le nombre de l'onglet, la liste « À traiter » qu'il ouvre et l'avis de « Ce qui m'attend » viennent de la MÊME lecture (`propositionsATraiter`), donc ne peuvent pas se contredire. */
+  "src/app/place/page.tsx",
   /* LA BARRE DU GUIDE COMPTE UNE PROGRESSION, PAS UN CONTENU : « 3 / 8 »
      mesure le LECTEUR, et ses deux termes sortent de la même liste — ils ne
      peuvent donc pas se contredire. C'est exactement ce qui manquait au

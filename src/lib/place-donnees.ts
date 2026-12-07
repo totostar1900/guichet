@@ -31,6 +31,9 @@ import {
   quantiteOfferte,
   refuser,
   retirer,
+  retirerParLAnnonceur,
+  renouveler,
+  lisibleParSonAnnonceur,
   vuePublique,
   type Accord,
   type Annonce,
@@ -71,7 +74,7 @@ export const accords = async (maintenant = new Date().toISOString()): Promise<Ac
 export const ligneAdmise = (o: Offer): boolean => o.kind !== "FONDS" && o.nominal > 0 && !o.hidden;
 
 /** Le nom d'une annonce ou d'un accord : le titre que l'annonceur a décrit, sinon la ligne du catalogue qu'elle désigne. */
-const nomDe = (x: { titre?: TitreDeclare; offerId?: string }, offres: Offer[]): string => (x.titre ? libelleDuTitre(x.titre) : (offres.find((o) => o.id === x.offerId)?.title ?? x.offerId ?? ""));
+const nomDe = (x: { titre?: TitreDeclare; offerId?: string; sens?: Sens }, offres: Offer[]): string => (x.titre ? libelleDuTitre(x.titre, x.sens === "achete" ? "maturité" : "échéance") : (offres.find((o) => o.id === x.offerId)?.title ?? x.offerId ?? ""));
 
 /** La ligne du catalogue qu'une annonce désigne, ou que son titre décrit reconnaît : c'est elle qui donne le prix de repère. */
 export const ligneDeLAnnonce = (x: { titre?: TitreDeclare; offerId?: string }, offres: Offer[]): Offer | undefined =>
@@ -213,6 +216,106 @@ export async function retirerUneAnnonce(s: Session, id: string, motif: string): 
   await ecrire(KIND_ANNONCE, id, r.annonce, s.email ?? s.name);
   await audit("place.annonce_retiree", KIND_ANNONCE, id, { after: { etat: r.annonce.etat }, reason: motif });
   return { ok: true, id };
+}
+
+/** Une annonce, telle que son annonceur la lit : l'état, ce qui reste, ce qui l'attend. Jamais le nom de l'autre partie. */
+export interface AnnonceDeMoi extends AnnoncePublique {
+  nom: string;
+  etat: "publiee" | "sous_accord" | "expiree" | "retiree";
+  /** Les propositions ouvertes, à traiter. */
+  ouvertes: number;
+  /** Les jours avant l'expiration (annonce en ligne). */
+  joursRestants?: number;
+  /** L'accord de principe qui court : l'identifiant de sa page et les heures qui restent. */
+  accord?: { id: string; heures: number };
+  /** Qui a retiré, et le motif quand c'est la maison : l'annonceur le lit. */
+  retrait?: { par: "annonceur" | "maison"; motif?: string; le: string };
+}
+
+/** Les annonces de l'annonceur : celles en ligne, et, une semaine, celles qui ont expiré ou ont été retirées. */
+export async function mesAnnonces(userId: string, maintenant = new Date().toISOString()): Promise<AnnonceDeMoi[]> {
+  const [brutes, acc, offres, props] = await Promise.all([annonces(), accords(maintenant), repo().listOffers(), propositions()]);
+  return mettreAJourLesAnnonces(brutes, acc, maintenant)
+    .filter((a) => a.porteur === userId && lisibleParSonAnnonceur(a, maintenant))
+    .sort((x, y) => y.deposeeLe.localeCompare(x.deposeeLe))
+    .map((a) => {
+      const vivant = acc.find((x) => x.annonceId === a.id && x.etat === "accord_de_principe");
+      const sousAccord = acc.some((x) => x.annonceId === a.id && (x.etat === "accord_de_principe" || x.etat === "signe" || x.etat === "bloque"));
+      const etat = a.etat === "retiree" ? "retiree" : a.etat === "expiree" ? "expiree" : sousAccord ? "sous_accord" : "publiee";
+      const retrait = a.retrait ?? (a.etat === "retiree" && a.moderation ? { par: "maison" as const, le: a.moderation.le, motif: a.moderation.motif } : undefined);
+      return {
+        ...vuePublique(a, acc),
+        nom: nomDe(a, offres),
+        etat,
+        ouvertes: a.etat === "publiee" ? props.filter((p) => p.annonceId === a.id && p.etat === "ouverte").length : 0,
+        ...(a.etat === "publiee" && a.expireLe ? { joursRestants: Math.max(0, Math.ceil((Date.parse(a.expireLe) - Date.parse(maintenant)) / 86_400_000)) } : {}),
+        ...(vivant ? { accord: { id: vivant.id, heures: Math.max(0, Math.floor((Date.parse(vivant.expireLe) - Date.parse(maintenant)) / 3_600_000)) } } : {}),
+        ...(retrait ? { retrait } : {}),
+      };
+    });
+}
+
+export interface PropositionATraiter {
+  annonceId: string;
+  annonce: string;
+  id: string;
+  titres: number;
+  facial: number;
+  prix: number;
+  unite: UnitePrix;
+  sens: Sens;
+  le: string;
+}
+
+/** Les propositions ouvertes sur les annonces en ligne de l'annonceur, les plus récentes d'abord, sans nom. */
+export async function propositionsATraiter(userId: string, maintenant = new Date().toISOString()): Promise<PropositionATraiter[]> {
+  const [brutes, acc, offres, props] = await Promise.all([annonces(), accords(maintenant), repo().listOffers(), propositions()]);
+  const miennes = mettreAJourLesAnnonces(brutes, acc, maintenant).filter((a) => a.porteur === userId && a.etat === "publiee");
+  return props
+    .filter((p) => p.etat === "ouverte")
+    .flatMap((p) => {
+      const a = miennes.find((x) => x.id === p.annonceId);
+      return a ? [{ annonceId: a.id, annonce: nomDe(a, offres), id: p.id, titres: p.quantite, facial: facialDe(p.quantite, a.nominal), prix: p.prix, unite: a.unite, sens: a.sens, le: p.le }] : [];
+    })
+    .sort((x, y) => y.le.localeCompare(x.le));
+}
+
+/** L'annonceur retire son annonce : les propositions ouvertes tombent avec elle, et leurs auteurs en sont avisés. */
+export async function retirerMonAnnonce(s: Session, id: string): Promise<Gest> {
+  const maintenant = new Date().toISOString();
+  const [brutes, acc, props] = await Promise.all([annonces(), accords(maintenant), propositions()]);
+  const a = brutes.find((x) => x.id === id);
+  if (!a || a.porteur !== s.userId) return { ok: false, erreur: "Annonce introuvable." };
+  const r = retirerParLAnnonceur(a, acc, maintenant);
+  if (!r.ok) return { ok: false, erreur: r.erreur };
+  const par = s.email ?? s.name;
+  await ecrire(KIND_ANNONCE, id, r.annonce, par);
+  for (const p of props.filter((x) => x.annonceId === id && x.etat === "ouverte")) {
+    await ecrire(KIND_PROPOSITION, p.id, { ...p, etat: "retiree" }, par);
+    await aviser(p.porteur, "annonce retirée", "Une annonce sur laquelle vous aviez fait une proposition a été retirée par son annonceur. Ouvrez Guichet › Place pour voir les autres.");
+  }
+  await audit("place.annonce_retiree_par_son_annonceur", KIND_ANNONCE, id, { after: { etat: r.annonce.etat } });
+  return { ok: true, id };
+}
+
+/** L'annonceur renouvelle son annonce : trente jours de plus, sans plafond. */
+export async function renouvelerMonAnnonce(s: Session, id: string): Promise<Gest> {
+  const maintenant = new Date().toISOString();
+  const [brutes, acc] = await Promise.all([annonces(), accords(maintenant)]);
+  const a = mettreAJourLesAnnonces(brutes, acc, maintenant).find((x) => x.id === id);
+  if (!a || a.porteur !== s.userId) return { ok: false, erreur: "Annonce introuvable." };
+  const r = renouveler(a, maintenant);
+  if (!r.ok) return { ok: false, erreur: r.erreur };
+  await ecrire(KIND_ANNONCE, id, r.annonce, s.email ?? s.name);
+  await audit("place.annonce_renouvelee", KIND_ANNONCE, id, { before: { expireLe: a.expireLe }, after: { expireLe: r.annonce.expireLe } });
+  return { ok: true, id };
+}
+
+/** Le modèle d'un nouveau dépôt : l'annonce de l'annonceur, pour la redéposer à l'identique et en changer le prix. */
+export async function modeleDeDepot(userId: string, id: string): Promise<{ sens: Sens; titre: TitreDeclare; titres: number; prix: number; decoupage: boolean } | null> {
+  const a = (await annonces()).find((x) => x.id === id);
+  if (!a || a.porteur !== userId || !a.titre) return null;
+  return { sens: a.sens, titre: a.titre, titres: a.quantite, prix: a.prix, decoupage: a.decoupage };
 }
 
 export type AnnonceDuDesk = Annonce & { nom: string; ecartPct?: number; horsEcart: boolean; reconnu: boolean; sansRepere: boolean };
@@ -561,8 +664,20 @@ export async function reperesDuCatalogue(): Promise<Repere[]> {
  * (les accords), puisque le gabarit de l'application la fait à chaque page : ni les offres, ni les réglages.
  */
 export async function attentesDeLaPlace(userId: string, maintenant = new Date().toISOString()): Promise<Attente[]> {
-  const liste = await accords(maintenant);
-  return liste
+  const [liste, aTraiter] = await Promise.all([accords(maintenant), propositionsATraiter(userId, maintenant)]);
+  const propositionsAttendues: Attente[] = [...new Set(aTraiter.map((p) => p.annonceId))].map((annonceId) => {
+    const n = aTraiter.filter((p) => p.annonceId === annonceId).length;
+    return {
+      cle: `proposition-${annonceId}`,
+      quand: { key: "Proposition à traiter", params: {} },
+      chiffre: { key: "{n} à traiter", params: { n: String(n) } },
+      quoi: { key: "Votre annonce sur la Place a reçu {n} proposition(s) à accepter ou à refuser.", params: { n: String(n) } },
+      geste: "Traiter les propositions",
+      href: "/place?vue=mes",
+      ton: "annonce" as const,
+    };
+  });
+  const accordsAttendus = liste
     .filter((x) => (x.vendeur === userId || x.acheteur === userId) && x.etat === "accord_de_principe" && x.frais.vendeur && x.frais.acheteur && !x.signatures[x.vendeur === userId ? "vendeur" : "acheteur"])
     .map((x) => {
       const heures = Math.max(0, Math.floor((Date.parse(x.expireLe) - Date.parse(maintenant)) / 3_600_000));
@@ -576,4 +691,5 @@ export async function attentesDeLaPlace(userId: string, maintenant = new Date().
         ton: "annonce" as const,
       };
     });
+  return [...accordsAttendus, ...propositionsAttendues];
 }
