@@ -149,9 +149,14 @@ describe("l'aide se lit en pages", () => {
     const sansCible = famille(vises).filter((n) => !poses.has(n));
     expect(sansCible, `ces arrêts visent une cible qui n'existe nulle part : ${sansCible.join(", ")}`).toEqual([]);
     // Non-vacuité : les cibles déplacées par le démontage sont bien du nombre.
-    for (const n of ["info-insights", "info-sim", "info-glossaire", "info-aide", "colonne-recherche", "aide-chapitre"]) {
+    for (const n of ["info-insights", "info-sim", "info-glossaire", "info-aide", "colonne-recherche"]) {
       expect(famille(poses), `la cible « ${n} » a disparu du balisage`).toContain(n);
     }
+    /* Retiré le 7 décembre 2026 sur demande du client : la page d'un chapitre
+       n'ouvre plus de visite « Une réponse, une adresse ». */
+    const horsTests = tsx.filter((p) => !p.startsWith("src/test/")).map(lire).join("\n");
+    expect(horsTests, "la visite « Une réponse, une adresse » est revenue sur la page d'un chapitre").not.toContain("Une réponse, une adresse");
+    expect(horsTests, "la cible « aide-chapitre » est revenue").not.toContain("aide-chapitre");
     /* ET LES TEXTES EUX-MÊMES, qu'une cible présente ne garantit pas. */
     for (const phrase of [
       "C'est le support en libre-service de Guichet.", // l'arrêt sur la recherche

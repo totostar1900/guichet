@@ -38,7 +38,7 @@ export function ChapitreBrowser({ id, rows }: { id: string; rows: AideRow[] }) {
   }, []);
 
   return (
-    <div className={styles.chapitre} data-coach="aide-chapitre">
+    <div className={styles.chapitre}>
       {rows.map((r) => {
         const open = openSlug === r.slug;
         return (

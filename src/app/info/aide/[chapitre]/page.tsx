@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { DocBlockList } from "@/components/docs/DocBlocks";
-import { CoachMarks } from "@/components/mobile/CoachMarks";
 import { PUBLIC_DOCS } from "@/data/docs";
 import { getLang, getT } from "@/i18n/server";
 import { COMPANY } from "@/lib/config";
@@ -67,10 +66,6 @@ export default async function ChapitrePage({ params }: { params: Promise<{ chapi
           </a>
         </div>
         <GuideBar pos={{ label: `${t("Aide")} · ${c.title[lang]}` }} />
-        <CoachMarks
-          id={`aide-${c.id}`}
-          stops={[{ target: "aide-chapitre", title: t("Une réponse, une adresse"), text: t("Ouvrez une question : son adresse s'écrit dans la barre, elle se partage et se met en favori. La recherche y mène directement.") }]}
-        />
       </article>
     </Glissement>
   );
