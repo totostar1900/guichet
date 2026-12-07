@@ -1,5 +1,8 @@
 import { l, type DocPage } from "./types";
 
+/** Une phrase écrite en français seulement : l'anglais attend la validation du français (planche du 7 décembre 2026, « d oui »). */
+const fr = (s: string) => l(s, s);
+
 /**
  * The client help page : the only page rendered outside the desk (/info/aide).
  * Written for clients alone: answers, never procedures; no internal names.
@@ -17,6 +20,121 @@ export const AIDE: DocPage = {
   checkedOn: "2026-12-07",
   owner: "Desk",
   chapters: [
+    /* ─── LES SIX CHAPITRES « PAR PEUR » (7 décembre 2026, planche « Q&A pour rassurer », 1C) ───
+       Rangés par ce que le client redoute, pas par écran de l'application. Une réponse tient en quelques phrases,
+       dit le geste avant la menace, et garde « le capital n'est pas garanti » en toutes lettres (ETALON § 10).
+       FRANÇAIS D'ABORD (le client : « d oui ») : `fr()` écrit la phrase sans anglais ; l'anglais s'écrit une fois le français validé
+       par la direction et la conformité, et `aide-rassurer.test.ts` compte ce qui reste à traduire. */
+    {
+      id: "est-ce-sur",
+      title: fr("Est-ce sûr ?"),
+      promesse: fr("qui nous sommes, où va votre argent, comment vérifier par vous-même"),
+      blocks: [
+        {
+          type: "table",
+          head: [l("Question", "Question"), l("Réponse", "Answer")],
+          rows: [
+            [fr("Qui est derrière Guichet ?"), fr("Guichet est le service de Purpose Capital S.A., société de bourse agréée par la COSUMAF, la Commission de Surveillance du Marché Financier de l'Afrique Centrale. Son nom, son agrément et ses coordonnées sont écrits au pied de la page d'accueil.")],
+            [fr("Comment savoir que ce n'est pas une arnaque ?"), fr("Vérifiez trois choses vous-même, avant de verser quoi que ce soit. La société est-elle agréée ? Demandez-nous son numéro d'agrément et contrôlez-le auprès de la COSUMAF. Vos titres sont-ils inscrits à votre nom ? Ici, oui. Vous a-t-on promis de l'argent facile ? Un placement sérieux ne promet jamais de gain. En cas de doute, ne payez rien et écrivez-nous.")],
+            [fr("Où va mon argent, et qui peut y toucher ?"), fr("Votre compte espèces est ouvert à votre nom, et les titres que vous achetez sont inscrits à votre nom. Rien n'est débité sans votre accord : vous seul donnez les ordres, et chaque mouvement porte sa date de valeur.")],
+            [fr("Que ne me demandera-t-on jamais ?"), fr("Jamais votre code de connexion, ni un virement vers un compte personnel, ni de décider dans l'urgence. Si quelqu'un vous les demande en notre nom, arrêtez-vous : ce n'est pas nous. Un conseiller peut vous rappeler pour confirmer un ordre que vous avez déclaré, sans jamais vous demander de code.")],
+            [fr("Comment vérifier l'agrément ?"), fr("Le numéro d'agrément figure au pied de la page d'accueil. Pour le contrôler, adressez-vous à la COSUMAF : c'est elle, et non nous, qui peut le confirmer.")],
+            [fr("Quelqu'un m'a promis un gain : que faire ?"), fr("Ne versez rien et ne donnez aucun code. Aucun placement ne peut promettre un gain : le capital n'est pas garanti, et un rendement annoncé d'avance doit vous faire poser des questions. Écrivez-nous en nous disant ce qu'on vous a proposé : nous vous aidons à vérifier.")],
+          ],
+        },
+      ],
+    },
+    {
+      id: "est-ce-risque",
+      title: fr("Est-ce risqué ?"),
+      promesse: fr("attendre, revendre, perdre : ce qui peut arriver, et ce que vous pouvez faire"),
+      blocks: [
+        {
+          type: "table",
+          head: [l("Question", "Question"), l("Réponse", "Answer")],
+          rows: [
+            [fr("Pourquoi peu de lignes s'échangent-elles ?"), fr("Sur la bourse régionale, peu de lignes s'échangent à chaque séance : c'est son trait. Prévoyez donc un délai pour revendre, et ne placez pas ce dont vous pourriez avoir besoin à court terme. Revendre peut prendre du temps, ou se faire à un prix différent de celui que vous espériez.")],
+            [fr("Puis-je perdre de l'argent ?"), fr("Oui. Le capital n'est pas garanti : la valeur d'un titre peut baisser, et un émetteur peut ne pas tenir ses engagements. Ce que vous pouvez faire : répartir entre plusieurs lignes, ne placer que ce dont vous n'avez pas besoin à court terme, choisir une durée qui vous convient. Les performances passées ne préjugent pas des performances futures.")],
+            [fr("Que veut dire « capital non garanti » ?"), fr("Que personne ne s'engage à vous rendre la somme placée. Pour une obligation, l'émetteur s'engage à rembourser à l'échéance, à condition qu'il tienne ses engagements. Pour une action, aucun remboursement n'est prévu : vous détenez une part dont la valeur varie.")],
+            [fr("Et si je veux récupérer mon argent ?"), fr("Vous revendez vos titres, ou vous attendez l'échéance pour une obligation. Sur la Place de marché, vous pouvez proposer vos titres à un autre client : un accord n'est ni garanti ni immédiat. Gardez de côté une épargne de précaution, en dehors de vos placements.")],
+            [fr("Comment limiter le risque quand on débute ?"), fr("Commencez petit, avec un montant dont vous pouvez vous passer. Répartissez entre plusieurs sociétés ou plusieurs échéances. Lisez la ligne avant d'agir : chaque chiffre y est expliqué. Prenez le temps : rien ne vous presse, et personne ne devrait vous presser.")],
+            [fr("Que se passe-t-il si un émetteur ne paie pas ?"), fr("Vous pouvez être payé en retard, en partie, ou perdre une part de la somme placée. C'est le risque d'émetteur : il varie d'un émetteur à l'autre et n'est jamais nul. C'est pourquoi on répartit ses placements.")],
+          ],
+        },
+      ],
+    },
+    {
+      id: "comment-ca-marche",
+      title: fr("Comment ça marche ?"),
+      promesse: fr("la bourse, les deux marchés, la Place : les mécanismes en mots simples"),
+      blocks: [
+        {
+          type: "table",
+          head: [l("Question", "Question"), l("Réponse", "Answer")],
+          rows: [
+            [fr("Qu'est-ce que la bourse ?"), fr("Un lieu, ici la bourse régionale de l'Afrique centrale, où se rencontrent ceux qui ont de l'épargne et ceux qui cherchent à financer un projet : un État, une société. L'épargnant prête ou prend une part ; l'émetteur reçoit de quoi financer ses projets.")],
+            [fr("Marché primaire, marché secondaire : quelle différence ?"), fr("Le marché primaire, c'est l'émission : l'État ou la société vend ses titres pour la première fois, et vous déclarez une intention. Une intention n'est pas une garantie d'allocation. Le marché secondaire, c'est la revente : des titres déjà émis changent de mains entre épargnants, à un prix qui varie. La Place de marché de Guichet est le secondaire entre clients.")],
+            [fr("Obligation, action, fonds : quelle différence ?"), fr("Une obligation est un prêt : vous prêtez, l'émetteur verse des intérêts, le coupon, et rembourse à l'échéance. Une action est une part du capital d'une société : sa valeur varie, et elle peut verser un dividende. Un fonds regroupe l'épargne de plusieurs personnes dans plusieurs lignes, gérées par des professionnels agréés.")],
+            [fr("Pourquoi le prix d'un titre change-t-il ?"), fr("Parce que le prix naît de l'offre et de la demande : si plus de personnes veulent acheter que vendre, il monte ; dans le cas inverse, il baisse. Il bouge aussi avec les taux et avec les nouvelles de l'émetteur. Sur un marché où peu de lignes s'échangent, un prix peut rester inchangé simplement parce qu'il n'y a pas eu d'échange.")],
+            [fr("Qu'est-ce que la Place de marché ?"), fr("C'est l'endroit où un client propose ses titres à un autre, ou cherche à en acheter. Vous déposez une annonce, vous recevez des propositions, et rien ne se conclut sans votre accord. Un accord n'est ni garanti ni immédiat.")],
+            [fr("Que veut dire « coupon couru » ?"), fr("C'est l'intérêt déjà couru depuis le dernier paiement d'une obligation, jusqu'au jour où l'on achète. Celui qui vend le reçoit du nouvel acheteur, qui touchera ensuite le coupon entier. Il est compris dans le rendement affiché, qui est un calcul et non une promesse.")],
+          ],
+        },
+      ],
+    },
+    {
+      id: "la-monnaie",
+      title: fr("Et la monnaie ?"),
+      promesse: fr("franc CFA, taux, inflation : ce que cela change pour votre épargne"),
+      blocks: [
+        {
+          type: "table",
+          head: [l("Question", "Question"), l("Réponse", "Answer")],
+          rows: [
+            [fr("Le franc CFA et la bourse régionale : quel lien ?"), fr("Les titres de la zone sont libellés en francs CFA, la monnaie de la zone CEMAC : vous placez et vous êtes payé dans cette monnaie.")],
+            [fr("Pourquoi un taux monte-t-il, et que change-t-il pour moi ?"), fr("Le taux est le prix de l'argent prêté. Quand les taux montent, les nouvelles obligations rapportent davantage, et les anciennes, qui rapportent moins, se revendent un peu moins cher. Si vous gardez une obligation jusqu'à l'échéance, ce mouvement de prix ne change pas ce que son émetteur s'est engagé à vous payer.")],
+            [fr("Qu'est-ce que l'inflation pour mon épargne ?"), fr("C'est la hausse générale des prix : avec la même somme, on achète un peu moins chaque année. Un placement dont le rendement reste inférieur à l'inflation perd de son pouvoir d'achat, même si le nombre de francs augmente.")],
+            [fr("Que veut dire « rendement brut » ?"), fr("C'est ce que rapporte un placement avant déduction des frais et de l'impôt éventuel. Un rendement est un calcul, pas une promesse : il suppose que l'émetteur paie, et que l'on garde le titre jusqu'à l'échéance.")],
+            [fr("Pourquoi les États empruntent-ils ?"), fr("Pour financer leurs dépenses, comme des routes, des écoles ou des hôpitaux, ou pour rembourser d'anciennes dettes. Ils émettent des bons et des obligations que des épargnants de la zone peuvent acheter ; en échange, ils versent des intérêts.")],
+            [fr("Qu'est-ce qu'un bon du Trésor ?"), fr("Un prêt de courte durée que vous consentez à un État. Il est remboursé à l'échéance avec l'intérêt convenu, et sa durée est connue d'avance. Le capital n'est pas garanti : tout dépend de l'émetteur.")],
+          ],
+        },
+      ],
+    },
+    {
+      id: "combien-ca-coute",
+      title: fr("Combien ça coûte ?"),
+      promesse: fr("une seule ligne, « Frais », lue avant d'agir"),
+      blocks: [
+        {
+          type: "table",
+          head: [l("Question", "Question"), l("Réponse", "Answer")],
+          rows: [
+            [fr("Que vais-je payer, au total ?"), fr("Avant chaque ordre, l'estimation et le récapitulatif affichent une seule ligne : « Frais », le total à payer. Vous la lisez avant de confirmer ; elle figure ensuite sur l'avis.")],
+            [fr("Y a-t-il des frais cachés ?"), fr("Les frais que vous couvrez sont tous dans cette ligne, au même montant sur l'estimation, le récapitulatif, l'avis et l'annexe. Quand le barème change, le changement ne prend effet qu'après un préavis de 30 jours.")],
+            [fr("Puis-je être débité sans l'avoir accepté ?"), fr("Non. Rien n'est débité sans votre accord : vous confirmez chaque ordre vous-même, après avoir lu le total.")],
+            [fr("Où lire mes frais avant d'agir ?"), fr("Sur l'estimation, puis sur le récapitulatif qui précède la confirmation. Après l'opération, vous les retrouvez sur l'avis et sur l'annexe, avec la même ligne.")],
+          ],
+        },
+      ],
+    },
+    {
+      id: "si-ca-se-passe-mal",
+      title: fr("Et si ça se passe mal ?"),
+      promesse: fr("se faire entendre, réclamer, être accompagné"),
+      blocks: [
+        {
+          type: "table",
+          head: [l("Question", "Question"), l("Réponse", "Answer")],
+          rows: [
+            [fr("Comment réclamer ?"), fr("Écrivez-nous depuis « Nous contacter », ou par les coordonnées écrites au pied de la page d'accueil. La page « Réclamations » décrit la marche à suivre.")],
+            [fr("Qui me répond ?"), fr("Votre conseiller, en français ou en anglais, avec des mots simples. Le message est déjà écrit dans « Nous contacter » : il suffit de l'envoyer.")],
+            [fr("Je ne comprends pas un mot : que faire ?"), fr("Touchez le petit « i » à côté du terme, ou ouvrez le glossaire : chaque mot y est défini une fois. Si une explication manque, dites-le-nous et nous l'ajoutons.")],
+            [fr("Je me suis déjà fait arnaquer : par où commencer ?"), fr("À votre rythme. Regardez avant d'agir : rien ne vous oblige à investir. Posez vos questions à votre conseiller avant tout ordre. Vous seul donnez les ordres, et rien n'est débité sans votre accord.")],
+          ],
+        },
+      ],
+    },
     {
       id: "guichet",
       title: l("Ce que Guichet fait pour vous", "What Guichet does for you"),

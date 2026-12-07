@@ -11,7 +11,7 @@ const vm = () => lire("src/lib/domain/vitrine-messages.ts");
  * LA VITRINE ET L'INTRO UNIQUE (14 novembre 2026, planche « vitrine et intro », options 1A et 2A).
  * Les décisions du 12 octobre tiennent : un seul bouton en tête, aucun taux, aucun rendement, aucun montant. Ce qui change est dit ici, et gardé.
  */
-describe("la vitrine : sept écrans, un par lecture, qui s'arrêtent comme des statuts, sur un seul fond bleu nuit (18 novembre 2026)", () => {
+describe("la vitrine : huit écrans, un par lecture, qui s'arrêtent comme des statuts, sur un seul fond bleu nuit (18 novembre 2026)", () => {
   const v = lire("src/app/Accueil.tsx");
   const css = lire("src/app/Accueil.module.css");
   /* Une tranche de source : de son début à la première fin qui le suit. */
@@ -19,8 +19,8 @@ describe("la vitrine : sept écrans, un par lecture, qui s'arrêtent comme des s
   const code = v.replace(/\/\*[\s\S]*?\*\//g, "");
   const g = lire("src/app/globals.css");
 
-  it("a sept écrans : le titre, les produits, investir, la région, « en toute sérénité », « à chaque étape », l'espace dédié, et un message tiré au hasard dans les cinq premiers", () => {
-    expect((v.match(/<section className=/g) ?? []).length, "la vitrine n'a plus sept écrans").toBe(7);
+  it("a huit écrans : le titre, les produits, investir, la région, « en toute sérénité », « à chaque étape », une question tirée au hasard, l'espace dédié, et un message tiré au hasard dans les cinq premiers", () => {
+    expect((v.match(/<section className=/g) ?? []).length, "la vitrine n'a plus huit écrans").toBe(8);
     expect(v).toMatch(/const m = tirerLesMessages\(\);/);
     for (const k of ["hub", "futur", "investir", "region", "vous"]) expect(v, `le message « ${k} » n'est plus tiré`).toContain(`titre(m.${k})`);
     expect(code).toContain('t("À chaque étape, à vos côtés.")');
@@ -116,7 +116,11 @@ describe("la vitrine : sept écrans, un par lecture, qui s'arrêtent comme des s
       expect(code, `le lien ${h} a disparu`).toContain(`href="${h}"`);
       expect(estPublic(h), `${h} n'est pas public`).toBe(true);
     }
-    for (const h of ["/info/eclairages", "/info/aide"]) expect(code, `le lien ${h} est revenu dans le pied de l'accueil`).not.toContain(`href="${h}"`);
+    expect(code, "le lien /info/eclairages est revenu dans le pied de l'accueil").not.toContain('href="/info/eclairages"');
+    /* « Aide » n'est pas dans le pied : seul l'écran « une question, une réponse » (7 décembre 2026, planche 3A) porte un lien vers toutes les questions, et il n'est pas dans l'espace dédié. */
+    const duPied = code.slice(code.indexOf("styles.pied"));
+    expect(duPied, "le lien /info/aide est revenu dans le pied de l'accueil").not.toContain('href="/info/aide"');
+    expect(tranche(code, "styles.lienAide", "</nav>"), "l'écran de la question a perdu son lien vers toutes les questions").toContain('href="/info/aide"');
     for (const phrase of ["Société de bourse agréée COSUMAF · n° COSUMAF-SDB-01/2026", "Prêtez aux États et aux institutions de la zone", "Ce que chaque placement peut vous apporter", "Les conditions de chaque placement vous sont remises avant toute décision", "Un conseiller vous répond, en français et sans jargon", "Voici ce que vous y trouvez", "Et aussi : l'épargne programmée", "Où va votre argent", "Ce que vous risquez"]) expect(code, `« ${phrase} » est revenu`).not.toContain(phrase);
   });
 

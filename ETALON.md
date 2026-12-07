@@ -901,6 +901,8 @@ d'un **repère**, jamais d'une alerte ; la **vérité** est celle de la loi, jam
 | **Un seul lien vers le texte opposable** | « Risques et limites » ; la leçon pédagogique y est déjà citée, deux liens font du bruit |
 | **Le rouge est réservé au faux ou au refusé** | une baisse de cours se colore par son signe, un risque ne se colore pas |
 
+**Le Q&A qui rassure (7 décembre 2026, planche « Q&A pour rassurer »).** Une banque de questions se range **par peur du client** (« Est-ce sûr ? », « Est-ce risqué ? », « Comment ça marche ? », « Et la monnaie ? », « Combien ça coûte ? », « Et si ça se passe mal ? »), pas par écran. Une réponse : « en bref », le geste, ce qui peut arriver en toutes lettres, un lien. **Une seule source** (`aide.ts`) ; le parcours de cinq minutes, l'écran tiré au hasard de la vitrine et les cinq du jour **la lisent**, ils ne la recopient pas. Les cinq du jour sont **stables dans la journée** (graine = la date) : une réponse introuvable la seconde fois nourrit le doute chez qui a déjà été trompé. Sur la vitrine, « garanti », « gain », « taux », « rendement » ne paraissent que dans une phrase qui les nie. Le français se valide avant l'anglais (`fr()` dans `aide.ts`, compté par `aide-rassurer.test.ts`).
+
 *Un texte de risque nouveau passe par la discussion (`guichet-maquette`), est confronté aux références (`guichet-benchmark`) et ne s'écrit en anglais qu'avec son
 français validé.*
 

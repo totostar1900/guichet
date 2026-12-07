@@ -62,6 +62,19 @@
 .mot {
   color: var(--marque-or-sombre);
 }
+/* L'écran « une question, une réponse » : l'étiquette dit d'où vient la phrase, la question tient en un titre plus bas que les autres. */
+.demande {
+  margin: 0;
+  font-size: var(--t-2);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--on-navy-2);
+}
+.ecran .question {
+  font-size: var(--t-8);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
 .chapeau {
   margin: 0;
   font-size: var(--t-5);
@@ -308,12 +321,14 @@
 }
 
 /* ---------- Le pied de la page : trois vrais liens, et le nom de la maison ---------- */
-.liens {
+.liens,
+.lienAide {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-5);
 }
-.liens a {
+.liens a,
+.lienAide a {
   font-size: var(--t-3);
   font-weight: 600;
   color: var(--on-navy);
@@ -323,7 +338,8 @@
   border: 1px solid color-mix(in srgb, var(--on-navy) 30%, transparent);
   background: color-mix(in srgb, var(--on-navy) 7%, transparent);
 }
-.liens a:hover {
+.liens a:hover,
+.lienAide a:hover {
   background: color-mix(in srgb, var(--on-navy) 14%, transparent);
 }
 .contacts {

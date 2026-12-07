@@ -77,7 +77,9 @@ describe("l'aide se lit en pages", () => {
     expect(src, "un accordéon est revenu sur l'index de l'aide").not.toMatch(/FoldSection|FoldAll/);
     expect(code("src/app/info/aide/page.tsx"), "un accordéon est revenu sur l'index de l'aide").not.toMatch(/FoldSection|FoldAll/);
     // Non-vacuité : les huit chapitres sont bien ceux qu'on attend (le huitième, « La Place de marché », est entré à l'ouverture de la place, le 28 novembre 2026).
-    expect(PUBLIC_DOCS[0]?.chapters.length, "l'aide n'a plus ses huit chapitres").toBe(8);
+    // Six chapitres « par peur » (7 décembre 2026, planche « Q&A pour rassurer ») s'ajoutent aux huit : quatorze, les six premiers.
+    expect(PUBLIC_DOCS[0]?.chapters.length, "l'aide n'a plus ses quatorze chapitres").toBe(14);
+    expect(PUBLIC_DOCS[0]?.chapters.slice(0, 6).map((c) => c.id), "les six chapitres par peur ne sont plus en tête").toEqual(["est-ce-sur", "est-ce-risque", "comment-ca-marche", "la-monnaie", "combien-ca-coute", "si-ca-se-passe-mal"]);
   });
 
   /* CHAQUE CHAPITRE DIT CE QU'ON Y TROUVE, puisqu'il ne compte plus. */

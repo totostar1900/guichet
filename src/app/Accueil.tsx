@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { getLang, getT } from "@/i18n/server";
 import { COMPANY } from "@/lib/config";
-import { MOTS_CLES, tirerLesMessages, tirerLesPhrases } from "@/lib/domain/vitrine-messages";
+import { MOTS_CLES, tirerLesMessages, tirerLesPhrases, tirerUneQuestion } from "@/lib/domain/vitrine-messages";
+import { aideRows } from "@/lib/guide-index";
 import { FamilleDessin } from "@/components/accueil/FamilleDessin";
 import { CarteCemac } from "@/components/accueil/CarteCemac";
 import { CourbeFinanciere } from "@/components/accueil/CourbeFinanciere";
@@ -10,7 +11,7 @@ import { TraceSurVue } from "@/components/accueil/TraceSurVue";
 import styles from "./Accueil.module.css";
 
 /**
- * L'accueil d'un visiteur qui n'est pas connecté : SEPT ÉCRANS, UN PAR LECTURE, SUR UN SEUL FOND BLEU NUIT (18 novembre 2026).
+ * L'accueil d'un visiteur qui n'est pas connecté : HUIT ÉCRANS, UN PAR LECTURE, SUR UN SEUL FOND BLEU NUIT (18 novembre 2026).
  *
  * Un écran, un message, et la page S'ARRÊTE à chaque écran, comme les statuts d'une messagerie (« scroll-snap-type: y mandatory » et « scroll-snap-stop: always », « globals.css »).
  *   1 · le titre, sur un fond de courbe financière (le client a retiré la ligne d'agrément de cet écran : elle est au dernier) ;
@@ -19,7 +20,8 @@ import styles from "./Accueil.module.css";
  *   4 · la région, sur la carte de la zone CEMAC ;
  *   5 · « en toute sérénité » : le sérieux de la maison, à plat, icônes qui se dessinent ;
  *   6 · « à chaque étape » : l'accompagnement, à plat ;
- *   7 · un espace dédié : les conseillers, le risque de perte en capital, les trois liens du pied, et la maison (nom, agrément, version).
+ *   7 · une question, une réponse : tirée au hasard dans l'Aide à chaque visite, réponse en entier (7 décembre 2026) ;
+ *   8 · un espace dédié : les conseillers, le risque de perte en capital, les trois liens du pied, et la maison (nom, agrément, version).
  * LES MESSAGES CHANGENT À CHAQUE VISITE : plusieurs variantes par écran, une tirée côté serveur (`vitrine-messages.ts`) ; les phrases des écrans 3, 5, 6 et 7 aussi (« PHRASES »), et un mot par titre prend l'or (« MOTS_CLES »).
  * LES BOUTONS D'ENTRÉE NE SONT PAS DANS LA PAGE : la bande basse (PorteVitrine) ; au large, la pastille du haut.
  * Aucun titre jaune (le client : « retirer tous les titres jaunes ») : plus d'étiquette dorée au-dessus des titres, et plus de numéros.
@@ -47,6 +49,8 @@ export async function Accueil() {
   const m = tirerLesMessages();
   const ph = tirerLesPhrases();
   const lang = await getLang();
+  /* L'écran « une question, une réponse » : tirée côté serveur à chaque visite, lue dans l'Aide (jamais recopiée). */
+  const laQuestion = aideRows(lang).find((r) => r.slug === tirerUneQuestion());
   const titre = (msg: string) => avecMotCle(t(msg), MOTS_CLES[msg]?.[lang === "en" ? 1 : 0]);
 
   const produits: Rangee[] = [
@@ -136,7 +140,27 @@ export async function Accueil() {
         </div>
       </section>
 
-      {/* ÉCRAN 7 · L'ESPACE DÉDIÉ : les conseillers, le risque écrit, les trois liens, et la maison (nom, agrément, version). */}
+      {/* ÉCRAN 7 · UNE QUESTION, UNE RÉPONSE (planche « Q&A pour rassurer », 3A) : la réponse est écrite en entier, sans bouton « suivante » ; un seul lien mène à toutes les questions. Se tait si la question manque. */}
+      {laQuestion && (
+        <section className={styles.ecran}>
+          <div className={styles.col}>
+            <p className={styles.demande} data-anim="">
+              {t("Vous vous demandez peut-être…")}
+            </p>
+            <h2 className={styles.question} data-anim="">
+              {laQuestion.q}
+            </h2>
+            <p className={styles.chapeau} data-anim="">
+              {laQuestion.a}
+            </p>
+            <nav className={styles.lienAide} aria-label={t("Pour en savoir plus")} data-anim="">
+              <Link href="/info/aide">{t("Toutes les questions")}</Link>
+            </nav>
+          </div>
+        </section>
+      )}
+
+      {/* ÉCRAN 8 · L'ESPACE DÉDIÉ : les conseillers, le risque écrit, les trois liens, et la maison (nom, agrément, version). */}
       <section className={`${styles.ecran} ${styles.pied}`}>
         <div className={styles.col}>
           <p className={styles.conseillers} data-anim="">

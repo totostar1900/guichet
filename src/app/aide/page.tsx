@@ -7,7 +7,7 @@ import styles from "@/components/Feuillet.module.css";
 import { Glissement } from "@/components/mobile/Glissement";
 import { EnTete } from "@/components/EnTete";
 import { aideRows } from "@/lib/guide-index";
-import { QUESTIONS_DU_JOUR } from "@/lib/guide-index-shared";
+import { cinqDuJour } from "@/lib/guide-index-shared";
 import { QuestionsDuJour } from "./QuestionsDuJour";
 import { PreventionFraude } from "@/components/PreventionFraude";
 
@@ -54,7 +54,7 @@ export default async function AidePage() {
   const t = await getT();
   const lang = await getLang();
   const rows = aideRows(lang);
-  const duJour = QUESTIONS_DU_JOUR.map((s) => rows.find((r) => r.slug === s)).filter((r): r is NonNullable<typeof r> => Boolean(r));
+  const duJour = cinqDuJour(rows, new Date().toISOString().slice(0, 10));
 
   return (
     <Glissement>
@@ -67,6 +67,8 @@ export default async function AidePage() {
 
           <Rubriques
             items={[
+              /* LE PARCOURS DE CINQ MINUTES (planche « Q&A pour rassurer », 1C) : il range des questions de l'Aide, il n'écrit rien. */
+              { href: "/info/comprendre", nom: t("Comprendre en cinq minutes"), quoi: t("Cinq étapes, des mots simples, rien ne presse.") },
               ...AIDE_PAGES.map((p) => ({ href: p.href, nom: t(p.label), quoi: t(p.hint) })),
               /* LES MENTIONS NE SONT PAS DANS LA TABLE DU RAIL, et c'est
                  voulu : elles se lisent une fois, à l'ouverture du compte, et

@@ -466,4 +466,10 @@ export const EN_COMPRENDRE: Record<string, string> = {
   "Le règlement : vos titres restent chez votre teneur de compte. Le paiement des fonds et la livraison des titres sont initiés par chacune des parties ; l'échange est réglé quand la livraison est confirmée.": "Settlement: your securities stay with your account keeper. Each party initiates its own payment of funds and delivery of securities; the exchange is settled when delivery is confirmed.",
   "précompté": "pre-deducted",
   "Un bon se rembourse à l'échéance et se cote en taux, pas en prix : pas de choix de remboursement, pas de prix à donner, et le taux est celui du communiqué.": "A bill is repaid at maturity and is quoted by rate, not by price: no choice of repayment, no price to give, and the rate is the one in the notice.",
+  /* Le parcours de cinq minutes et l'écran « une question, une réponse » (7 décembre 2026) : le chrome seulement ; les réponses de l'Aide attendent la validation du français. */
+  "Comprendre en cinq minutes": "Understand in five minutes",
+  "Cinq étapes, à lire dans l'ordre ou par question. Rien ne presse.": "Five steps, to read in order or question by question. There is no rush.",
+  "Cinq étapes, des mots simples, rien ne presse.": "Five steps, plain words, no rush.",
+  "Vous vous demandez peut-être…": "You may be wondering…",
+  "Toutes les questions": "All the questions",
 };

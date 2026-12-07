@@ -1,0 +1,38 @@
+.etape {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--titre-gap);
+}
+.titre {
+  margin: 0;
+  font-size: var(--t-6);
+  font-weight: 700;
+  color: var(--ink);
+}
+.minutes {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.question {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-2);
+}
+.question h3 {
+  margin: 0;
+  font-size: var(--t-5);
+  font-weight: 600;
+  color: var(--ink);
+}
+.question p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.pied {
+  margin: 0;
+  color: var(--ink-2);
+}
+.pied a {
+  color: var(--gold);
+}
