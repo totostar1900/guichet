@@ -56,6 +56,16 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--titre-gap);
 }
+/* LA PAGE PORTE LA CLASSE DU DOCUMENT (son en-tête « Mis à jour »), dont « .doc ul » donne 22 px de retrait et 6 px sous chaque ligne aux listes : les rangées de « Rubriques » (les cinq du jour, « Apprendre », « Le cadre ») en sortaient plus étroites que celles des chapitres (9 décembre 2026, choix B). « ul[class] » pèse plus que « .doc ul » sans le surcharger. */
+.groupe ul[class] {
+  margin: 0;
+  padding-left: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+.groupe ul[class] > li {
+  margin: 0;
+}
 /* Le titre d'un groupe est à plat, au-dessus de ses rangées : capitales de 12 px, comme les titres de bloc. */
 .groupe h2 {
   margin: 0;

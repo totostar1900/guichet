@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { AIDE } from "@/data/docs/aide";
 import { aideRows } from "@/lib/guide-index";
-import { GROUPES_DE_L_AIDE, RENVOIS, VOIR_AUSSI } from "@/lib/guide-index-shared";
+import { GROUPES_DE_L_AIDE, RENVOIS, VOIR_AUSSI, jourDuCameroun } from "@/lib/guide-index-shared";
 import { AIDE_PAGES } from "@/lib/nav-groups";
 import { estPublic } from "@/lib/porte";
 import { ACTOR_LABEL, type ActorKind } from "@/components/Illustrations";
@@ -149,5 +149,17 @@ describe("l'aide est UNE page, à l'adresse du siège, ouverte à tous (9 décem
     const page = lire("src/app/aide/page.tsx");
     expect(page).toContain("<PreventionFraude ligne />");
     expect(page, "« Nous contacter » est offert hors session").toMatch(/session \? rubriques\(\["contact"\]\)/);
+  });
+});
+
+describe("la page d'aide : mêmes rangées partout, et le jour des cinq questions est celui du Cameroun (9 décembre 2026)", () => {
+  it("change de jour à minuit à Douala, pas à minuit UTC", () => {
+    expect(jourDuCameroun(new Date("2026-12-09T22:59:00Z")), "avant minuit local").toBe("2026-12-09");
+    expect(jourDuCameroun(new Date("2026-12-09T23:01:00Z")), "après minuit local").toBe("2026-12-10");
+    expect(lire("src/app/aide/page.tsx")).toContain("cinqDuJour(rows, jourDuCameroun())");
+  });
+
+  it("neutralise le retrait que la classe du document donne aux listes de la page", () => {
+    expect(lire("src/app/info/aide/aide.module.css")).toMatch(/\.groupe ul\[class\] \{[^}]*padding-left: 0;/);
   });
 });

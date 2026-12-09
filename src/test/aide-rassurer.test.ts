@@ -94,7 +94,7 @@ describe("les cinq questions du jour", () => {
   });
   it("la page ne tire pas au hasard à chaque ouverture", () => {
     const src = lire("src/app/aide/page.tsx");
-    expect(src).toMatch(/cinqDuJour\(rows, new Date\(\)\.toISOString\(\)\.slice\(0, 10\)\)/);
+    expect(src, "le tirage doit suivre le jour du Cameroun, pas un hasard par ouverture").toMatch(/cinqDuJour\(rows, jourDuCameroun\(\)\)/);
     expect(src).not.toMatch(/Math\.random/);
   });
 });

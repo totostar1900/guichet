@@ -6,7 +6,7 @@ import { getSession } from "@/lib/auth";
 import { COMPANY } from "@/lib/config";
 import { fmtDate } from "@/lib/format";
 import { aideRows } from "@/lib/guide-index";
-import { cinqDuJour } from "@/lib/guide-index-shared";
+import { cinqDuJour, jourDuCameroun } from "@/lib/guide-index-shared";
 import { AIDE_PAGES } from "@/lib/nav-groups";
 import docStyles from "@/components/docs/Document.module.css";
 import aide from "../info/aide/aide.module.css";
@@ -50,7 +50,7 @@ export default async function AidePage() {
     promesse: c.promesse?.[lang],
     rows: rows.filter((r) => r.chapter === c.id),
   }));
-  const duJour = cinqDuJour(rows, new Date().toISOString().slice(0, 10));
+  const duJour = cinqDuJour(rows, jourDuCameroun());
   const wa = `https://wa.me/${COMPANY.phone.replace(/\D/g, "")}?text=${encodeURIComponent(t("Bonjour, j'ai une question sur Guichet…"))}`;
   /* Les rubriques du rail, lues dans la même table (`AIDE_PAGES`), rangées par groupe. Une sous-page d'une rubrique n'est pas listée à part. */
   const toutes = AIDE_PAGES.map((p) => ({ key: p.key, sousDe: p.sousDe, href: p.href, nom: t(p.label), quoi: t(p.hint) }));

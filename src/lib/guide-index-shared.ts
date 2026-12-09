@@ -47,6 +47,9 @@ export function hasardDuJour(jour: string): () => number {
   };
 }
 
+/** LE JOUR DES CINQ QUESTIONS EST CELUI DU CAMEROUN (9 décembre 2026, choix du client) : la liste change à minuit à Douala (UTC+1), pas à 1 h du matin comme avec la date UTC. « sv-SE » écrit AAAA-MM-JJ. */
+export const jourDuCameroun = (d: Date = new Date()): string => d.toLocaleDateString("sv-SE", { timeZone: "Africa/Douala" });
+
 /** Cinq questions du jour : une de sécurité d'abord, quatre autres des cinq autres chapitres, dans l'ordre tiré. */
 export function cinqDuJour(rows: AideRow[], jour: string): AideRow[] {
   const h = hasardDuJour(jour);
