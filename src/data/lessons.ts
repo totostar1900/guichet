@@ -113,7 +113,7 @@ export const FIRST_COURSE: Lesson[] = [
     body: [
       "Le cours est le dernier prix échangé en séance. Le dividende brut est ce que la société verse par action chaque année, s'il est maintenu : divisé par le cours, il donne le rendement du dividende.",
       "Le PER (cours divisé par le bénéfice par action) dit combien d'années de bénéfice vous payez. Entre 5 et 12 est courant sur les marchés africains ; au-dessus, le marché paie une croissance attendue ou la rareté du titre.",
-      "Une action n'a pas d'échéance ni de capital garanti : le cours monte et descend, le dividende dépend des résultats et de l'assemblée.",
+      "Une action n'a pas d'échéance et comporte un risque de perte en capital : le cours monte et descend, le dividende dépend des résultats et de l'assemblée.",
     ],
     widget: "equity",
     quiz: { q: "Une action cote 45 000 FCFA et verse 2 500 FCFA de dividende brut. Son rendement du dividende est…", options: ["5,6 %", "2,5 %", "18 %"], answer: 0, why: "2 500 / 45 000 = 5,6 % : avant retenue à la source." },

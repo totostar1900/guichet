@@ -24,13 +24,13 @@ describe("la banque de questions « par peur »", () => {
       expect(r.a.trim().length, `« ${r.q} » n'a pas de vraie réponse`).toBeGreaterThan(60);
     }
   });
-  it("garde le ton de ETALON § 10 : aucune capitale d'alerte, aucun point d'exclamation, « capital non garanti » en toutes lettres", () => {
+  it("garde le ton de ETALON § 10 : aucune capitale d'alerte, aucun point d'exclamation, « risque de perte en capital » en toutes lettres", () => {
     for (const r of banque) {
       expect(`${r.q} ${r.a}`, `« ${r.q} » alerte`).not.toMatch(/ATTENTION|DANGER|!/);
       expect(`${r.q} ${r.a}`, `« ${r.q} » promet`).not.toMatch(/sans risque|risque z[ée]ro|rendement assur|gain assur|100 ?%/i);
     }
     const perdre = rows.find((r) => r.slug === "puis-je-perdre-de-l-argent")!;
-    expect(perdre.a).toMatch(/le capital n'est pas garanti/i);
+    expect(perdre.a).toMatch(/risque de perte en capital/i);
     expect(perdre.a).toMatch(/ne préjugent pas des performances futures/);
   });
   it("met la liquidité en tête de « Est-ce risqué ? », dans la vue d'ensemble des risques (9 décembre 2026 : la question à part est retirée)", () => {

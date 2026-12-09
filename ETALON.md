@@ -894,7 +894,7 @@ d'un **repère**, jamais d'une alerte ; la **vérité** est celle de la loi, jam
 |---|---|
 | **Le geste avant la menace** | on dit ce qu'on peut faire (« prévoyez un délai pour revendre », « répartissez entre plusieurs sociétés ») avant ce qui peut arriver |
 | **Un vocabulaire calme** | pas de « ATTENTION », de capitales, de point d'exclamation, de « danger » ; des verbes d'action et des phrases courtes |
-| **Rien n'est retiré** | « le capital n'est pas garanti », « ne préjuge pas des performances futures » restent écrits **en toutes lettres** ; positif ne veut pas dire omis |
+| **Rien n'est retiré** | « risque de perte en capital », « ne préjuge pas des performances futures » restent écrits **en toutes lettres** ; positif ne veut pas dire omis |
 | **Le ton ne change pas le sens** | une mention obligatoire se reformule pour être plus claire, jamais pour être moins nette ; en cas de doute, on la garde telle quelle et on le dit |
 | **La liquidité d'abord, sur ce marché** | peu de lignes s'échangent à chaque séance : c'est le trait de la BVMAC, donc le premier point de la liste |
 | **À côté du chiffre qu'on qualifie** | l'avertissement vit dans la feuille « i » **et** en pied de la page ; une bulle ne remplace pas une mention |

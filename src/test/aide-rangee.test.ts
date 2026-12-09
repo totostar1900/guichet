@@ -47,7 +47,7 @@ describe("les questions fondues dans une autre laissent leur adresse", () => {
       expect(r, `« ${ancien} » mène à « ${cible.slug} », qui n'existe pas`).toBeDefined();
       expect(r?.chapter, `« ${cible.slug} » n'est pas dans le chapitre « ${cible.chapter} »`).toBe(cible.chapter);
     }
-    expect(Object.keys(RENVOIS), "non-vacuité").toHaveLength(8);
+    expect(Object.keys(RENVOIS), "non-vacuité").toHaveLength(9);
   });
 
   it("lit ces renvois dans l'index et dans la page d'un chapitre", () => {
@@ -170,7 +170,7 @@ describe("ce que l'aide dit vrai, du ton aux partenaires (9 décembre 2026, plan
 
   it("développe les principaux risques : liquidité, marché, taux, crédit, règlement, fiscalité, chacun avec la question qui le détaille", () => {
     const v = a("quels-sont-les-principaux-risques");
-    for (const mot of ["Liquidité :", "Marché :", "Taux :", "Crédit (ou émetteur) :", "Règlement et calendrier :", "Fiscalité :", "le capital n'est pas garanti"]) expect(v, `« ${mot} » a disparu de la vue d'ensemble`).toContain(mot);
+    for (const mot of ["Liquidité :", "Marché :", "Taux :", "Crédit (ou émetteur) :", "Règlement et calendrier :", "Fiscalité :", "risque de perte en capital"]) expect(v, `« ${mot} » a disparu de la vue d'ensemble`).toContain(mot);
     expect(VOIR_AUSSI["quels-sont-les-principaux-risques"], "la vue d'ensemble ne renvoie plus aux questions qui détaillent").toEqual(expect.arrayContaining(["que-se-passe-t-il-si-un-emetteur-ne-paie-pas", "et-si-je-veux-recuperer-mon-argent", "pourquoi-le-prix-d-un-titre-change-t-il", "pourquoi-un-taux-monte-t-il-et-que-change-t-il-pour-moi"]));
     expect(a("et-si-je-veux-recuperer-mon-argent"), "la liquidité n'est plus développée là où on récupère son argent").toContain("risque de liquidité");
     expect(a("que-se-passe-t-il-si-un-emetteur-ne-paie-pas"), "le crédit n'est plus nommé").toContain("risque de crédit");
@@ -178,7 +178,7 @@ describe("ce que l'aide dit vrai, du ton aux partenaires (9 décembre 2026, plan
 
   it("répond à « Puis-je perdre de l'argent ? » en trois repères, la mention en toutes lettres", () => {
     const p = a("puis-je-perdre-de-l-argent");
-    expect(p).toMatch(/^En bref : le capital n'est pas garanti\.\nCe que vous pouvez faire : [^\n]+\nCe qui peut arriver : /);
+    expect(p).toMatch(/^En bref : il existe un risque de perte en capital\.\nCe que vous pouvez faire : [^\n]+\nCe qui peut arriver : /);
     expect(p).toContain("ne préjugent pas des performances futures");
   });
 
@@ -192,9 +192,30 @@ describe("ce que l'aide dit vrai, du ton aux partenaires (9 décembre 2026, plan
     expect(a("ou-va-mon-argent-et-qui-peut-y-toucher")).toContain("un prélèvement n'a lieu que si vous avez signé un mandat");
   });
 
-  it("ne dit plus que Guichet est le service ou la plateforme de Purpose Capital : il travaille avec elle, comme avec d'autres partenaires", () => {
-    expect(source(), "Guichet est redit « service » ou « comptoir » de Purpose Capital").not.toMatch(/service de Purpose Capital|comptoir en ligne de Purpose|online counter of Purpose/);
-    expect(a("qui-est-derriere-guichet")).toContain("comme avec d'autres partenaires");
-    expect(source()).toContain("as with other partners");
+  it("la page /aide n'a plus de Guide flottant : il se chevauchait avec les autres pastilles (9 décembre 2026) ; les chapitres le gardent", () => {
+    expect(lire("src/app/aide/page.tsx")).not.toMatch(/GuideBar/);
+    expect(lire("src/app/info/aide/[chapitre]/page.tsx")).toMatch(/GuideBar/);
+  });
+  it("dit « risque de perte en capital » partout, jamais « capital non garanti » (9 décembre 2026), et l'ancienne adresse de la question mène à la nouvelle", () => {
+    const vieux = /capital non garanti|capital (investi )?n'est pas garanti|capital is not guaranteed|guaranteed capital|capital invested is not guaranteed/i;
+    const fautifs: string[] = [];
+    const marche = (d: string) => {
+      for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) {
+        const p = `${d}/${e.name}`;
+        if (e.isDirectory()) { if (p !== "src/test") marche(p); }
+        else if (/\.(ts|tsx)$/.test(e.name) && vieux.test(lire(p))) fautifs.push(p);
+      }
+    };
+    marche("src");
+    expect(fautifs, "l'ancienne formule est revenue").toEqual([]);
+    expect(RENVOIS["que-veut-dire-capital-non-garanti"]).toEqual({ chapter: "est-ce-risque", slug: "que-veut-dire-risque-de-perte-en-capital" });
+    expect(rows.some((r) => r.slug === "que-veut-dire-risque-de-perte-en-capital")).toBe(true);
+  });
+  it("ne dit plus que Guichet est le service ou la plateforme de Purpose Capital : il s'entoure de partenaires, dont elle, partout (aide, mentions, à propos, fonctionnement)", () => {
+    for (const f of ["src/data/docs/aide.ts", "src/data/docs/fonctionnement.ts", "src/data/legal.ts", "src/data/services-risques.ts", "src/app/a-propos/page.tsx", "src/i18n/en-pages.ts"]) {
+      expect(lire(f), `${f} : Guichet est redit « service », « comptoir » ou « plateforme » de Purpose Capital`).not.toMatch(/service en ligne de Purpose|son service en ligne|comptoir en ligne de Purpose|nom de la plateforme par laquelle|Purpose Capital's online counter|online service of Purpose|is its online service|online counter of Purpose/);
+    }
+    expect(a("qui-est-derriere-guichet")).toContain("s'entoure de partenaires pour servir au mieux ses clients, dont Purpose Capital");
+    expect(source()).toContain("surrounds itself with partners to serve its clients as well as possible, including Purpose Capital");
   });
 });

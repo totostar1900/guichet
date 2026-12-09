@@ -71,7 +71,7 @@ describe("le ton des risques : rassurer sans rien retirer", () => {
     expect(debut, "le texte du « i » est introuvable : l'épreuve ne mesure plus rien").toBeGreaterThan(-1);
     const texte = i.slice(debut, i.indexOf("export function EnBrefInstruments", debut));
     expect(texte, "une mention a quitté le « i » : « ne préjuge pas des performances futures »").toMatch(/ne préjuge pas des performances futures/);
-    expect(texte, "une mention a quitté le « i » : « le capital investi n'est pas garanti »").toMatch(/le capital investi n'est pas garanti/);
+    expect(texte, "une mention a quitté le « i » : « il existe un risque de perte en capital »").toMatch(/il existe un risque de perte en capital/);
     expect(texte, "le « i » a pris un ton d'alerte").not.toMatch(/attention|danger|!/i);
     expect(texte.indexOf("Liquidité."), "la liquidité n'est plus le premier point").toBeGreaterThan(-1);
     expect(texte.indexOf("Liquidité.")).toBeLessThan(texte.indexOf("Prix."));

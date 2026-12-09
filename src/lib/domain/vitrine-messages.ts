@@ -87,7 +87,7 @@ export function tirerLesMessages(hasard: () => number = Math.random): Record<Cat
  * UNE QUESTION, UNE RÉPONSE, SUR L'ACCUEIL DU VISITEUR (7 décembre 2026, planche « Q&A pour rassurer », 3A : « une question tirée, sa réponse en entier, aucun bouton "suivante" »).
  *
  * Douze questions de l'Aide, par adresse (`slugOf` de leur énoncé) : la réponse n'est jamais recopiée ici, l'écran la lit dans l'Aide (une réponse écrite deux fois se corrige une fois). Le tirage est fait côté serveur, à chaque visite, comme les titres.
- * LES RÈGLES DE LA VITRINE TIENNENT, ADAPTÉES À UNE RÉPONSE HONNÊTE : aucun chiffre ; aucun « sans risque », « sûr » ni « assuré » ; « garanti », « gain », « taux », « rendement » ne paraissent que dans une phrase qui les nie (« le capital n'est pas garanti » reste écrit en toutes lettres, ETALON § 10). Gardé par `aide-rassurer.test.ts`.
+ * LES RÈGLES DE LA VITRINE TIENNENT, ADAPTÉES À UNE RÉPONSE HONNÊTE : aucun chiffre ; aucun « sans risque », « sûr » ni « assuré » ; « garanti », « gain », « taux », « rendement » ne paraissent que dans une phrase qui les nie (« risque de perte en capital » reste écrit en toutes lettres, ETALON § 10). Gardé par `aide-rassurer.test.ts`.
  */
 export const QUESTIONS_DE_LA_VITRINE = [
   "qui-est-derriere-guichet",

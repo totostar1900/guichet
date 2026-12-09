@@ -168,7 +168,7 @@ function VariationEtRisques() {
             <b>{t("Liquidité.")}</b> {t("Peu d'actions s'échangent à chaque séance : prévoyez un délai pour revendre, et gardez en tête que le prix de vente peut différer du dernier cours. L'âge du cours est affiché sur chaque carte.")}
           </li>
           <li>
-            <b>{t("Prix.")}</b> {t("Un cours évolue avec le marché, dans les deux sens ; le capital investi n'est pas garanti.")}
+            <b>{t("Prix.")}</b> {t("Un cours évolue avec le marché, dans les deux sens ; il existe un risque de perte en capital.")}
           </li>
           <li>
             <b>{t("Dividende.")}</b> {t("Il dépend des résultats de la société et se vote chaque année : un dividende passé n'est pas une promesse.")}

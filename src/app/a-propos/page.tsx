@@ -61,7 +61,7 @@ export default async function AProposPage() {
                 {t("Purpose Capital est une société de bourse agréée par la COSUMAF, le régulateur du marché financier de l'Afrique centrale. Cet agrément nous autorise à recevoir vos ordres, à les porter sur le marché et à conserver vos titres. Il nous impose aussi des règles : connaître nos clients, séparer leur argent du nôtre, rendre compte, et nous laisser contrôler.")}
               </p>
               <p>
-                {t("Guichet est le nom de la plateforme par laquelle vous nous parlez. Elle a été construite pour que tout ce que fait le bureau soit visible du client : l'ordre, son exécution, ce qui a été attribué, et la date de valeur de chaque somme.")}
+                {t("Guichet s'entoure de partenaires pour vous servir au mieux, dont Purpose Capital. Il a été construit pour que tout ce que fait le bureau soit visible du client : l'ordre, son exécution, ce qui a été attribué, et la date de valeur de chaque somme.")}
               </p>
             </div>
           </section>

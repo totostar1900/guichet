@@ -88,7 +88,7 @@ export function EnBrefPlace({ className }: { className?: string }) {
               <EnveloppeDeTitre icone={iconeDuTitre("Ce qu'il faut surveiller")} petite />
               {t("Ce qu'il faut surveiller")}
             </h3>
-            <p>{t("Peu de titres non cotés s'échangent : prévoyez un délai, une annonce peut ne recevoir aucune proposition, et aucun prix n'est garanti. Le capital n'est pas garanti.")}</p>
+            <p>{t("Peu de titres non cotés s'échangent : prévoyez un délai, une annonce peut ne recevoir aucune proposition, et aucun prix n'est garanti. Il existe un risque de perte en capital.")}</p>
             <Link className={styles.lien} href="/info/risques#risques">
               {t("Tout savoir sur les risques et les limites")} →
             </Link>

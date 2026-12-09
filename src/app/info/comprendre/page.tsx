@@ -20,7 +20,7 @@ export async function generateMetadata() {
  *
  * Un parcours pour qui ne sait pas où commencer : cinq étapes, lues dans l'ordre. IL N'ÉCRIT RIEN : chaque étape range des questions de l'Aide, par adresse (`PARCOURS_COMPRENDRE`), et la réponse affichée est celle de l'Aide, mot pour mot. Une réponse écrite deux fois se corrige une fois.
  *
- * LE TON SUIT ETALON § 10 : le geste avant la menace, « le capital n'est pas garanti » en toutes lettres (il vient de la réponse elle-même), et UN SEUL lien vers le texte opposable, « Risques et limites », au pied.
+ * LE TON SUIT ETALON § 10 : le geste avant la menace, « risque de perte en capital » en toutes lettres (il vient de la réponse elle-même), et UN SEUL lien vers le texte opposable, « Risques et limites », au pied.
  * Une question qui manque à l'Aide n'est pas écrite ici : l'étape la saute, et une étape vide se tait.
  */
 export default async function ComprendrePage() {

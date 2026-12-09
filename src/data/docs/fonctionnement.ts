@@ -8,14 +8,14 @@ export const FONCTIONNEMENT: DocPage = {
   visibility: "desk",
   audience: ["desk", "admin"],
   order: 1,
-  checkedOn: "2026-11-23",
+  checkedOn: "2026-12-09",
   owner: "Georges",
   chapters: [
     {
       id: "une-page",
       title: l("En une page", "In one page"),
       blocks: [
-        { type: "lead", text: l("Guichet est le comptoir en ligne de Purpose Capital : un client y voit toutes les occasions de placement de la zone CEMAC, comprend chaque chiffre, dit ce qu'il veut faire et suit ce que le desk en fait. L'application ne débite jamais d'argent et ne conseille jamais : elle informe, enregistre une intention, et c'est un conseiller qui rappelle, confirme et transmet l'ordre.", "Guichet is Purpose Capital's online counter: a client sees every investment opportunity in the CEMAC zone, understands each figure, says what they want to do and follows what the desk does with it. The app never debits money and never advises: it informs, records an intention, and an adviser calls back, confirms and transmits the order.") },
+        { type: "lead", text: l("Guichet s'entoure de partenaires pour servir au mieux ses clients, dont Purpose Capital : un client y voit toutes les occasions de placement de la zone CEMAC, comprend chaque chiffre, dit ce qu'il veut faire et suit ce que le desk en fait. L'application ne débite rien sans l'accord du client et ne conseille jamais : elle informe, enregistre une intention, et c'est un conseiller qui rappelle, confirme et transmet l'ordre.", "Guichet surrounds itself with partners to serve its clients best, including Purpose Capital: a client sees every investment opportunity in the CEMAC zone, understands each figure, says what they want to do and follows what the desk does with it. The app debits nothing without the client's agreement and never advises: it informs, records an intention, and an adviser calls back, confirms and transmits the order.") },
         {
           type: "table",
           head: [l("Qui", "Who"), l("Ce qu'il fait", "What they do"), l("Où", "Where")],

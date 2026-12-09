@@ -1937,7 +1937,14 @@ html:has([data-vitrine]) {
 /* LA BANDE D'ENTRÉE RÉSERVE SA PLACE EN BAS DE CHAQUE PAGE PUBLIQUE : le pied réglementaire n'est jamais caché derrière elle (décision du 22 octobre : une bande en bas disputait la place au pied). */
 @media (max-width: 760px) {
   body:has([data-bande-entree]) {
-    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    --bande-h: 5.5rem;
+    padding-bottom: calc(var(--bande-h) + 0.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+/* LE BAS LIBRE (9 décembre 2026) : la hauteur de ce qui occupe le bas de l'écran, barre du bas (« --dock-h », animée) ou bande d'entrée du visiteur (« --bande-h », déclarée par la bande elle-même). Les pastilles flottantes (Guide, « Revenir en haut », filtre) se posent au-dessus : sans cela, chez le visiteur elles se posaient à 68 px, sous une bande de 79 px, et se recouvraient. Les réserves de fin de page gardent « --dock-h » (la bande a déjà la sienne). */
+@media (max-width: 760px) {
+  body {
+    --bas-libre: max(var(--dock-h, 56px), var(--bande-h, 0px));
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -63,7 +63,7 @@ describe("le « i » sur la fiche d'une ligne (P1) et sur la Place (P2)", () => 
     const p = lire("src/components/EnBrefPlace.tsx");
     expect(p).not.toMatch(/commission|perçoit|rétrocession/i);
     expect(p).toMatch(/À FAIRE RELIRE PAR LE JURISTE/);
-    expect(p).toMatch(/Le capital n'est pas garanti\./);
+    expect(p).toMatch(/Il existe un risque de perte en capital\./);
   });
 });
 

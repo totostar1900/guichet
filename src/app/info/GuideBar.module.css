@@ -6,7 +6,7 @@
   .corner {
     position: fixed;
     right: 12px;
-    bottom: calc(var(--dock-h, 56px) + 12px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--bas-libre, var(--dock-h, 56px)) + 12px + env(safe-area-inset-bottom, 0px));
     z-index: 40;
     display: flex;
     align-items: center;

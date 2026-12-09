@@ -74,7 +74,7 @@ export const LEGAL: LegalSection[] = [
     title: { fr: "Qui vous parle", en: "Who is speaking to you" },
     body: {
       fr: [
-        "Purpose Capital S.A. est une société de bourse agréée par la COSUMAF (agrément n° COSUMAF-SDB-01/2026), dont le siège est rue Joseph Essono Balla, Elig-Essono, Yaoundé, Cameroun. Le Guichet est son service en ligne : il présente les titres publics, les opérations de marché, les lignes cotées à la BVMAC et les fonds (OPCVM) accessibles par son intermédiaire.",
+        "Purpose Capital S.A. est une société de bourse agréée par la COSUMAF (agrément n° COSUMAF-SDB-01/2026), dont le siège est rue Joseph Essono Balla, Elig-Essono, Yaoundé, Cameroun. Guichet s'entoure de partenaires pour vous servir au mieux, dont Purpose Capital, qui reçoit vos ordres et les porte sur le marché : il présente les titres publics, les opérations de marché, les lignes cotées à la BVMAC et les fonds (OPCVM) accessibles par son intermédiaire.",
         /* LES COORDONNÉES ET L'AVERTISSEMENT VIENNENT DU PIED DE PAGE, qui les
            répétait au bas de chaque écran d'un client connecté — cent treize
            pixels lus une fois, puis jamais. Leur place est ici, où on vient
@@ -84,7 +84,7 @@ export const LEGAL: LegalSection[] = [
         "Communication à caractère promotionnel. Rendements actuariels bruts, convention Exact/Exact, hors commission et hors fiscalité, sous réserve du prix effectivement servi à l'adjudication. Une intention d'investissement n'est ni un ordre ni une garantie d'allocation. Risque de perte en capital.",
       ],
       en: [
-        "Purpose Capital S.A. is a brokerage firm licensed by COSUMAF (licence no. COSUMAF-SDB-01/2026), with its registered office at rue Joseph Essono Balla, Elig-Essono, Yaoundé, Cameroon. The Guichet is its online service: it presents public securities, market operations, lines listed on the BVMAC and funds (UCITS) accessible through it.",
+        "Purpose Capital S.A. is a brokerage firm licensed by COSUMAF (licence no. COSUMAF-SDB-01/2026), with its registered office at rue Joseph Essono Balla, Elig-Essono, Yaoundé, Cameroon. Guichet surrounds itself with partners to serve you best, including Purpose Capital, which receives your orders and carries them to the market: it presents public securities, market operations, lines listed on the BVMAC and funds (UCITS) accessible through it.",
         "Reaching us: rue Joseph Essono Balla, Elig-Essono, Yaoundé, Cameroon · +237 6 87 67 67 67 · info@purposecapital.africa. A Purpose Capital adviser remains reachable on WhatsApp, by phone and by e-mail for every intention you declare.",
         "Promotional communication. Gross yields to maturity, Actual/Actual convention, before commission and tax, subject to the price actually served at the auction. An investment intention is neither an order nor a guarantee of allocation. Risk of capital loss.",
       ],
@@ -112,11 +112,11 @@ export const LEGAL: LegalSection[] = [
     body: {
       fr: [
         "Risque de perte en capital : un émetteur peut ne pas payer, un cours peut baisser, une valeur liquidative peut reculer. Risque de liquidité : revendre avant l'échéance peut être lent ou coûteux. Risque de taux : le prix d'une obligation baisse quand les taux montent. Risque d'allocation : à une adjudication, votre ordre peut n'être servi qu'en partie, ou pas du tout.",
-        "Les fonds ne garantissent ni leur capital ni leur performance ; leurs frais réduisent le rendement. La fiscalité applicable dépend de votre situation et de votre pays de résidence.",
+        "Un fonds comporte un risque de perte en capital et ne garantit pas sa performance ; leurs frais réduisent le rendement. La fiscalité applicable dépend de votre situation et de votre pays de résidence.",
       ],
       en: [
         "Capital loss risk: an issuer may fail to pay, a price may fall, a net asset value may drop. Liquidity risk: selling before maturity may be slow or costly. Rate risk: a bond's price falls when rates rise. Allocation risk: at an auction, your order may be served in part, or not at all.",
-        "Funds guarantee neither their capital nor their performance; their fees reduce the return. The applicable tax depends on your situation and your country of residence.",
+        "A fund carries a risk of capital loss and does not guarantee its performance; their fees reduce the return. The applicable tax depends on your situation and your country of residence.",
       ],
     },
   },

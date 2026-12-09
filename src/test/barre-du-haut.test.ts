@@ -117,6 +117,18 @@ describe("les racines et les pages", () => {
       expect(sansNotes(lire(f)), `${f} ne lit plus la hauteur animée du dock`).toMatch(/var\(--dock-h, 56px\)/);
     }
   });
+  it("chez le visiteur, les pastilles flottantes se posent au-dessus de la bande d'entrée, dont la hauteur est déclarée (9 décembre 2026)", () => {
+    const g = sansNotes(lire("src/app/globals.css"));
+    expect(g, "la bande ne déclare plus sa hauteur").toMatch(/body:has\(\[data-bande-entree\]\) \{\s*--bande-h: 5.5rem;/);
+    expect(g, "le bas libre n'est plus le plus haut du dock et de la bande").toMatch(/--bas-libre: max\(var\(--dock-h, 56px\), var\(--bande-h, 0px\)\);/);
+    expect(g, "la réserve de fin de page ne lit plus la hauteur de la bande").toMatch(/padding-bottom: calc\(var\(--bande-h\) \+ 0\.5rem/);
+    expect(sansNotes(lire("src/components/PorteVitrine.module.css")), "la bande n'a plus la hauteur qu'elle déclare").toMatch(/min-height: calc\(var\(--bande-h, 5.5rem\) \+ env\(safe-area-inset-bottom, 0px\)\);/);
+    for (const f of ["src/app/info/GuideBar.module.css", "src/components/BackToTop.module.css", "src/components/FilterFab.module.css"]) {
+      const c = sansNotes(lire(f));
+      expect(c, `${f} ne se pose plus au-dessus du bas libre`).toMatch(/bottom: calc\(var\(--bas-libre, var\(--dock-h, 56px\)\)/);
+      expect(c, `${f} lit encore le dock seul`).not.toMatch(/calc\(var\(--dock-h, 56px\)/);
+    }
+  });
   it("la barre du haut a deux groupes qui glissent, dont celui de la page : son favori et ce que la page y pose", () => {
     const b = sansNotes(lire("src/components/mobile/BarreDuHaut.tsx"));
     expect(b).toMatch(/<div className=\{styles\.groupe\} data-racine=\{racine \? "oui" : "non"\} inert=\{!racine\}>/);

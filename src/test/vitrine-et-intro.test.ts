@@ -164,7 +164,7 @@ describe("la vitrine : huit écrans, un par lecture, qui s'arrêtent comme des s
     const porte = lire("src/components/PorteVitrine.tsx");
     expect(porte).toMatch(/data-bande-entree=""/);
     expect(porte).toMatch(/<LangSwitch compact clair \/>/);
-    expect(g).toMatch(/body:has\(\[data-bande-entree\]\) \{\s*padding-bottom:/);
+    expect(g).toMatch(/body:has\(\[data-bande-entree\]\) \{\s*--bande-h: 5.5rem;\s*padding-bottom:/);
   });
 
   it("chaque pièce arrive à son tour (le moteur de mouvement de la maison)", () => {

@@ -11,7 +11,6 @@ import { AIDE_PAGES } from "@/lib/nav-groups";
 import docStyles from "@/components/docs/Document.module.css";
 import aide from "../info/aide/aide.module.css";
 import { AideBrowser } from "../info/aide/AideBrowser";
-import { GuideBar } from "../info/GuideBar";
 import { EnTete } from "@/components/EnTete";
 import { Glissement } from "@/components/mobile/Glissement";
 import { PreventionFraude } from "@/components/PreventionFraude";
@@ -104,7 +103,6 @@ export default async function AidePage() {
             </>
           }
         />
-        <GuideBar pos={{ label: t("Aide") }} />
         <CoachMarks
           id="aide"
           stops={[

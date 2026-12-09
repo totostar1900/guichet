@@ -73,7 +73,7 @@ export const PARCOURS_COMPRENDRE: { titre: string; slugs: string[] }[] = [
   { titre: "Qu'est-ce qu'un placement ?", slugs: ["obligation-action-fonds-quelle-difference"] },
   { titre: "Le marché, en simple", slugs: ["qu-est-ce-que-la-bourse", "marche-primaire-marche-secondaire-quelle-difference", "qu-est-ce-que-la-place"] },
   { titre: "Où va mon argent ?", slugs: ["ou-va-mon-argent-et-qui-peut-y-toucher", "que-ne-me-demandera-t-on-jamais"] },
-  { titre: "Ce que je peux perdre", slugs: ["quels-sont-les-principaux-risques", "puis-je-perdre-de-l-argent", "que-veut-dire-capital-non-garanti"] },
+  { titre: "Ce que je peux perdre", slugs: ["quels-sont-les-principaux-risques", "puis-je-perdre-de-l-argent", "que-veut-dire-risque-de-perte-en-capital"] },
   { titre: "Par où commencer", slugs: ["comment-limiter-le-risque-quand-on-debute", "je-me-suis-deja-fait-arnaquer-par-ou-commencer"] },
 ];
 
@@ -94,6 +94,8 @@ export const RENVOIS: Record<string, { chapter: string; slug: string }> = {
   "que-montrent-les-graphiques-du-comparateur": { chapter: "lignes", slug: "que-montrent-les-graphiques" },
   /* RETIRÉE LE 9 DÉCEMBRE 2026 (le client : « le risque de liquidité la capture déjà ») : la liquidité est dite dans « Quels sont les principaux risques ? » et développée dans « Et si je veux récupérer mon argent ? ». */
   "pourquoi-peu-de-lignes-s-echangent-elles": { chapter: "est-ce-risque", slug: "et-si-je-veux-recuperer-mon-argent" },
+  /* RENOMMÉE LE 9 DÉCEMBRE 2026 (la formule « risque de perte en capital » remplace l'ancienne partout) : l'ancienne adresse mène à la même question. */
+  "que-veut-dire-capital-non-garanti": { chapter: "est-ce-risque", slug: "que-veut-dire-risque-de-perte-en-capital" },
 };
 
 /** Les questions qui se répondent sans se confondre : chacune renvoie aux autres, et aucun texte n'est retiré. */

@@ -34,13 +34,13 @@ export const RECUPERER: Record<Famille, string> = {
 
 /**
  * Ce qu'il faut surveiller (30 novembre 2026, planche « Cinq retouches », 3.1A, titre A : l'ancien « Ce qui peut mal tourner », dit dans les deux sens). Les FAITS sont les mêmes qu'avant, et aucune
- * mention n'est retirée : l'émetteur peut ne pas honorer son engagement, le capital n'est pas garanti, les performances passées ne préjugent pas des futures. Le geste qui réduit le risque est dans les
+ * mention n'est retirée : l'émetteur peut ne pas honorer son engagement, le risque de perte en capital, les performances passées ne préjugent pas des futures. Le geste qui réduit le risque est dans les
  * « Risques et limites ». Cette rubrique vit dans le « i » (une rédaction par famille), plus dans « En clair ».
  */
 export const RISQUER: Record<Famille, string> = {
   dette: "L'émetteur peut ne pas honorer son engagement : sa capacité à payer les coupons et le remboursement fait la valeur du titre. Si vous revendez avant l'échéance, le prix du jour peut être plus haut ou plus bas que le prix d'achat.",
   bon: "L'émetteur peut ne pas rembourser à l'échéance : sa capacité à payer fait la valeur du bon. Revendre avant se fait au prix du jour, qui peut différer du prix d'achat.",
-  action: "Le prix varie à chaque séance, dans les deux sens : il peut baisser comme monter, et le capital n'est pas garanti. Le dividende dépend des résultats et du vote de l'assemblée.",
+  action: "Le prix varie à chaque séance, dans les deux sens : il peut baisser comme monter, et il existe un risque de perte en capital. Le dividende dépend des résultats et du vote de l'assemblée.",
   fonds: "La valeur de la part varie avec les actifs du fonds : elle peut baisser comme monter. Les performances passées ne préjugent pas des performances futures.",
 };
 

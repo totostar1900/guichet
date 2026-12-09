@@ -105,6 +105,8 @@
     right: 0;
     bottom: 0;
     z-index: 40;
+    box-sizing: border-box;
+    min-height: calc(var(--bande-h, 5.5rem) + env(safe-area-inset-bottom, 0px));
     display: grid;
     grid-template-columns: 1.3fr 1fr;
     gap: var(--s-5);

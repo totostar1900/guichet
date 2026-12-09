@@ -129,10 +129,10 @@ describe("« En clair » dit la ligne ; le « i » dit le général (30 novembre
     expect(i('["recuperer"')).toBeLessThan(i('["surveiller"'));
     expect(bi, "les trois onglets ont leur lecture").toMatch(/titres: \[[\s\S]*?action[\s\S]*?dette[\s\S]*?\],\s*fonds: \[[\s\S]*?fonds[\s\S]*?\],\s*adjudications: \[[\s\S]*?dette[\s\S]*?bon/);
   });
-  it("la troisième rubrique s'appelle « Ce qu'il faut surveiller », dit les deux sens et garde les mentions : capital non garanti, performances passées, émetteur qui peut ne pas honorer", () => {
+  it("la troisième rubrique s'appelle « Ce qu'il faut surveiller », dit les deux sens et garde les mentions : risque de perte en capital, performances passées, émetteur qui peut ne pas honorer", () => {
     expect(TITRES_DES_CURSEURS.risquer).toBe("Ce qu'il faut surveiller");
     expect(RISQUER.action).toMatch(/dans les deux sens/);
-    expect(RISQUER.action).toMatch(/capital n'est pas garanti/);
+    expect(RISQUER.action).toMatch(/risque de perte en capital/);
     expect(RISQUER.fonds).toMatch(/performances passées ne préjugent pas/);
     expect(RISQUER.dette).toMatch(/peut ne pas honorer/);
     expect(RISQUER.bon).toMatch(/peut ne pas rembourser/);

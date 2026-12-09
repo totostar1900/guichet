@@ -160,7 +160,7 @@ export const EN_TRADE: Record<string, string> = {
   "Liquidité.": "Liquidity.",
   "Peu d'actions s'échangent à chaque séance : prévoyez un délai pour revendre, et gardez en tête que le prix de vente peut différer du dernier cours. L'âge du cours est affiché sur chaque carte.": "Few shares trade at each session: allow time to sell, and keep in mind that the selling price may differ from the last price. The age of the price is shown on each card.",
   "Prix.": "Price.",
-  "Un cours évolue avec le marché, dans les deux sens ; le capital investi n'est pas garanti.": "A price moves with the market, in both directions; the capital invested is not guaranteed.",
+  "Un cours évolue avec le marché, dans les deux sens ; il existe un risque de perte en capital.": "A price moves with the market, in both directions; there is a risk of capital loss.",
   "Dividende.": "Dividend.",
   "Il dépend des résultats de la société et se vote chaque année : un dividende passé n'est pas une promesse.": "It depends on the company's results and is voted each year: a past dividend is not a promise.",
   "Un repère simple : n'investissez que ce que vous pouvez conserver, et répartissez entre plusieurs sociétés.": "A simple rule of thumb: only invest what you can keep invested, and spread it across several companies.",
