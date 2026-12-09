@@ -665,7 +665,6 @@ export const EN_MORE: Record<string, string> = {
   "qui vous parle, les risques, vos données": "who is speaking to you, the risks, your data",
   "Votre horizon, votre tolérance au risque, et ce que la maison en déduit.": "Your horizon, your tolerance for risk, and what the firm infers from them.",
   "horizon, tolérance, connaissance": "horizon, tolerance, knowledge",
-  "Une question ? Tapez-la, ou choisissez un sujet.": "A question? Type it, or pick a subject.",
   "ex. je n'ai pas reçu le code": "e.g. I did not get the code",
   "On nous demande souvent :": "We are often asked:",
   "{n} réponses": "{n} answers",

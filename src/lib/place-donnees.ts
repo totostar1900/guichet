@@ -69,6 +69,12 @@ export const peutParticiper = (s: Session): boolean => peutTitres(s) || backendN
  */
 export const peutAllerSurLaPlace = (s: Session | null | undefined): boolean => !!s && s.role === "client";
 
+/**
+ * LE DESK LIT LA PLACE EN APERÇU (9 décembre 2026, le client : « laisser le desk voir la place en aperçu »). Il voit ce que voit un client, en lecture seule : ni dépôt, ni proposition, ni accord, ni signature (ces gestes restent à `peutAllerSurLaPlace`).
+ * **À faire valider par la conformité** : un compte de la maison lit les annonces publiées, sans jamais voir un nom.
+ */
+export const peutVoirLaPlace = (s: Session | null | undefined): boolean => peutAllerSurLaPlace(s) || (!!s && (s.role === "desk" || s.role === "responsable"));
+
 const lire = async <T,>(kind: string): Promise<T[]> => (await repo().listPrive(kind)).map((r) => r.data as T);
 const ecrire = (kind: string, id: string, data: unknown, par: string) => repo().upsertPrive(kind, id, data, par);
 

@@ -316,7 +316,7 @@ describe("mes annonces", () => {
 /* 7 décembre 2026 : la Place est ouverte à tout client connecté (le client : « disponible à tous »). */
 import fs from "node:fs";
 import path from "node:path";
-import { peutAllerSurLaPlace } from "@/lib/place-donnees";
+import { peutAllerSurLaPlace, peutVoirLaPlace } from "@/lib/place-donnees";
 
 describe("l'accès à la Place", () => {
   it("tout client connecté y entre, dossier approuvé ou non ; le desk et le visiteur non", () => {
@@ -327,10 +327,21 @@ describe("l'accès à la Place", () => {
   });
   it("les pages, les gestes et le dock lisent cette règle, et plus celle des ordres sur titres", () => {
     const lire = (f: string) => fs.readFileSync(path.resolve(__dirname, "../..", f), "utf8");
-    for (const f of ["src/app/place/page.tsx", "src/app/place/actions.ts", "src/app/place/[id]/page.tsx", "src/app/place/deposer/page.tsx", "src/app/place/deposer/relire/page.tsx", "src/app/place/accord/[id]/page.tsx"]) {
+    for (const f of ["src/app/place/actions.ts", "src/app/place/deposer/page.tsx", "src/app/place/deposer/relire/page.tsx", "src/app/place/accord/[id]/page.tsx"]) {
       expect(lire(f), f).toMatch(/peutAllerSurLaPlace\(s\)/);
       expect(lire(f), f).not.toMatch(/peutParticiper/);
     }
     expect(lire("src/app/layout.tsx")).toMatch(/placeOuverte\(\) && peutAllerSurLaPlace\(session\)/);
+  });
+  it("le desk lit la Place en aperçu (9 décembre 2026) : la liste et une annonce, sans aucun geste", () => {
+    const lire = (f: string) => fs.readFileSync(path.resolve(__dirname, "../..", f), "utf8");
+    expect(peutVoirLaPlace(desk)).toBe(true);
+    expect(peutVoirLaPlace(moi("u-client"))).toBe(true);
+    expect(peutVoirLaPlace(null)).toBe(false);
+    expect(peutAllerSurLaPlace(desk), "le desk ne dépose ni ne répond").toBe(false);
+    for (const f of ["src/app/place/page.tsx", "src/app/place/[id]/page.tsx"]) expect(lire(f), f).toMatch(/peutVoirLaPlace\(s\)/);
+    expect(lire("src/app/place/page.tsx"), "le desk voit encore « Déposer »").toMatch(/apercu \? \([\s\S]*?\) : \([\s\S]*?href="\/place\/deposer"/);
+    expect(lire("src/app/place/[id]/page.tsx"), "le desk voit encore le formulaire de réponse").toMatch(/s\.role !== "client" \? \([\s\S]*?\) : \(\s*<Reponse/);
+    for (const f of ["src/app/place/actions.ts", "src/app/place/deposer/page.tsx", "src/app/place/deposer/relire/page.tsx", "src/app/place/accord/[id]/page.tsx"]) expect(lire(f), `${f} s'ouvre au desk`).not.toMatch(/peutVoirLaPlace/);
   });
 });

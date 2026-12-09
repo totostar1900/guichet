@@ -70,4 +70,11 @@ describe("la barre du haut et les boutons « Retour » s'en servent", () => {
     expect(st).toMatch(/const demande = Number\(sp\.get\("etape"\)\) \|\| 1;/);
     expect(st).toMatch(/router\.push\(`\$\{chemin\}\?etape=\$\{n\}`, \{ scroll: false \}\)/);
   });
+  it("un chapitre d'aide remonte à l'index, quel que soit le chapitre d'où l'on vient (9 décembre 2026)", () => {
+    expect(parentDe("/info/aide/est-ce-sur")).toBe("/aide");
+    expect(parentDe("/info/aide/est-ce-sur", "/info/aide/la-monnaie")).toBe("/aide");
+    expect(parentDe("/info/aide/est-ce-sur", "/aide")).toBe("/aide");
+    expect(parentDe("/info/aide/est-ce-sur", "/offres/x"), "venu d'une fiche : le retour d'avant").toBeUndefined();
+    expect(parentDe("/info/glossaire")).toBeUndefined();
+  });
 });

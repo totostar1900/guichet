@@ -24,6 +24,11 @@ const nu = (c: string) => c.split("?")[0].replace(/(.)\/$/, "$1");
 export function parentDe(chemin: string, precedent?: string | null): string | undefined {
   const p = nu(chemin);
   const seg = p.split("/").filter(Boolean);
+  /* LE CHAPITRE D'AIDE REMONTE À L'INDEX, PAS À LA DERNIÈRE PAGE VUE (9 décembre 2026, le client : « le retour n'est pas direct, l'app renvoie vers toutes les sections consultées »). Venu d'une autre page de l'application (une fiche, un lien), il y revient ; venu d'un autre chapitre ou de l'index, il va à l'index. */
+  if (seg[0] === "info" && seg[1] === "aide" && seg.length === 3) {
+    const prec = precedent ? nu(precedent) : undefined;
+    return prec && !prec.startsWith("/info/aide") && prec !== "/aide" ? undefined : "/aide";
+  }
   if (seg[0] !== "moi" || !FAMILLE.includes(seg[1] ?? "")) return undefined;
   /* La page d'un mandat (et sa mise en place) revient à « Mon argent », où vit sa rangée : l'ancien sommaire des prélèvements n'existe plus (16 novembre 2026). */
   if (seg[1] === "prelevements" && seg.length > 2) return "/moi/argent";

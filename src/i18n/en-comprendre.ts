@@ -164,6 +164,7 @@ export const EN_COMPRENDRE: Record<string, string> = {
   "Une annonce n'engage personne. Elle est lue par la maison avant d'être publiée, sans votre nom.": "A listing commits no one. It is reviewed by the house before publication, without your name.",
   "Des titres du Trésor non cotés, de gré à gré : vous déposez, on vous propose un prix, Purpose arrange l'échange.": "Unlisted Treasury securities, over the counter: you post, you receive price offers, Purpose arranges the exchange.",
     "Aucune annonce publiée pour le moment.": "No listing published yet.",
+    "Aperçu du desk : vous lisez la Place comme un client, sans pouvoir déposer ni répondre.": "Desk preview: you read the Exchange as a client would, without being able to post or reply.",
   "Mon annonce": "My listing",
   "Proposition envoyée. L'annonceur la verra ; vous serez prévenu de sa réponse.": "Offer sent. The poster will see it; you will be told of the answer.",
   "Choisissez une ligne.": "Choose a line.",

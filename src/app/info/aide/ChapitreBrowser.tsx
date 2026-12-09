@@ -21,6 +21,9 @@ import styles from "./aide.module.css";
  * alors : arriver sur un chapitre ne doit pas ouvrir huit réponses, et arriver
  * sur une réponse ne doit pas obliger à la chercher des yeux.
  */
+/** « Voir aussi » ne propose que les questions d'une AUTRE page : un lien qui ramène sur la page où l'on est n'apprend rien (9 décembre 2026). */
+const autresPages = (voir: AideRow["voir"], chapitre: string) => (voir ?? []).filter((v) => v.chapter !== chapitre);
+
 export function ChapitreBrowser({ id, rows }: { id: string; rows: AideRow[] }) {
   const t = useT();
   const router = useRouter();
@@ -58,10 +61,10 @@ export function ChapitreBrowser({ id, rows }: { id: string; rows: AideRow[] }) {
             <Deplie ouvert={open}>
               <div className={styles.qaBody}>
                 <p>{r.a}</p>
-                {r.voir && r.voir.length > 0 ? (
+                {autresPages(r.voir, id).length > 0 ? (
                   <p className={styles.voir}>
                     <span>{t("Voir aussi :")}</span>
-                    {r.voir.map((v) => (
+                    {autresPages(r.voir, id).map((v) => (
                       <Link key={v.slug} href={`/info/aide/${v.chapter}#q-${v.slug}`}>
                         {v.q}
                       </Link>

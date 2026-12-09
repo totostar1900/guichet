@@ -4,7 +4,7 @@ import { requireSession } from "@/lib/auth";
 import { getT } from "@/i18n/server";
 import { fmt, fmtDate } from "@/lib/format";
 import { facialLisible } from "@/lib/domain/facial-lisible";
-import { annoncesPubliees, mesAccords, mesAnnonces, peutAllerSurLaPlace, placeOuverte, propositionsATraiter } from "@/lib/place-donnees";
+import { annoncesPubliees, mesAccords, mesAnnonces, peutVoirLaPlace, placeOuverte, propositionsATraiter } from "@/lib/place-donnees";
 import { PastilleEtat } from "@/components/PastilleEtat";
 import { Glissement } from "@/components/mobile/Glissement";
 import { EnTete } from "@/components/EnTete";
@@ -23,10 +23,12 @@ export const metadata = { title: "Place de marché" };
  */
 export default async function PlacePage({ searchParams }: { searchParams: Promise<{ depose?: string; vue?: string }> }) {
   const s = await requireSession("/place");
-  if (!placeOuverte() || !peutAllerSurLaPlace(s)) notFound();
+  if (!placeOuverte() || !peutVoirLaPlace(s)) notFound();
+  /* L'aperçu du desk : la liste seule, sans geste. */
+  const apercu = s.role !== "client";
   const t = await getT();
   const [liste, sp, accords, miennes, aTraiter] = await Promise.all([annoncesPubliees(s.userId), searchParams, mesAccords(s.userId), mesAnnonces(s.userId), propositionsATraiter(s.userId)]);
-  const mes = sp.vue === "mes";
+  const mes = sp.vue === "mes" && !apercu;
   const autres = liste.filter((a) => !a.mienne);
   return (
     <Glissement>
@@ -34,12 +36,16 @@ export default async function PlacePage({ searchParams }: { searchParams: Promis
         <EnTete titre={t("Place de marché")} phrase={t("Des titres du Trésor non cotés, de gré à gré : vous déposez, on vous propose un prix, Purpose arrange l'échange.")} />
         {sp.depose && <EffacerLeBrouillon />}
         {sp.depose && <p className={styles.ok}>{t("Annonce publiée. La maison la lit ensuite et peut la retirer, avec un motif.")}</p>}
-        <div>
-          <Link className="btn" href="/place/deposer">
-            {t("Déposer une annonce")}
-          </Link>
-        </div>
-        <nav className={styles.onglets} aria-label={t("Place de marché")}>
+        {apercu ? (
+          <p className={styles.vide}>{t("Aperçu du desk : vous lisez la Place comme un client, sans pouvoir déposer ni répondre.")}</p>
+        ) : (
+          <div>
+            <Link className="btn" href="/place/deposer">
+              {t("Déposer une annonce")}
+            </Link>
+          </div>
+        )}
+        {!apercu && <nav className={styles.onglets} aria-label={t("Place de marché")}>
           <Link className={styles.onglet} href="/place" aria-current={mes ? undefined : "page"}>
             {t("Le marché")}
           </Link>
@@ -47,7 +53,7 @@ export default async function PlacePage({ searchParams }: { searchParams: Promis
             {t("Mes annonces")}
             {aTraiter.length > 0 && <PastilleEtat ton="attention">{aTraiter.length}</PastilleEtat>}
           </Link>
-        </nav>
+        </nav>}
         {accords.length > 0 && (
           <section className={styles.accords}>
             <h2>{t("Mes accords")}</h2>

@@ -76,7 +76,6 @@ export function AideBrowser({ chapters, wa, avant, apres }: { chapters: AideChap
   return (
     <div className={styles.wrap}>
       <div className={styles.hero} data-coach="aide-page">
-        <b>{t("Une question ? Tapez-la, ou choisissez un sujet.")}</b>
         <label className={styles.search}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />

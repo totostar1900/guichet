@@ -94,6 +94,8 @@ export const RENVOIS: Record<string, { chapter: string; slug: string }> = {
   "que-montrent-les-graphiques-du-comparateur": { chapter: "lignes", slug: "que-montrent-les-graphiques" },
   /* RETIRÉE LE 9 DÉCEMBRE 2026 (le client : « le risque de liquidité la capture déjà ») : la liquidité est dite dans « Quels sont les principaux risques ? » et développée dans « Et si je veux récupérer mon argent ? ». */
   "pourquoi-peu-de-lignes-s-echangent-elles": { chapter: "est-ce-risque", slug: "et-si-je-veux-recuperer-mon-argent" },
+  /* RETIRÉE LE 9 DÉCEMBRE 2026 (le client : « retirer la mention des gains annoncés ») : son ancienne adresse mène à la question voisine sur les vérifications. */
+  "quelqu-un-m-a-promis-un-gain-que-faire": { chapter: "est-ce-sur", slug: "comment-savoir-que-ce-n-est-pas-une-arnaque" },
   /* RENOMMÉE LE 9 DÉCEMBRE 2026 (la formule « risque de perte en capital » remplace l'ancienne partout) : l'ancienne adresse mène à la même question. */
   "que-veut-dire-capital-non-garanti": { chapter: "est-ce-risque", slug: "que-veut-dire-risque-de-perte-en-capital" },
 };
@@ -102,7 +104,6 @@ export const RENVOIS: Record<string, { chapter: string; slug: string }> = {
 const GROUPES_VOISINS: string[][] = [
   ["comment-limiter-le-risque-quand-on-debute", "par-ou-commencer-si-je-ne-connais-rien-au-marche"],
   ["ou-va-mon-argent-et-qui-peut-y-toucher", "ou-envoyer-l-argent", "comment-les-titres-et-l-argent-changent-ils-de-main"],
-  ["quelqu-un-m-a-promis-un-gain-que-faire", "je-me-suis-deja-fait-arnaquer-par-ou-commencer"],
   ["et-si-je-veux-recuperer-mon-argent", "comment-vendre-mes-titres"],
   /* LES PRINCIPAUX RISQUES : la vue d'ensemble renvoie aux questions qui développent chacun (crédit, liquidité, perte en capital, marché, taux). */
   ["quels-sont-les-principaux-risques", "puis-je-perdre-de-l-argent", "que-se-passe-t-il-si-un-emetteur-ne-paie-pas", "et-si-je-veux-recuperer-mon-argent"],

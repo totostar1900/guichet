@@ -16,9 +16,9 @@ const banque = rows.filter((r) => (BANQUE_RASSURER as readonly string[]).include
  * Six chapitres rangés par peur du client, une question tirée au hasard sur la vitrine, cinq du jour tirées de la banque, un parcours de cinq minutes qui range sans écrire.
  */
 describe("la banque de questions « par peur »", () => {
-  it("compte six chapitres en tête de l'aide et au moins trente questions, chacune avec sa réponse", () => {
+  it("compte six chapitres en tête de l'aide et au moins vingt-huit questions (trente avant le retrait du gain annoncé, 9 décembre 2026), chacune avec sa réponse", () => {
     expect(AIDE.chapters.slice(0, 6).map((c) => c.id)).toEqual([...BANQUE_RASSURER]);
-    expect(banque.length, "la banque est trop courte").toBeGreaterThanOrEqual(30);
+    expect(banque.length, "la banque est trop courte").toBeGreaterThanOrEqual(28);
     for (const r of banque) {
       expect(r.q.trim().endsWith("?"), `« ${r.q} » n'est pas une question`).toBe(true);
       expect(r.a.trim().length, `« ${r.q} » n'a pas de vraie réponse`).toBeGreaterThan(60);

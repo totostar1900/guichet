@@ -47,7 +47,7 @@ describe("les questions fondues dans une autre laissent leur adresse", () => {
       expect(r, `« ${ancien} » mène à « ${cible.slug} », qui n'existe pas`).toBeDefined();
       expect(r?.chapter, `« ${cible.slug} » n'est pas dans le chapitre « ${cible.chapter} »`).toBe(cible.chapter);
     }
-    expect(Object.keys(RENVOIS), "non-vacuité").toHaveLength(9);
+    expect(Object.keys(RENVOIS), "non-vacuité").toHaveLength(10);
   });
 
   it("lit ces renvois dans l'index et dans la page d'un chapitre", () => {
@@ -84,7 +84,7 @@ describe("les questions voisines se renvoient l'une à l'autre", () => {
         expect(VOIR_AUSSI[v], `le renvoi de « ${slug} » vers « ${v} » ne revient pas`).toContain(slug);
       }
     }
-    expect(Object.keys(VOIR_AUSSI), "non-vacuité").toHaveLength(16);
+    expect(Object.keys(VOIR_AUSSI), "non-vacuité").toHaveLength(14);
   });
 
   it("rend le « Voir aussi » sous la réponse", () => {
@@ -195,6 +195,15 @@ describe("ce que l'aide dit vrai, du ton aux partenaires (9 décembre 2026, plan
   it("la page /aide n'a plus de Guide flottant : il se chevauchait avec les autres pastilles (9 décembre 2026) ; les chapitres le gardent", () => {
     expect(lire("src/app/aide/page.tsx")).not.toMatch(/GuideBar/);
     expect(lire("src/app/info/aide/[chapitre]/page.tsx")).toMatch(/GuideBar/);
+  });
+  it("les retouches du 9 décembre : plus de phrase « Une question ? … un sujet », plus de gain annoncé, « Voir aussi » seulement vers une autre page", () => {
+    expect(lire("src/app/info/aide/AideBrowser.tsx")).not.toMatch(/choisissez un sujet/);
+    expect(rows.some((r) => /promis un gain|promettre de gain|gain d'avance/i.test(`${r.q} ${r.a}`)), "un gain annoncé est revenu dans l'aide").toBe(false);
+    expect(RENVOIS["quelqu-un-m-a-promis-un-gain-que-faire"]).toEqual({ chapter: "est-ce-sur", slug: "comment-savoir-que-ce-n-est-pas-une-arnaque" });
+    expect(rows.some((r) => r.slug === RENVOIS["quelqu-un-m-a-promis-un-gain-que-faire"].slug)).toBe(true);
+    const c = lire("src/app/info/aide/ChapitreBrowser.tsx");
+    expect(c, "« Voir aussi » propose encore la page où l'on est").toMatch(/filter\(\(v\) => v\.chapter !== chapitre\)/);
+    expect(c).not.toMatch(/r\.voir\.map/);
   });
   it("dit « risque de perte en capital » partout, jamais « capital non garanti » (9 décembre 2026), et l'ancienne adresse de la question mène à la nouvelle", () => {
     const vieux = /capital non garanti|capital (investi )?n'est pas garanti|capital is not guaranteed|guaranteed capital|capital invested is not guaranteed/i;
