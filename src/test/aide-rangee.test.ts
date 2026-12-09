@@ -228,3 +228,29 @@ describe("ce que l'aide dit vrai, du ton aux partenaires (9 décembre 2026, plan
     expect(source()).toContain("surrounds itself with partners to serve its clients as well as possible, including Purpose Capital");
   });
 });
+
+describe("une réponse en blocs à titre (9 décembre 2026, planche « Réponses de l'aide », option B, les 74 réponses, intitulés inchangés)", () => {
+  it("découpe les réponses à intitulés et laisse les autres intactes", async () => {
+    const { enBlocs, INTITULES } = await import("@/lib/aide-blocs");
+    const r = enBlocs(rows.find((x) => x.slug === "quels-sont-les-principaux-risques")!.a);
+    expect(r.filter((b) => b.titre).map((b) => b.titre)).toEqual(["Liquidité", "Marché", "Taux", "Crédit (ou émetteur)", "Règlement et calendrier", "Fiscalité"]);
+    expect(r[0].titre, "l'introduction reste un bloc sans titre, en tête").toBeUndefined();
+    expect(enBlocs(rows.find((x) => x.slug === "puis-je-perdre-de-l-argent")!.a).map((b) => b.titre)).toEqual(["En bref", "Ce que vous pouvez faire", "Ce qui peut arriver"]);
+    expect(enBlocs("Deux gestes : accepter ou proposer.").every((b) => !b.titre), "une phrase à deux-points n'est pas un titre").toBe(true);
+    expect(enBlocs("C'est le risque de liquidité : vendre prend du temps.\n\nSuite.")).toHaveLength(2);
+    expect(INTITULES.length).toBe(9);
+    // aucun mot n'est perdu : les blocs rendent le texte
+    for (const x of rows) {
+      const rendu = enBlocs(x.a).map((b) => `${b.titre ?? ""} ${b.texte}`).join(" ").replace(/\s+/g, " ").replace(/ :/g, ":").trim();
+      expect(rendu.replace(/[\s:\u00a0]/g, ""), `« ${x.q} » a perdu du texte`).toBe(x.a.replace(/[\s:\u00a0]/g, ""));
+    }
+  });
+  it("les trois pages qui lisent une réponse la rendent en blocs", () => {
+    for (const f of ["src/app/info/aide/ChapitreBrowser.tsx", "src/app/aide/QuestionsDuJour.tsx", "src/app/info/comprendre/page.tsx"]) expect(lire(f), f).toMatch(/<ReponseEnBlocs texte=/);
+    expect(lire("src/components/ReponseEnBlocs.tsx"), "le texte sous un titre ne commence plus par une capitale").toMatch(/b\.texte\.charAt\(0\)\.toUpperCase\(\)/);
+    const css = lire("src/components/ReponseEnBlocs.module.css");
+    expect(css, "l'air entre blocs n'est plus le jeton").toMatch(/gap: var\(--bloc-gap\)/);
+    expect(css).toMatch(/\.bloc \+ \.bloc \{[^}]*border-top: 1px solid var\(--line\)/);
+    expect(css, "le titre n'est plus en petites capitales dorées").toMatch(/text-transform: uppercase;\s*color: var\(--gold-ink\)/);
+  });
+});

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useT } from "@/i18n/client";
 import { RENVOIS, type AideRow } from "@/lib/guide-index-shared";
 import { Deplie } from "@/components/ui/Deplie";
+import { ReponseEnBlocs } from "@/components/ReponseEnBlocs";
 import styles from "./aide.module.css";
 
 /**
@@ -60,7 +61,7 @@ export function ChapitreBrowser({ id, rows }: { id: string; rows: AideRow[] }) {
             </button>
             <Deplie ouvert={open}>
               <div className={styles.qaBody}>
-                <p>{r.a}</p>
+                <ReponseEnBlocs texte={r.a} />
                 {autresPages(r.voir, id).length > 0 ? (
                   <p className={styles.voir}>
                     <span>{t("Voir aussi :")}</span>

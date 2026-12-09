@@ -1,0 +1,29 @@
+/* Une réponse en blocs : un titre en petites capitales dorées, le texte dessous, un filet fin entre deux blocs ; l'air entre blocs est le jeton « --bloc-gap » (planche du 9 décembre 2026, option B). */
+.seul {
+  white-space: pre-line;
+  margin: 0;
+}
+.blocs {
+  display: grid;
+  gap: var(--bloc-gap);
+}
+.bloc {
+  display: grid;
+  gap: var(--s-2);
+}
+.bloc + .bloc {
+  border-top: 1px solid var(--line);
+  padding-top: var(--bloc-gap);
+}
+.bloc h4 {
+  margin: 0;
+  font-size: var(--t-2);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.bloc p {
+  margin: 0;
+  white-space: pre-line;
+}

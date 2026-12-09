@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useT } from "@/i18n/client";
 import { Sheet } from "@/components/mobile/Sheet";
 import { Rubriques } from "@/components/mobile/Rubriques";
+import { ReponseEnBlocs } from "@/components/ReponseEnBlocs";
 import type { AideRow } from "@/lib/guide-index-shared";
 import { lienReponse } from "@/app/info/aide/AideBrowser";
 import { LienAvant } from "@/components/mobile/Glissement";
@@ -28,7 +29,7 @@ export function QuestionsDuJour({ rows }: { rows: AideRow[] }) {
       <Sheet open={ouverte !== null} onClose={() => setOuverte(null)} title={ouverte?.q ?? ""}>
         {ouverte && (
           <>
-            <p>{ouverte.a}</p>
+            <ReponseEnBlocs texte={ouverte.a} />
             <p>
               <LienAvant href={lienReponse(ouverte)}>{t("Voir tout le chapitre")}</LienAvant>
             </p>

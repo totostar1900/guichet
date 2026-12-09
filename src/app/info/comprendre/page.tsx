@@ -3,6 +3,7 @@ import { getLang, getT } from "@/i18n/server";
 import { aideRows } from "@/lib/guide-index";
 import { PARCOURS_COMPRENDRE } from "@/lib/guide-index-shared";
 import { EnTete } from "@/components/EnTete";
+import { ReponseEnBlocs } from "@/components/ReponseEnBlocs";
 import { Glissement } from "@/components/mobile/Glissement";
 import { ParcoursDeLArgent } from "@/components/parcours/ParcoursDeLArgent";
 import styles from "./page.module.css";
@@ -40,7 +41,7 @@ export default async function ComprendrePage() {
               {e.questions.map((q) => (
                 <div key={q.slug} className={styles.question}>
                   <h3>{q.q}</h3>
-                  <p>{q.a}</p>
+                  <ReponseEnBlocs texte={q.a} />
                 </div>
               ))}
             </section>
