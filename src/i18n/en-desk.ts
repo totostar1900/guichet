@@ -683,7 +683,6 @@ export const EN_MORE: Record<string, string> = {
   "un conseiller répond sur WhatsApp, ou au {phone}": "an adviser answers on WhatsApp, or on {phone}",
   "Écrire": "Write",
   "La question d'abord": "The question first",
-  "Tapez un mot ou une phrase : seules les réponses qui le contiennent restent. Les trois questions les plus posées sont sous le champ.": "Type a word or a sentence: only the answers containing it remain. The three most asked questions sit under the field.",
   "Ou un sujet": "Or a subject",
   "Six sujets, chacun avec ses questions ; une réponse s'ouvre en place, avec le bouton qui va avec et une façon de nous dire si elle a aidé.": "Six subjects, each with its questions; an answer opens in place, with the button that goes with it and a way to tell us whether it helped.",
   "Sommaire du Guide": "Guide contents",

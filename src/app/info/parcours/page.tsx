@@ -56,7 +56,6 @@ export default async function ParcoursPage() {
           <GuideBar pos={{ label: t("Le Guide · parcours") }} />
           <CoachMarks
             id="parcours"
-            replayLabel={t("Comment suivre ce parcours ?")}
             stops={[
               { target: "parcours-head", title: t("{n} éclairages, {s} sections", { n: lessons.length, s: SECTIONS.length }), text: t("Chaque section se replie : vous voyez six idées et le temps qu'il reste. La section en cours s'ouvre seule quand vous revenez.") },
               { target: "parcours-progress", title: t("Où vous en êtes"), text: t("Un éclairage est lue quand vous avez répondu à sa question. La barre se remplit section par section, dans la couleur de chacune.") },

@@ -36,7 +36,6 @@ export default async function ComprendrePage() {
             <section key={e.titre} className={styles.etape}>
               <h2 className={styles.titre}>
                 {i + 1} · {e.titre}
-                <span className={styles.minutes}> · {e.minutes} min</span>
               </h2>
               {e.questions.map((q) => (
                 <div key={q.slug} className={styles.question}>
@@ -54,7 +53,7 @@ export default async function ComprendrePage() {
           <ParcoursDeLArgent />
         </section>
         <p className={styles.pied}>
-          <Link href="/info/aide">{t("Toutes les questions")}</Link>
+          <Link href="/aide">{t("Toutes les questions")}</Link>
           {" · "}
           <Link href="/info/risques">{t("Risques et limites")}</Link>
         </p>

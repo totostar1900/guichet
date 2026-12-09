@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useT } from "@/i18n/client";
-import type { AideRow } from "@/lib/guide-index-shared";
+import { RENVOIS, type AideRow } from "@/lib/guide-index-shared";
 import { Deplie } from "@/components/ui/Deplie";
 import styles from "./aide.module.css";
 
@@ -22,6 +23,7 @@ import styles from "./aide.module.css";
  */
 export function ChapitreBrowser({ id, rows }: { id: string; rows: AideRow[] }) {
   const t = useT();
+  const router = useRouter();
   const [openSlug, setOpenSlug] = useState<string | null>(null);
 
   useEffect(() => {
@@ -29,13 +31,19 @@ export function ChapitreBrowser({ id, rows }: { id: string; rows: AideRow[] }) {
       const m = /^#q-(.+)$/.exec(window.location.hash);
       if (!m) return;
       const slug = decodeURIComponent(m[1]);
+      /* Une question fondue dans une autre (`RENVOIS`) : son ancienne adresse mène à celle qui l'a absorbée. */
+      const renvoi = RENVOIS[slug];
+      if (renvoi && !document.getElementById(`q-${slug}`)) {
+        router.replace(`/info/aide/${renvoi.chapter}#q-${renvoi.slug}`);
+        return;
+      }
       setOpenSlug(slug);
       window.setTimeout(() => document.getElementById(`q-${slug}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
     };
     go();
     window.addEventListener("hashchange", go);
     return () => window.removeEventListener("hashchange", go);
-  }, []);
+  }, [router]);
 
   return (
     <div className={styles.chapitre}>
@@ -50,6 +58,16 @@ export function ChapitreBrowser({ id, rows }: { id: string; rows: AideRow[] }) {
             <Deplie ouvert={open}>
               <div className={styles.qaBody}>
                 <p>{r.a}</p>
+                {r.voir && r.voir.length > 0 ? (
+                  <p className={styles.voir}>
+                    <span>{t("Voir aussi :")}</span>
+                    {r.voir.map((v) => (
+                      <Link key={v.slug} href={`/info/aide/${v.chapter}#q-${v.slug}`}>
+                        {v.q}
+                      </Link>
+                    ))}
+                  </p>
+                ) : null}
                 <div className={styles.qaActions}>
                   {id === "connexion" && (
                     <Link className="btn sm primary" href="/connexion">

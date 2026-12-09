@@ -7,7 +7,7 @@ import { Rubriques } from "@/components/mobile/Rubriques";
 import type { AideRow } from "@/lib/guide-index-shared";
 import { lienReponse } from "@/app/info/aide/AideBrowser";
 import { LienAvant } from "@/components/mobile/Glissement";
-import styles from "@/components/Feuillet.module.css";
+import styles from "@/app/info/aide/aide.module.css";
 
 /**
  * CINQ QUESTIONS FERMÉES, ET LA RÉPONSE NE QUITTE PAS LA PAGE.
@@ -22,7 +22,7 @@ export function QuestionsDuJour({ rows }: { rows: AideRow[] }) {
   const [ouverte, setOuverte] = useState<AideRow | null>(null);
   if (rows.length === 0) return null;
   return (
-    <section className={styles.bloc}>
+    <section className={styles.groupe}>
       <h2>{t("Les 5 questions du jour")}</h2>
       <Rubriques items={rows.map((r) => ({ nom: r.q, aller: () => setOuverte(r) }))} />
       <Sheet open={ouverte !== null} onClose={() => setOuverte(null)} title={ouverte?.q ?? ""}>

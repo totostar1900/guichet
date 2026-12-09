@@ -259,7 +259,7 @@ export function AppMenu({ signedIn, desk, name, build }: AppMenuProps) {
                       <b>{t("Trente secondes")}</b>
                       <small>{t("la présentation")}</small>
                     </button>
-                    <Link className={styles.tile} href="/info/aide" onClick={close}>
+                    <Link className={styles.tile} href="/aide" onClick={close}>
                       <Icon d={D.help} />
                       <b>{t("Aide")}</b>
                       <small>{t("les questions qu'on nous pose")}</small>

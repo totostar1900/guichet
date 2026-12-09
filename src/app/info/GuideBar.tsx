@@ -280,7 +280,7 @@ export function GuideBar({ pos, prev, next, chapter, lessonKey }: { pos: GuidePo
                 <Link href="/info/glossaire" onClick={close}>
                   {t("Les mots de Guichet")}
                 </Link>
-                <Link href="/info/aide" onClick={close}>
+                <Link href="/aide" onClick={close}>
                   {t("Aide : vos questions, nos réponses")}
                 </Link>
               </div>

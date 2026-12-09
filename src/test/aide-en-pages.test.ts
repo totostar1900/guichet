@@ -42,7 +42,7 @@ describe("l'aide se lit en pages", () => {
     const toutes = [...COLONNE_CLIENT, ...COLONNE_DESK, ...COLONNE_VISITEUR].flatMap((g) => g.items.map((i) => i.href));
     expect(toutes, "une colonne mène encore à « /info », qui ne fait que rediriger").not.toContain("/info");
     const aide = AIDE_PAGES.map((p) => p.href);
-    for (const h of ["/info/eclairages", "/info/parcours", "/info/simulateur", "/info/glossaire", "/info/aide"]) {
+    for (const h of ["/info/eclairages", "/info/parcours", "/info/simulateur", "/info/glossaire"]) {
       expect(aide, `le menu Aide a perdu « ${h} »`).toContain(h);
     }
     // Non-vacuité : le menu compte bien plus que les quatre entrées d'avant.
@@ -75,7 +75,7 @@ describe("l'aide se lit en pages", () => {
     /* L'ACCORDÉON NE REVIENT PAS. C'est lui qu'on démonte : les huit chapitres
        répétés sous les tuiles, à déplier un par un. */
     expect(src, "un accordéon est revenu sur l'index de l'aide").not.toMatch(/FoldSection|FoldAll/);
-    expect(code("src/app/info/aide/page.tsx"), "un accordéon est revenu sur l'index de l'aide").not.toMatch(/FoldSection|FoldAll/);
+    expect(code("src/app/aide/page.tsx"), "un accordéon est revenu sur l'index de l'aide").not.toMatch(/FoldSection|FoldAll/);
     // Non-vacuité : les huit chapitres sont bien ceux qu'on attend (le huitième, « La Place de marché », est entré à l'ouverture de la place, le 28 novembre 2026).
     // Six chapitres « par peur » (7 décembre 2026, planche « Q&A pour rassurer ») s'ajoutent aux huit : quatorze, les six premiers.
     expect(PUBLIC_DOCS[0]?.chapters.length, "l'aide n'a plus ses quatorze chapitres").toBe(14);

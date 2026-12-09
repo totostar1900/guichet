@@ -154,7 +154,7 @@ export async function Accueil() {
               {laQuestion.a}
             </p>
             <nav className={styles.lienAide} aria-label={t("Pour en savoir plus")} data-anim="">
-              <Link href="/info/aide">{t("Toutes les questions")}</Link>
+              <Link href="/aide">{t("Toutes les questions")}</Link>
             </nav>
           </div>
         </section>

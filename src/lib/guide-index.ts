@@ -9,7 +9,7 @@ import { getRegistry } from "@/lib/registry";
 import type { Lang } from "@/i18n/core";
 import { loadGlossary, loadLessons } from "@/lib/reference";
 import type { SearchEntry } from "@/app/info/InfoSearch";
-import type { AideRow, GuideIndex } from "./guide-index-shared";
+import { VOIR_AUSSI, type AideRow, type GuideIndex } from "./guide-index-shared";
 export type { AideRow, GuideIndex, LessonSummary } from "./guide-index-shared";
 export { TOP_QUESTIONS } from "./guide-index-shared";
 
@@ -28,7 +28,7 @@ export const slugOf = (s: string) =>
     .replace(/^-|-$/g, "")
     .slice(0, 60);
 
-/** The questions of the help page, chapter by chapter, with a stable slug each (the anchor on /info/aide). */
+/** The questions of the help page, chapter by chapter, with a stable slug each (the anchor on /aide). */
 export function aideRows(lang: Lang): AideRow[] {
   const rows: AideRow[] = [];
   for (const c of AIDE.chapters) {
@@ -36,6 +36,11 @@ export function aideRows(lang: Lang): AideRow[] {
       if (b.type !== "table" || b.head.length !== 2) continue;
       for (const r of b.rows) rows.push({ chapter: c.id, chapterTitle: c.title[lang], slug: slugOf(r[0].fr), q: r[0][lang], a: r[1][lang] });
     }
+  }
+  /* « Voir aussi » : les voisines d'une question, lues dans la même liste. */
+  for (const r of rows) {
+    const voisines = (VOIR_AUSSI[r.slug] ?? []).map((v) => rows.find((x) => x.slug === v)).filter((x): x is AideRow => Boolean(x));
+    if (voisines.length > 0) r.voir = voisines.map((x) => ({ chapter: x.chapter, slug: x.slug, q: x.q }));
   }
   return rows;
 }
@@ -145,7 +150,7 @@ export async function buildGuideIndex(t: (s: string) => string, lang: Lang, { ap
     { kind: "page" as const, title: t("Sociétés cotées et émetteurs"), text: t("Comptes, dividendes, actionnariat, documents publiés à la BVMAC."), href: "/societes", extra: "actions entreprises BVMAC PER dividende" },
     { kind: "page" as const, title: t("Ouvrir un compte"), text: t("Dix minutes sur votre téléphone : votre identité, l'origine des fonds et votre profil, puis, après l'envoi, vos pièces en photo et l'acceptation de la convention par code. Un conseiller valide sous 24 h pour un résident, 48 h avec un appel vidéo depuis l'étranger."), href: "/ouvrir-un-compte", extra: "KYC compte-titres dossier pièces convention" },
     { kind: "page" as const, title: t("Portefeuille"), text: t("Intentions en cours") + " · " + t("Mes positions") + " · " + t("Mes documents") + " · " + t("Lignes suivies") + " · " + t("Alertes sur cet appareil"), href: "/", extra: "positions relevé documents intentions alertes suivi" },
-    { kind: "page" as const, title: t("Aide : vos questions, nos réponses"), text: t("Se connecter, ouvrir un compte, lire une ligne, déclarer une intention, régler, recevoir ses documents, nous joindre."), href: "/info/aide", extra: "aide FAQ questions support code connexion réclamation données" },
+    { kind: "page" as const, title: t("Aide : vos questions, nos réponses"), text: t("Se connecter, ouvrir un compte, lire une ligne, déclarer une intention, régler, recevoir ses documents, nous joindre."), href: "/aide", extra: "aide FAQ questions support code connexion réclamation données" },
     { kind: "page" as const, title: t("Mentions légales"), text: t("Qui est Purpose Capital, sous quel agrément, et qui le contrôle."), href: "/info/mentions", extra: "mentions légales agrément COSUMAF société" },
     { kind: "page" as const, title: t("Conditions d'utilisation"), text: t("Le rôle de Guichet, de l'intention au titre inscrit, et la protection de votre argent."), href: "/info/conditions", extra: "conditions utilisation conseil ordres protection responsabilités" },
     { kind: "page" as const, title: t("Données personnelles"), text: t("Ce que nous gardons, à quoi cela sert, et comment les consulter ou les corriger."), href: "/info/donnees", extra: "données personnelles confidentialité canaux" },

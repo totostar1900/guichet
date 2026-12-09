@@ -53,7 +53,7 @@ describe("le glissement entre pages", () => {
       const s = fs.readFileSync(p, "utf8");
       /* Une page qui ne fait que rediriger n'a rien à animer : elle ne rend
          aucun écran, elle en désigne un autre. */
-      if (!/return \(/.test(s) && /redirect\(/.test(s)) continue;
+      if (!/return \(/.test(s) && /[rR]edirect\(/.test(s)) continue;
       /* UNE COQUILLE PARTAGÉE COMPTE, à condition qu'elle enveloppe vraiment :
          les quatre rayons des papiers rendent « <Rayon> », qui pose l'en-tête
          commun ET l'enveloppe. Exiger le mot « Glissement » dans chaque page

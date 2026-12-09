@@ -37,6 +37,8 @@ const nextConfig: NextConfig = {
       { source: "/simulateur", destination: "/info#simulateur", permanent: true },
       /* Le nom que les clients connaissent des autres maisons : « /legal » mène aux textes et conditions. */
       { source: "/legal", destination: "/info/textes", permanent: true },
+      /* « /info/aide » EST DEVENUE « /aide » (9 décembre 2026, planche « Aide fusionnée »). Une vraie redirection (308) et non une page qui renvoie : le navigateur garde le fragment (« #q-… »), que la page de l'aide lit pour ouvrir la réponse. Les chapitres (« /info/aide/<chapitre> ») ne bougent pas. */
+      { source: "/info/aide", destination: "/aide", permanent: true },
     ];
   },
 };

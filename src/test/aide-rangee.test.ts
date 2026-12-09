@@ -1,0 +1,153 @@
+import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { AIDE } from "@/data/docs/aide";
+import { aideRows } from "@/lib/guide-index";
+import { GROUPES_DE_L_AIDE, RENVOIS, VOIR_AUSSI } from "@/lib/guide-index-shared";
+import { AIDE_PAGES } from "@/lib/nav-groups";
+import { estPublic } from "@/lib/porte";
+import { ACTOR_LABEL, type ActorKind } from "@/components/Illustrations";
+
+const ROOT = path.join(__dirname, "../..");
+const lire = (p: string) => fs.readFileSync(path.join(ROOT, p), "utf8");
+const rows = aideRows("fr");
+
+/**
+ * L'AIDE RANGÉE (9 décembre 2026, planche « Aide » : 1C, 2A, 3A, 4A).
+ *
+ * L'audit avait trouvé quatorze tuiles de deux logiques mêlées, dix rubriques à plat, des questions qui se répondent et deux familles d'icônes pour les mêmes
+ * acteurs. Ce qu'on garde ici : chaque chapitre est dans UN groupe, chaque question fondue dans une autre laisse son adresse, chaque voisine existe, et un
+ * acteur n'a plus qu'un dessin.
+ */
+describe("l'index de l'Aide : deux groupes, une rangée par chapitre", () => {
+  it("range chacun des chapitres dans un groupe, et un seul", () => {
+    const ids = GROUPES_DE_L_AIDE.flatMap((g) => g.ids);
+    expect([...ids].sort(), "un chapitre est sans groupe, ou dans deux").toEqual(AIDE.chapters.map((c) => c.id).sort());
+    expect(GROUPES_DE_L_AIDE.map((g) => g.titre)).toEqual(["Une inquiétude", "Utiliser Guichet"]);
+  });
+
+  it("garde « Ce que Guichet fait pour vous » comme chapitre à part (refus du client de le fondre)", () => {
+    expect(GROUPES_DE_L_AIDE[0].ids, "le chapitre a été fondu dans « Est-ce sûr ? »").toContain("guichet");
+  });
+
+  it("donne une icône propre à chacun, et plus un « ! » répété", () => {
+    const src = lire("src/app/info/aide/icones.tsx");
+    for (const c of AIDE.chapters) expect(src, `le chapitre « ${c.id} » n'a pas d'icône`).toMatch(new RegExp(`"?${c.id}"?: `));
+    const aide = lire("src/app/info/aide/AideBrowser.tsx");
+    expect(aide, "l'index redessine un « ! » par chapitre").not.toContain("M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v5M12 16h.01");
+    expect(aide).toContain("GROUPES_DE_L_AIDE.map");
+  });
+});
+
+describe("les questions fondues dans une autre laissent leur adresse", () => {
+  it("ne laisse aucune question absorbée dans la liste, et mène chacune à une question qui existe", () => {
+    for (const [ancien, cible] of Object.entries(RENVOIS)) {
+      expect(rows.find((r) => r.slug === ancien), `« ${ancien} » existe encore : le renvoi est mort`).toBeUndefined();
+      const r = rows.find((x) => x.slug === cible.slug);
+      expect(r, `« ${ancien} » mène à « ${cible.slug} », qui n'existe pas`).toBeDefined();
+      expect(r?.chapter, `« ${cible.slug} » n'est pas dans le chapitre « ${cible.chapter} »`).toBe(cible.chapter);
+    }
+    expect(Object.keys(RENVOIS), "non-vacuité").toHaveLength(7);
+  });
+
+  it("lit ces renvois dans l'index et dans la page d'un chapitre", () => {
+    expect(lire("src/app/info/aide/AideBrowser.tsx")).toMatch(/else if \(RENVOIS\[slug\]\)/);
+    expect(lire("src/app/info/aide/ChapitreBrowser.tsx")).toMatch(/const renvoi = RENVOIS\[slug\];/);
+  });
+
+  it("n'a plus les doublons relevés, et garde la question qui les absorbe", () => {
+    const qs = rows.map((r) => r.q);
+    for (const absente of ["Qu'est-ce que la Place de marché ?", "Comment faire une réclamation ?", "Qui me répond ?", "Combien cela coûte-t-il ?", "Que montrent les graphiques d'un fonds ?", "Puis-je comparer sur une même période ?", "Que montrent les graphiques du comparateur ?"]) {
+      expect(qs, `« ${absente} » est revenue`).not.toContain(absente);
+    }
+    for (const gardee of ["Qu'est-ce que la Place ?", "Comment réclamer ?", "Comment poser une question ?", "Que vais-je payer, au total ?", "Que montrent les graphiques ?"]) {
+      expect(qs, `« ${gardee} » a disparu`).toContain(gardee);
+    }
+  });
+
+  it("ne perd rien de ce que disaient les questions fondues", () => {
+    const a = (slug: string) => rows.find((r) => r.slug === slug)?.a ?? "";
+    expect(a("comment-reclamer"), "la référence concernée a disparu").toContain("avec la référence concernée");
+    expect(a("comment-poser-une-question"), "« Qui me répond ? » a disparu").toContain("français ou en anglais");
+    expect(a("que-vais-je-payer-au-total"), "la ligne du contrat de la Place a disparu").toContain("Sur la Place de marché");
+    const g = a("que-montrent-les-graphiques");
+    for (const mot of ["Cinq lectures des mêmes VL", "Pour comparer sur une même période", "Dans le comparateur"]) expect(g, `« ${mot} » a disparu`).toContain(mot);
+  });
+});
+
+describe("les questions voisines se renvoient l'une à l'autre", () => {
+  it("n'en cite que d'existantes, et chacune cite l'autre", () => {
+    for (const [slug, voisines] of Object.entries(VOIR_AUSSI)) {
+      expect(rows.find((r) => r.slug === slug), `« ${slug} » n'existe pas`).toBeDefined();
+      for (const v of voisines) {
+        expect(rows.find((r) => r.slug === v), `« ${slug} » renvoie à « ${v} », qui n'existe pas`).toBeDefined();
+        expect(VOIR_AUSSI[v], `le renvoi de « ${slug} » vers « ${v} » ne revient pas`).toContain(slug);
+      }
+    }
+    expect(Object.keys(VOIR_AUSSI), "non-vacuité").toHaveLength(11);
+  });
+
+  it("rend le « Voir aussi » sous la réponse", () => {
+    const r = rows.find((x) => x.slug === "ou-envoyer-l-argent");
+    expect(r?.voir?.map((v) => v.slug).sort()).toEqual(["comment-les-titres-et-l-argent-changent-ils-de-main", "ou-va-mon-argent-et-qui-peut-y-toucher"]);
+    expect(lire("src/app/info/aide/ChapitreBrowser.tsx")).toContain('t("Voir aussi :")');
+  });
+});
+
+describe("le siège « Aide » : une seule page, les sous-pages ne sont pas listées à part", () => {
+  it("range les rubriques sous deux titres, après les questions", () => {
+    const page = lire("src/app/aide/page.tsx");
+    for (const titre of ["Apprendre", "Le cadre"]) expect(page, `le groupe « ${titre} » a disparu`).toMatch(new RegExp("<h2>\\{" + "t\\(\"" + titre + "\"\\)\\}</h2>"));
+  });
+
+  it("ne liste plus à part les deux pages que le parcours absorbe", () => {
+    const sous = AIDE_PAGES.filter((p) => p.sousDe === "parcours").map((p) => p.key);
+    expect(sous.sort(), "les éclairages et « Comprendre l'investissement » ne sont plus sous le parcours").toEqual(["eclairages", "investir"]);
+    expect(lire("src/app/aide/page.tsx"), "le siège ne lit plus `sousDe`").toContain("!x!.sousDe");
+  });
+});
+
+describe("un acteur n'a plus qu'un dessin : le trait", () => {
+  it("dessine chacun des dix acteurs par `traitsDe`, plus par une illustration pleine", () => {
+    const src = lire("src/components/Illustrations.tsx");
+    expect(src).toContain("traitsDe(kind)");
+    expect(src, "les illustrations pleines sont revenues").not.toMatch(/<circle cx="60" cy="20" r="13"/);
+    for (const k of Object.keys(ACTOR_LABEL) as ActorKind[]) {
+      const traits = lire("src/components/parcours/IconesActeurs.tsx");
+      const nom = k === "guichet" ? "societe_bourse" : k === "client" ? "vous" : k;
+      expect(traits, `l'acteur « ${k} » n'a pas de dessin au trait`).toMatch(new RegExp(`\\b${nom}: \\(`));
+    }
+  });
+});
+
+describe("l'aide est UNE page, à l'adresse du siège, ouverte à tous (9 décembre 2026, planche « Aide fusionnée »)", () => {
+  const tout = (dir: string): string[] => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? tout(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
+
+  it("laisse entrer le visiteur sur « /aide » comme sur chaque chapitre", () => {
+    expect(estPublic("/aide"), "« /aide » est derrière la porte").toBe(true);
+    expect(estPublic("/info/aide/est-ce-sur"), "un chapitre est derrière la porte").toBe(true);
+    expect(lire("src/app/robots.ts"), "robots.txt n'autorise pas « /aide »").toContain('"/aide$"');
+  });
+
+  it("renvoie l'ancienne adresse de l'index vers la nouvelle, pour de bon", () => {
+    expect(lire("next.config.ts")).toMatch(/source: "\/info\/aide", destination: "\/aide", permanent: true/);
+    expect(fs.existsSync(path.join(ROOT, "src/app/info/aide/page.tsx")), "une page est revenue à l'ancienne adresse : elle masquerait la redirection").toBe(false);
+  });
+
+  it("ne garde plus aucun lien vers l'ancien index, ni sa ligne dans le siège", () => {
+    const reste = tout("src").filter((f) => /\.(tsx?|css)$/.test(f) && !f.startsWith("src/test/") && !f.endsWith("info/aide/page.tsx")).filter((f) => /href[=:]\s*[{"`]*"?\/info\/aide["`}]/.test(lire(f)) || /href: "\/info\/aide"/.test(lire(f)));
+    expect(reste, "un lien mène encore à l'ancien index").toEqual([]);
+    expect(AIDE_PAGES.map((p) => p.href), "le siège liste encore l'index qu'il est devenu").not.toContain("/info/aide");
+  });
+
+  it("n'offre plus « Revoir » à personne", () => {
+    expect(lire("src/components/menu/Pieces.tsx"), "le menu des rejouables est revenu").not.toContain("MenuRejouables");
+    expect(lire("src/app/aide/page.tsx"), "« Revoir » est revenu sur la page").not.toMatch(/Revoir|MenuRejouables|Trente secondes/);
+  });
+
+  it("montre « Ce que Guichet ne fera jamais » au visiteur, et « Nous contacter » au seul client connecté", () => {
+    const page = lire("src/app/aide/page.tsx");
+    expect(page).toContain("<PreventionFraude ligne />");
+    expect(page, "« Nous contacter » est offert hors session").toMatch(/session \? rubriques\(\["contact"\]\)/);
+  });
+});

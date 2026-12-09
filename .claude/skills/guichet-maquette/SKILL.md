@@ -233,3 +233,10 @@ Un mot du client (« le statut ») s'est lu dans le code avant de se demander : 
 ## Leçon du 7 décembre 2026 (soir) : un schéma à deux sens se lit un sens à la fois
 
 La première planche du parcours de l'argent dessinait l'aller et le retour côte à côte (deux flèches à 18 px, quatre éléments par bande) : le client y a lu « deux directions entremêlées ». Ce qui a marché : **une direction par écran, chacune de haut en bas, un interrupteur pour passer de l'une à l'autre** (le retour repart de l'émetteur, il ne remonte jamais). Deux règles à garder : **une icône ne sert qu'à un acteur** (le camembert servait à la gestion et au fonds), et **le client peut préférer une icône que l'on n'avait pas recommandée** (pile de pièces, courbe de cours) : on la suit et on le dit. Ce que la maison ne dit pas encore (rôle de la BEAC dans le règlement, règlement d'une revente) reste en « à confirmer » dans les données, jamais affiché au client.
+
+## Leçon du 9 décembre 2026 : auditer une page d'aide avant de la ranger (planche « Aide »)
+
+- **Un audit se fait sur les données, pas sur l'écran seul** : compter les entrées par chapitre, lister les questions qui se répondent, mesurer la hauteur de la page. Dix groupes de doublons et une icône « ! » répétée sur huit tuiles sur quatorze ont été vus ainsi, et chiffrés dans la planche.
+- **Un doublon ne se supprime pas : il renvoie.** Une question fondue dans une autre garde son adresse (`RENVOIS`) et les questions voisines se citent l'une l'autre (`VOIR_AUSSI`) ; aucun texte sur les frais, l'argent, la fraude ou la liquidité n'est retiré, et l'administrateur relit.
+- **Un acteur n'a qu'un dessin.** Deux familles pour les mêmes acteurs (illustrations pleines, icônes au trait) se voient dès qu'on ouvre deux pages : une seule famille, lue par tous les schémas (`traitsDe`).
+- **Une icône répétée ne désigne plus rien** : une icône par chapitre, ou aucune.

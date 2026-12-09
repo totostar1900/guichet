@@ -99,7 +99,7 @@ export const QUESTIONS_DE_LA_VITRINE = [
   "qu-est-ce-que-la-bourse",
   "marche-primaire-marche-secondaire-quelle-difference",
   "obligation-action-fonds-quelle-difference",
-  "qu-est-ce-que-la-place-de-marche",
+  "qu-est-ce-que-la-place",
   "que-vais-je-payer-au-total",
   "je-ne-comprends-pas-un-mot-que-faire",
 ] as const;

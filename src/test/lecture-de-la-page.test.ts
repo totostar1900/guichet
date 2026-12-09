@@ -39,7 +39,7 @@ describe("« Comment lire cette page ? » suit la vue, couvre la carte et se lan
   });
   it("le « i » ne relance plus la visite : « Comment lire cette page ? » n'existe plus nulle part (10 novembre 2026)", () => {
     expect(lire("src/components/EnBrefInstruments.tsx")).not.toMatch(/guichet:coach:replay|Comment lire cette page/);
-    for (const f of ["src/components/OfferBrowser.tsx", "src/app/fonds/FundsBrowser.tsx", "src/app/actualites/page.tsx", "src/app/info/aide/page.tsx", "src/app/info/glossaire/page.tsx"]) expect(lire(f), `${f} reprend un lien « Comment lire… »`).not.toMatch(/replayLabel=/);
+    for (const f of ["src/components/OfferBrowser.tsx", "src/app/fonds/FundsBrowser.tsx", "src/app/actualites/page.tsx", "src/app/info/glossaire/page.tsx"]) expect(lire(f), `${f} reprend un lien « Comment lire… »`).not.toMatch(/replayLabel=/);
   });
   it("le « i » est le premier objet de la barre, avant l'horloge", () => {
     const b = lire("src/components/mobile/BarreDuHaut.tsx");

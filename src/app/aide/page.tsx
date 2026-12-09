@@ -1,99 +1,116 @@
-import { requireSession } from "@/lib/auth";
-import { getLang, getT } from "@/i18n/server";
+import { CoachMarks } from "@/components/mobile/CoachMarks";
 import { Rubriques } from "@/components/mobile/Rubriques";
-import { MenuRejouables } from "@/components/menu/Pieces";
-import { AIDE_PAGES } from "@/lib/nav-groups";
-import styles from "@/components/Feuillet.module.css";
-import { Glissement } from "@/components/mobile/Glissement";
-import { EnTete } from "@/components/EnTete";
+import { PUBLIC_DOCS } from "@/data/docs";
+import { getLang, getT } from "@/i18n/server";
+import { getSession } from "@/lib/auth";
+import { COMPANY } from "@/lib/config";
+import { fmtDate } from "@/lib/format";
 import { aideRows } from "@/lib/guide-index";
 import { cinqDuJour } from "@/lib/guide-index-shared";
-import { QuestionsDuJour } from "./QuestionsDuJour";
+import { AIDE_PAGES } from "@/lib/nav-groups";
+import docStyles from "@/components/docs/Document.module.css";
+import aide from "../info/aide/aide.module.css";
+import { AideBrowser } from "../info/aide/AideBrowser";
+import { GuideBar } from "../info/GuideBar";
+import { EnTete } from "@/components/EnTete";
+import { Glissement } from "@/components/mobile/Glissement";
 import { PreventionFraude } from "@/components/PreventionFraude";
+import { QuestionsDuJour } from "./QuestionsDuJour";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Aide" };
+
+/** The tab and the phone header read this title: in the reader's language. */
+export async function generateMetadata() {
+  const t = await getT();
+  return { title: t("Aide") };
+}
 
 /**
- * LE CINQUIÈME SIÈGE : DEMANDER, ET TROUVER SOI-MÊME.
+ * UNE SEULE PAGE D'AIDE (9 décembre 2026, planche « Aide fusionnée » : 1A · 2A · 3A).
  *
- * Les deux vivaient au bas de « Trade » — la carte du conseiller sous les
- * neuf services, un rayon « comprendre » sous elle — et l'on y tombait en
- * descendant une page qu'on était venu lire pour agir. Ils ont chacun leur
- * page depuis ce matin ; il leur manquait une porte au dock du téléphone, où
- * quatre onglets menaient à ce qu'on possède, ce qu'on achète, ce qu'on fait
- * et ce qu'on lit du marché, et aucun à la maison elle-même.
+ * « /aide » (le siège de la barre du bas) et « /info/aide » (l'index des questions) se répétaient : la ligne « Questions courantes » du siège menait à l'index, et les cinq
+ * questions du jour menaient aux mêmes chapitres. Elles sont une page, À L'ADRESSE DU SIÈGE, ouverte à tous : « /info/aide » y renvoie, et les chapitres gardent
+ * leur adresse (« /info/aide/<chapitre> »), parce que des liens partagés et des favoris y pointent.
  *
- * POURQUOI « AIDE » ET PAS AUTRE CHOSE. Le siège couvre deux gestes de nature
- * différente : poser une question à quelqu'un, et chercher la réponse tout
- * seul. « Apprendre » ne dit que le second, « Contact » que le premier, et
- * « Ressources » ne dit rien du tout. « Aide » est le mot le plus court qui
- * les couvre tous les deux, et c'est déjà le nom du groupe au rail de
- * l'écran large : deux surfaces qui nomment la même chose doivent la nommer
- * pareil.
+ * L'ORDRE : la recherche, les cinq questions du jour, « Ce que Guichet ne fera jamais » (lisible aussi par le visiteur : c'est d'abord utile à qui n'a pas encore de compte),
+ * les deux groupes de chapitres, puis « Apprendre » et « Le cadre ». « REVOIR » EST RETIRÉ POUR TOUT LE MONDE (décision du client) : la présentation de trente secondes
+ * n'a donc plus de porte ici.
  *
- * ELLE NE REDIT RIEN. Chaque rubrique mène à la page qui existe, et le siège
- * ne fait que les rassembler : une page d'accueil qui résumerait ses enfants
- * ferait un troisième endroit où la même phrase se corrige.
- *
- * ET ELLE LIT LA TABLE, PLUS SA PROPRE LISTE. Les quatre rubriques étaient
- * écrites ici à la main alors que le rail de l'écran large les lisait dans
- * `AIDE_PAGES` : deux listes de la même chose, qui ont divergé le jour même —
- * la page portait « Questions courantes » et « Risques », le rail non. Elles
- * lisent maintenant la même table, dans le même ordre.
- *
- * « REVOIR » EST UNE SECTION ET NON UNE RUBRIQUE. Les deux rejouables — la
- * présentation de trente secondes et les six écrans des premiers pas — vivaient
- * au fond de la feuille du compte. Ils ne sont pas des destinations : il n'y a
- * pas de page des présentations, il y a un bouton qui les rejoue par-dessus
- * celle qu'on regarde. Une ligne de sommaire avec un chevron aurait promis une
- * page qui n'existe pas.
+ * ELLE NE REDIT RIEN : les rubriques sont lues dans `AIDE_PAGES` (le rail de l'écran large lit la même table), et une page qui n'est qu'une sous-page d'une rubrique
+ * (`sousDe`) n'est pas listée à part. « Nous contacter » est une page de compte : elle n'est offerte qu'à qui est connecté, le visiteur a le bouton WhatsApp du bas de page.
  */
 export default async function AidePage() {
-  await requireSession("/aide");
-  const t = await getT();
-  const lang = await getLang();
+  const [t, lang, session] = await Promise.all([getT(), getLang(), getSession()]);
+  const doc = PUBLIC_DOCS[0];
+  if (!doc) return null;
   const rows = aideRows(lang);
+  const chapters = doc.chapters.map((c) => ({
+    id: c.id,
+    title: c.title[lang],
+    promesse: c.promesse?.[lang],
+    rows: rows.filter((r) => r.chapter === c.id),
+  }));
   const duJour = cinqDuJour(rows, new Date().toISOString().slice(0, 10));
-
+  const wa = `https://wa.me/${COMPANY.phone.replace(/\D/g, "")}?text=${encodeURIComponent(t("Bonjour, j'ai une question sur Guichet…"))}`;
+  /* Les rubriques du rail, lues dans la même table (`AIDE_PAGES`), rangées par groupe. Une sous-page d'une rubrique n'est pas listée à part. */
+  const toutes = AIDE_PAGES.map((p) => ({ key: p.key, sousDe: p.sousDe, href: p.href, nom: t(p.label), quoi: t(p.hint) }));
+  const rubriques = (clefs: string[]) => clefs.map((k) => toutes.find((x) => x.key === k)).filter((x): x is NonNullable<typeof x> => Boolean(x) && !x!.sousDe).map(({ href, nom, quoi }) => ({ href, nom, quoi }));
   return (
     <Glissement>
-        <div className={styles.page}>
-          <EnTete titre={t("Aide")} phrase={t("Poser une question à la personne qui suit votre compte, ou trouver la réponse vous-même.")} />
-
-          <QuestionsDuJour rows={duJour} />
-
-          <PreventionFraude ligne />
-
-          <Rubriques
-            items={[
-              /* LE PARCOURS DE CINQ MINUTES (planche « Q&A pour rassurer », 1C) : il range des questions de l'Aide, il n'écrit rien. */
-              { href: "/info/comprendre", nom: t("Comprendre en cinq minutes"), quoi: t("Cinq étapes, des mots simples, rien ne presse.") },
-              ...AIDE_PAGES.map((p) => ({ href: p.href, nom: t(p.label), quoi: t(p.hint) })),
-              /* LES MENTIONS NE SONT PAS DANS LA TABLE DU RAIL, et c'est
-                 voulu : elles se lisent une fois, à l'ouverture du compte, et
-                 un rail qu'on parcourt chaque jour n'a pas à les porter.
-
-                 CETTE LIGNE N'EST PLUS UNE COMMODITÉ, C'EST UN CHEMIN.
-                 La note disait « elles vivent au pied de chaque page » — ce
-                 qui était vrai quand elle a été écrite, et ne l'est plus : le
-                 pied réglementaire ne paraît qu'à qui n'est PAS entré
-                 (« !onDeskHost && !session » dans layout.tsx), parce que
-                 cent treize pixels d'agrément fermaient chaque écran d'un
-                 client. Pour un client connecté, cette ligne-ci est donc l'un
-                 des rares endroits nommés où l'agrément COSUMAF, l'adresse du
-                 siège et le contrôleur se trouvent. La retirer au motif que
-                 le pied les porte reviendrait à les retirer tout court. */
-              { href: "/info/mentions", nom: t("Mentions légales"), quoi: t("Qui est Purpose Capital, sous quel agrément, et qui le contrôle.") },
-            ]}
-          />
-
-          <section className={styles.bloc}>
-            <h2>{t("Revoir")}</h2>
-            <p className={styles.note}>{t("Les deux présentations se rejouent par-dessus la page que vous regardez, et se ferment d'un geste.")}</p>
-            <MenuRejouables />
-          </section>
+      <article className={`pile ${docStyles.doc}`}>
+        {/* LA LIGNE « MIS À JOUR » EST SOUS LE TITRE, pas à vingt-huit pixels de lui : elle le légende. Les deux forment UN enfant de la pile. */}
+        <div className={docStyles.enteteSource}>
+          <EnTete surTitre={t("Aide")} titre={t("Vos questions, nos réponses")} />
+          <p className={docStyles.source}>{`${t("Mis à jour le")} ${fmtDate(doc.checkedOn)}`}</p>
         </div>
+        <AideBrowser
+          chapters={chapters}
+          wa={wa}
+          avant={
+            <>
+              <QuestionsDuJour rows={duJour} />
+              <PreventionFraude ligne />
+            </>
+          }
+          apres={
+            <>
+              <section className={aide.groupe}>
+                <h2>{t("Apprendre")}</h2>
+                <Rubriques
+                  items={[
+                    /* LE PARCOURS DE CINQ MINUTES (planche « Q&A pour rassurer », 1C) : il range des questions de l'Aide, il n'écrit rien. */
+                    { href: "/info/comprendre", nom: t("Comprendre en cinq minutes"), quoi: t("Cinq étapes, des mots simples, rien ne presse.") },
+                    ...rubriques(["parcours", "simulateur", "glossaire"]),
+                  ]}
+                />
+              </section>
+              <section className={aide.groupe}>
+                <h2>{t("Le cadre")}</h2>
+                <Rubriques
+                  items={[
+                    ...rubriques(["risques"]),
+                    ...(session ? rubriques(["contact"]) : []),
+                    /* LES MENTIONS NE SONT PAS DANS LA TABLE DU RAIL, et c'est voulu : elles se lisent une fois, à l'ouverture du compte, et un rail qu'on parcourt chaque jour n'a pas à les porter.
+                       CETTE LIGNE N'EST PLUS UNE COMMODITÉ, C'EST UN CHEMIN : le pied réglementaire ne paraît qu'à qui n'est PAS entré (« !onDeskHost && !session » dans layout.tsx),
+                       parce que cent treize pixels d'agrément fermaient chaque écran d'un client. Pour un client connecté, cette ligne-ci est l'un des rares endroits nommés où l'agrément
+                       COSUMAF, l'adresse du siège et le contrôleur se trouvent. La retirer au motif que le pied les porte reviendrait à les retirer tout court. */
+                    { href: "/info/mentions", nom: t("Mentions légales"), quoi: t("Qui est Purpose Capital, sous quel agrément, et qui le contrôle.") },
+                  ]}
+                />
+              </section>
+            </>
+          }
+        />
+        <GuideBar pos={{ label: t("Aide") }} />
+        <CoachMarks
+          id="aide"
+          stops={[
+            { target: "aide-page", title: t("La question d'abord"), text: t("Tapez un mot ou une phrase : seules les réponses qui le contiennent restent, et chacune mène à sa page. Les cinq questions du jour sont juste dessous.") },
+            { target: "aide-nav", title: t("Ou un sujet"), text: t("Quatorze sujets, chacun sur sa page : une réponse s'y ouvre en place, avec le bouton qui va avec et une façon de nous dire si elle a aidé.") },
+            { target: "aide-contact", title: t("Quand ça ne suffit pas"), text: t("Le bouton « Information » de chaque fiche ouvre WhatsApp ; un robot répond aux questions simples, un conseiller prend le relais. Pour une réclamation, écrivez-nous avec la référence concernée.") },
+          ]}
+        />
+      </article>
     </Glissement>
   );
 }

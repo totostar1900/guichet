@@ -7,7 +7,6 @@ import { COMPANY } from "@/lib/config";
 import { InfoSearch } from "@/app/info/InfoSearch";
 import { TOP_QUESTIONS, type GuideIndex } from "@/lib/guide-index-shared";
 import { cachedGuideIndex, loadGuideIndex, readDoneLessons } from "@/lib/guide-index-client";
-import { Presentation } from "@/components/mobile/Presentation";
 import styles from "@/components/AppMenu.module.css";
 
 /**
@@ -67,36 +66,6 @@ export function useGuideIndex(ouvert: boolean) {
  */
 export function MenuRecherche({ index, close }: { index: GuideIndex | null; close: () => void }) {
   return <InfoSearch entries={index?.entries ?? []} limit={6} close={close} dense />;
-}
-
-/**
- * Les deux rejouables, côte à côte dans la grille.
- *
- * Ils ont été deux rangées pleine largeur une demi-journée, et c'était une
- * grammaire de trop : la feuille pose cinq bandes de tuiles, et deux rangées
- * au milieu cassaient la lecture pour deux choses qu'on ouvre une fois.
- */
-export function MenuRejouables({ close }: { /** Dans une feuille, elle se referme d'abord ; sur une page, il n'y a rien à fermer. */ close?: () => void }) {
-  const t = useT();
-  const [joue, setJoue] = useState<"presentation" | null>(null);
-  const lancer = (quoi: "presentation") => () => {
-    close?.();
-    setJoue(quoi);
-  };
-  return (
-    <>
-      <div className={styles.tiles}>
-        <button type="button" className={styles.tile} onClick={lancer("presentation")}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 8.5v7l5.5-3.5z" />
-          </svg>
-          <b>{t("Trente secondes")}</b>
-          <small>{t("la présentation")}</small>
-        </button>
-      </div>
-      {joue === "presentation" && <Presentation force onClose={() => setJoue(null)} />}
-    </>
-  );
 }
 
 /**

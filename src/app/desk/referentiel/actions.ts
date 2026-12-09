@@ -24,7 +24,7 @@ function revalidateAll() {
      éclairages, qu'on vient d'éditer ici, vivent maintenant à leur adresse, et
      ce sont elles qu'il faut rafraîchir — sans quoi un terme corrigé au desk
      resterait l'ancien sur la page qui le montre. */
-  for (const p of ["/", "/desk", "/desk/referentiel", "/societes", "/fonds", "/comparer", "/info/eclairages", "/info/glossaire", "/info/aide"]) revalidatePath(p);
+  for (const p of ["/", "/desk", "/desk/referentiel", "/societes", "/fonds", "/comparer", "/info/eclairages", "/info/glossaire", "/aide", "/info/aide"]) revalidatePath(p);
   revalidatePath("/info/aide/[chapitre]", "page");
   revalidatePath("/info/[key]", "page");
   revalidatePath("/offres/[id]", "page");

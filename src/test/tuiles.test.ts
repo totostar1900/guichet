@@ -185,7 +185,6 @@ describe("le compte en pages", () => {
       ["statementsByEmail", "src/app/moi/appareil/Appareil.tsx", "export function Appareil"],
       ["reach", "src/app/moi/appareil/Appareil.tsx", "export function Appareil"],
       ["logoutEverywhere", "src/app/moi/compte/Deconnexion.tsx", "export function Deconnexion"],
-      ["MenuRejouables", "src/app/aide/page.tsx", "export default"],
       ["MenuRecherche", "src/components/mobile/BarreDuCompte.tsx", "export function BarreDuCompte"],
     ];
     for (const [quoi, fichier, depuis] of inventaire) {

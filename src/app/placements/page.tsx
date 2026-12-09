@@ -326,7 +326,7 @@ export default async function PlacementsPage() {
             <Link className="btn primary" href="/connexion?creer=1">
               {t("Créer mon compte")}
             </Link>
-            <Link className="btn" href="/info/aide">
+            <Link className="btn" href="/aide">
               {t("Poser une question")}
             </Link>
           </div>

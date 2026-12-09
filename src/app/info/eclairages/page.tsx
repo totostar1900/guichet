@@ -49,7 +49,7 @@ export default async function EclairagesPage() {
             là où la question se pose — on lit un éclairage, on n'a pas sa
             réponse, elle est à un clic. */}
         <p className={styles.versAide}>
-          <Link className="btn sm" href="/info/aide" data-coach="info-aide">
+          <Link className="btn sm" href="/aide" data-coach="info-aide">
             {t("Aide : vos questions, nos réponses")} →
           </Link>
         </p>

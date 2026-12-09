@@ -9,7 +9,7 @@ import { estPublic } from "@/lib/porte";
  */
 describe("la porte", () => {
   it("laisse entrer la colonne vertébrale publique", () => {
-    for (const p of ["/", "/connexion", "/connexion/mfa", "/ouvrir-un-compte", "/ne-plus-recevoir", "/info", "/info/aide", "/info/mentions", "/info/risques", "/info/obligations", "/auth/callback", "/api/cron/beac", "/robots.txt", "/manifest.webmanifest"]) {
+    for (const p of ["/", "/connexion", "/connexion/mfa", "/ouvrir-un-compte", "/ne-plus-recevoir", "/info", "/aide", "/info/aide", "/info/mentions", "/info/risques", "/info/obligations", "/auth/callback", "/api/cron/beac", "/robots.txt", "/manifest.webmanifest"]) {
       expect(estPublic(p), p).toBe(true);
     }
   });

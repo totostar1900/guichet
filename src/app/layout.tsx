@@ -404,7 +404,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   redirection, et le mot promettait un sommaire qu'on
                   n'atteignait plus. */}
               <Link href="/info/eclairages">{t("Éclairages")}</Link>
-              <Link href="/info/aide">{t("Aide et contact")}</Link>
+              <Link href="/aide">{t("Aide et contact")}</Link>
               <Link href="/info/risques">{t("Risques et limites")}</Link>
             </p>
           )}

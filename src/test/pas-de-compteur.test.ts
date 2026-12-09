@@ -33,6 +33,9 @@ const SUR_PLACE = [
   /* L'ONGLET « MES ANNONCES » PORTE LE NOMBRE DE PROPOSITIONS À TRAITER (7 décembre 2026, planche « Mes annonces », 4A : « le compteur partout »). Le client l'a voulu, et la règle de deux sources ne s'y applique pas :
      le nombre de l'onglet, la liste « À traiter » qu'il ouvre et l'avis de « Ce qui m'attend » viennent de la MÊME lecture (`propositionsATraiter`), donc ne peuvent pas se contredire. */
   "src/app/place/page.tsx",
+  /* L'INDEX DE L'AIDE PORTE LE NOMBRE DE QUESTIONS DE CHAQUE CHAPITRE (9 décembre 2026, planche « Aide », 1C : « une rangée avec le nombre de questions »). Le client l'a choisi, et la règle de deux sources ne s'y applique pas :
+     la rangée compte `c.rows`, et la page du chapitre qu'elle ouvre rend ces mêmes `rows` (une seule lecture, `aideRows`), donc le nombre ne peut pas contredire la page. Un chapitre sans question n'écrit aucun nombre. */
+  "src/app/info/aide/AideBrowser.tsx",
   /* LA BARRE DU GUIDE COMPTE UNE PROGRESSION, PAS UN CONTENU : « 3 / 8 »
      mesure le LECTEUR, et ses deux termes sortent de la même liste — ils ne
      peuvent donc pas se contredire. C'est exactement ce qui manquait au

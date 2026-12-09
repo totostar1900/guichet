@@ -71,7 +71,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                 nommé « Le guide » — une page démontée le 29 octobre 2026.
                 Chacune a son adresse, donc son lien. */}
             {t("La réponse est souvent déjà écrite : les questions courantes répondent à ce qu'on nous demande le plus, et les éclairages expliquent ce qui se passe derrière un ordre.")}{" "}
-            <Link href="/info/aide">{t("Questions courantes")}</Link>
+            <Link href="/aide">{t("Questions courantes")}</Link>
             {" · "}
             <Link href="/info/eclairages">{t("Éclairages")}</Link>
           </p>

@@ -7,6 +7,8 @@ export interface AideRow {
   slug: string;
   q: string;
   a: string;
+  /** « Voir aussi » : les questions voisines (`VOIR_AUSSI`), avec leur chapitre pour mener à leur page. */
+  voir?: { chapter: string; slug: string; q: string }[];
 }
 export interface LessonSummary {
   key: string;
@@ -64,10 +66,46 @@ export function cinqDuJour(rows: AideRow[], jour: string): AideRow[] {
 }
 
 /** LE PARCOURS DE CINQ MINUTES (planche 1C) : cinq étapes qui RANGENT des questions de l'Aide par adresse ; il n'écrit aucune réponse. */
-export const PARCOURS_COMPRENDRE: { titre: string; minutes: number; slugs: string[] }[] = [
-  { titre: "Qu'est-ce qu'un placement ?", minutes: 2, slugs: ["obligation-action-fonds-quelle-difference"] },
-  { titre: "Le marché, en simple", minutes: 2, slugs: ["qu-est-ce-que-la-bourse", "marche-primaire-marche-secondaire-quelle-difference", "qu-est-ce-que-la-place-de-marche"] },
-  { titre: "Où va mon argent ?", minutes: 1, slugs: ["ou-va-mon-argent-et-qui-peut-y-toucher", "que-ne-me-demandera-t-on-jamais"] },
-  { titre: "Ce que je peux perdre", minutes: 2, slugs: ["pourquoi-peu-de-lignes-s-echangent-elles", "puis-je-perdre-de-l-argent", "que-veut-dire-capital-non-garanti"] },
-  { titre: "Par où commencer", minutes: 1, slugs: ["comment-limiter-le-risque-quand-on-debute", "je-me-suis-deja-fait-arnaquer-par-ou-commencer"] },
+export const PARCOURS_COMPRENDRE: { titre: string; slugs: string[] }[] = [
+  { titre: "Qu'est-ce qu'un placement ?", slugs: ["obligation-action-fonds-quelle-difference"] },
+  { titre: "Le marché, en simple", slugs: ["qu-est-ce-que-la-bourse", "marche-primaire-marche-secondaire-quelle-difference", "qu-est-ce-que-la-place"] },
+  { titre: "Où va mon argent ?", slugs: ["ou-va-mon-argent-et-qui-peut-y-toucher", "que-ne-me-demandera-t-on-jamais"] },
+  { titre: "Ce que je peux perdre", slugs: ["pourquoi-peu-de-lignes-s-echangent-elles", "puis-je-perdre-de-l-argent", "que-veut-dire-capital-non-garanti"] },
+  { titre: "Par où commencer", slugs: ["comment-limiter-le-risque-quand-on-debute", "je-me-suis-deja-fait-arnaquer-par-ou-commencer"] },
+];
+
+
+/**
+ * LES DOUBLONS DE L'AIDE (9 décembre 2026, planche « Aide », 3A ; l'administrateur relit les textes sensibles).
+ *
+ * Une question fondue dans une autre n'est pas perdue : son ancienne adresse (« /info/aide/<chapitre>#q-<question> ») est dans des messages et des favoris,
+ * et mène à la question qui l'a absorbée. Une adresse que personne ne résout n'ouvre rien et ne dit pas qu'elle a échoué.
+ */
+export const RENVOIS: Record<string, { chapter: string; slug: string }> = {
+  "qu-est-ce-que-la-place-de-marche": { chapter: "place", slug: "qu-est-ce-que-la-place" },
+  "comment-faire-une-reclamation": { chapter: "si-ca-se-passe-mal", slug: "comment-reclamer" },
+  "qui-me-repond": { chapter: "contact", slug: "comment-poser-une-question" },
+  "combien-cela-coute-t-il": { chapter: "combien-ca-coute", slug: "que-vais-je-payer-au-total" },
+  "que-montrent-les-graphiques-d-un-fonds": { chapter: "lignes", slug: "que-montrent-les-graphiques" },
+  "puis-je-comparer-sur-une-meme-periode": { chapter: "lignes", slug: "que-montrent-les-graphiques" },
+  "que-montrent-les-graphiques-du-comparateur": { chapter: "lignes", slug: "que-montrent-les-graphiques" },
+};
+
+/** Les questions qui se répondent sans se confondre : chacune renvoie aux autres, et aucun texte n'est retiré. */
+const GROUPES_VOISINS: string[][] = [
+  ["comment-limiter-le-risque-quand-on-debute", "par-ou-commencer-si-je-ne-connais-rien-au-marche"],
+  ["ou-va-mon-argent-et-qui-peut-y-toucher", "ou-envoyer-l-argent", "comment-les-titres-et-l-argent-changent-ils-de-main"],
+  ["quelqu-un-m-a-promis-un-gain-que-faire", "je-me-suis-deja-fait-arnaquer-par-ou-commencer"],
+  ["et-si-je-veux-recuperer-mon-argent", "comment-vendre-mes-titres"],
+  ["puis-je-commencer-sans-compte", "puis-je-declarer-une-intention-avant-que-mon-dossier-soit-ap"],
+];
+export const VOIR_AUSSI: Record<string, string[]> = Object.fromEntries(GROUPES_VOISINS.flatMap((g) => g.map((s) => [s, g.filter((x) => x !== s)])));
+
+/**
+ * L'INDEX EN DEUX GROUPES (9 décembre 2026, planche « Aide », 1C) : les six chapitres rangés par inquiétude du client, puis les huit rangés par tâche, chacun sous son titre.
+ * « Ce que Guichet fait pour vous » reste son propre chapitre (le client a refusé de le fondre dans « Est-ce sûr ? »), rangé avec les inquiétudes : c'est une promesse de la maison.
+ */
+export const GROUPES_DE_L_AIDE: { titre: string; ids: string[] }[] = [
+  { titre: "Une inquiétude", ids: ["est-ce-sur", "est-ce-risque", "comment-ca-marche", "la-monnaie", "combien-ca-coute", "si-ca-se-passe-mal", "guichet"] },
+  { titre: "Utiliser Guichet", ids: ["connexion", "compte", "lignes", "intentions", "reglement", "place", "contact"] },
 ];

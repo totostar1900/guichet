@@ -477,4 +477,8 @@ export const EN_COMPRENDRE: Record<string, string> = {
   "Ce qui revient": "What comes back",
   "Le chemin de votre argent": "The path of your money",
   "Pour chaque opération : où part votre argent, puis ce qui vous revient.": "For each operation: where your money goes, then what comes back to you.",
+  "Une inquiétude": "A worry",
+  "Utiliser Guichet": "Using Guichet",
+  "Voir aussi :": "See also:",
+  "Le cadre": "The framework",
 };

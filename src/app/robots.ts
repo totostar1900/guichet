@@ -24,6 +24,6 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   return {
     // La porte tient une liste blanche, ce fichier aussi : « disallow: / » ferme
     // tout, et chaque ligne autorisée rouvre une branche de la colonne.
-    rules: [{ userAgent: "*", allow: ["/$", "/info/", "/indice/notes", "/indice/note/", "/offres/", "/ouvrir-un-compte"], disallow: "/" }],
+    rules: [{ userAgent: "*", allow: ["/$", "/aide$", "/info/", "/indice/notes", "/indice/note/", "/offres/", "/ouvrir-un-compte"], disallow: "/" }],
   };
 }

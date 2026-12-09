@@ -119,8 +119,8 @@ describe("la vitrine : huit écrans, un par lecture, qui s'arrêtent comme des s
     expect(code, "le lien /info/eclairages est revenu dans le pied de l'accueil").not.toContain('href="/info/eclairages"');
     /* « Aide » n'est pas dans le pied : seul l'écran « une question, une réponse » (7 décembre 2026, planche 3A) porte un lien vers toutes les questions, et il n'est pas dans l'espace dédié. */
     const duPied = code.slice(code.indexOf("styles.pied"));
-    expect(duPied, "le lien /info/aide est revenu dans le pied de l'accueil").not.toContain('href="/info/aide"');
-    expect(tranche(code, "styles.lienAide", "</nav>"), "l'écran de la question a perdu son lien vers toutes les questions").toContain('href="/info/aide"');
+    expect(duPied, "le lien /aide est revenu dans le pied de l'accueil").not.toContain('href="/aide"');
+    expect(tranche(code, "styles.lienAide", "</nav>"), "l'écran de la question a perdu son lien vers toutes les questions").toContain('href="/aide"');
     for (const phrase of ["Société de bourse agréée COSUMAF · n° COSUMAF-SDB-01/2026", "Prêtez aux États et aux institutions de la zone", "Ce que chaque placement peut vous apporter", "Les conditions de chaque placement vous sont remises avant toute décision", "Un conseiller vous répond, en français et sans jargon", "Voici ce que vous y trouvez", "Et aussi : l'épargne programmée", "Où va votre argent", "Ce que vous risquez"]) expect(code, `« ${phrase} » est revenu`).not.toContain(phrase);
   });
 

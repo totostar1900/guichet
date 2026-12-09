@@ -16,7 +16,6 @@ export const EN_PARCOURS: Record<string, string> = {
   "Continuer": "Continue",
   "Section suivante": "Next section",
   "Retour au parcours": "Back to the course",
-  "Comment suivre ce parcours ?": "How to follow this course?",
   "Vingt éclairages, cinq sections": "Twenty insights, five sections",
   "Chaque section se replie : vous voyez cinq idées et le temps qu'il reste. La section en cours s'ouvre seule quand vous revenez.": "Each section folds: you see five ideas and the time left. The current section opens by itself when you come back.",
   "Où vous en êtes": "Where you are",

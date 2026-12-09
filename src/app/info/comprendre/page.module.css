@@ -9,10 +9,6 @@
   font-weight: 700;
   color: var(--ink);
 }
-.minutes {
-  font-weight: 500;
-  color: var(--ink-3);
-}
 .question {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

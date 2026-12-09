@@ -81,6 +81,31 @@ const DESSINS: Record<ActeurId, React.ReactNode> = {
   ),
 };
 
+/** Deux acteurs que le parcours de l'argent ne nomme pas, mais que le Guide dessine : COSUMAF (la balance) et l'entreprise (l'immeuble). */
+const SUPPL: Record<string, React.ReactNode> = {
+  cosumaf: (
+    <>
+      <T d="M12 4v16M7 20h10M5 8h14" />
+      <T d="M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z" />
+    </>
+  ),
+  entreprise: (
+    <>
+      <T d="M3 20h18M5 20V4h9v16M14 9h5v11" />
+      <T d="M8 8h3M8 12h3M8 16h3" />
+    </>
+  ),
+};
+
+/** Purpose Capital est la société de bourse ; le client est « vous » (décidé le 9 décembre 2026). */
+const ALIAS: Record<string, ActeurId> = { guichet: "societe_bourse", client: "vous" };
+
+/** Le dessin d'un acteur du Guide ou du parcours, sans cadre : le trait est posé par l'appelant. */
+export function traitsDe(k: string): React.ReactNode {
+  const id = ALIAS[k] ?? k;
+  return SUPPL[id] ?? DESSINS[id as ActeurId];
+}
+
 export function IconeActeur({ acteur }: { acteur: ActeurId }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
