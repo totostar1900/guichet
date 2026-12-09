@@ -30,12 +30,14 @@ describe("la banque de questions « par peur »", () => {
       expect(`${r.q} ${r.a}`, `« ${r.q} » promet`).not.toMatch(/sans risque|risque z[ée]ro|rendement assur|gain assur|100 ?%/i);
     }
     const perdre = rows.find((r) => r.slug === "puis-je-perdre-de-l-argent")!;
-    expect(perdre.a).toMatch(/Le capital n'est pas garanti/);
+    expect(perdre.a).toMatch(/le capital n'est pas garanti/i);
     expect(perdre.a).toMatch(/ne préjugent pas des performances futures/);
   });
-  it("met la liquidité en tête de « Est-ce risqué ? »", () => {
+  it("met la liquidité en tête de « Est-ce risqué ? », dans la vue d'ensemble des risques (9 décembre 2026 : la question à part est retirée)", () => {
     const premiere = banque.find((r) => r.chapter === "est-ce-risque")!;
-    expect(premiere.slug).toBe("pourquoi-peu-de-lignes-s-echangent-elles");
+    expect(premiere.slug).toBe("quels-sont-les-principaux-risques");
+    expect(premiere.a.split("\n").filter(Boolean)[1], "la liquidité n'est plus le premier risque nommé").toMatch(/^Liquidité :/);
+    expect(rows.find((r) => r.slug === "pourquoi-peu-de-lignes-s-echangent-elles"), "la question retirée est revenue").toBeUndefined();
   });
   it("dit « Frais » comme une seule ligne, sans « commission » ni destination (règle de la maison)", () => {
     for (const r of banque.filter((x) => x.chapter === "combien-ca-coute")) expect(`${r.q} ${r.a}`, `« ${r.q} » nomme une commission`).not.toMatch(/commission|rétrocession|perçu par|reversé/i);
@@ -54,11 +56,11 @@ describe("l'anglais attend la validation du français (« d oui »)", () => {
 });
 
 describe("l'écran « une question, une réponse » de la vitrine", () => {
-  it("tire dans douze questions de l'aide, toutes présentes, et le hasard injecté décide", () => {
-    expect(QUESTIONS_DE_LA_VITRINE.length).toBe(12);
+  it("tire dans onze questions de l'aide, toutes présentes, et le hasard injecté décide", () => {
+    expect(QUESTIONS_DE_LA_VITRINE.length).toBe(11);
     for (const s of QUESTIONS_DE_LA_VITRINE) expect(rows.some((r) => r.slug === s), `« ${s} » n'est plus dans l'aide`).toBe(true);
     expect(tirerUneQuestion(() => 0)).toBe(QUESTIONS_DE_LA_VITRINE[0]);
-    expect(tirerUneQuestion(() => 0.9999)).toBe(QUESTIONS_DE_LA_VITRINE[11]);
+    expect(tirerUneQuestion(() => 0.9999)).toBe(QUESTIONS_DE_LA_VITRINE[10]);
   });
   it("tient les règles de la vitrine : aucun chiffre, aucun « sûr », « assuré » ou « sans risque » ; garanti, gain, taux, rendement seulement niés", () => {
     for (const s of QUESTIONS_DE_LA_VITRINE) {

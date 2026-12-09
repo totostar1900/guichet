@@ -73,7 +73,7 @@ export const PARCOURS_COMPRENDRE: { titre: string; slugs: string[] }[] = [
   { titre: "Qu'est-ce qu'un placement ?", slugs: ["obligation-action-fonds-quelle-difference"] },
   { titre: "Le marché, en simple", slugs: ["qu-est-ce-que-la-bourse", "marche-primaire-marche-secondaire-quelle-difference", "qu-est-ce-que-la-place"] },
   { titre: "Où va mon argent ?", slugs: ["ou-va-mon-argent-et-qui-peut-y-toucher", "que-ne-me-demandera-t-on-jamais"] },
-  { titre: "Ce que je peux perdre", slugs: ["pourquoi-peu-de-lignes-s-echangent-elles", "puis-je-perdre-de-l-argent", "que-veut-dire-capital-non-garanti"] },
+  { titre: "Ce que je peux perdre", slugs: ["quels-sont-les-principaux-risques", "puis-je-perdre-de-l-argent", "que-veut-dire-capital-non-garanti"] },
   { titre: "Par où commencer", slugs: ["comment-limiter-le-risque-quand-on-debute", "je-me-suis-deja-fait-arnaquer-par-ou-commencer"] },
 ];
 
@@ -92,6 +92,8 @@ export const RENVOIS: Record<string, { chapter: string; slug: string }> = {
   "que-montrent-les-graphiques-d-un-fonds": { chapter: "lignes", slug: "que-montrent-les-graphiques" },
   "puis-je-comparer-sur-une-meme-periode": { chapter: "lignes", slug: "que-montrent-les-graphiques" },
   "que-montrent-les-graphiques-du-comparateur": { chapter: "lignes", slug: "que-montrent-les-graphiques" },
+  /* RETIRÉE LE 9 DÉCEMBRE 2026 (le client : « le risque de liquidité la capture déjà ») : la liquidité est dite dans « Quels sont les principaux risques ? » et développée dans « Et si je veux récupérer mon argent ? ». */
+  "pourquoi-peu-de-lignes-s-echangent-elles": { chapter: "est-ce-risque", slug: "et-si-je-veux-recuperer-mon-argent" },
 };
 
 /** Les questions qui se répondent sans se confondre : chacune renvoie aux autres, et aucun texte n'est retiré. */
@@ -100,9 +102,16 @@ const GROUPES_VOISINS: string[][] = [
   ["ou-va-mon-argent-et-qui-peut-y-toucher", "ou-envoyer-l-argent", "comment-les-titres-et-l-argent-changent-ils-de-main"],
   ["quelqu-un-m-a-promis-un-gain-que-faire", "je-me-suis-deja-fait-arnaquer-par-ou-commencer"],
   ["et-si-je-veux-recuperer-mon-argent", "comment-vendre-mes-titres"],
+  /* LES PRINCIPAUX RISQUES : la vue d'ensemble renvoie aux questions qui développent chacun (crédit, liquidité, perte en capital, marché, taux). */
+  ["quels-sont-les-principaux-risques", "puis-je-perdre-de-l-argent", "que-se-passe-t-il-si-un-emetteur-ne-paie-pas", "et-si-je-veux-recuperer-mon-argent"],
+  ["quels-sont-les-principaux-risques", "pourquoi-le-prix-d-un-titre-change-t-il", "pourquoi-un-taux-monte-t-il-et-que-change-t-il-pour-moi"],
   ["puis-je-commencer-sans-compte", "puis-je-declarer-une-intention-avant-que-mon-dossier-soit-ap"],
 ];
-export const VOIR_AUSSI: Record<string, string[]> = Object.fromEntries(GROUPES_VOISINS.flatMap((g) => g.map((s) => [s, g.filter((x) => x !== s)])));
+/* UNE QUESTION PEUT ÊTRE DANS DEUX GROUPES : ses voisines s'ajoutent, sans doublon, et la symétrie (chacune cite l'autre) tient d'elle-même. */
+export const VOIR_AUSSI: Record<string, string[]> = GROUPES_VOISINS.reduce<Record<string, string[]>>((m, g) => {
+  for (const s of g) m[s] = [...new Set([...(m[s] ?? []), ...g.filter((x) => x !== s)])];
+  return m;
+}, {});
 
 /**
  * L'INDEX EN DEUX GROUPES (9 décembre 2026, planche « Aide », 1C) : les six chapitres rangés par inquiétude du client, puis les huit rangés par tâche, chacun sous son titre.

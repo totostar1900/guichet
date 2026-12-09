@@ -67,7 +67,7 @@ export const PARCOURS_LESSONS: Lesson[] = [
     intro: "Un guichet, pas un coffre : nous portons vos ordres et vous rendons compte, nous ne détenons pas votre argent.",
     body: [
       "Une société de bourse est l'intermédiaire agréé par la COSUMAF entre vous et le marché : elle reçoit vos intentions, les confirme avec vous, les transmet, à un SVT, à la bourse, à une société de gestion, puis vous adresse les avis et relevés.",
-      "Elle ne débite jamais votre compte : un règlement se fait par virement, uniquement sur le compte indiqué dans l'appel de fonds. Vos titres sont inscrits à votre nom au dépositaire, vos parts au registre du fonds.",
+      "Rien n'est débité sans votre accord : un règlement se fait par virement, uniquement sur le compte indiqué dans l'appel de fonds, ou par un prélèvement que vous avez vous-même autorisé. Vos titres sont inscrits à votre nom au dépositaire, vos parts au registre du fonds.",
       "Elle ne conseille pas non plus : le Guichet explique chaque chiffre, jamais ne recommande. Ce qui est engagé l'est après votre confirmation, avec un conseiller, et se retrouve écrit au tableau de bord.",
     ],
     widget: "carte",

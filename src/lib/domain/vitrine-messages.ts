@@ -95,7 +95,6 @@ export const QUESTIONS_DE_LA_VITRINE = [
   "ou-va-mon-argent-et-qui-peut-y-toucher",
   "que-ne-me-demandera-t-on-jamais",
   "puis-je-perdre-de-l-argent",
-  "pourquoi-peu-de-lignes-s-echangent-elles",
   "qu-est-ce-que-la-bourse",
   "marche-primaire-marche-secondaire-quelle-difference",
   "obligation-action-fonds-quelle-difference",

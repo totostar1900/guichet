@@ -69,7 +69,10 @@ export default async function AidePage() {
           avant={
             <>
               <QuestionsDuJour rows={duJour} />
-              <PreventionFraude ligne />
+              {/* DANS UN GROUPE COMME LES AUTRES : sans lui, la rangée héritait du retrait de la classe du document (22 px) et sortait de l'alignement (9 décembre 2026). */}
+              <section className={aide.groupe}>
+                <PreventionFraude ligne />
+              </section>
             </>
           }
           apres={

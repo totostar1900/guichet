@@ -70,7 +70,7 @@ export function PreventionFraude({ auto, ligne }: { auto?: boolean; ligne?: bool
   const lecture = valide !== null;
   return (
     <>
-      {ligne && <Rubriques items={[{ nom: t("Ce que Guichet ne fera jamais"), quoi: t("trois choses qu'on ne vous demandera pas, et quoi faire au moindre doute"), aller: ouvrir }]} />}
+      {ligne && <Rubriques items={[{ nom: t("Ce que Guichet ne fera jamais"), quoi: t("trois repères pour reconnaître un vrai message de Guichet, et quoi faire au moindre doute"), aller: ouvrir }]} />}
       {ouverte && (
         <div className={styles.page} role="dialog" aria-modal="true" aria-labelledby="prevention-titre">
           <div className={styles.tete}>

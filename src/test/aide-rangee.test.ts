@@ -47,7 +47,7 @@ describe("les questions fondues dans une autre laissent leur adresse", () => {
       expect(r, `« ${ancien} » mène à « ${cible.slug} », qui n'existe pas`).toBeDefined();
       expect(r?.chapter, `« ${cible.slug} » n'est pas dans le chapitre « ${cible.chapter} »`).toBe(cible.chapter);
     }
-    expect(Object.keys(RENVOIS), "non-vacuité").toHaveLength(7);
+    expect(Object.keys(RENVOIS), "non-vacuité").toHaveLength(8);
   });
 
   it("lit ces renvois dans l'index et dans la page d'un chapitre", () => {
@@ -84,7 +84,7 @@ describe("les questions voisines se renvoient l'une à l'autre", () => {
         expect(VOIR_AUSSI[v], `le renvoi de « ${slug} » vers « ${v} » ne revient pas`).toContain(slug);
       }
     }
-    expect(Object.keys(VOIR_AUSSI), "non-vacuité").toHaveLength(11);
+    expect(Object.keys(VOIR_AUSSI), "non-vacuité").toHaveLength(16);
   });
 
   it("rend le « Voir aussi » sous la réponse", () => {
@@ -147,7 +147,7 @@ describe("l'aide est UNE page, à l'adresse du siège, ouverte à tous (9 décem
 
   it("montre « Ce que Guichet ne fera jamais » au visiteur, et « Nous contacter » au seul client connecté", () => {
     const page = lire("src/app/aide/page.tsx");
-    expect(page).toContain("<PreventionFraude ligne />");
+    expect(page).toMatch(/<section className=\{aide\.groupe\}>\s*<PreventionFraude ligne \/>/);
     expect(page, "« Nous contacter » est offert hors session").toMatch(/session \? rubriques\(\["contact"\]\)/);
   });
 });
@@ -161,5 +161,40 @@ describe("la page d'aide : mêmes rangées partout, et le jour des cinq question
 
   it("neutralise le retrait que la classe du document donne aux listes de la page", () => {
     expect(lire("src/app/info/aide/aide.module.css")).toMatch(/\.groupe ul\[class\] \{[^}]*padding-left: 0;/);
+  });
+});
+
+describe("ce que l'aide dit vrai, du ton aux partenaires (9 décembre 2026, planche « Aide, le ton »)", () => {
+  const a = (slug: string) => rows.find((r) => r.slug === slug)?.a ?? "";
+  const source = () => lire("src/data/docs/aide.ts");
+
+  it("développe les principaux risques : liquidité, marché, taux, crédit, règlement, fiscalité, chacun avec la question qui le détaille", () => {
+    const v = a("quels-sont-les-principaux-risques");
+    for (const mot of ["Liquidité :", "Marché :", "Taux :", "Crédit (ou émetteur) :", "Règlement et calendrier :", "Fiscalité :", "le capital n'est pas garanti"]) expect(v, `« ${mot} » a disparu de la vue d'ensemble`).toContain(mot);
+    expect(VOIR_AUSSI["quels-sont-les-principaux-risques"], "la vue d'ensemble ne renvoie plus aux questions qui détaillent").toEqual(expect.arrayContaining(["que-se-passe-t-il-si-un-emetteur-ne-paie-pas", "et-si-je-veux-recuperer-mon-argent", "pourquoi-le-prix-d-un-titre-change-t-il", "pourquoi-un-taux-monte-t-il-et-que-change-t-il-pour-moi"]));
+    expect(a("et-si-je-veux-recuperer-mon-argent"), "la liquidité n'est plus développée là où on récupère son argent").toContain("risque de liquidité");
+    expect(a("que-se-passe-t-il-si-un-emetteur-ne-paie-pas"), "le crédit n'est plus nommé").toContain("risque de crédit");
+  });
+
+  it("répond à « Puis-je perdre de l'argent ? » en trois repères, la mention en toutes lettres", () => {
+    const p = a("puis-je-perdre-de-l-argent");
+    expect(p).toMatch(/^En bref : le capital n'est pas garanti\.\nCe que vous pouvez faire : [^\n]+\nCe qui peut arriver : /);
+    expect(p).toContain("ne préjugent pas des performances futures");
+  });
+
+  it("dit que les agréments des sociétés sont listés sur le site de la COSUMAF, là où l'on vérifie", () => {
+    for (const slug of ["qui-est-derriere-guichet", "comment-savoir-que-ce-n-est-pas-une-arnaque", "comment-verifier-l-agrement"]) expect(a(slug), `« ${slug} » ne cite plus la liste de la COSUMAF`).toContain("Les agréments des sociétés sont listés sur le site de la COSUMAF");
+  });
+
+  it("ne dit plus que Guichet ne débite jamais : un prélèvement que le client a autorisé existe", () => {
+    for (const f of ["src/data/docs/aide.ts", "src/data/lessons-parcours.ts", "src/i18n/en-parcours.ts"]) expect(lire(f), `« ne débite jamais » est revenu dans ${f}`).not.toMatch(/ne débite jamais|never debits|It never debits/);
+    expect(a("puis-je-etre-debite-sans-l-avoir-accepte"), "le mandat de prélèvement n'est plus dit").toMatch(/mandat de prélèvement[^]*révoquer/);
+    expect(a("ou-va-mon-argent-et-qui-peut-y-toucher")).toContain("un prélèvement n'a lieu que si vous avez signé un mandat");
+  });
+
+  it("ne dit plus que Guichet est le service ou la plateforme de Purpose Capital : il travaille avec elle, comme avec d'autres partenaires", () => {
+    expect(source(), "Guichet est redit « service » ou « comptoir » de Purpose Capital").not.toMatch(/service de Purpose Capital|comptoir en ligne de Purpose|online counter of Purpose/);
+    expect(a("qui-est-derriere-guichet")).toContain("comme avec d'autres partenaires");
+    expect(source()).toContain("as with other partners");
   });
 });

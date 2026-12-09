@@ -33,7 +33,7 @@ export const EN_TRADE: Record<string, string> = {
   "Les éclairages, le parcours du marché, le simulateur et le glossaire.": "The explainers, the market walkthrough, the simulator and the glossary.",
   "Questions courantes": "Common questions",
   "Ce que Guichet ne fera jamais": "What Guichet will never do",
-  "trois choses qu'on ne vous demandera pas, et quoi faire au moindre doute": "three things we will never ask of you, and what to do at the slightest doubt",
+  "trois repères pour reconnaître un vrai message de Guichet, et quoi faire au moindre doute": "three signs to recognise a genuine Guichet message, and what to do at the slightest doubt",
   "Au moindre doute, ne répondez pas : écrivez-nous depuis la fiche ou l'Aide. Nous vérifions avec vous.": "At the slightest doubt, do not reply: write to us from the page or Help. We check with you.",
   "Vous demander un code.": "Ask you for a code.",
   "Ni votre code à six chiffres, ni celui reçu par e-mail ou WhatsApp : il n'est pour personne d'autre que vous.": "Neither your six-digit code nor the one received by e-mail or WhatsApp: it is for no one but you.",
