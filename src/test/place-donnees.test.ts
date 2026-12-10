@@ -331,7 +331,7 @@ describe("l'accès à la Place", () => {
       expect(lire(f), f).toMatch(/peutAllerSurLaPlace\(s\)/);
       expect(lire(f), f).not.toMatch(/peutParticiper/);
     }
-    expect(lire("src/app/layout.tsx")).toMatch(/placeOuverte\(\) && peutAllerSurLaPlace\(session\)/);
+    expect(lire("src/app/layout.tsx")).toMatch(/placeOuverte\(\) && peutVoirLaPlace\(session\)/);
   });
   it("le desk lit la Place en aperçu (9 décembre 2026) : la liste et une annonce, sans aucun geste", () => {
     const lire = (f: string) => fs.readFileSync(path.resolve(__dirname, "../..", f), "utf8");

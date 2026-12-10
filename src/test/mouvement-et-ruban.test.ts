@@ -267,7 +267,7 @@ describe("la place de marché, sixième icône du menu du bas (28 novembre 2026)
     expect(m).toMatch(/\.\.\.\(place \? \[\{ href: "\/place", label: t\("Place"\), icon: I\.echange, match: isPlaceSection \}\] : \[\]\)/);
     expect(m).toMatch(/<BalayageDesMenus avecPlace=\{place\} \/>/);
     const layout = lire("src/app/layout.tsx");
-    expect(layout).toMatch(/const placeOk = Boolean\(session && !deskUi && placeOuverte\(\) && peutAllerSurLaPlace\(session\)\);/);
+    expect(layout).toMatch(/const placeOk = Boolean\(session && placeOuverte\(\) && peutVoirLaPlace\(session\)\);/);
     expect(layout).toMatch(/place=\{placeOk\}/);
   });
 });

@@ -52,7 +52,7 @@ import { attentesPourLaBarre } from "@/lib/domain/contexte-client";
 import { aDesFavoris } from "@/lib/domain/favoris";
 import { RaccourcisColonne } from "@/components/RaccourcisColonne";
 import { echeancesProches } from "@/lib/domain/echeances";
-import { attentesDeLaPlace, peutAllerSurLaPlace, peutParticiper, placeOuverte } from "@/lib/place-donnees";
+import { attentesDeLaPlace, peutParticiper, peutVoirLaPlace, placeOuverte } from "@/lib/place-donnees";
 
 // One family for everything, display, text and figures, with tabular numerals; see globals.css.
 const ui = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-ui", display: "swap" });
@@ -169,7 +169,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
    * affiché derrière un clic : c'est le genre de ligne qui ne se retire que le
    * jour où son seul lecteur disparaît.
    */
-  const placeOk = Boolean(session && !deskUi && placeOuverte() && peutAllerSurLaPlace(session));
+  /* Le desk voit l'onglet en aperçu, lecture seule (9 décembre 2026) : `peutVoirLaPlace` ; les gestes restent à `peutAllerSurLaPlace`. */
+  const placeOk = Boolean(session && placeOuverte() && peutVoirLaPlace(session));
   const [account, attentes, consent, poste, echeances, favoris, codeDuCompte, attentesPlace] = session
     ? await Promise.all([
         accountLine(session.userId),
@@ -184,7 +185,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         /* LE CODE DU COMPTE (19 novembre 2026) : tout compte client en a un, sinon le verrou en fait poser un avant tout. En cas de doute (lecture en échec) on suppose qu'il existe : une panne ne doit pas enfermer un client. */
         !desk ? repo().listDevices(session.userId).then((d) => d.some((x) => x.kind === "code")).catch(() => true) : true,
         /* LES ACCORDS DE LA PLACE À SIGNER (30 novembre 2026) : une lecture, seulement quand la place est ouverte à ce client. */
-        placeOk ? attentesDeLaPlace(session.userId).catch(() => []) : [],
+        placeOk && !deskUi ? attentesDeLaPlace(session.userId).catch(() => []) : [],
       ])
     : [undefined, [], undefined, undefined, 0, false, true, []];
   /* LA CRÉATION DE COMPTE PORTE SA PROPRE ACCEPTATION (« Avant d'entrer ») : la fenêtre générale se tait sur cette seule adresse, et reprend partout ailleurs. */
