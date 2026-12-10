@@ -82,6 +82,8 @@ export const GESTES: Record<string, Geste> = {
   "mandat.copie": { genre: "especes", phrase: "Vous avez envoyé la copie signée de votre mandat", auDesk: "a envoyé la copie signée de son mandat" },
   "mandat.revoque": { genre: "especes", phrase: "Vous avez révoqué un mandat de prélèvement", auDesk: "a révoqué un mandat de prélèvement" },
   "releve.demande": { genre: "especes", phrase: "Vous avez demandé un relevé", auDesk: "a demandé un relevé" },
+  "versement.demande": { genre: "especes", phrase: "Vous avez demandé un versement par mobile money", auDesk: "a demandé un versement par mobile money" },
+  "versement.regle": { genre: "especes", phrase: "Votre versement par mobile money est arrivé sur votre provision", auDesk: "a reçu son versement par mobile money sur sa provision" },
 
   /* Le dossier et ses pièces. */
   "dossier.ouvert": { genre: "piece", phrase: "Vous avez commencé votre dossier", auDesk: "a commencé son dossier" },

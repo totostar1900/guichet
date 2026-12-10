@@ -1,5 +1,5 @@
 /**
- * CE QUE LES 132 MIGRATIONS DU DÉPÔT DÉCLARENT.
+ * CE QUE LES 137 MIGRATIONS DU DÉPÔT DÉCLARENT.
  *
  * ÉCRIT PAR UN SCRIPT, JAMAIS À LA MAIN : `npm run schema:attendu`. Un cliquet
  * (src/test/schema-attendu.test.ts) refuse qu'il s'écarte des migrations, parce
@@ -56,6 +56,7 @@ export const SCHEMA_ATTENDU: Omit<SchemaDeclare, "incompris"> = {
   "issuer_financials",
   "library_items",
   "market_bulletins",
+  "mobile_money_payments",
   "news",
   "notes_budget",
   "notifications",
@@ -343,6 +344,8 @@ export const SCHEMA_ATTENDU: Omit<SchemaDeclare, "incompris"> = {
   "library_items_depot_idx",
   "library_items_path_idx",
   "market_bulletins_reader_version_idx",
+  "mobile_money_en_attente",
+  "mobile_money_par_client",
   "news_published",
   "news_url",
   "notes_budget_pays_idx",

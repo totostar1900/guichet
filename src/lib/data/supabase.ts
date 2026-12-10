@@ -30,6 +30,7 @@ import { fmt } from "@/lib/format";
 import { makeMandatRef, makeOrderNo, makeRef, makeSondageRef, makeTirageRef, type OperationDuTresor, type Repository } from "./repository";
 import type { MandatPrelevement } from "@/lib/domain/mandat";
 import type { VirementRecu } from "@/lib/domain/virement";
+import type { VersementMM } from "@/lib/domain/mobile-money";
 import type { RemiseDePrelevement, Tirage } from "@/lib/domain/prelevement";
 import { fundCurveFrom, type FundCurve } from "@/lib/domain/fund-curve";
 import { cleDEchange, normaliserObjet } from "@/lib/domain/echange";
@@ -1968,6 +1969,68 @@ export const supabaseRepository: Repository = {
     if (error) fail("closeVirement", error);
     return toVirement(data as VirementRow);
   },
+  async listVersementsMM(q) {
+    let sel = db().from("mobile_money_payments").select("*").order("created_at", { ascending: false });
+    if (q?.userId) sel = sel.eq("user_id", q.userId);
+    if (q?.state) sel = sel.eq("state", q.state);
+    const { data, error } = await sel.limit(500);
+    if (error) {
+      // Migration 0138 pas encore appliquée : une liste vide vaut mieux qu'une page en erreur.
+      if (/mobile_money_payments/.test(error.message)) return [];
+      fail("listVersementsMM", error);
+    }
+    return (data as VersementMMRow[]).map(toVersementMM);
+  },
+  async getVersementMM(id) {
+    const { data, error } = await db().from("mobile_money_payments").select("*").eq("id", id).maybeSingle();
+    if (error) fail("getVersementMM", error);
+    return data ? toVersementMM(data as VersementMMRow) : undefined;
+  },
+  async findVersementMM(q) {
+    if (!q.idempotencyKey && !q.providerRef) return undefined;
+    let sel = db().from("mobile_money_payments").select("*");
+    sel = q.idempotencyKey ? sel.eq("idempotency_key", q.idempotencyKey) : sel.eq("provider_ref", q.providerRef!);
+    const { data, error } = await sel.limit(1).maybeSingle();
+    if (error) fail("findVersementMM", error);
+    return data ? toVersementMM(data as VersementMMRow) : undefined;
+  },
+  async addVersementMM(input) {
+    const row = { user_id: input.userId, country: input.pays, operator: input.operator, msisdn: input.msisdn, amount: input.amount, fee: input.fee, idempotency_key: input.idempotencyKey };
+    const { data, error } = await db().from("mobile_money_payments").insert(row).select("*").single();
+    if (error) fail("addVersementMM", error);
+    return toVersementMM(data as VersementMMRow);
+  },
+  async transiterVersementMM(id, de, vers) {
+    const row: Record<string, unknown> = { state: vers.state, settled_at: new Date().toISOString() };
+    if (vers.reason !== undefined) row.reason = vers.reason;
+    if (vers.providerRef !== undefined) row.provider_ref = vers.providerRef;
+    /* `eq("state", de)` est le garde : un avis rejoué ou deux avis simultanés ne règlent qu'une fois. */
+    const { data, error } = await db().from("mobile_money_payments").update(row).eq("id", id).eq("state", de).select("*").maybeSingle();
+    if (error) fail("transiterVersementMM", error);
+    return data ? toVersementMM(data as VersementMMRow) : undefined;
+  },
+  async reclamerLeCreditMM(id, avant) {
+    /* Une seule écriture conditionnelle décide qui crédite : réglée, sans mouvement, et sans prise plus récente que `avant`. */
+    const { data, error } = await db()
+      .from("mobile_money_payments")
+      .update({ credit_claimed_at: new Date().toISOString() })
+      .eq("id", id)
+      .eq("state", "regle")
+      .is("cash_entry", null)
+      .or(`credit_claimed_at.is.null,credit_claimed_at.lt.${avant}`)
+      .select("id")
+      .maybeSingle();
+    if (error) fail("reclamerLeCreditMM", error);
+    return !!data;
+  },
+  async completerVersementMM(id, p) {
+    const row: Record<string, unknown> = {};
+    if (p.providerRef !== undefined) row.provider_ref = p.providerRef;
+    if (p.cashEntry !== undefined) row.cash_entry = p.cashEntry;
+    const { data, error } = await db().from("mobile_money_payments").update(row).eq("id", id).select("*").single();
+    if (error) fail("completerVersementMM", error);
+    return toVersementMM(data as VersementMMRow);
+  },
   async listCash(userId) {
     let data: unknown[];
     try {
@@ -3656,6 +3719,44 @@ type VirementRow = {
   closed_reason?: string | null;
   created_at: string;
 };
+
+/* ---------------- Versements par mobile money (migration 0138) ---------------- */
+
+type VersementMMRow = {
+  id: string;
+  user_id: string;
+  country: string;
+  operator: "orange" | "mtn";
+  msisdn: string;
+  amount: number | string;
+  fee: number | string;
+  state: "en_attente" | "regle" | "refuse" | "expire";
+  idempotency_key: string;
+  provider_ref?: string | null;
+  reason?: string | null;
+  cash_entry?: string | null;
+  credit_claimed_at?: string | null;
+  created_at: string;
+  settled_at?: string | null;
+};
+
+const toVersementMM = (r: VersementMMRow): VersementMM => ({
+  id: r.id,
+  userId: r.user_id,
+  pays: r.country,
+  operator: r.operator,
+  msisdn: r.msisdn,
+  amount: Number(r.amount),
+  fee: Number(r.fee),
+  state: r.state,
+  idempotencyKey: r.idempotency_key,
+  providerRef: u(r.provider_ref),
+  reason: u(r.reason),
+  cashEntry: u(r.cash_entry),
+  creditReclameLe: u(r.credit_claimed_at),
+  createdAt: r.created_at,
+  settledAt: u(r.settled_at),
+});
 
 /* ---------------- Remises et tirages (migration 0076) ---------------- */
 

@@ -43,12 +43,6 @@ export function CompareCharts({ lines, benchmark }: { lines: CompareLine[]; benc
 }
 
 /* ---------- 1. the return on one bar, every pair ---------- */
-const NATURE: Record<CompareLine["ret"]["nature"], string> = {
-  promesse: "une promesse, si l'émetteur paie",
-  passe: "un passé, pas une prévision",
-  cours: "un dividende au cours du jour, jamais garanti",
-  aucune: "pas de rendement à comparer",
-};
 function ReturnBars({ lines, benchmark }: { lines: CompareLine[]; benchmark?: Benchmark }) {
   const t = useT();
   const rows = [...lines.map((l, i) => ({ label: t(l.title), pct: l.ret.pct, note: l.ret.note, nature: l.ret.nature, cls: COLORS[i] })), ...(benchmark ? [{ label: benchmark.label, pct: benchmark.pct, note: benchmark.label.startsWith("BVMAC") ? t("l'indice des actions cotées, dividendes non compris") : t("le dernier bon du Trésor publié"), nature: "promesse" as const, cls: styles.bench }] : [])];

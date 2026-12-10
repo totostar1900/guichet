@@ -1,0 +1,151 @@
+/* Verser par mobile money : un formulaire court, une page d'attente, trois fins (10 décembre 2026, planche « Verser par mobile money »). */
+.wrap {
+  display: grid;
+  gap: var(--sections-gap);
+  max-width: var(--page-texte);
+  margin-inline: auto;
+}
+.form {
+  display: grid;
+  gap: var(--bloc-gap);
+}
+.etiquette {
+  font-size: var(--t-1);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.groupe {
+  display: grid;
+  gap: var(--titre-gap);
+}
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tuiles-gap);
+}
+.puce {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  padding: var(--s-3) var(--s-5);
+  min-height: 44px;
+  cursor: pointer;
+}
+.puce[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+.champ {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--s-4) var(--s-5);
+}
+.champ input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+.champ span {
+  color: var(--ink-3);
+}
+.gros input {
+  font-size: var(--t-8);
+  font-weight: 700;
+}
+.lignes {
+  border-top: 1px solid var(--line);
+}
+.lignes > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-5);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.lignes dt {
+  color: var(--ink-2);
+}
+.lignes dd {
+  margin: 0;
+  font-weight: 700;
+}
+.erreur {
+  color: var(--crit);
+  margin: 0;
+}
+.note {
+  color: var(--ink-3);
+  font-size: var(--t-2);
+  margin: 0;
+}
+.attente {
+  text-align: center;
+  justify-items: center;
+}
+.rond {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--ink-3);
+  border-top-color: var(--gold);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rond {
+    animation: tourne 1.2s linear infinite;
+  }
+}
+@keyframes tourne {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.decompte {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.fin {
+  display: grid;
+  gap: var(--s-4);
+}
+.fin h2 {
+  margin: 0;
+}
+.fin p {
+  margin: 0;
+  max-width: 54ch;
+}
+.pastille {
+  width: fit-content;
+  border-radius: 999px;
+  padding: var(--s-1) var(--s-4);
+  font-size: var(--t-1);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ok {
+  background: color-mix(in srgb, var(--good) 18%, transparent);
+  color: var(--good);
+}
+.attend {
+  background: color-mix(in srgb, var(--warn) 18%, transparent);
+  color: var(--warn);
+}
+.non {
+  background: color-mix(in srgb, var(--ink-3) 22%, transparent);
+  color: var(--ink-2);
+}

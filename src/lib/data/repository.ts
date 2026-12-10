@@ -16,6 +16,7 @@ import type { NewStandingOrder, StandingOrder } from "@/lib/domain/standing";
 import type { AlerteDeSeuil, SerieSuivie } from "@/lib/domain/alertes";
 import type { MandatPrelevement, NewMandat } from "@/lib/domain/mandat";
 import type { NewVirement, VirementRecu } from "@/lib/domain/virement";
+import type { EtatDuVersementMM, NouveauVersementMM, VersementMM } from "@/lib/domain/mobile-money";
 import type { NewTirage, RemiseDePrelevement, Tirage } from "@/lib/domain/prelevement";
 import type { ClientFile } from "@/lib/domain/kyc";
 import type { FundNav, IssuerDocument, MarketBulletin, MouvementSeance, Quote, QuoteActivity } from "@/lib/domain/market";
@@ -397,6 +398,30 @@ export interface Repository {
   addVirement(input: NewVirement & { fingerprint: string }): Promise<VirementRecu>;
   /** Rattacher à un client, ou restituer avec son motif. Un crédit ne se clôt qu'une fois. */
   closeVirement(id: string, p: { state: "rattache" | "restitue"; userId?: string; cashEntry?: string; closedBy: string; closedReason?: string; note?: string }): Promise<VirementRecu>;
+  /** Les versements par mobile money, les plus récents d'abord (migration 0138). */
+  listVersementsMM(q?: { userId?: string; state?: EtatDuVersementMM }): Promise<VersementMM[]>;
+  getVersementMM(id: string): Promise<VersementMM | undefined>;
+  /** Retrouver un versement par sa clef d'idempotence ou par la référence de l'agrégateur. */
+  findVersementMM(q: { idempotencyKey?: string; providerRef?: string }): Promise<VersementMM | undefined>;
+  /**
+   * Créer un versement « en attente ». La clef d'idempotence est unique : un second appel avec la même
+   * clef échoue, et l'appelant relit la ligne existante plutôt que d'en créer une deuxième.
+   */
+  addVersementMM(input: NouveauVersementMM): Promise<VersementMM>;
+  /**
+   * LA TRANSITION CONDITIONNELLE : n'écrit que si le versement est encore dans l'état `de`, et rend la ligne
+   * mise à jour, ou `undefined` si quelqu'un l'a déjà fait passer. C'est elle qui garantit qu'un avis rejoué
+   * ne règle pas deux fois.
+   */
+  transiterVersementMM(id: string, de: EtatDuVersementMM, vers: { state: EtatDuVersementMM; reason?: string; providerRef?: string }): Promise<VersementMM | undefined>;
+  /**
+   * PRENDRE LA CHARGE DE CRÉDITER, UN SEUL À LA FOIS. Rend vrai pour l'unique appelant qui obtient la ligne : réglée, sans mouvement, et
+   * dont la dernière prise date d'avant `avant` (une prise plus récente est un crédit en cours ailleurs). Deux avis simultanés ne
+   * créditent donc jamais deux fois ; si le premier tombe en route, la prise expire et le suivant répare.
+   */
+  reclamerLeCreditMM(id: string, avant: string): Promise<boolean>;
+  /** Poser la référence de l'agrégateur ou le mouvement de provision sur une ligne, sans changer son état. */
+  completerVersementMM(id: string, p: { providerRef?: string; cashEntry?: string }): Promise<VersementMM>;
 
   /**
    * Les remises de prélèvement : le fichier tel qu'il a été déposé.

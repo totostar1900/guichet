@@ -39,6 +39,7 @@ import { fmt } from "@/lib/format";
 import { makeMandatRef, makeOrderNo, makeRef, makeSondageRef, makeTirageRef, type Repository } from "./repository";
 import type { MandatPrelevement } from "@/lib/domain/mandat";
 import type { VirementRecu } from "@/lib/domain/virement";
+import type { VersementMM } from "@/lib/domain/mobile-money";
 import type { RemiseDePrelevement, Tirage } from "@/lib/domain/prelevement";
 import { fundCurveFrom, type FundCurve } from "@/lib/domain/fund-curve";
 import { cleDEchange } from "@/lib/domain/echange";
@@ -253,6 +254,7 @@ interface Store {
   cash: CashEntry[];
   mandats: MandatPrelevement[];
   virements: VirementRecu[];
+  versementsMM?: VersementMM[]; // a store kept alive across a code reload may predate the list
   remises: RemiseDePrelevement[];
   tirages: Tirage[];
   payouts: CashPayout[];
@@ -354,6 +356,7 @@ function store(): Store {
       cash: [],
       mandats: seedMandats(),
       virements: [],
+      versementsMM: [],
       remises: [],
       tirages: [],
       payouts: [],
@@ -1001,6 +1004,49 @@ export const memoryRepository: Repository = {
     if (!row) throw new Error(`incoming_transfers ${id} introuvable`);
     if (row.state !== "recu") throw new Error(`incoming_transfers ${id} déjà ${row.state}`);
     Object.assign(row, { state: p.state, userId: p.userId ?? row.userId, cashEntry: p.cashEntry, closedAt: nowIso(), closedBy: p.closedBy, closedReason: p.closedReason, note: p.note ?? row.note });
+    return structuredClone(row);
+  },
+  async listVersementsMM(q) {
+    const all = (store().versementsMM ??= []).filter((v) => (!q?.userId || v.userId === q.userId) && (!q?.state || v.state === q.state));
+    return structuredClone(all.sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
+  },
+  async getVersementMM(id) {
+    const row = (store().versementsMM ??= []).find((v) => v.id === id);
+    return row ? structuredClone(row) : undefined;
+  },
+  async findVersementMM(q) {
+    const row = (store().versementsMM ??= []).find((v) => (q.idempotencyKey && v.idempotencyKey === q.idempotencyKey) || (q.providerRef && v.providerRef === q.providerRef));
+    return row ? structuredClone(row) : undefined;
+  },
+  async addVersementMM(input) {
+    const liste = (store().versementsMM ??= []);
+    /* L'unicité de la clef, à la main : en base c'est une contrainte, ici c'est ce garde. */
+    if (liste.some((v) => v.idempotencyKey === input.idempotencyKey)) throw new Error(`mobile_money_payments ${input.idempotencyKey} déjà créé`);
+    const row: VersementMM = { id: `mm-${liste.length + 1}`, state: "en_attente", createdAt: nowIso(), ...input };
+    liste.unshift(row);
+    return structuredClone(row);
+  },
+  async transiterVersementMM(id, de, vers) {
+    const row = (store().versementsMM ??= []).find((v) => v.id === id);
+    if (!row || row.state !== de) return undefined;
+    row.state = vers.state;
+    if (vers.reason !== undefined) row.reason = vers.reason;
+    if (vers.providerRef !== undefined) row.providerRef = vers.providerRef;
+    row.settledAt = nowIso();
+    return structuredClone(row);
+  },
+  async reclamerLeCreditMM(id, avant) {
+    const row = (store().versementsMM ??= []).find((v) => v.id === id);
+    if (!row || row.state !== "regle" || row.cashEntry) return false;
+    if (row.creditReclameLe && row.creditReclameLe >= avant) return false;
+    row.creditReclameLe = nowIso();
+    return true;
+  },
+  async completerVersementMM(id, p) {
+    const row = (store().versementsMM ??= []).find((v) => v.id === id);
+    if (!row) throw new Error(`mobile_money_payments ${id} introuvable`);
+    if (p.providerRef !== undefined) row.providerRef = p.providerRef;
+    if (p.cashEntry !== undefined) row.cashEntry = p.cashEntry;
     return structuredClone(row);
   },
   async listCash(userId) {

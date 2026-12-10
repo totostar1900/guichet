@@ -11,6 +11,8 @@ import { EnBref } from "@/components/EnBref";
 import { SoldeDeLaProvision } from "../provision/Solde";
 import { GestesDeLArgent } from "./Gestes";
 import { reglesEnPlace } from "./en-place";
+import { mobileMoneyOuvert } from "@/lib/mobile-money/passerelle";
+import { OPERATEURS } from "@/lib/domain/mobile-money";
 import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
@@ -30,7 +32,7 @@ export default async function ArgentPage() {
   const t = await getT();
   const s = await requireSession("/moi/argent");
   const r = repo();
-  const [regles, mandats, intents, offers, cash] = await Promise.all([reglesEnPlace(s.userId, t), r.listMandats(s.userId).catch(() => []), r.listIntents().catch(() => []), r.listOffers().catch(() => []), r.listCash(s.userId).catch(() => [])]);
+  const [regles, mandats, intents, offers, cash, versements] = await Promise.all([reglesEnPlace(s.userId, t), r.listMandats(s.userId).catch(() => []), r.listIntents().catch(() => []), r.listOffers().catch(() => []), r.listCash(s.userId).catch(() => []), r.listVersementsMM({ userId: s.userId, state: "en_attente" }).catch(() => [])]);
   const mandat = mandats.find((m) => m.objet === "provision" && m.state !== "revoque");
   /* « SUIVRE MON ARGENT » PORTE SES CHIFFRES : combien d'ordres attendent, et ce que l'épargne a rapporté (les mêmes chiffres que la page du rendement, lus du même calcul). */
   const mes = intents.filter((i) => i.clientId === s.userId);
@@ -55,7 +57,18 @@ export default async function ArgentPage() {
             <p className={styles.promesse}>{t("Ce que vous avez, et ce que vous en faites.")}</p>
           </div>
           <SoldeDeLaProvision userId={s.userId} />
-          <GestesDeLArgent mandatId={mandat?.id} />
+          <GestesDeLArgent mandatId={mandat?.id} mobileMoney={mobileMoneyOuvert()} />
+          {/* UN VERSEMENT QUI ATTEND LA RÉPONSE DE L'OPÉRATEUR se retrouve ici (planche « Verser par mobile money », 4A) : le client qui a quitté l'écran d'attente sait qu'il n'a rien à refaire. */}
+          {versements.map((v) => (
+            <Link key={v.id} href={`/moi/mobile-money/${v.id}`} className={styles.tuile}>
+              <span>
+                <b>{t("Versement de {n} FCFA", { n: fmt(v.amount) })}</b>
+                <small>{t("Mobile money")} · {OPERATEURS[v.operator].nom}</small>
+              </span>
+              <em className={styles.attend}>{t("En attente")}</em>
+              <i aria-hidden="true">›</i>
+            </Link>
+          ))}
         </section>
         <section className={styles.groupe} id="en-place" aria-label={t("Ce qui part tout seul")}>
           <div className={styles.chapitre}>

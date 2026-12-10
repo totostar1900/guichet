@@ -26,7 +26,7 @@ export const OPERATIONS: DocPage = {
   visibility: "desk",
   audience: ["desk", "admin"],
   order: 2,
-  checkedOn: "2026-11-23",
+  checkedOn: "2026-12-10",
   owner: "Georges",
   chapters: [
     {
@@ -108,7 +108,7 @@ export const OPERATIONS: DocPage = {
             [l("L'ordre qui suit un sondage", "The order that follows a poll"), l("Selon le moyen", "By the means used"), l("1 ou 2 : l'ordre est pré-rempli de l'intention", "1 or 2: the order is pre-filled from the intention"), l("Un seul moment, à l'ouverture de la séance.", "One sitting, when the auction opens."), l("0", "0")],
             [l("Achat d'un titre coté", "Listed security, purchase"), l("Carte, mobile money, provision", "Card, mobile money, provision"), l("2 : composer avec la limite, confirmer-et-payer", "2: compose with the limit, confirm-and-pay"), l("Un seul moment. L'argent est bloqué, pas déplacé : il ne part qu'au dénouement.", "One sitting. The money is blocked, not moved: it leaves only at settlement."), l("0", "0")],
             [l("Vente d'un titre coté", "Listed security, sale"), l("Aucun", "None"), l("2 : composer, signer", "2: compose, sign"), l("Un seul moment ; le produit arrive au dénouement.", "One sitting; the proceeds arrive at settlement."), l("0", "0")],
-            [l("Approvisionner la provision", "Funding the provision"), l("Carte, mobile money, virement", "Card, mobile money, transfer"), l("1", "1"), l("Un seul moment, sans ordre attaché. Elle sert les opérations suivantes.", "One sitting, with no order attached. It serves the operations that follow."), l("0", "0")],
+            [l("Approvisionner la provision", "Funding the provision"), l("Carte, mobile money, virement", "Card, mobile money, transfer"), l("1", "1"), l("Un seul moment, sans ordre attaché. Elle sert les opérations suivantes. Par mobile money, la provision se met à jour dès que le client a validé sur son téléphone, sans que le desk intervienne ; la porte ne s'ouvre qu'une fois l'agrégateur branché, au Cameroun d'abord.", "One sitting, with no order attached. It serves the operations that follow. By mobile money, the provision updates as soon as the client has confirmed on their phone, with no desk involvement; the option opens only once the aggregator is connected, in Cameroon first."), l("0", "0")],
             [l("La première fois seulement", "The first time only"), l("Aucun", "None"), l("Le dossier, puis la convention après l'approbation", "The file, then the agreement after approval"), l("Une fois dans la vie du compte. Rien ne se resigne ensuite.", "Once in the life of the account. Nothing is signed again afterwards."), l("1 approbation", "1 approval")],
           ],
         },

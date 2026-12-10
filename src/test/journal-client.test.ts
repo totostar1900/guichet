@@ -23,6 +23,7 @@ const FICHIERS = [
   "src/app/moi/actions.ts",
   "src/app/moi/counter-actions.ts",
   "src/app/moi/epargne/actions.ts",
+  "src/app/moi/mobile-money/actions.ts",
   "src/app/moi/ordres/[id]/actions.ts",
   "src/app/moi/standing-actions.ts",
   "src/app/moi/prelevements/actions.ts",
@@ -87,6 +88,8 @@ const DISPENSEES: Record<string, string> = {
   checkPhoneProof: "noté par « canal.prouve » dans la même fonction",
   contacterSurLigne: "noté par « message.envoye » dans la même fonction",
   saveProfile: "noté par « dossier.finances » dans la même fonction",
+  demanderLeVersement: "noté par « versement.demande » dans la même fonction (et « versement.regle » à l'avis de l'opérateur)",
+  lireLEtat: "lecture seule : seul l'avis de l'opérateur écrit, et il note « versement.regle »",
   signerParPin: "noté par « ordre.signe » (fin de la signature) et « securite.verrou.bloque » dans la même fonction",
 };
 
