@@ -171,7 +171,6 @@ export default async function QuarterNotePage({ params }: { params: Promise<{ tr
                 { id: "concentration", title: t("Le poids de chaque société") },
                 { id: "societes", title: t("Les sociétés") },
                 { id: "negoce", title: t("Le négoce") },
-                { id: "mesure", title: t("Comment le lire") },
                 { id: "economie", title: t("Pour aller plus loin") },
               ]}
               foot={stepper}
@@ -437,26 +436,9 @@ export default async function QuarterNotePage({ params }: { params: Promise<{ tr
               </p>
             </section>
 
-            <section id="mesure">
-              <h2>
-                <span className={styles.n}>06</span> {t("Comment lire l'indice")}
-              </h2>
-              <ul className={styles.list}>
-                <li>
-                  <b>{t("Un indice de prix")}</b> : {t("il suit les cours ; les dividendes versés s'ajoutent au rendement d'un porteur.")}
-                </li>
-                <li>
-                  <b>{t("Un niveau qui tient entre deux échanges")}</b> : {t("{f} séances du trimestre sont restées sans mouvement ; l'indice garde alors son dernier niveau.", { f: String(flat) })}
-                </li>
-                <li>
-                  <b>{t("Un repère, pas un portefeuille")}</b> : {t("pour suivre la cote, on regarde l'indice ; pour investir, on choisit des lignes.")}
-                </li>
-              </ul>
-            </section>
-
             <section id="economie">
               <h2>
-                <span className={styles.n}>07</span> {t("Pour aller plus loin")}
+                <span className={styles.n}>06</span> {t("Pour aller plus loin")}
               </h2>
               <p>{t("Pour suivre le coût de l'argent dans la région, deux séries complètent l'indice et sont déjà dans Guichet : les adjudications du Trésor, chaque semaine, avec leurs taux, et les valeurs liquidatives des OPCVM, publiées à chaque bulletin.")}</p>
             </section>

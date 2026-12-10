@@ -192,21 +192,7 @@ export function NoteTrimestrielle({ note, texts }: { note: QuarterNote; texts?: 
       </Text>
 
       {/* ---------------- 6 ---------------- */}
-      <Text style={[s.p, s.b]} minPresenceAhead={90}>
-        6. Comment lire l&apos;indice
-      </Text>
-      <Text style={s.p}>
-        <Text style={s.b}>Un indice de prix</Text> : il suit les cours ; les dividendes versés s&apos;ajoutent au rendement d&apos;un porteur.
-      </Text>
-      <Text style={s.p}>
-        <Text style={s.b}>Un niveau qui tient entre deux échanges</Text> : {flat} séances du trimestre sont restées sans mouvement ; l&apos;indice garde alors son dernier niveau.
-      </Text>
-      <Text style={s.p}>
-        <Text style={s.b}>Un repère, pas un portefeuille</Text> : pour suivre la cote, on regarde l&apos;indice ; pour investir, on choisit des lignes.
-      </Text>
-
-      {/* ---------------- 7 ---------------- */}
-      <Text style={[s.p, s.b]}>7. Pour aller plus loin</Text>
+      <Text style={[s.p, s.b]}>6. Pour aller plus loin</Text>
       <Text style={s.p}>
         Pour suivre le coût de l&apos;argent dans la région, deux séries complètent l&apos;indice et sont déjà dans le Guichet : les adjudications du Trésor, chaque semaine, avec leurs taux, et les valeurs liquidatives des OPCVM, publiées à chaque bulletin. {texts?.portee ?? ""}
       </Text>

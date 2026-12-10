@@ -208,15 +208,6 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-.list {
-  margin: 0 0 12px;
-  padding-left: 20px;
-  max-width: 68ch;
-}
-.list li {
-  margin-bottom: 8px;
-  line-height: 1.55;
-}
 
 .others {
   margin-top: var(--s-8);

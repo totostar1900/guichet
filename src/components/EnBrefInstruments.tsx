@@ -156,7 +156,6 @@ function VariationEtRisques() {
         </ul>
       </section>
       <section className={styles.ajout}>
-        <h3>{t("Comment lire la variation")}</h3>
         <p>{t("La variation d'une action est celle de son cours sur trois mois, hors dividendes. Elle décrit le passé : elle ne préjuge pas des performances futures.")}</p>
       </section>
       <section className={styles.ajout}>

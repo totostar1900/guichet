@@ -61,6 +61,18 @@ describe("plus aucun « Comment lire » (10 décembre 2026, le client : « retir
   it("la note de l'indice n'a plus de lien « Comment lire l'indice »", () => {
     expect(sansNotes(lire("src/app/indice/note/[trimestre]/page.tsx"))).not.toMatch(/href="\/info\/indice-bvmac"/);
   });
+  it("la note de l'indice (page et PDF) n'a plus de section « Comment lire l'indice », et la suite est renumérotée", () => {
+    for (const f of ["src/app/indice/note/[trimestre]/page.tsx", "src/lib/documents/pdf/quarter-templates.tsx"]) {
+      expect(sansNotes(lire(f)), f).not.toMatch(/Comment lire l(&apos;|')indice|id="mesure"|Un repère, pas un portefeuille/);
+    }
+    expect(lire("src/app/indice/note/[trimestre]/page.tsx")).toMatch(/<span className=\{styles\.n\}>06<\/span> \{t\("Pour aller plus loin"\)\}/);
+    expect(lire("src/lib/documents/pdf/quarter-templates.tsx")).toMatch(/6\. Pour aller plus loin/);
+  });
+  it("le titre « Comment lire la variation » est retiré, la mise en garde sur le passé reste", () => {
+    const src = lire("src/components/EnBrefInstruments.tsx");
+    expect(src).not.toMatch(/Comment lire la variation/);
+    expect(src).toMatch(/ne préjuge pas des performances futures/);
+  });
 });
 
 describe("le Guide n'a plus de cadre « Comment lire » (10 décembre 2026, le client : « retirer tous les cadres »)", () => {
