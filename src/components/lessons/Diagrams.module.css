@@ -100,20 +100,6 @@
   color: var(--ink);
   font-family: var(--font-ui);
 }
-.how {
-  margin: 0;
-  font-size: 0.82rem;
-  line-height: 1.55;
-  color: var(--ink-2);
-  padding: 8px 12px;
-  border-left: 3px solid var(--gold);
-  background: var(--paper);
-  border-radius: 0 6px 6px 0;
-}
-.how b {
-  color: var(--ink);
-}
-
 /* the order path */
 .path {
   list-style: none;

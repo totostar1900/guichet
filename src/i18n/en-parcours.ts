@@ -79,7 +79,6 @@ export const EN_PARCOURS: Record<string, string> = {
   "agréments, règles, surveillance": "licences, rules, supervision",
   "OÙ VA L'ARGENT · OÙ SONT LES TITRES": "WHERE THE MONEY GOES · WHERE THE SECURITIES ARE",
   "Votre virement va au compte de l'appel de fonds (jamais ailleurs) → le SVT ou la bourse → l'émetteur. Les titres sont inscrits à votre nom au dépositaire ; les coupons et remboursements font le chemin inverse.": "Your transfer goes to the account of the call for funds (never elsewhere) → the SVT or the exchange → the issuer. Securities are registered in your name at the custodian; coupons and redemptions travel the other way.",
-  "de gauche à droite, le chemin d'un titre ; de haut en bas, qui surveille qui. Un acteur estompé n'est pas concerné par cet éclairage ; un acteur souligné ouvre son mot du glossaire.": "left to right, the path of a security; top to bottom, who watches whom. A faded actor is not part of this insight; an underlined one opens its glossary word.",
 
   // the path of an order
   "Intention": "Intention",
@@ -103,7 +102,6 @@ export const EN_PARCOURS: Record<string, string> = {
   "vous et votre conseiller": "you and your adviser",
   "le marché": "the market",
   "le résultat et l'argent": "the outcome and the money",
-  "six étapes, trois couleurs : ce qui dépend de vous, ce qui dépend du marché, ce qui revient. Sur la fiche d'une ligne, la pastille d'état vous dit à quelle étape vous êtes ; au tableau de bord, chaque intention porte la sienne.": "six steps, three colours: what depends on you, what depends on the market, what comes back. On a line's page, the status pill tells you which step you are at; on the dashboard, each intention carries its own.",
 
   // the lifeline
   "Ligne de vie d'une OTA et d'un BTA": "Lifeline of an OTA and a BTA",
@@ -115,7 +113,6 @@ export const EN_PARCOURS: Record<string, string> = {
   "BTA 52 semaines · 5,50 % précompté : vous payez 9,44 M, on vous rend 10 M : l'intérêt est pris d'avance": "52-week BTA · 5.50% discounted : you pay 9.44 M, you get 10 M back: the interest is taken up front",
   "au règlement": "at settlement",
   "à 52 semaines, rien entre les deux": "at 52 weeks, nothing in between",
-  "rouge, ce que vous payez ; bleu, ce qui revient et quand. C'est le calendrier des flux du comparateur, réduit à un titre : vous retrouverez la même image sur la fiche et dans la comparaison.": "red, what you pay; blue, what comes back and when. It is the comparer's cash-flow calendar, reduced to one security: you will find the same picture on the line's page and in the comparison.",
 
   // the four categories
   "Monétaire": "Money market",
@@ -126,7 +123,6 @@ export const EN_PARCOURS: Record<string, string> = {
   "obligations, actions et trésorerie, arbitrés par la société de gestion": "bonds, shares and cash, arbitrated by the manager",
   "Actions": "Equity",
   "actions cotées : le potentiel et la volatilité les plus élevés": "listed shares: the highest potential and volatility",
-  "du plus calme au plus mobile, dans le sens des aiguilles d'une montre. La catégorie est écrite sur chaque fiche de fonds et range le tableau des fonds ; la fréquence de la VL (jour, semaine, mois) dit à quel rythme le prix est connu.": "from the calmest to the most mobile, clockwise. The category is written on every fund's page and sorts the funds table; the NAV frequency (day, week, month) says how often the price is known.",
 
   // ---------- lessons · 1 the market and its actors
   "BEAC, COSUMAF, BVMAC : qui fait quoi": "BEAC, COSUMAF, BVMAC: who does what",

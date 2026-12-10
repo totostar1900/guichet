@@ -327,9 +327,6 @@ export function ActorsMap({ focus }: { focus?: string[] }) {
       </div>
       {zoom && <MapZoom focus={focus} onClose={() => setZoom(false)} />}
 
-      <p className={styles.how}>
-        <b>{t("Comment lire")}</b> : {t("de gauche à droite, le chemin d'un titre ; de haut en bas, qui surveille qui. Un acteur estompé n'est pas concerné par cet éclairage ; un acteur souligné ouvre son mot du glossaire.")}
-      </p>
     </div>
   );
 }
@@ -371,9 +368,6 @@ export function OrderPath() {
           <i className={styles.kBack}>●</i> {t("le résultat et l'argent")}
         </span>
       </div>
-      <p className={styles.how}>
-        <b>{t("Comment lire")}</b> : {t("six étapes, trois couleurs : ce qui dépend de vous, ce qui dépend du marché, ce qui revient. Sur la fiche d'une ligne, la pastille d'état vous dit à quelle étape vous êtes ; au tableau de bord, chaque intention porte la sienne.")}
-      </p>
     </div>
   );
 }
@@ -430,9 +424,6 @@ export function Lifeline() {
         </text>
       </svg>
       </div>
-      <p className={styles.how}>
-        <b>{t("Comment lire")}</b> : {t("rouge, ce que vous payez ; bleu, ce qui revient et quand. C'est le calendrier des flux du comparateur, réduit à un titre : vous retrouverez la même image sur la fiche et dans la comparaison.")}
-      </p>
     </div>
   );
 }
@@ -466,9 +457,6 @@ export function FundCategories() {
           ))}
         </ul>
       </div>
-      <p className={styles.how}>
-        <b>{t("Comment lire")}</b> : {t("du plus calme au plus mobile, dans le sens des aiguilles d'une montre. La catégorie est écrite sur chaque fiche de fonds et range le tableau des fonds ; la fréquence de la VL (jour, semaine, mois) dit à quel rythme le prix est connu.")}
-      </p>
     </div>
   );
 }

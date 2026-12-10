@@ -70,3 +70,12 @@ describe("l'échéancier d'un ordre ou d'une ligne, quand il est serré", () => 
     expect(f, "le titre du versement disparaît encore dans un échéancier serré").toMatch(/\(!dense \|\| i === 0 \|\| i === pts\.length - 1 \|\| hover === i\) && \(/);
   });
 });
+
+describe("le Guide n'a plus de cadre « Comment lire » (10 décembre 2026, le client : « retirer tous les cadres »)", () => {
+  it("les quatre schémas des éclairages n'en portent plus, ni la règle de style, ni leurs phrases traduites", () => {
+    const lire = (f: string) => readFileSync(f, "utf8");
+    expect(lire("src/components/lessons/Diagrams.tsx")).not.toMatch(/styles\.how|Comment lire/);
+    expect(lire("src/components/lessons/Diagrams.module.css")).not.toMatch(/^\.how\b/m);
+    expect(lire("src/i18n/en-parcours.ts")).not.toMatch(/six étapes, trois couleurs|du plus calme au plus mobile, dans le sens des aiguilles|rouge, ce que vous payez ; bleu|de gauche à droite, le chemin d'un titre/);
+  });
+});
