@@ -10,7 +10,6 @@ import { fmt, fmtPct } from "@/lib/format";
 import q from "./QuoteHistory.module.css";
 import styles from "./CompareCharts.module.css";
 import { useDates, useT } from "@/i18n/client";
-import { Info } from "./Info";
 import { type Lu, RangeRead, TrackBand, TrackMarks, togglePin, trackStyles, useTracker } from "./charts/tracker";
 
 /**
@@ -59,18 +58,6 @@ function ReturnBars({ lines, benchmark }: { lines: CompareLine[]; benchmark?: Be
       <div className={styles.head}>
         <div className={styles.titreCarte}>
           <b>{t("Le rendement, sur une même règle")}</b>
-          <Info label={t("Comment lire")} contenu={<>{t("Les barres se comparent, mais pas leurs natures :")}{" "}
-        {lines.map((l, i) => (
-          <span key={l.id}>
-            {i > 0 ? " · " : ""}
-            <i className={COLORS[i]}>■</i> {t(l.title)} : {t(NATURE[l.ret.nature])}
-          </span>
-        ))}
-.{" "}
-        {lines.some((l) => l.ret.nature === "promesse") && t("Un rendement « si servi » ou « au pair » suppose que votre ordre est servi au prix indiqué et que l'émetteur paie jusqu'au terme.") + " "}
-        {lines.some((l) => l.ret.nature === "passe") && t("Un rendement passé ne dit rien de l'année qui vient : il se lit avec le repli et les variations.") + " "}
-        {lines.some((l) => l.ret.nature === "cours") && t("Un rendement de dividende dépend d'une décision annuelle des actionnaires et bouge avec le cours.") + " "}
-        {lines.some((l) => l.ret.nature === "aucune") && t("Une ligne sans rendement (un rachat, une action sans dividende connu) se lit dans le calendrier des flux, pas ici.")}</>} />
         </div>
         <span>{t("brut, avant frais et fiscalité")}</span>
       </div>
@@ -123,10 +110,6 @@ function TwoFunds({ lines, benchmark }: { lines: CompareLine[]; benchmark?: Benc
       <div className={styles.head}>
         <div className={styles.titreCarte}>
           <b>{t("Deux fonds sur la même période")}</b>
-          <Info label={t("Comment lire")} contenu={<>{reading === "placement" && t("Le même million placé le même jour dans chaque fonds, brut, avant frais d'entrée et de sortie ; la ligne pointillée est ce que le dernier bon du Trésor aurait donné. Une courbe plus haute a gagné plus, pas forcément avec le même calme : regardez « Repli ».")}
-        {reading === "rendement" && t("À chaque date, le rendement annualisé des {n} mois qui précèdent, pour chaque fonds : la fenêtre la plus longue que les deux historiques permettent. Une courbe stable est un fonds régulier ; deux courbes qui se croisent souvent se valent sur la durée.", { n: Math.round(windowDays / 30) })}
-        {reading === "rendement" && series.some((s) => s.length === 0) && " " + t("Un des deux fonds n'a pas encore assez de VL pour cette fenêtre : sa courbe viendra avec les prochains bulletins.")}
-        {reading === "repli" && t("À chaque date, de combien chaque fonds était sous son plus haut : zéro = au sommet. Plus la zone rouge est profonde et longue, plus il a fallu de patience. C'est le prix du gain de l'autre lecture.")}</>} />
         </div>
         <span>
           {t("du")} {fmtDate(from)} {t("au")} {fmtDate(to)} · {t("la période commune, à partir de la première VL du plus jeune")}
@@ -191,7 +174,6 @@ function FundVsDebt({ fund, debt }: { fund: CompareLine; debt: CompareLine }) {
       <div className={styles.head}>
         <div className={styles.titreCarte}>
           <b>{t("Le passé de l'un, la promesse de l'autre")}</b>
-          <Info label={t("Comment lire")} contenu={<>{t("Le titre de dette n'a pas de courbe : il a des dates. Sa ligne monte en marches à chaque coupon et saute au remboursement ; elle vaut si l'émetteur paie. Le fonds en face montre ce qu'il a fait sur une durée égale, dans le passé : ce n'est pas ce qu'il fera. Aucune des deux lignes n'est une prévision.")}</>} />
         </div>
         <span>
           {t("même montant, même durée")} : {Math.round(horizon / 30)} {t("mois")}
@@ -275,7 +257,6 @@ function Calendar({ lines }: { lines: CompareLine[] }) {
       <div className={styles.head}>
         <div className={styles.titreCarte}>
           <b>{t("Le calendrier des flux")}</b>
-          <Info label={t("Comment lire")} contenu={<>{t("Une ligne de temps par titre : la barre rouge est ce que vous payez au règlement, les barres de couleur ce qui revient et quand : coupons, puis le capital au terme. La hauteur est proportionnelle au montant. C'est la question « quand l'argent revient » lue sans un seul pourcentage ; les montants sont bruts, pour un nominal de référence, et supposent que l'émetteur paie.")}</>} />
         </div>
         <span>{lines.map((l) => t(l.flows!.title)).join(" · ")}</span>
       </div>

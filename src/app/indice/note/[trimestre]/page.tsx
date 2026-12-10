@@ -184,9 +184,6 @@ export default async function QuarterNotePage({ params }: { params: Promise<{ tr
                 <Link className="btn ghost" href="/indice">
                   {t("La page de l'indice")}
                 </Link>
-                <Link className="btn ghost" href="/info/indice-bvmac">
-                  {t("Comment lire l'indice")}
-                </Link>
               </div>
               <div className={styles.others}>
                 <span>{t("Les autres trimestres")}</span>

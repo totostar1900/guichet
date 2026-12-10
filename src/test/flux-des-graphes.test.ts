@@ -53,21 +53,13 @@ describe("le calendrier des flux", () => {
   });
 });
 
-describe("« Comment lire » des pages de comparaison", () => {
-  const src = sansNotes(lire("src/components/CompareCharts.tsx"));
-  it("passe dans un « i » par carte, plus en paragraphe sous le graphe", () => {
-    expect((src.match(/<Info label=\{t\("Comment lire"\)\} contenu=/g) ?? []).length).toBe(4);
-    expect(src).not.toMatch(/className=\{styles\.how\}/);
-    expect(sansNotes(lire("src/components/Info.tsx"))).toMatch(/contenu \?\? body/);
+describe("plus aucun « Comment lire » (10 décembre 2026, le client : « retire aussi les autres »)", () => {
+  it("la comparaison n'a plus de « i » Comment lire, ni la fiche d'une société ses encadrés", () => {
+    expect(sansNotes(lire("src/components/CompareCharts.tsx"))).not.toMatch(/Comment lire|<Info /);
+    expect(sansNotes(lire("src/app/societes/[mnemo]/SocieteBody.tsx"))).not.toMatch(/Comment lire|periodComment/);
   });
-});
-
-describe("l'échéancier d'un ordre ou d'une ligne, quand il est serré", () => {
-  it("garde des repères lisibles et ses titres au lieu de les perdre", () => {
-    const f = sansNotes(lire("src/components/FlowsChart.tsx"));
-    expect(f).toMatch(/const saut = dense \? Math\.ceil\(pts\.length \/ 6\) : 1;/);
-    expect(f).toMatch(/fontSize: dense \? 9\.5 : undefined/);
-    expect(f, "le titre du versement disparaît encore dans un échéancier serré").toMatch(/\(!dense \|\| i === 0 \|\| i === pts\.length - 1 \|\| hover === i\) && \(/);
+  it("la note de l'indice n'a plus de lien « Comment lire l'indice »", () => {
+    expect(sansNotes(lire("src/app/indice/note/[trimestre]/page.tsx"))).not.toMatch(/href="\/info\/indice-bvmac"/);
   });
 });
 

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { BarChart, LineChart, ShareBar } from "@/components/Charts";
 import { companyByMnemo } from "@/lib/reference";
 import { repo } from "@/lib/data";
-import { analyse, PERIODS, periodComment, periodFrom, pricePeriod } from "@/lib/companies/analysis";
+import { analyse, PERIODS, periodFrom, pricePeriod } from "@/lib/companies/analysis";
 import { IndexVsShare } from "@/components/IndexVsShare";
 import { floatRotation, indexSeries, indexWeights } from "@/lib/market/index";
 import { COUNTRY_CODE } from "@/lib/domain/summary";
@@ -215,11 +215,7 @@ export async function SocieteBody({ params, searchParams, mode = "client" }: Pro
               </nav>
             </div>
             <LineChart points={slice.map((q) => ({ date: q.sessionDate, value: q.close, volume: q.volumeTraded || 0, amount: q.valueTraded || 0 }))} ariaLabel={`Cours de clôture de ${c.shortName}`} />
-            {period ? (
-              <div className={styles.reading}>
-                <b>{t("Comment lire.")}</b> {t(periodComment(period, c))}
-              </div>
-            ) : (
+            {!period && (
               <div className={styles.reading}>{t("Aucun cours ingéré sur cette période : l'historique se remplit à partir des bulletins de la BVMAC.")}</div>
             )}
             <IndexVsShare name={c.shortName} share={history.map((q) => ({ date: q.sessionDate, value: q.close }))} index={indexPoints} from={from} weight={weight} dividendPerShare={quote?.lastDividend ?? undefined} close={quote?.close} rotation={floatRotation(history)} />
@@ -287,7 +283,7 @@ export async function SocieteBody({ params, searchParams, mode = "client" }: Pro
               </div>
             )}
             <div className={styles.reading}>
-              <b>{t("Comment lire.")}</b> {t("Le total du bilan est tout ce que l'entreprise possède ; les fonds propres, la part qui appartient aux actionnaires. Des fonds propres qui grossissent année après année veulent dire que l'entreprise garde une partie de ses bénéfices.")} {c.sector === "Banque" || c.sector === "Holding bancaire" ? t("Pour une banque, un bilan très supérieur aux fonds propres est normal : il est constitué des dépôts des clients.") : ""}
+              {t("Le total du bilan est tout ce que l'entreprise possède ; les fonds propres, la part qui appartient aux actionnaires. Des fonds propres qui grossissent année après année veulent dire que l'entreprise garde une partie de ses bénéfices.")} {c.sector === "Banque" || c.sector === "Holding bancaire" ? t("Pour une banque, un bilan très supérieur aux fonds propres est normal : il est constitué des dépôts des clients.") : ""}
             </div>
           </div>
 
