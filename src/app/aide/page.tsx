@@ -4,7 +4,6 @@ import { PUBLIC_DOCS } from "@/data/docs";
 import { getLang, getT } from "@/i18n/server";
 import { getSession } from "@/lib/auth";
 import { COMPANY } from "@/lib/config";
-import { fmtDate } from "@/lib/format";
 import { aideRows } from "@/lib/guide-index";
 import { cinqDuJour, jourDuCameroun } from "@/lib/guide-index-shared";
 import { AIDE_PAGES } from "@/lib/nav-groups";
@@ -57,11 +56,7 @@ export default async function AidePage() {
   return (
     <Glissement>
       <article className={`pile ${docStyles.doc}`}>
-        {/* LA LIGNE « MIS À JOUR » EST SOUS LE TITRE, pas à vingt-huit pixels de lui : elle le légende. Les deux forment UN enfant de la pile. */}
-        <div className={docStyles.enteteSource}>
-          <EnTete surTitre={t("Aide")} titre={t("Vos questions, nos réponses")} />
-          <p className={docStyles.source}>{`${t("Mis à jour le")} ${fmtDate(doc.checkedOn)}`}</p>
-        </div>
+        <EnTete surTitre={t("Aide")} titre={t("Vos questions, nos réponses")} />
         <AideBrowser
           chapters={chapters}
           wa={wa}

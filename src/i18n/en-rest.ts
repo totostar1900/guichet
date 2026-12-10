@@ -1505,7 +1505,6 @@ export const EN_REST: Record<string, string> = {
   "Quatorze sujets, chacun sur sa page : une réponse s'y ouvre en place, avec le bouton qui va avec et une façon de nous dire si elle a aidé.": "Fourteen subjects, each on its page: an answer opens there in place, with the button that goes with it and a way to tell us whether it helped.",
   /* Les visites guidées du Guide ont suivi leurs cibles : le simulateur et le
      glossaire ont la leur, donc leur bouton de rejeu. */
-  "À quoi sert le simulateur ?": "What is the simulator for?",
   "Comment lire le glossaire ?": "How to read the glossary?",
   "Aucune page de ce nom": "No page by that name",
   "Favoris": "Favourites",

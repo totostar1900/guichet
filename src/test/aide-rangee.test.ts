@@ -254,3 +254,13 @@ describe("une réponse en blocs à titre (9 décembre 2026, planche « Réponses
     expect(css, "le titre n'est plus en petites capitales dorées").toMatch(/text-transform: uppercase;\s*color: var\(--gold-ink\)/);
   });
 });
+
+describe("le simulateur et l'aide, épurés (10 décembre 2026, le client : « supprimer »)", () => {
+  it("le simulateur n'a plus ni mention d'outil pédagogique, ni phrase sur les offres, ni lien « À quoi sert le simulateur ? » ; l'aide n'a plus « Mis à jour le »", () => {
+    const sim = lire("src/app/info/simulateur/page.tsx");
+    expect(sim).not.toMatch(/Outil pédagogique|faites varier, regardez|replayLabel|À quoi sert le simulateur/);
+    expect(sim, "la mention d'avertissement est gardée (le client : « en gardant la phrase »)").toContain("Résultats bruts, avant fiscalité, convention Exact/Exact. Ne constitue ni une offre ni un conseil.");
+    expect(lire("src/lib/guide-index.ts")).not.toMatch(/faites varier, regardez/);
+    expect(lire("src/app/aide/page.tsx")).not.toMatch(/Mis à jour le/);
+  });
+});

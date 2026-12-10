@@ -30,10 +30,10 @@ export default async function SimulateurPage() {
         <EnTete
           surTitre={t("Aide")}
           titre={t("Simulateur d'obligation")}
-          phrase={t("Comment le prix, le coupon et la durée fabriquent le rendement : faites varier, regardez. L'outil ne porte sur aucune offre en cours : les prix des offres sont fixés par le desk et se lisent dans Guichet.")}
+          phrase={t("Comment le prix, le coupon et la durée fabriquent le rendement.")}
         />
         <div className={styles.sim} data-coach="info-sim">
-          <div className={styles.warn}>{t("Outil pédagogique : résultats bruts, avant fiscalité, convention Exact/Exact. Ne constitue ni une offre ni un conseil.")}</div>
+          <div className={styles.warn}>{t("Résultats bruts, avant fiscalité, convention Exact/Exact. Ne constitue ni une offre ni un conseil.")}</div>
           <Simulator />
         </div>
         <BackToTop lift />
@@ -41,7 +41,6 @@ export default async function SimulateurPage() {
         {/* L'arrêt du Guide qui expliquait le simulateur vient avec lui. */}
         <CoachMarks
           id="simulateur"
-          replayLabel={t("À quoi sert le simulateur ?")}
           stops={[{ target: "info-sim", title: t("Le simulateur"), text: t("Faites varier le prix, le coupon et la durée : vous voyez le rendement bouger. Un outil pour comprendre, qui ne porte sur aucune ligne réelle.") }]}
         />
       </div>
