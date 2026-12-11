@@ -7,7 +7,9 @@
  *
  * LES RÈGLES, LES UNES APRÈS LES AUTRES :
  *  - UNE ANNONCE DÉCRITE PAR SON TITRE EST PUBLIÉE TOUT DE SUITE (7 décembre 2026, le client : « le dépôt doit être immédiat, pas besoin de validation par le desk »). Le desk la lit après coup et peut la RETIRER avec un motif (`retirer`). Seule l'annonce d'une ligne du catalogue passe encore par la modération. Elle est anonyme : la vue publique ne porte jamais l'identité de l'annonceur.
- *  - IL N'Y A PAS DE MESSAGERIE. La seule interaction est une PROPOSITION : une quantité (partielle permise) et un PRIX. L'annonceur l'accepte, ou non ; répondre au prix de l'annonce vaut accord dès qu'il est accepté.
+ *  - IL N'Y A PAS DE MESSAGERIE : on ne tape aucun texte (11 décembre 2026, le client : « pas de texte libre »). L'interaction est une PROPOSITION : une quantité (partielle permise) et un PRIX ; répondre au prix de l'annonce vaut accord dès qu'il est accepté.
+ *  - ON NÉGOCIE PAR TOURS (11 décembre 2026, le client : le prix et la quantité se discutent « comme sur la messagerie », mais sur la Place). Sur une ligne de dette (OTA, BTA), l'autre partie accepte, CONTRE-PROPOSE ou décline. Chaque tour porte un prix (par pas de 0,05), une quantité, et vaut 48 h : il ENGAGE son auteur jusqu'à son échéance. Dix tours au plus ; au dixième, il reste à accepter ou à décliner. Accepter le tour vivant donne l'accord de principe ci-dessous, inchangé.
+ *  - PLUSIEURS PROPOSITIONS SUR UN LOT : l'annonceur choisit la meilleure ; en accepter une retient sa quantité, et quand plus rien n'est offert les autres se ferment « vendu ».
  *  - ON PARLE EN FACIAL, COMME LE MARCHÉ : le montant nominal total (titres × nominal) est ce qu'on lit d'abord, avec le nombre de titres à côté. Le marché est habitué aux montants, pas aux quantités.
  *  - LE DÉCOUPAGE EST UN CHOIX DE L'ANNONCEUR. Permis, on peut échanger une partie du facial (un nombre entier de titres). Non permis, tout ou rien : une proposition porte sur la totalité encore offerte.
  *  - UN ACCORD DE PRINCIPE VIT 72 HEURES. Sans les deux signatures du contrat d'échange dans ce délai, il tombe et la quantité qu'il retenait revient à l'annonce.
@@ -186,15 +188,34 @@ export interface Annonce {
   retrait?: { par: "annonceur" | "maison"; le: string; motif?: string };
 }
 
+/** Qui parle dans une négociation : l'annonceur (qui a déposé) ou le répondant (qui a répondu). */
+export type Partie = "annonceur" | "repondant";
+/** Un tour : ce qu'une partie propose, jusqu'à quand elle s'y tient. */
+export interface Tour {
+  n: number;
+  auteur: Partie;
+  quantite: number;
+  prix: number;
+  le: string;
+  /** Au-delà, le tour n'engage plus et la négociation tombe. Absent d'une proposition d'avant la négociation. */
+  valableJusquau?: string;
+}
+
 export interface Proposition {
   id: string;
   annonceId: string;
   /** Le porteur qui répond : interne, jamais montré à l'autre. */
   porteur: string;
+  /** Le tour vivant : la quantité et le prix qui attendent une réponse. Ils suivent le dernier tour. */
   quantite: number;
   prix: number;
   etat: EtatDeLaProposition;
+  /** L'heure du dernier tour. */
   le: string;
+  /** La négociation, tour après tour. Absente d'une proposition d'avant la négociation (un seul tour, sans échéance) et d'une ligne qui n'est pas de la dette. */
+  tours?: Tour[];
+  /** Pourquoi une offre a été fermée sans que son auteur l'ait voulu : « vendue » quand le lot est pris. */
+  cloture?: "vendue";
 }
 
 export interface FraisConvenus {
@@ -350,28 +371,118 @@ export function prixDansLEcart(prix: number, repere: number | undefined, ecartMa
   return e == null || Math.abs(e) <= ecartMaxPct;
 }
 
-/** Quelqu'un répond à une annonce publiée : une quantité (partielle permise) et un prix. */
+/** Le prix d'une ligne de dette avance par pas de 0,05 % du nominal. */
+export const PAS_DE_PRIX = 0.05;
+/** Dix tours au plus, quarante-huit heures chacun (11 décembre 2026, le client). */
+export const TOURS_MAX = 10;
+export const HEURES_D_UN_TOUR = 48;
+
+export const prixAuPas = (prix: number): boolean => Number.isFinite(prix) && Math.abs(prix / PAS_DE_PRIX - Math.round(prix / PAS_DE_PRIX)) < 1e-6;
+/** Seule une ligne de dette (OTA, BTA : un prix en % du nominal) se négocie par tours ; une action se répond au prix. */
+export const estNegociable = (a: Pick<Annonce, "unite">): boolean => a.unite === "pct";
+
+/** Les tours d'une proposition. Une proposition d'avant la négociation n'en a qu'un : celui du répondant, sans échéance. */
+export const toursDe = (p: Proposition): Tour[] => (p.tours && p.tours.length > 0 ? p.tours : [{ n: 1, auteur: "repondant", quantite: p.quantite, prix: p.prix, le: p.le }]);
+export const tourVivant = (p: Proposition): Tour => {
+  const t = toursDe(p);
+  return t[t.length - 1];
+};
+/** À qui de répondre : à l'autre partie que l'auteur du tour vivant. */
+export const auTourDe = (p: Proposition): Partie => (tourVivant(p).auteur === "repondant" ? "annonceur" : "repondant");
+/** Le tour vivant n'engage plus son auteur : la négociation est tombée. */
+export const tourEchu = (p: Proposition, maintenant: string): boolean => {
+  const v = tourVivant(p).valableJusquau;
+  return Boolean(v) && Date.parse(maintenant) > Date.parse(v as string);
+};
+/** Quelle partie est ce porteur dans cette négociation ? Aucune pour un tiers. */
+export const partieDe = (a: Pick<Annonce, "porteur">, p: Pick<Proposition, "porteur">, porteur: string): Partie | undefined => (porteur === a.porteur ? "annonceur" : porteur === p.porteur ? "repondant" : undefined);
+
+/** Les défauts d'une quantité et d'un prix, communs à la première proposition et à chaque contre-proposition. Le premier est dit. */
+function defautDuTour(a: Annonce, accords: Accord[], t: { quantite: number; prix: number }, repere?: number, ecartMaxPct?: number, facialMinimum = 0): string | undefined {
+  if (!Number.isInteger(t.quantite) || t.quantite < 1) return "La quantité est un nombre entier de titres, au moins un.";
+  const restant = quantiteOfferte(a, accords);
+  if (t.quantite > restant) return `Il ne reste que ${restant} titre(s) à offrir (facial ${facialDe(restant, a.nominal)} FCFA).`;
+  if (!a.decoupage && t.quantite !== restant) return `Le découpage n'est pas permis : la proposition porte sur la totalité encore offerte, ${restant} titre(s), facial ${facialDe(restant, a.nominal)} FCFA.`;
+  if (facialMinimum > 0 && facialDe(t.quantite, a.nominal) < facialMinimum && t.quantite !== restant) return `Un échange porte sur ${facialMinimum} FCFA de facial au moins, sauf pour solder ce qui reste de l'annonce.`;
+  if (!Number.isFinite(t.prix) || t.prix <= 0) return "Le prix doit être positif.";
+  if (estNegociable(a) && !prixAuPas(t.prix)) return "Le prix avance par pas de 0,05 %.";
+  if (!prixDansLEcart(t.prix, repere, ecartMaxPct)) return "Ce prix s'écarte trop du repère du marché.";
+  return undefined;
+}
+
+/** Quelqu'un répond à une annonce publiée : une quantité (partielle permise) et un prix. Sur une ligne de dette, c'est le premier tour d'une négociation : il engage son auteur 48 h. */
 export function proposer(a: Annonce, accords: Accord[], p: { id: string; porteur: string; quantite: number; prix: number; le: string }, repere?: number, ecartMaxPct?: number, facialMinimum = 0): Resultat<{ proposition: Proposition }> {
   if (a.etat !== "publiee") return non("Cette annonce n'est pas ouverte aux réponses.");
   if (a.expireLe && Date.parse(p.le) > Date.parse(a.expireLe)) return non("Cette annonce a expiré.");
   if (p.porteur === a.porteur) return non("Vous ne pouvez pas répondre à votre propre annonce.");
-  if (!Number.isInteger(p.quantite) || p.quantite < 1) return non("La quantité est un nombre entier de titres, au moins un.");
-  const restant = quantiteOfferte(a, accords);
-  if (p.quantite > restant) return non(`Il ne reste que ${restant} titre(s) à offrir (facial ${facialDe(restant, a.nominal)} FCFA).`);
-  if (!a.decoupage && p.quantite !== restant) return non(`Le découpage n'est pas permis : la proposition porte sur la totalité encore offerte, ${restant} titre(s), facial ${facialDe(restant, a.nominal)} FCFA.`);
-  if (facialMinimum > 0 && facialDe(p.quantite, a.nominal) < facialMinimum && p.quantite !== restant) return non(`Un échange porte sur ${facialMinimum} FCFA de facial au moins, sauf pour solder ce qui reste de l'annonce.`);
-  if (!Number.isFinite(p.prix) || p.prix <= 0) return non("Le prix doit être positif.");
-  if (!prixDansLEcart(p.prix, repere, ecartMaxPct)) return non("Ce prix s'écarte trop du repère du marché.");
-  return { ok: true, proposition: { id: p.id, annonceId: a.id, porteur: p.porteur, quantite: p.quantite, prix: p.prix, etat: "ouverte", le: p.le } };
+  const defaut = defautDuTour(a, accords, p, repere, ecartMaxPct, facialMinimum);
+  if (defaut) return non(defaut);
+  const tours: Tour[] | undefined = estNegociable(a) ? [{ n: 1, auteur: "repondant", quantite: p.quantite, prix: p.prix, le: p.le, valableJusquau: plusDHeures(p.le, HEURES_D_UN_TOUR) }] : undefined;
+  return { ok: true, proposition: { id: p.id, annonceId: a.id, porteur: p.porteur, quantite: p.quantite, prix: p.prix, etat: "ouverte", le: p.le, ...(tours ? { tours } : {}) } };
+}
+
+/** Une partie contre-propose : un autre prix, une autre quantité. Le tour précédent est remplacé ; le nouveau engage son auteur 48 h. */
+export function contreProposer(a: Annonce, accords: Accord[], p: Proposition, par: Partie, c: { quantite: number; prix: number; le: string }, repere?: number, ecartMaxPct?: number, facialMinimum = 0): Resultat<{ proposition: Proposition }> {
+  if (!estNegociable(a)) return non("Cette annonce ne se négocie pas : on y répond au prix.");
+  if (a.etat !== "publiee") return non("Cette annonce n'est plus ouverte.");
+  if (p.annonceId !== a.id || p.etat !== "ouverte") return non("Cette négociation n'est plus ouverte.");
+  if (tourEchu(p, c.le)) return non("Le dernier tour a expiré : la négociation est close.");
+  if (auTourDe(p) !== par) return non("Ce n'est pas votre tour : l'autre partie doit répondre.");
+  const tours = toursDe(p);
+  if (tours.length >= TOURS_MAX) return non(`Dix tours ont eu lieu : il reste à accepter ou à décliner.`);
+  const defaut = defautDuTour(a, accords, c, repere, ecartMaxPct, facialMinimum);
+  if (defaut) return non(defaut);
+  const tour: Tour = { n: tours.length + 1, auteur: par, quantite: c.quantite, prix: c.prix, le: c.le, valableJusquau: plusDHeures(c.le, HEURES_D_UN_TOUR) };
+  return { ok: true, proposition: { ...p, quantite: c.quantite, prix: c.prix, le: c.le, tours: [...tours, tour] } };
+}
+
+/** Une partie décline : la négociation s'arrête, sans reprise. Seule la partie à qui le tour est adressé, ou l'auteur qui se retire, le peut : ici, l'une ou l'autre. */
+export function decliner(p: Proposition): Resultat<{ proposition: Proposition }> {
+  if (p.etat !== "ouverte") return non("Cette négociation n'est plus ouverte.");
+  return { ok: true, proposition: { ...p, etat: "refusee" } };
+}
+
+/** Les négociations dont le dernier tour a échu tombent. Dérivé, comme l'expiration des accords : la lecture le rend, sans écrire. */
+export function expirerLesPropositions(ps: Proposition[], maintenant: string): Proposition[] {
+  return ps.map((p) => (p.etat === "ouverte" && tourEchu(p, maintenant) ? { ...p, etat: "expiree" as const } : p));
+}
+
+/** Un accord vient d'être pris sur une annonce : quand plus rien n'est offert, les autres offres ouvertes se ferment « vendu ». */
+export function fermerLesOffresDuLotVendu(a: Annonce, accordsApres: Accord[], ps: Proposition[], sauf: string): Proposition[] {
+  if (quantiteOfferte(a, accordsApres) > 0) return [];
+  return ps.filter((p) => p.annonceId === a.id && p.id !== sauf && p.etat === "ouverte").map((p) => ({ ...p, etat: "expiree" as const, cloture: "vendue" as const }));
+}
+
+/** Ce que l'on sait de la tenue d'un porteur : ce qu'il a réglé, ce qu'il a laissé tomber. Jamais son nom. */
+export interface Fiabilite {
+  regles: number;
+  abandons: number;
+}
+/**
+ * UN ABANDON est un accord de principe tombé sans la signature de ce porteur alors que l'autre partie avait signé. Un accord que personne n'a signé n'est l'abandon de personne ; un échec de règlement n'est pas
+ * compté (la cause n'est pas connue de la maison). À valider avec la conformité et le contrat-type.
+ */
+export function fiabiliteDe(porteur: string, accords: Accord[]): Fiabilite {
+  let regles = 0;
+  let abandons = 0;
+  for (const x of accords) {
+    const partie = x.vendeur === porteur ? "vendeur" : x.acheteur === porteur ? "acheteur" : undefined;
+    if (!partie) continue;
+    if (x.etat === "regle") regles++;
+    else if (x.etat === "expire" && !x.signatures[partie] && x.signatures[partie === "vendeur" ? "acheteur" : "vendeur"]) abandons++;
+  }
+  return { regles, abandons };
 }
 
 /**
- * L'annonceur accepte une proposition : l'accord de principe naît, pour 72 heures. La quantité qu'il retient n'est plus offerte.
- * Une annonce de vente donne le vendeur à l'annonceur ; une annonce d'achat, l'acheteur.
+ * L'annonceur, ou le répondant à qui le tour est adressé, accepte : l'accord de principe naît, pour 72 heures. La quantité qu'il retient n'est plus offerte.
+ * Une annonce de vente donne le vendeur à l'annonceur ; une annonce d'achat, l'acheteur. Le tour accepté doit être vivant : un tour échu n'engage plus personne.
  */
-export function accepter(a: Annonce, accords: Accord[], p: Proposition, id: string, le: string): Resultat<{ accord: Accord; proposition: Proposition }> {
+export function accepter(a: Annonce, accords: Accord[], p: Proposition, id: string, le: string, par: Partie = "annonceur"): Resultat<{ accord: Accord; proposition: Proposition }> {
   if (a.etat !== "publiee") return non("Cette annonce n'est plus ouverte.");
   if (p.annonceId !== a.id || p.etat !== "ouverte") return non("Cette proposition n'est plus ouverte.");
+  if (auTourDe(p) !== par) return non("Ce n'est pas à vous de répondre à ce tour.");
+  if (tourEchu(p, le)) return non("Ce tour a expiré : il n'engage plus son auteur.");
   if (p.quantite > quantiteOfferte(a, accords)) return non("La quantité proposée n'est plus offerte.");
   const accord: Accord = {
     id,

@@ -3,6 +3,17 @@ import { describe, expect, it } from "vitest";
 import {
   accepter,
   annuler,
+  auTourDe,
+  contreProposer,
+  decliner,
+  expirerLesPropositions,
+  fermerLesOffresDuLotVendu,
+  fiabiliteDe,
+  HEURES_D_UN_TOUR,
+  prixAuPas,
+  tourVivant,
+  TOURS_MAX,
+  type Proposition,
   bloquer,
   convenirDesFrais,
   creerUneAnnonce,
@@ -394,5 +405,129 @@ describe("le titre décrit par l'annonceur", () => {
     const reperes = [{ tresor: "Cameroun" as const, instrument: "OTA" as const, echeance: "2031-02-14", repere: 98 }];
     expect(repereDuTitre(ota, reperes)).toBe(98);
     expect(repereDuTitre(bta, reperes)).toBeUndefined();
+  });
+});
+
+
+/* LA NÉGOCIATION PAR TOURS (11 décembre 2026) : une ligne de dette se discute en prix et en quantité ; chaque tour engage son auteur 48 h ; dix tours au plus ; accepter le tour vivant donne l'accord de principe. */
+describe("la négociation par tours", () => {
+  const T1 = (h: number): string => new Date(Date.parse(T0) + h * 3_600_000).toISOString();
+  const ouverte = (a = annoncePubliee({ decoupage: false, quantite: 200, nominal: 1_000_000 })): { a: Annonce; p: Proposition } => {
+    const r = proposer(a, [], { id: "n1", porteur: "p-acheteur", quantite: 200, prix: 92, le: T0 });
+    if (!r.ok) throw new Error(r.erreur);
+    return { a, p: r.proposition };
+  };
+  const contre = (a: Annonce, p: Proposition, par: "annonceur" | "repondant", prix: number, h: number, quantite = 200): Proposition => {
+    const r = contreProposer(a, [], p, par, { quantite, prix, le: T1(h) });
+    if (!r.ok) throw new Error(r.erreur);
+    return r.proposition;
+  };
+
+  it("la première proposition d'une ligne de dette est un tour de 48 h qui engage son auteur", () => {
+    const { p } = ouverte();
+    expect(p.tours).toHaveLength(1);
+    expect(p.tours?.[0]).toMatchObject({ n: 1, auteur: "repondant", prix: 92 });
+    expect(Date.parse(p.tours?.[0].valableJusquau ?? "") - Date.parse(T0)).toBe(HEURES_D_UN_TOUR * 3_600_000);
+  });
+  it("une ligne qui n'est pas de la dette ne se négocie pas : un seul geste, comme avant", () => {
+    const action = annoncePubliee({ unite: "fcfa", prix: 5000 });
+    const r = proposer(action, [], { id: "n", porteur: "x", quantite: 1, prix: 4900, le: T0 });
+    expect(r.ok && r.proposition.tours).toBeUndefined();
+    const { proposition } = r as { proposition: Proposition };
+    expect(contreProposer(action, [], proposition, "annonceur", { quantite: 1, prix: 4950, le: T0 }).ok).toBe(false);
+  });
+  it("le prix avance par pas de 0,05", () => {
+    expect(prixAuPas(93.5)).toBe(true);
+    expect(prixAuPas(93.05)).toBe(true);
+    expect(prixAuPas(93.04)).toBe(false);
+    expect(proposer(annoncePubliee(), [], { id: "n", porteur: "x", quantite: 1, prix: 93.04, le: T0 }).ok).toBe(false);
+  });
+  it("à chacun son tour : l'annonceur répond au répondant, puis le répondant à l'annonceur, jamais deux fois de suite", () => {
+    const { a, p } = ouverte();
+    expect(auTourDe(p)).toBe("annonceur");
+    const refus = contreProposer(a, [], p, "repondant", { quantite: 200, prix: 93, le: T1(1) });
+    expect(refus.ok ? "" : refus.erreur).toMatch(/pas votre tour/);
+    const p2 = contre(a, p, "annonceur", 94, 2);
+    expect(auTourDe(p2)).toBe("repondant");
+    expect(contreProposer(a, [], p2, "annonceur", { quantite: 200, prix: 93.9, le: T1(3) }).ok).toBe(false);
+    const p3 = contre(a, p2, "repondant", 93.5, 4);
+    expect(tourVivant(p3)).toMatchObject({ n: 3, auteur: "repondant", prix: 93.5 });
+    expect(p3.prix).toBe(93.5);
+  });
+  it("une contre-proposition engage 48 h puis le tour échoit : on ne peut plus l'accepter ni y répondre", () => {
+    const { a, p } = ouverte();
+    expect(accepter(a, [], p, "x", T1(47)).ok).toBe(true);
+    const tard = accepter(a, [], p, "x", T1(49));
+    expect(tard.ok ? "" : tard.erreur).toMatch(/expiré/);
+    expect(contreProposer(a, [], p, "annonceur", { quantite: 200, prix: 93, le: T1(49) }).ok).toBe(false);
+    expect(expirerLesPropositions([p], T1(49))[0].etat).toBe("expiree");
+    expect(expirerLesPropositions([p], T1(47))[0].etat).toBe("ouverte");
+  });
+  it("dix tours au plus : au dixième il reste à accepter ou à décliner", () => {
+    const { a, p: p1 } = ouverte();
+    let p = p1;
+    for (let n = 2; n <= TOURS_MAX; n++) p = contre(a, p, n % 2 === 0 ? "annonceur" : "repondant", 92 + n * 0.05, n);
+    expect(p.tours).toHaveLength(TOURS_MAX);
+    const onze = contreProposer(a, [], p, auTourDe(p), { quantite: 200, prix: 93.9, le: T1(11) });
+    expect(onze.ok ? "" : onze.erreur).toMatch(/Dix tours/);
+    expect(accepter(a, [], p, "x", T1(11), auTourDe(p)).ok).toBe(true);
+  });
+  it("seule la partie à qui le tour est adressé l'accepte : le répondant accepte la contre-proposition de l'annonceur, pas sa propre offre", () => {
+    const { a, p } = ouverte();
+    expect(accepter(a, [], p, "x", T1(1), "repondant").ok).toBe(false);
+    const p2 = contre(a, p, "annonceur", 94, 2);
+    expect(accepter(a, [], p2, "x", T1(3), "annonceur").ok).toBe(false);
+    const ok = accepter(a, [], p2, "x", T1(3), "repondant");
+    expect(ok.ok && ok.accord.prix).toBe(94);
+    expect(ok.ok && ok.accord.acheteur).toBe("p-acheteur");
+  });
+  it("la quantité se négocie aussi, dans ce que l'annonce offre et son découpage", () => {
+    const a = annoncePubliee({ decoupage: true, quantite: 200, nominal: 1_000_000 });
+    const r = proposer(a, [], { id: "n", porteur: "p-acheteur", quantite: 200, prix: 92, le: T0 });
+    if (!r.ok) throw new Error(r.erreur);
+    const moins = contre(a, r.proposition, "annonceur", 94, 1, 120);
+    expect(moins.quantite).toBe(120);
+    expect(contreProposer(a, [], moins, "repondant", { quantite: 500, prix: 93, le: T1(2) }).ok).toBe(false);
+    const toutOuRien = ouverte().a;
+    const refus = contreProposer(toutOuRien, [], ouverte(toutOuRien).p, "annonceur", { quantite: 100, prix: 94, le: T1(1) });
+    expect(refus.ok ? "" : refus.erreur).toMatch(/découpage/);
+  });
+  it("décliner clôt la négociation", () => {
+    const { p } = ouverte();
+    const d = decliner(p);
+    expect(d.ok && d.proposition.etat).toBe("refusee");
+    expect(decliner({ ...p, etat: "acceptee" }).ok).toBe(false);
+  });
+  it("quand le lot est pris, les autres offres se ferment « vendu » ; tant qu'il en reste, elles restent ouvertes", () => {
+    const a = annoncePubliee({ decoupage: true, quantite: 200, nominal: 1_000_000 });
+    const mk = (id: string, q: number, porteur: string): Proposition => {
+      const r = proposer(a, [], { id, porteur, quantite: q, prix: 93, le: T0 });
+      if (!r.ok) throw new Error(r.erreur);
+      return r.proposition;
+    };
+    const [x, y, z] = [mk("x", 200, "b1"), mk("y", 120, "b2"), mk("z", 200, "b3")];
+    const pris = accepter(a, [], x, "acc1", T1(1));
+    if (!pris.ok) throw new Error(pris.erreur);
+    const ferme = fermerLesOffresDuLotVendu(a, [pris.accord], [x, y, z], "x");
+    expect(ferme.map((p) => p.id).sort()).toEqual(["y", "z"]);
+    expect(ferme.every((p) => p.cloture === "vendue" && p.etat === "expiree")).toBe(true);
+    const partiel = accepter(a, [], y, "acc2", T1(1));
+    if (!partiel.ok) throw new Error(partiel.erreur);
+    expect(fermerLesOffresDuLotVendu(a, [partiel.accord], [x, y, z], "y")).toEqual([]);
+  });
+  it("la tenue d'un porteur : réglés, et abandons (tombé sans sa signature quand l'autre avait signé)", () => {
+    const base = { annonceId: "a", propositionId: "p", nominal: 1, prix: 95, unite: "pct" as const, creeLe: T0, expireLe: T0, frais: {}, bloque: {}, quantite: 1 };
+    const accords: Accord[] = [
+      { ...base, id: "1", vendeur: "v", acheteur: "u", etat: "regle", signatures: { vendeur: T0, acheteur: T0 } },
+      { ...base, id: "2", vendeur: "v", acheteur: "u", etat: "regle", signatures: { vendeur: T0, acheteur: T0 } },
+      { ...base, id: "3", vendeur: "v", acheteur: "u", etat: "expire", signatures: { vendeur: T0 } },
+      { ...base, id: "4", vendeur: "v", acheteur: "u", etat: "expire", signatures: {} },
+      { ...base, id: "5", vendeur: "w", acheteur: "u", etat: "regle", signatures: { vendeur: T0, acheteur: T0 } },
+      /* Les deux ont signé : jamais l'abandon de l'un ou de l'autre, même si l'état est tombé. */
+      { ...base, id: "6", vendeur: "v", acheteur: "u", etat: "expire", signatures: { vendeur: T0, acheteur: T0 } },
+    ];
+    expect(fiabiliteDe("v", accords)).toEqual({ regles: 2, abandons: 0 });
+    expect(fiabiliteDe("u", accords)).toEqual({ regles: 3, abandons: 1 });
+    expect(fiabiliteDe("z", accords)).toEqual({ regles: 0, abandons: 0 });
   });
 });

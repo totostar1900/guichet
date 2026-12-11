@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { repo } from "@/lib/data";
 import type { Session } from "@/lib/auth/types";
-import { accepterUneProposition, annoncesAModerer, annoncesPubliees, deposerUneAnnonce, ligneAdmise, modererUneAnnonce, placeOuverte, propositionsRecues, repondre, unitePourLaLigne } from "@/lib/place-donnees";
+import { accepterUneProposition, annoncesAModerer, contreProposerUnTour, leFil, maNegociation, annoncesPubliees, deposerUneAnnonce, ligneAdmise, modererUneAnnonce, placeOuverte, propositionsRecues, repondre, unitePourLaLigne } from "@/lib/place-donnees";
 
 /* LA PLACE DE MARCHÉ, DE BOUT EN BOUT SUR LE DÉPÔT EN MÉMOIRE (28 novembre 2026) : déposer, modérer, publier, répondre, accepter ; l'anonymat tient. */
 const moi = (userId: string): Session => ({ userId, role: "client", name: `Nom ${userId}`, email: `${userId}@exemple.test`, segment: "Personne physique", tier: 2, provider: "dev" }) as Session;
@@ -343,5 +343,52 @@ describe("l'accès à la Place", () => {
     expect(lire("src/app/place/page.tsx"), "le desk voit encore « Déposer »").toMatch(/apercu \? \([\s\S]*?\) : \([\s\S]*?href="\/place\/deposer"/);
     expect(lire("src/app/place/[id]/page.tsx"), "le desk voit encore le formulaire de réponse").toMatch(/s\.role !== "client" \? \([\s\S]*?\) : \(\s*<Reponse/);
     for (const f of ["src/app/place/actions.ts", "src/app/place/deposer/page.tsx", "src/app/place/deposer/relire/page.tsx", "src/app/place/accord/[id]/page.tsx"]) expect(lire(f), `${f} s'ouvre au desk`).not.toMatch(/peutVoirLaPlace/);
+  });
+});
+
+describe("la négociation par tours, de bout en bout (11 décembre 2026)", () => {
+  const ota = { tresor: "Cameroun" as const, instrument: "OTA" as const, echeance: "2031-02-14", taux: 7, remboursement: "in_fine" as const, nominal: 10_000 };
+  const lot = 10_000 * 200;
+  it("les offres se classent du meilleur prix au moins bon, l'annonceur lit « Acheteur A/B », le répondant « Le vendeur » sans lettre", async () => {
+    const depot = await deposerUneAnnonceDeclaree(moi("u-n1"), { sens: "vend", titre: ota, titres: 200, decoupage: false, prix: 95 });
+    if (!depot.ok) throw new Error(depot.erreur);
+    const a = await repondre(moi("u-n2"), depot.id, { facial: lot, prix: 92 });
+    const b = await repondre(moi("u-n3"), depot.id, { facial: lot, prix: 93.5 });
+    if (!a.ok || !b.ok) throw new Error("réponse refusée");
+    const encore = await repondre(moi("u-n2"), depot.id, { facial: lot, prix: 92.5 });
+    expect(encore.ok, "une seule négociation ouverte par répondant et par annonce").toBe(false);
+    const recues = (await propositionsRecues(moi("u-n1"), depot.id))!.liste;
+    expect(recues.map((p) => p.prix)).toEqual([93.5, 92]);
+    expect(recues.map((p) => p.etiquette).sort()).toEqual(["Acheteur A", "Acheteur B"]);
+    expect(recues[0]).toMatchObject({ auTourDe: "moi", tour: 1, tourMax: 10, negociable: true });
+    expect(recues[0].rendement, "un prix plus haut, un rendement plus bas pour l'acheteur").toBeLessThan(recues[1].rendement!);
+    expect(JSON.stringify(recues)).not.toMatch(/u-n2|u-n3/);
+    const fil = (await leFil(moi("u-n2"), depot.id, a.id))!;
+    expect(fil.etiquette).toBe("Vendeur");
+    expect(fil.jeVends).toBe(false);
+    expect(await leFil(moi("u-n4"), depot.id, a.id), "un tiers n'entre pas dans le fil").toBeNull();
+    expect(await leFil(desk, depot.id, a.id), "le desk non plus").toBeNull();
+    expect(await maNegociation("u-n2", depot.id)).toMatchObject({ id: a.id, auTourDe: "autre" });
+  });
+  it("une contre-proposition passe la main, prévient l'autre partie, et accepter la ferme ; un lot vendu ferme les autres offres", async () => {
+    const depot = await deposerUneAnnonceDeclaree(moi("u-m1"), { sens: "vend", titre: ota, titres: 200, decoupage: false, prix: 95 });
+    if (!depot.ok) throw new Error(depot.erreur);
+    const a = await repondre(moi("u-m2"), depot.id, { facial: lot, prix: 92 });
+    const b = await repondre(moi("u-m3"), depot.id, { facial: lot, prix: 93 });
+    if (!a.ok || !b.ok) throw new Error("réponse refusée");
+    const c = await contreProposerUnTour(moi("u-m1"), depot.id, a.id, { prix: 94 });
+    expect(c.ok).toBe(true);
+    const fil = (await leFil(moi("u-m2"), depot.id, a.id))!;
+    expect(fil.vivant).toMatchObject({ prix: 94, tour: 2, auTourDe: "moi" });
+    expect(fil.peutRepondre).toBe(true);
+    expect(fil.tours.map((t) => t.n)).toEqual([0, 1, 2]);
+    const attente = (await attentesDeLaPlace("u-m2")).find((x) => x.cle.includes(a.id) || x.href.includes(a.id));
+    expect(attente?.href).toBe(`/place/${depot.id}/fil/${a.id}`);
+    const tropTot = await accepterUneProposition(moi("u-m1"), depot.id, a.id);
+    expect(tropTot.ok, "l'annonceur ne peut plus accepter : c'est au répondant de répondre").toBe(false);
+    const acc = await accepterUneProposition(moi("u-m2"), depot.id, a.id);
+    expect(acc.ok).toBe(true);
+    const autre = (await propositionsRecues(moi("u-m1"), depot.id))!.liste.find((p) => p.id === b.id)!;
+    expect(autre).toMatchObject({ etat: "expiree", cloture: "vendue" });
   });
 });

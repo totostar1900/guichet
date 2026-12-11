@@ -3,9 +3,24 @@ import { randomUUID } from "node:crypto";
 import { audit } from "@/lib/audit";
 import { backendName, repo } from "@/lib/data";
 import { positionsFrom } from "@/lib/positions";
+import { fluxDeLAnnonce } from "@/lib/domain/annonce-flux";
 import {
   accepter,
   annuler,
+  auTourDe,
+  contreProposer,
+  decliner,
+  expirerLesPropositions,
+  fermerLesOffresDuLotVendu,
+  fiabiliteDe,
+  HEURES_D_UN_TOUR,
+  partieDe,
+  tourVivant,
+  toursDe,
+  TOURS_MAX,
+  estNegociable,
+  type Fiabilite,
+  type Partie,
   libelleDuTitre,
   memeTitre,
   tresorDuPays,
@@ -79,7 +94,7 @@ const lire = async <T,>(kind: string): Promise<T[]> => (await repo().listPrive(k
 const ecrire = (kind: string, id: string, data: unknown, par: string) => repo().upsertPrive(kind, id, data, par);
 
 export const annonces = (): Promise<Annonce[]> => lire<Annonce>(KIND_ANNONCE);
-export const propositions = (): Promise<Proposition[]> => lire<Proposition>(KIND_PROPOSITION);
+export const propositions = async (maintenant = new Date().toISOString()): Promise<Proposition[]> => expirerLesPropositions(await lire<Proposition>(KIND_PROPOSITION), maintenant);
 export const accords = async (maintenant = new Date().toISOString()): Promise<Accord[]> => expirerLesAccords(await lire<Accord>(KIND_ACCORD), maintenant);
 
 /** Les lignes que la place admet : toutes, cotées ou non, sauf les parts de fonds (elles ont leur valeur liquidative) et ce qui n'a pas de nominal. */
@@ -155,9 +170,10 @@ export async function modererUneAnnonce(s: Session, id: string, decision: "publi
 /** Un client répond à une annonce : un facial (une partie si le découpage est permis) et un prix. */
 export async function repondre(s: Session, annonceId: string, d: { facial?: number; prix: number }): Promise<Gest> {
   const maintenant = new Date().toISOString();
-  const [liste, acc] = await Promise.all([annonces(), accords(maintenant)]);
+  const [liste, acc, props] = await Promise.all([annonces(), accords(maintenant), propositions(maintenant)]);
   const a = liste.find((x) => x.id === annonceId);
   if (!a) return { ok: false, erreur: "Annonce introuvable." };
+  if (props.some((p) => p.annonceId === annonceId && p.porteur === s.userId && p.etat === "ouverte")) return { ok: false, erreur: "Vous avez déjà une négociation en cours sur cette annonce : ouvrez-la pour y répondre." };
   const restant = quantiteOfferte(a, acc);
   const titres = a.decoupage ? (d.facial ?? 0) / a.nominal : restant;
   if (!Number.isInteger(titres)) return { ok: false, erreur: `Le facial doit être un multiple du nominal d'un titre (${a.nominal} FCFA).` };
@@ -171,6 +187,32 @@ export async function repondre(s: Session, annonceId: string, d: { facial?: numb
   return { ok: true, id };
 }
 
+/** Le facial d'une quantité de titres demandée : un multiple du nominal, ou la totalité encore offerte quand le découpage n'est pas permis. */
+function titresDemandes(a: Annonce, restant: number, facial?: number): number | { erreur: string } {
+  const titres = a.decoupage ? (facial ?? 0) / a.nominal : restant;
+  return Number.isInteger(titres) ? titres : { erreur: `Le facial doit être un multiple du nominal d'un titre (${a.nominal} FCFA).` };
+}
+
+/** Une partie contre-propose : un autre prix, une autre quantité. Le tour engage son auteur 48 h ; l'autre partie est avisée, sans prix ni nom. */
+export async function contreProposerUnTour(s: Session, annonceId: string, propositionId: string, d: { facial?: number; prix: number }): Promise<Gest> {
+  const maintenant = new Date().toISOString();
+  const [liste, props, acc] = await Promise.all([annonces(), propositions(maintenant), accords(maintenant)]);
+  const a = liste.find((x) => x.id === annonceId);
+  const p = props.find((x) => x.id === propositionId);
+  const par = a && p ? partieDe(a, p, s.userId) : undefined;
+  if (!a || !p || !par) return { ok: false, erreur: "Négociation introuvable." };
+  const titres = titresDemandes(a, quantiteOfferte(a, acc), d.facial);
+  if (typeof titres !== "number") return { ok: false, erreur: titres.erreur };
+  const [offre, reglages] = await Promise.all([repo().listOffers().then((l) => ligneDeLAnnonce(a, l)), parametres()]);
+  const r = contreProposer(a, acc, p, par, { quantite: titres, prix: d.prix, le: maintenant }, offre ? repereDeLaLigne(offre, a.unite) : undefined, reglages.ecartMaxPct, reglages.facialMinimum);
+  if (!r.ok) return { ok: false, erreur: r.erreur };
+  await ecrire(KIND_PROPOSITION, p.id, r.proposition, s.email ?? s.name);
+  await audit("place.contre_proposition", KIND_PROPOSITION, p.id, { before: { quantite: p.quantite, prix: p.prix }, after: { annonceId, tour: toursDe(r.proposition).length, par, titres, prix: d.prix } });
+  await aviser(par === "annonceur" ? p.porteur : a.porteur, "une contre-proposition", `Une contre-proposition vous attend sur la Place : vous avez ${HEURES_D_UN_TOUR} heures pour y répondre. Ouvrez Guichet › Place pour la lire.`);
+  return { ok: true, id: p.id };
+}
+
+/** Ce qu'une offre porte, vu du lecteur : jamais le nom de l'autre partie, seulement sa tenue. */
 export interface PropositionEnVue {
   id: string;
   facial: number;
@@ -178,44 +220,181 @@ export interface PropositionEnVue {
   prix: number;
   etat: Proposition["etat"];
   le: string;
+  /** « Acheteur A » : une lettre propre à cette annonce, dans l'ordre d'arrivée des offres, pour l'annonceur qui en compare plusieurs ; le répondant lit « Vendeur » ou « Acheteur », sans lettre. */
+  etiquette: string;
+  /** À qui de répondre : à moi, ou à l'autre partie. */
+  auTourDe: "moi" | "autre";
+  tour: number;
+  tourMax: number;
+  /** Le tour vivant tient encore jusqu'à cette heure (ISO). */
+  valableJusquau?: string;
+  heures?: number;
+  /** Le rendement à ce prix, quand le titre est décrit. */
+  rendement?: number;
+  /** Ce que la partie qui lit recevrait ou règlerait, coupon couru compris. */
+  aRegler?: number;
+  fiabilite: Fiabilite;
+  /** L'offre porte sur plus que ce qui reste offert : elle doit se réduire. */
+  trop: boolean;
+  cloture?: "vendue";
+  negociable: boolean;
 }
 
-/** Les propositions reçues sur une annonce, pour son annonceur seul, sans nom. */
-export async function propositionsRecues(s: Session, annonceId: string): Promise<{ annonce: Annonce; liste: PropositionEnVue[] } | null> {
-  const a = (await annonces()).find((x) => x.id === annonceId);
-  if (!a || a.porteur !== s.userId) return null;
-  const liste = (await propositions())
+const heuresJusqua = (iso: string | undefined, maintenant: string): number | undefined => (iso ? Math.max(0, Math.ceil((Date.parse(iso) - Date.parse(maintenant)) / 3_600_000)) : undefined);
+
+/** Les offres d'une annonce, dans l'ordre d'arrivée : leur étiquette (« A », « B »…) est celle que lit l'annonceur, et ne change plus. */
+function ordreDArrivee(ps: Proposition[], annonceId: string): string[] {
+  return ps
     .filter((p) => p.annonceId === annonceId)
-    .sort((x, y) => y.le.localeCompare(x.le))
-    .map((p) => ({ id: p.id, titres: p.quantite, facial: facialDe(p.quantite, a.nominal), prix: p.prix, etat: p.etat, le: p.le }));
-  return { annonce: a, liste };
+    .sort((x, y) => toursDe(x)[0].le.localeCompare(toursDe(y)[0].le) || x.id.localeCompare(y.id))
+    .map((p) => p.id);
+}
+const lettre = (i: number): string => (i < 26 ? String.fromCharCode(65 + i) : String(i + 1));
+
+function offreEnVue(a: Annonce, p: Proposition, moi: Partie, rang: number, acc: Accord[], maintenant: string): PropositionEnVue {
+  const v = tourVivant(p);
+  const autre = moi === "annonceur" ? p.porteur : a.porteur;
+  const flux = a.titre && estNegociable(a) ? fluxDeLAnnonce(a.titre, p.quantite, p.prix, maintenant) : undefined;
+  const jeVends = (moi === "annonceur") === (a.sens === "vend");
+  const autreEstAcheteur = jeVends;
+  return {
+    id: p.id,
+    titres: p.quantite,
+    facial: facialDe(p.quantite, a.nominal),
+    prix: p.prix,
+    etat: p.etat,
+    le: p.le,
+    etiquette: `${autreEstAcheteur ? "Acheteur" : "Vendeur"}${moi === "annonceur" ? ` ${lettre(rang)}` : ""}`,
+    auTourDe: auTourDe(p) === moi ? "moi" : "autre",
+    tour: toursDe(p).length,
+    tourMax: TOURS_MAX,
+    ...(v.valableJusquau ? { valableJusquau: v.valableJusquau } : {}),
+    ...(heuresJusqua(v.valableJusquau, maintenant) != null ? { heures: heuresJusqua(v.valableJusquau, maintenant) } : {}),
+    ...(flux?.rendement != null ? { rendement: flux.rendement } : {}),
+    ...(flux ? { aRegler: flux.aRegler } : {}),
+    fiabilite: fiabiliteDe(autre, acc),
+    trop: p.etat === "ouverte" && p.quantite > quantiteOfferte(a, acc),
+    ...(p.cloture ? { cloture: p.cloture } : {}),
+    negociable: estNegociable(a),
+  };
 }
 
-/** L'annonceur accepte une proposition : l'accord de principe naît, pour 72 heures. */
-export async function accepterUneProposition(s: Session, annonceId: string, propositionId: string): Promise<Gest> {
+/**
+ * Les offres reçues sur une annonce, pour son annonceur seul, sans nom : les ouvertes d'abord, la meilleure en tête (le prix le plus haut pour qui vend, le plus bas pour qui cherche), puis le plus gros
+ * facial. Les autres (acceptées, déclinées, tombées) suivent, les plus récentes d'abord.
+ */
+export async function propositionsRecues(s: Session, annonceId: string): Promise<{ annonce: Annonce; liste: PropositionEnVue[] } | null> {
   const maintenant = new Date().toISOString();
-  const [liste, props, acc] = await Promise.all([annonces(), propositions(), accords(maintenant)]);
+  const [liste, props, acc] = await Promise.all([annonces(), propositions(maintenant), accords(maintenant)]);
+  const a = liste.find((x) => x.id === annonceId);
+  if (!a || a.porteur !== s.userId) return null;
+  const ordre = ordreDArrivee(props, annonceId);
+  const vues = props.filter((p) => p.annonceId === annonceId).map((p) => offreEnVue(a, p, "annonceur", ordre.indexOf(p.id), acc, maintenant));
+  const meilleur = (x: PropositionEnVue, y: PropositionEnVue): number => (a.sens === "vend" ? y.prix - x.prix : x.prix - y.prix) || y.facial - x.facial;
+  const ouvertes = vues.filter((v) => v.etat === "ouverte").sort(meilleur);
+  const closes = vues.filter((v) => v.etat !== "ouverte").sort((x, y) => y.le.localeCompare(x.le));
+  return { annonce: a, liste: [...ouvertes, ...closes] };
+}
+
+/** Le fil d'une négociation, lu par l'une des deux parties : les tours, à qui de répondre, ce qu'il reste de temps, la tenue de l'autre. */
+export interface FilEnVue {
+  annonceId: string;
+  propositionId: string;
+  nom: string;
+  sens: Sens;
+  monRole: Partie;
+  /** Je vends ? Alors je « reçois » ; sinon je « règle ». */
+  jeVends: boolean;
+  etat: Proposition["etat"];
+  cloture?: "vendue";
+  etiquette: string;
+  decoupage: boolean;
+  nominal: number;
+  titresOfferts: number;
+  prixAnnonce: number;
+  tours: { n: number; auteur: "moi" | "autre"; prix: number; titres: number; facial: number; rendement?: number; le: string; valableJusquau?: string }[];
+  vivant: PropositionEnVue;
+  /** Je peux répondre : c'est mon tour, le tour tient encore, l'annonce est ouverte. */
+  peutRepondre: boolean;
+  /** Je peux contre-proposer : en plus, il reste des tours. */
+  peutContreProposer: boolean;
+}
+
+export async function leFil(s: Session, annonceId: string, propositionId: string): Promise<FilEnVue | null> {
+  const maintenant = new Date().toISOString();
+  const [liste, props, acc, offres] = await Promise.all([annonces(), propositions(maintenant), accords(maintenant), repo().listOffers()]);
   const a = liste.find((x) => x.id === annonceId);
   const p = props.find((x) => x.id === propositionId);
-  if (!a || !p || a.porteur !== s.userId) return { ok: false, erreur: "Proposition introuvable." };
+  const moi = a && p && p.annonceId === a.id ? partieDe(a, p, s.userId) : undefined;
+  if (!a || !p || !moi) return null;
+  const vivant = offreEnVue(a, p, moi, ordreDArrivee(props, annonceId).indexOf(p.id), acc, maintenant);
+  const flux = (t: { quantite: number; prix: number }) => (a.titre && estNegociable(a) ? fluxDeLAnnonce(a.titre, t.quantite, t.prix, maintenant)?.rendement : undefined);
+  const peutRepondre = p.etat === "ouverte" && a.etat === "publiee" && vivant.auTourDe === "moi";
+  return {
+    annonceId,
+    propositionId,
+    nom: nomDe(a, offres),
+    sens: a.sens,
+    monRole: moi,
+    jeVends: (moi === "annonceur") === (a.sens === "vend"),
+    etat: p.etat,
+    ...(p.cloture ? { cloture: p.cloture } : {}),
+    etiquette: vivant.etiquette,
+    decoupage: a.decoupage,
+    nominal: a.nominal,
+    titresOfferts: quantiteOfferte(a, acc),
+    prixAnnonce: a.prix,
+    tours: [{ n: 0, auteur: (moi === "annonceur" ? "moi" : "autre") as "moi" | "autre", prix: a.prix, titres: a.quantite, facial: facialDe(a.quantite, a.nominal), rendement: flux({ quantite: a.quantite, prix: a.prix }), le: a.deposeeLe }, ...toursDe(p).map((t) => ({ n: t.n, auteur: (t.auteur === moi ? "moi" : "autre") as "moi" | "autre", prix: t.prix, titres: t.quantite, facial: facialDe(t.quantite, a.nominal), rendement: flux(t), le: t.le, ...(t.valableJusquau ? { valableJusquau: t.valableJusquau } : {}) }))],
+    vivant,
+    peutRepondre,
+    peutContreProposer: peutRepondre && estNegociable(a) && toursDe(p).length < TOURS_MAX,
+  };
+}
+
+/** La négociation ouverte d'un répondant sur une annonce, s'il en a une : de quoi rouvrir son fil au lieu d'en commencer une seconde. */
+export async function maNegociation(userId: string, annonceId: string): Promise<{ id: string; auTourDe: "moi" | "autre"; prix: number; heures?: number } | null> {
+  const maintenant = new Date().toISOString();
+  const p = (await propositions(maintenant)).find((x) => x.annonceId === annonceId && x.porteur === userId && x.etat === "ouverte");
+  return p ? { id: p.id, auTourDe: auTourDe(p) === "repondant" ? "moi" : "autre", prix: p.prix, ...(heuresJusqua(tourVivant(p).valableJusquau, maintenant) != null ? { heures: heuresJusqua(tourVivant(p).valableJusquau, maintenant) } : {}) } : null;
+}
+
+/** Accepter le tour vivant : l'annonceur accepte une proposition, ou le répondant accepte la contre-proposition qui lui est adressée. L'accord de principe naît, pour 72 heures. */
+export async function accepterUneProposition(s: Session, annonceId: string, propositionId: string): Promise<Gest> {
+  const maintenant = new Date().toISOString();
+  const [liste, props, acc] = await Promise.all([annonces(), propositions(maintenant), accords(maintenant)]);
+  const a = liste.find((x) => x.id === annonceId);
+  const p = props.find((x) => x.id === propositionId);
+  const par = a && p ? partieDe(a, p, s.userId) : undefined;
+  if (!a || !p || !par) return { ok: false, erreur: "Proposition introuvable." };
   const id = randomUUID();
-  const r = accepter(a, acc, p, id, maintenant);
+  const r = accepter(a, acc, p, id, maintenant, par);
   if (!r.ok) return { ok: false, erreur: r.erreur };
-  await ecrire(KIND_ACCORD, id, r.accord, s.email ?? s.name);
-  await ecrire(KIND_PROPOSITION, p.id, r.proposition, s.email ?? s.name);
-  await audit("place.accord_de_principe", KIND_ACCORD, id, { after: { annonceId, titres: r.accord.quantite, prix: r.accord.prix } });
+  const auteur = s.email ?? s.name;
+  await ecrire(KIND_ACCORD, id, r.accord, auteur);
+  await ecrire(KIND_PROPOSITION, p.id, r.proposition, auteur);
+  await audit("place.accord_de_principe", KIND_ACCORD, id, { after: { annonceId, titres: r.accord.quantite, prix: r.accord.prix, tours: toursDe(p).length, par } });
   for (const u of [r.accord.vendeur, r.accord.acheteur]) await aviser(u, "accord de principe", "Un accord de principe est conclu sur la Place. Vous avez 72 heures pour signer le contrat d'échange : ouvrez Guichet › Place › Mes accords.");
+  for (const f of fermerLesOffresDuLotVendu(a, [...acc, r.accord], props, p.id)) {
+    await ecrire(KIND_PROPOSITION, f.id, f, auteur);
+    await audit("place.offre_fermee_vendue", KIND_PROPOSITION, f.id, { after: { etat: f.etat, cloture: f.cloture } });
+    await aviser(f.porteur, "offre fermée", "Le lot sur lequel vous aviez fait une offre est vendu : votre offre est fermée. Ouvrez Guichet › Place pour voir les autres annonces.");
+  }
   return { ok: true, id };
 }
 
-/** L'annonceur refuse une proposition. */
+/** Décliner : l'annonceur refuse une proposition, ou le répondant décline la contre-proposition qui lui est adressée. La négociation s'arrête ; l'autre partie en est avisée. */
 export async function refuserUneProposition(s: Session, annonceId: string, propositionId: string): Promise<Gest> {
-  const [liste, props] = await Promise.all([annonces(), propositions()]);
+  const maintenant = new Date().toISOString();
+  const [liste, props] = await Promise.all([annonces(), propositions(maintenant)]);
   const a = liste.find((x) => x.id === annonceId);
   const p = props.find((x) => x.id === propositionId);
-  if (!a || !p || a.porteur !== s.userId || p.etat !== "ouverte") return { ok: false, erreur: "Proposition introuvable." };
-  await ecrire(KIND_PROPOSITION, p.id, { ...p, etat: "refusee" }, s.email ?? s.name);
-  await audit("place.proposition_refusee", KIND_PROPOSITION, p.id, { after: { etat: "refusee" } });
+  const par = a && p ? partieDe(a, p, s.userId) : undefined;
+  if (!a || !p || !par) return { ok: false, erreur: "Proposition introuvable." };
+  const d = decliner(p);
+  if (!d.ok) return { ok: false, erreur: d.erreur };
+  await ecrire(KIND_PROPOSITION, p.id, d.proposition, s.email ?? s.name);
+  await audit("place.proposition_refusee", KIND_PROPOSITION, p.id, { after: { etat: "refusee", par, tours: toursDe(p).length } });
+  await aviser(par === "annonceur" ? p.porteur : a.porteur, "négociation close", "L'autre partie a décliné votre dernière proposition sur la Place. Ouvrez Guichet › Place pour voir les autres annonces.");
   return { ok: true, id: p.id };
 }
 
@@ -246,7 +425,7 @@ export interface AnnonceDeMoi extends AnnoncePublique {
 
 /** Les annonces de l'annonceur : celles en ligne, et, une semaine, celles qui ont expiré ou ont été retirées. */
 export async function mesAnnonces(userId: string, maintenant = new Date().toISOString()): Promise<AnnonceDeMoi[]> {
-  const [brutes, acc, offres, props] = await Promise.all([annonces(), accords(maintenant), repo().listOffers(), propositions()]);
+  const [brutes, acc, offres, props] = await Promise.all([annonces(), accords(maintenant), repo().listOffers(), propositions(maintenant)]);
   return mettreAJourLesAnnonces(brutes, acc, maintenant)
     .filter((a) => a.porteur === userId && lisibleParSonAnnonceur(a, maintenant))
     .sort((x, y) => y.deposeeLe.localeCompare(x.deposeeLe))
@@ -281,15 +460,23 @@ export interface PropositionATraiter {
 
 /** Les propositions ouvertes sur les annonces en ligne de l'annonceur, les plus récentes d'abord, sans nom. */
 export async function propositionsATraiter(userId: string, maintenant = new Date().toISOString()): Promise<PropositionATraiter[]> {
-  const [brutes, acc, offres, props] = await Promise.all([annonces(), accords(maintenant), repo().listOffers(), propositions()]);
+  const [brutes, acc, offres, props] = await Promise.all([annonces(), accords(maintenant), repo().listOffers(), propositions(maintenant)]);
   const miennes = mettreAJourLesAnnonces(brutes, acc, maintenant).filter((a) => a.porteur === userId && a.etat === "publiee");
   return props
-    .filter((p) => p.etat === "ouverte")
+    .filter((p) => p.etat === "ouverte" && auTourDe(p) === "annonceur")
     .flatMap((p) => {
       const a = miennes.find((x) => x.id === p.annonceId);
       return a ? [{ annonceId: a.id, annonce: nomDe(a, offres), id: p.id, titres: p.quantite, facial: facialDe(p.quantite, a.nominal), prix: p.prix, unite: a.unite, sens: a.sens, le: p.le }] : [];
     })
     .sort((x, y) => y.le.localeCompare(x.le));
+}
+
+/** Les contre-propositions qui attendent le répondant : une négociation ouverte, où l'annonceur a parlé en dernier et où le tour tient encore. */
+async function contrePropositionsAttendues(userId: string, maintenant: string): Promise<{ id: string; annonceId: string; heures: number }[]> {
+  const [brutes, props] = await Promise.all([annonces(), propositions(maintenant)]);
+  return props
+    .filter((p) => p.porteur === userId && p.etat === "ouverte" && auTourDe(p) === "repondant" && brutes.some((a) => a.id === p.annonceId && a.etat === "publiee"))
+    .map((p) => ({ id: p.id, annonceId: p.annonceId, heures: heuresJusqua(tourVivant(p).valableJusquau, maintenant) ?? 0 }));
 }
 
 /** L'annonceur retire son annonce : les propositions ouvertes tombent avec elle, et leurs auteurs en sont avisés. */
@@ -689,6 +876,16 @@ export async function attentesDeLaPlace(userId: string, maintenant = new Date().
       ton: "annonce" as const,
     };
   });
+  const contres = await contrePropositionsAttendues(userId, maintenant);
+  const contresAttendues: Attente[] = contres.map((c) => ({
+    cle: `contre-${c.id}`,
+    quand: { key: "Contre-proposition à traiter", params: {} },
+    chiffre: { key: "{h} h pour répondre", params: { h: String(c.heures) } },
+    quoi: { key: "Une contre-proposition vous attend sur la Place : elle tient encore {h} heures.", params: { h: String(c.heures) } },
+    geste: "Répondre",
+    href: `/place/${c.annonceId}/fil/${c.id}`,
+    ton: "annonce" as const,
+  }));
   const accordsAttendus = liste
     .filter((x) => (x.vendeur === userId || x.acheteur === userId) && x.etat === "accord_de_principe" && x.frais.vendeur && x.frais.acheteur && !x.signatures[x.vendeur === userId ? "vendeur" : "acheteur"])
     .map((x) => {
@@ -703,5 +900,5 @@ export async function attentesDeLaPlace(userId: string, maintenant = new Date().
         ton: "annonce" as const,
       };
     });
-  return [...accordsAttendus, ...propositionsAttendues];
+  return [...accordsAttendus, ...contresAttendues, ...propositionsAttendues];
 }

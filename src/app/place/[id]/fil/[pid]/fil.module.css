@@ -1,0 +1,211 @@
+/* Le fil d'une négociation : trois vues, les mêmes jetons. Aucun écart en dur. */
+.fil {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sections-gap);
+}
+.tete {
+  display: grid;
+  gap: var(--titre-gap);
+}
+.fiab {
+  margin: 0;
+  font-size: var(--t-3);
+  color: var(--good);
+}
+.strip {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-5);
+  flex-wrap: wrap;
+  padding: var(--s-5) var(--s-6);
+  background: var(--tuile-fond);
+  border-radius: var(--tuile-rayon);
+  font-size: var(--t-3);
+  color: var(--ink-2);
+}
+.vues {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+  padding: var(--s-2);
+  background: var(--tuile-fond);
+  border-radius: var(--tuile-rayon);
+}
+.vues button {
+  min-height: 40px;
+  border: 0;
+  border-radius: calc(var(--tuile-rayon) - 4px);
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--t-4);
+  cursor: pointer;
+}
+.vues button[aria-pressed="true"] {
+  background: var(--sel, var(--gold));
+  color: var(--selink, var(--navy));
+  font-weight: 700;
+}
+.vive {
+  display: grid;
+  gap: var(--s-5);
+  background: var(--tuile-fond);
+  border: 1px solid var(--gold);
+  border-radius: var(--tuile-rayon);
+  padding: var(--tuile-pad-y) var(--tuile-pad-x);
+}
+.etiquette {
+  margin: 0;
+  font-size: var(--t-2);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.grand {
+  margin: 0;
+  font-size: var(--t-8);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.grand small {
+  margin-left: var(--s-4);
+  font-size: var(--t-3);
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.kv {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-5);
+  border-top: 1px solid var(--line);
+  padding-top: var(--s-3);
+  font-size: var(--t-4);
+}
+.kv span {
+  color: var(--ink-3);
+}
+.kv b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.gestes {
+  display: grid;
+  gap: var(--s-5);
+}
+.deux {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-5);
+}
+.gestes :global(.btn),
+.deux :global(.btn) {
+  width: 100%;
+  min-height: 44px;
+}
+.etat {
+  margin: 0;
+  padding: var(--tuile-pad-y) var(--tuile-pad-x);
+  background: var(--tuile-fond);
+  border-radius: var(--tuile-rayon);
+  color: var(--ink-2);
+}
+.anciens {
+  display: grid;
+  gap: var(--titre-gap);
+}
+.anciens ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.anciens li {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr) auto auto;
+  gap: var(--s-5);
+  align-items: center;
+  padding: var(--s-5) var(--s-1);
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.anciens li b {
+  color: var(--ink);
+}
+.defile {
+  overflow-x: auto;
+}
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-3);
+  font-variant-numeric: tabular-nums;
+}
+.tableau th {
+  text-align: left;
+  font-size: var(--t-1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+.tableau td {
+  padding: var(--s-5) var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+.tableau tr[aria-current="true"] td {
+  background: var(--gold-soft);
+  font-weight: 700;
+}
+.totaux {
+  display: grid;
+  gap: var(--s-4);
+}
+.bulles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-5);
+}
+.bulles li {
+  display: grid;
+  gap: var(--s-1);
+  max-width: 88%;
+  padding: var(--s-5) var(--s-6);
+  border-radius: var(--tuile-rayon);
+  background: var(--tuile-fond);
+  border: var(--tuile-bord);
+}
+.bulles b {
+  font-size: var(--t-7);
+  font-variant-numeric: tabular-nums;
+}
+.bulles .moi {
+  justify-self: end;
+  background: var(--gold-soft);
+  border-color: var(--gold-line);
+}
+.bulles .autre {
+  justify-self: start;
+}
+.bulles .annonce {
+  opacity: 0.7;
+}
+.bulles li[aria-current="true"] {
+  border-color: var(--gold);
+}
+.qui {
+  font-size: var(--t-2);
+  color: var(--ink-3);
+}
+.note {
+  margin: 0;
+  font-size: var(--t-3);
+  color: var(--ink-3);
+}
+.ko {
+  margin: 0;
+  color: var(--crit);
+}

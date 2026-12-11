@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireSession } from "@/lib/auth";
 import { TRESORS } from "@/lib/domain/place-de-marche";
-import { accepterUneProposition, deposerUneAnnonceDeclaree, peutAllerSurLaPlace, placeOuverte, refuserUneProposition, renouvelerMonAnnonce, repondre, retirerMonAnnonce, signerMonAccord } from "@/lib/place-donnees";
+import { accepterUneProposition, contreProposerUnTour, deposerUneAnnonceDeclaree, peutAllerSurLaPlace, placeOuverte, refuserUneProposition, renouvelerMonAnnonce, repondre, retirerMonAnnonce, signerMonAccord } from "@/lib/place-donnees";
 
 /**
  * LES GESTES DU CLIENT SUR LA PLACE DE MARCHÉ (28 novembre 2026) : déposer, répondre, accepter ou refuser une proposition. Chacun vérifie l'interrupteur et que le client peut participer ; aucun ne reçoit ni
@@ -62,7 +62,42 @@ export async function repondreAction(_prev: PlaceResult | null, form: FormData):
   const r = await repondre(s, p.data.annonceId, { facial: p.data.facial, prix: p.data.prix });
   if (!r.ok) return { ok: false, error: r.erreur };
   revalidatePath(`/place/${p.data.annonceId}`);
-  return { ok: true, message: "Proposition envoyée. L'annonceur la verra ; vous serez prévenu de sa réponse." };
+  redirect(`/place/${p.data.annonceId}/fil/${r.id}`);
+}
+
+const tour = z.object({ annonceId: z.string().min(1), propositionId: z.string().min(1), facial: z.preprocess((v) => (v === "" || v == null ? undefined : chiffres(v)), z.number().optional()), prix: z.preprocess(chiffres, z.number().positive("Indiquez le prix.")) });
+
+/** Contre-proposer : un autre prix, une autre quantité. Le tour engage son auteur 48 h. */
+export async function contreProposerAction(_prev: PlaceResult | null, form: FormData): Promise<PlaceResult> {
+  const s = await participant();
+  const p = tour.safeParse(Object.fromEntries(form));
+  if (!p.success) return { ok: false, error: p.error.issues[0]?.message ?? "Saisie invalide." };
+  const r = await contreProposerUnTour(s, p.data.annonceId, p.data.propositionId, { facial: p.data.facial, prix: p.data.prix });
+  if (!r.ok) return { ok: false, error: r.erreur };
+  revalidatePath(`/place/${p.data.annonceId}`);
+  revalidatePath(`/place/${p.data.annonceId}/fil/${p.data.propositionId}`);
+  return { ok: true, message: "Contre-proposition envoyée. Elle vous engage 48 heures ; vous serez prévenu de la réponse." };
+}
+
+/** Accepter le tour vivant, depuis le fil : l'accord de principe naît, et la page de l'accord s'ouvre. Un refus se dit sur place. */
+export async function accepterLeTourAction(_prev: PlaceResult | null, form: FormData): Promise<PlaceResult> {
+  const s = await participant();
+  const annonceId = String(form.get("annonceId") ?? "");
+  const r = await accepterUneProposition(s, annonceId, String(form.get("propositionId") ?? ""));
+  revalidatePath(`/place/${annonceId}`);
+  if (!r.ok) return { ok: false, error: r.erreur };
+  redirect(`/place/accord/${r.id}`);
+}
+
+/** Décliner, depuis le fil : la négociation s'arrête. */
+export async function declinerLeTourAction(_prev: PlaceResult | null, form: FormData): Promise<PlaceResult> {
+  const s = await participant();
+  const annonceId = String(form.get("annonceId") ?? "");
+  const r = await refuserUneProposition(s, annonceId, String(form.get("propositionId") ?? ""));
+  revalidatePath(`/place/${annonceId}`);
+  revalidatePath("/place");
+  if (!r.ok) return { ok: false, error: r.erreur };
+  redirect(`/place/${annonceId}`);
 }
 
 export async function accepterAction(form: FormData): Promise<void> {
