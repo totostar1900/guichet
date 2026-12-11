@@ -560,14 +560,18 @@ export function expirerLesAccords(accords: Accord[], maintenant: string): Accord
   return accords.map((x) => (x.etat === "accord_de_principe" && Date.parse(maintenant) > Date.parse(x.expireLe) ? { ...x, etat: "expire" as const } : x));
 }
 
-/** Les annonces dont la durée est écoulée, ou dont tout est pris, changent d'état. Une annonce publiée dont un accord vit encore n'est pas conclue. */
-export function mettreAJourLesAnnonces(annonces: Annonce[], accords: Accord[], maintenant: string): Annonce[] {
+/**
+ * Les annonces dont la durée est écoulée, ou dont tout est pris, changent d'état. Une annonce publiée dont un accord vit encore n'est pas conclue.
+ * **Une annonce reste en ligne tant qu'une négociation y est ouverte** (11 décembre 2026, le client) : dix tours de 48 h peuvent dépasser les trente jours ; elle expire quand la dernière offre tombe ou se conclut.
+ */
+export function mettreAJourLesAnnonces(annonces: Annonce[], accords: Accord[], maintenant: string, propositions: Proposition[] = []): Annonce[] {
   return annonces.map((a) => {
     if (a.etat !== "publiee") return a;
     const vivants = accords.filter((x) => x.annonceId === a.id && (x.etat === "accord_de_principe" || x.etat === "signe" || x.etat === "bloque"));
     const reglees = accords.filter((x) => x.annonceId === a.id && x.etat === "regle").reduce((s, x) => s + x.quantite, 0);
     if (quantiteOfferte(a, accords) === 0 && vivants.length === 0 && reglees > 0) return { ...a, etat: "conclue" as const };
-    if (a.expireLe && Date.parse(maintenant) > Date.parse(a.expireLe) && vivants.length === 0) return { ...a, etat: "expiree" as const };
+    const enNegociation = propositions.some((p) => p.annonceId === a.id && p.etat === "ouverte" && !tourEchu(p, maintenant));
+    if (a.expireLe && Date.parse(maintenant) > Date.parse(a.expireLe) && vivants.length === 0 && !enNegociation) return { ...a, etat: "expiree" as const };
     return a;
   });
 }

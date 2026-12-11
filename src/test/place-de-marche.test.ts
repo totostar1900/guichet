@@ -423,6 +423,17 @@ describe("la négociation par tours", () => {
     return r.proposition;
   };
 
+  it("une annonce reste en ligne tant qu'une négociation y est ouverte, et expire quand elle tombe (11 décembre 2026)", () => {
+    const a = annoncePubliee({ decoupage: false, quantite: 200, nominal: 1_000_000 });
+    const r = proposer(a, [], { id: "n9", porteur: "p-acheteur", quantite: 200, prix: 92, le: T1(24 * 29) });
+    if (!r.ok) throw new Error(r.erreur);
+    const tard = r.proposition;
+    expect(a.expireLe && Date.parse(a.expireLe)).toBeLessThan(Date.parse(T1(24 * 30 + 12)));
+    expect(mettreAJourLesAnnonces([a], [], T1(24 * 30 + 12), [tard])[0].etat, "passé le terme, la négociation garde l'annonce").toBe("publiee");
+    expect(mettreAJourLesAnnonces([a], [], T1(24 * 30 + 12), [])[0].etat, "sans négociation, elle expire").toBe("expiree");
+    expect(mettreAJourLesAnnonces([a], [], T1(24 * 33), [tard])[0].etat, "le dernier tour tombé, l'annonce expire").toBe("expiree");
+    expect(mettreAJourLesAnnonces([a], [], T1(24 * 30 + 12), [{ ...tard, etat: "refusee" }])[0].etat, "une négociation close ne la garde pas").toBe("expiree");
+  });
   it("la première proposition d'une ligne de dette est un tour de 48 h qui engage son auteur", () => {
     const { p } = ouverte();
     expect(p.tours).toHaveLength(1);

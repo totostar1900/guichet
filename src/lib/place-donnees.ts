@@ -128,9 +128,11 @@ export interface AnnonceEnVue extends AnnoncePublique {
 /** Les annonces publiées et vivantes, anonymes, les plus récentes d'abord. */
 export async function annoncesPubliees(userId: string): Promise<AnnonceEnVue[]> {
   const maintenant = new Date().toISOString();
-  const [liste, acc, offres] = await Promise.all([annonces(), accords(maintenant), repo().listOffers()]);
-  return mettreAJourLesAnnonces(liste, acc, maintenant)
+  const [liste, acc, offres, props] = await Promise.all([annonces(), accords(maintenant), repo().listOffers(), propositions(maintenant)]);
+  return mettreAJourLesAnnonces(liste, acc, maintenant, props)
     .filter((a) => a.etat === "publiee")
+    // une annonce gardée en ligne par une négociation, passé son terme, ne se lit plus que de ses deux parties : personne d'autre ne peut y répondre
+    .filter((a) => !a.expireLe || Date.parse(a.expireLe) >= Date.parse(maintenant) || a.porteur === userId || props.some((p) => p.annonceId === a.id && p.porteur === userId && p.etat === "ouverte"))
     .sort((a, b) => b.deposeeLe.localeCompare(a.deposeeLe))
     .map((a) => ({ ...vuePublique(a, acc), nom: nomDe(a, offres), mienne: a.porteur === userId }));
 }
@@ -426,7 +428,7 @@ export interface AnnonceDeMoi extends AnnoncePublique {
 /** Les annonces de l'annonceur : celles en ligne, et, une semaine, celles qui ont expiré ou ont été retirées. */
 export async function mesAnnonces(userId: string, maintenant = new Date().toISOString()): Promise<AnnonceDeMoi[]> {
   const [brutes, acc, offres, props] = await Promise.all([annonces(), accords(maintenant), repo().listOffers(), propositions(maintenant)]);
-  return mettreAJourLesAnnonces(brutes, acc, maintenant)
+  return mettreAJourLesAnnonces(brutes, acc, maintenant, props)
     .filter((a) => a.porteur === userId && lisibleParSonAnnonceur(a, maintenant))
     .sort((x, y) => y.deposeeLe.localeCompare(x.deposeeLe))
     .map((a) => {
@@ -461,7 +463,7 @@ export interface PropositionATraiter {
 /** Les propositions ouvertes sur les annonces en ligne de l'annonceur, les plus récentes d'abord, sans nom. */
 export async function propositionsATraiter(userId: string, maintenant = new Date().toISOString()): Promise<PropositionATraiter[]> {
   const [brutes, acc, offres, props] = await Promise.all([annonces(), accords(maintenant), repo().listOffers(), propositions(maintenant)]);
-  const miennes = mettreAJourLesAnnonces(brutes, acc, maintenant).filter((a) => a.porteur === userId && a.etat === "publiee");
+  const miennes = mettreAJourLesAnnonces(brutes, acc, maintenant, props).filter((a) => a.porteur === userId && a.etat === "publiee");
   return props
     .filter((p) => p.etat === "ouverte" && auTourDe(p) === "annonceur")
     .flatMap((p) => {
@@ -500,8 +502,8 @@ export async function retirerMonAnnonce(s: Session, id: string): Promise<Gest> {
 /** L'annonceur renouvelle son annonce : trente jours de plus, sans plafond. */
 export async function renouvelerMonAnnonce(s: Session, id: string): Promise<Gest> {
   const maintenant = new Date().toISOString();
-  const [brutes, acc] = await Promise.all([annonces(), accords(maintenant)]);
-  const a = mettreAJourLesAnnonces(brutes, acc, maintenant).find((x) => x.id === id);
+  const [brutes, acc, props] = await Promise.all([annonces(), accords(maintenant), propositions(maintenant)]);
+  const a = mettreAJourLesAnnonces(brutes, acc, maintenant, props).find((x) => x.id === id);
   if (!a || a.porteur !== s.userId) return { ok: false, erreur: "Annonce introuvable." };
   const r = renouveler(a, maintenant);
   if (!r.ok) return { ok: false, erreur: r.erreur };
