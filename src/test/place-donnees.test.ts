@@ -316,13 +316,13 @@ describe("mes annonces", () => {
 /* 7 décembre 2026 : la Place est ouverte à tout client connecté (le client : « disponible à tous »). */
 import fs from "node:fs";
 import path from "node:path";
-import { peutAllerSurLaPlace, peutVoirLaPlace } from "@/lib/place-donnees";
+import { deskPourCompteProprePermis, peutAllerSurLaPlace, peutVoirLaPlace } from "@/lib/place-donnees";
 
 describe("l'accès à la Place", () => {
-  it("tout client connecté y entre, dossier approuvé ou non ; le desk et le visiteur non", () => {
+  it("tout client connecté y entre, dossier approuvé ou non ; le visiteur non, et le desk seulement par le mode test (12 décembre 2026)", () => {
     expect(peutAllerSurLaPlace({ ...moi("u-sans-dossier"), kycStatus: "en_cours", conventionAccepted: false, tier: 0 } as Session)).toBe(true);
     expect(peutAllerSurLaPlace(moi("u-client"))).toBe(true);
-    expect(peutAllerSurLaPlace(desk)).toBe(false);
+    expect(peutAllerSurLaPlace(desk), "en démonstration le desk peut agir pour son compte propre (voir place-desk-compte-propre.test.ts)").toBe(deskPourCompteProprePermis(desk));
     expect(peutAllerSurLaPlace(null)).toBe(false);
   });
   it("les pages, les gestes et le dock lisent cette règle, et plus celle des ordres sur titres", () => {
@@ -338,10 +338,9 @@ describe("l'accès à la Place", () => {
     expect(peutVoirLaPlace(desk)).toBe(true);
     expect(peutVoirLaPlace(moi("u-client"))).toBe(true);
     expect(peutVoirLaPlace(null)).toBe(false);
-    expect(peutAllerSurLaPlace(desk), "le desk ne dépose ni ne répond").toBe(false);
     for (const f of ["src/app/place/page.tsx", "src/app/place/[id]/page.tsx"]) expect(lire(f), f).toMatch(/peutVoirLaPlace\(s\)/);
-    expect(lire("src/app/place/page.tsx"), "le desk voit encore « Déposer »").toMatch(/apercu \? \([\s\S]*?\) : \([\s\S]*?href="\/place\/deposer"/);
-    expect(lire("src/app/place/[id]/page.tsx"), "le desk voit encore le formulaire de réponse").toMatch(/s\.role !== "client" \? \([\s\S]*?\) : \(\s*<Reponse/);
+    expect(lire("src/app/place/page.tsx"), "l'aperçu ne montre pas « Déposer »").toMatch(/apercu \? \([\s\S]*?\) : \([\s\S]*?href="\/place\/deposer"/);
+    expect(lire("src/app/place/[id]/page.tsx"), "l'aperçu ne montre pas le formulaire de réponse").toMatch(/!peutAllerSurLaPlace\(s\) \? \([\s\S]*?\) : [\s\S]*?<Reponse/);
     for (const f of ["src/app/place/actions.ts", "src/app/place/deposer/page.tsx", "src/app/place/deposer/relire/page.tsx", "src/app/place/accord/[id]/page.tsx"]) expect(lire(f), `${f} s'ouvre au desk`).not.toMatch(/peutVoirLaPlace/);
   });
 });

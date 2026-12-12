@@ -78,11 +78,25 @@ export const placeOuverte = (): boolean => process.env.PLACE_DE_MARCHE === "on" 
 /** Qui peut passer des ordres sur des titres : un client au dossier approuvé, à la convention à jour et au sous-compte rendu ; en démonstration, tout client. Ce n'est plus la règle d'accès à la Place (voir `peutAllerSurLaPlace`). */
 export const peutParticiper = (s: Session): boolean => peutTitres(s) || backendName() === "memory";
 
+/*
+ * ┌─ TEST : LE DESK NÉGOCIE POUR SON COMPTE PROPRE (12 décembre 2026, le client : « pour les besoins de test, permettre au desk de trader comme un client pour compte propre ; pouvoir le retirer par la suite ») ─┐
+ * Un membre du desk dépose, répond, négocie, accepte et signe comme un client, pour lui-même. Ouvert en démonstration (dépôt en mémoire) ; en production seulement si `PLACE_DESK_COMPTE_PROPRE=on`.
+ * **Garde-fou** : il ne traite jamais, comme desk, une annonce ou un accord dont il est partie (`partieAuDesk`). **À faire valider par la conformité** avant tout usage réel : la maison fixe les frais et modère les annonces.
+ * **Pour retirer la fonction** : supprimer ce bloc, remettre `peutAllerSurLaPlace` à `s.role === "client"`, ôter les appels à `partieAuDesk` (chercher « TEST-DESK »), et le fichier `src/test/place-desk-compte-propre.test.ts`.
+ * └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ */
+export const deskPourCompteProprePermis = (s: Session | null | undefined): boolean =>
+  !!s && (s.role === "desk" || s.role === "responsable") && (process.env.PLACE_DESK_COMPTE_PROPRE === "on" || backendName() === "memory");
+
+/** TEST-DESK : un membre du desk ne traite pas, comme desk, ce dont il est partie. */
+const partieAuDesk = (s: Session, ...parties: (string | undefined)[]): Gest | undefined =>
+  parties.includes(s.userId) ? { ok: false, erreur: "Vous êtes partie à cette opération : un autre membre du desk doit la traiter." } : undefined;
+
 /**
  * QUI ENTRE SUR LA PLACE : TOUT CLIENT CONNECTÉ (7 décembre 2026, le client : « rendre l'accès au marché secondaire disponible à tous »). Avant : dossier approuvé, convention à jour et sous-compte rendu (`peutTitres`). Le desk n'y entre pas.
  * **À faire valider par la conformité** : un client dont le dossier n'est pas approuvé peut désormais lire les annonces, en déposer et répondre. L'échange lui-même passe toujours par un accord de principe et un contrat signé avec le code du compte.
  */
-export const peutAllerSurLaPlace = (s: Session | null | undefined): boolean => !!s && s.role === "client";
+export const peutAllerSurLaPlace = (s: Session | null | undefined): boolean => !!s && (s.role === "client" || deskPourCompteProprePermis(s));
 
 /**
  * LE DESK LIT LA PLACE EN APERÇU (9 décembre 2026, le client : « laisser le desk voir la place en aperçu »). Il voit ce que voit un client, en lecture seule : ni dépôt, ni proposition, ni accord, ni signature (ces gestes restent à `peutAllerSurLaPlace`).
@@ -161,6 +175,8 @@ export async function deposerUneAnnonce(s: Session, d: { sens: Sens; offerId: st
 export async function modererUneAnnonce(s: Session, id: string, decision: "publier" | "refuser", motif?: string): Promise<Gest> {
   const a = (await annonces()).find((x) => x.id === id);
   if (!a) return { ok: false, erreur: "Annonce introuvable." };
+  const conflit = partieAuDesk(s, a.porteur); // TEST-DESK
+  if (conflit) return conflit;
   const maintenant = new Date().toISOString();
   const r = decision === "publier" ? publier(a, s.email ?? s.name, maintenant) : refuser(a, s.email ?? s.name, maintenant, motif ?? "");
   if (!r.ok) return { ok: false, erreur: r.erreur };
@@ -404,6 +420,8 @@ export async function refuserUneProposition(s: Session, annonceId: string, propo
 export async function retirerUneAnnonce(s: Session, id: string, motif: string): Promise<Gest> {
   const a = (await annonces()).find((x) => x.id === id);
   if (!a) return { ok: false, erreur: "Annonce introuvable." };
+  const conflit = partieAuDesk(s, a.porteur); // TEST-DESK
+  if (conflit) return conflit;
   const r = retirer(a, s.email ?? s.name, new Date().toISOString(), motif);
   if (!r.ok) return { ok: false, erreur: r.erreur };
   await ecrire(KIND_ANNONCE, id, r.annonce, s.email ?? s.name);
@@ -756,6 +774,8 @@ async function chargerAccord(id: string): Promise<Accord | undefined> {
 export async function convenirLesFrais(s: Session, id: string, partie: "vendeur" | "acheteur", d: { montant: number; motif: string; derogation?: string }): Promise<Gest> {
   const x = await chargerAccord(id);
   if (!x) return { ok: false, erreur: "Accord introuvable." };
+  const conflit = partieAuDesk(s, x.vendeur, x.acheteur); // TEST-DESK
+  if (conflit) return conflit;
   const maintenant = new Date().toISOString();
   const four = await fourchette();
   const valeur = valeurDeLAccord(x);
@@ -776,6 +796,8 @@ type Passage = "bloquer_fonds" | "bloquer_titres" | "regler" | "echouer" | "annu
 export async function passageDuDesk(s: Session, id: string, passage: Passage, reference = ""): Promise<Gest> {
   const x = await chargerAccord(id);
   if (!x) return { ok: false, erreur: "Accord introuvable." };
+  const conflit = partieAuDesk(s, x.vendeur, x.acheteur); // TEST-DESK
+  if (conflit) return conflit;
   const maintenant = new Date().toISOString();
   const reglages = await parametres();
   const r =
@@ -801,6 +823,8 @@ export async function passageDuDesk(s: Session, id: string, passage: Passage, re
 export async function noterLeTeneur(s: Session, id: string, partie: "vendeur" | "acheteur", teneur: string): Promise<Gest> {
   const x = await chargerAccord(id);
   if (!x) return { ok: false, erreur: "Accord introuvable." };
+  const conflit = partieAuDesk(s, x.vendeur, x.acheteur); // TEST-DESK
+  if (conflit) return conflit;
   const t = teneur.trim();
   if (t.length < 3) return { ok: false, erreur: "Le teneur de compte s'écrit avec son nom et le numéro du compte." };
   await ecrire(KIND_ACCORD, id, { ...x, teneurs: { ...(x.teneurs ?? {}), [partie]: t } }, s.email ?? s.name);

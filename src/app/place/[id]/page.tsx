@@ -6,7 +6,7 @@ import { facialLisible } from "@/lib/domain/facial-lisible";
 import { FluxDeLAnnonce } from "@/components/FluxDeLAnnonce";
 import { fluxDeLAnnonce } from "@/lib/domain/annonce-flux";
 import { LIBELLE_DE_LA_PERIODICITE, LIBELLE_DU_REMBOURSEMENT, dateEnClair, tauxEnClair } from "@/lib/domain/place-de-marche";
-import { annoncesPubliees, maNegociation, peutVoirLaPlace, placeOuverte, propositionsRecues } from "@/lib/place-donnees";
+import { annoncesPubliees, maNegociation, peutAllerSurLaPlace, peutVoirLaPlace, placeOuverte, propositionsRecues } from "@/lib/place-donnees";
 import { Glissement } from "@/components/mobile/Glissement";
 import { EnTete } from "@/components/EnTete";
 import Link from "next/link";
@@ -26,7 +26,7 @@ export default async function AnnoncePage({ params }: { params: Promise<{ id: st
   const a = (await annoncesPubliees(s.userId)).find((x) => x.id === id);
   if (!a) notFound();
   const recues = a.mienne ? await propositionsRecues(s, id) : null;
-  const miens = !a.mienne && s.role === "client" ? await maNegociation(s.userId, id) : null;
+  const miens = !a.mienne && peutAllerSurLaPlace(s) ? await maNegociation(s.userId, id) : null;
   const iso = new Date().toISOString();
   const prix = a.unite === "pct" ? `${a.prix.toLocaleString("fr-FR")} %` : `${fmt(a.prix)} FCFA`;
   return (
@@ -96,7 +96,7 @@ export default async function AnnoncePage({ params }: { params: Promise<{ id: st
               </ul>
             )}
           </section>
-        ) : s.role !== "client" ? (
+        ) : !peutAllerSurLaPlace(s) ? (
           <p className={styles.vide}>{t("Aperçu du desk : vous lisez la Place comme un client, sans pouvoir déposer ni répondre.")}</p>
         ) : miens ? (
           <Link className={styles.offre} href={`/place/${a.id}/fil/${miens.id}`}>

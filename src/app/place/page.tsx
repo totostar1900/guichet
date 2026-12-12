@@ -4,7 +4,7 @@ import { requireSession } from "@/lib/auth";
 import { getT } from "@/i18n/server";
 import { fmt, fmtDate } from "@/lib/format";
 import { facialLisible } from "@/lib/domain/facial-lisible";
-import { annoncesPubliees, mesAccords, mesAnnonces, peutVoirLaPlace, placeOuverte, propositionsATraiter } from "@/lib/place-donnees";
+import { annoncesPubliees, mesAccords, mesAnnonces, peutAllerSurLaPlace, peutVoirLaPlace, placeOuverte, propositionsATraiter } from "@/lib/place-donnees";
 import { PastilleEtat } from "@/components/PastilleEtat";
 import { Glissement } from "@/components/mobile/Glissement";
 import { EnTete } from "@/components/EnTete";
@@ -25,7 +25,7 @@ export default async function PlacePage({ searchParams }: { searchParams: Promis
   const s = await requireSession("/place");
   if (!placeOuverte() || !peutVoirLaPlace(s)) notFound();
   /* L'aperçu du desk : la liste seule, sans geste. */
-  const apercu = s.role !== "client";
+  const apercu = !peutAllerSurLaPlace(s);
   const t = await getT();
   const [liste, sp, accords, miennes, aTraiter] = await Promise.all([annoncesPubliees(s.userId), searchParams, mesAccords(s.userId), mesAnnonces(s.userId), propositionsATraiter(s.userId)]);
   const mes = sp.vue === "mes" && !apercu;
