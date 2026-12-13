@@ -35,7 +35,7 @@
 | **1** | référence générée, installation vérifiée, plan | **fait** (ce fichier et `reference/`) |
 | 2 | carte de l'existant : services, calculs, données réelles ou simulées, dette, écrans du desk | **fait pour sa première version** : sept fichiers sous `existant/` (voir 3 bis). Reste à approfondir : les écrans du client un à un, et les écrans du desk marqués « lus au niveau des en-têtes » |
 | 3 | journal des décisions | **fait pour sa première version** : `decisions/journal.md`, 133 fiches ; reste à compléter avec ce que le propriétaire n'a écrit nulle part (entretien du lot 4) |
-| 4 | entretien, puis cahier de la cible (vision, modèle économique, version 1, réglementaire) | à faire, **demande le propriétaire** |
+| 4 | entretien, puis cahier de la cible (vision, modèle économique, version 1, réglementaire) | **commencé** : entretien blocs 1 à 3 faits (`entretien/notes.md`), bloc 4 laissé ouvert pour l'agence ; cahier de la cible rédigé (`cible/cahier.md`) ; fichier confidentiel (modèle économique) **pas écrit**, hors dépôt |
 | 5 | exploitation, sécurité, plan de recette, annexes, points ouverts | à faire |
 
 ## 3. Ce que contient le lot 1
@@ -68,6 +68,15 @@ Les décomptes figurent en tête de chaque fichier (ils changent avec le code, d
 | [`decisions/journal.md`](decisions/journal.md) | couche 4 : 133 décisions datées (DEC-001…DEC-133), quatorze renversements, chronologie, questions ouvertes |
 
 Les tests `src/test/transmission-services.test.ts` et `src/test/transmission-releves.test.ts` gardent la forme de ce catalogue (identifiants uniques, étiquette et preuve par fiche, synthèse alignée, aucun secret, aucun chiffre de ce que la maison perçoit de tiers).
+
+## 3 ter. Ce que contient le lot 4 jusqu'ici
+
+| Fichier | Contenu |
+|---|---|
+| [`entretien/notes.md`](entretien/notes.md) | réponses du propriétaire par bloc, avec leur certitude ([DÉCIDÉ], [INTERPRÉTÉ], [INCONNU]), et les questions restées ouvertes |
+| [`cible/cahier.md`](cible/cahier.md) | ce que l'agence doit faire, vision, périmètre (les 116 services, tous dans le périmètre, avec l'écart à combler pour chacun), partenaires et passerelles, règles de la maison à conserver, calendrier et risques, questions ouvertes |
+
+Le test `src/test/transmission-cible.test.ts` garde le cahier : il liste exactement les services du catalogue, sans secret ni chiffre de ce que la maison perçoit de tiers.
 
 ## 4. Inventaire des sources
 
