@@ -36,7 +36,7 @@
 | 2 | carte de l'existant : services, calculs, données réelles ou simulées, dette, écrans du desk | **fait pour sa première version** : sept fichiers sous `existant/` (voir 3 bis). Reste à approfondir : les écrans du client un à un, et les écrans du desk marqués « lus au niveau des en-têtes » |
 | 3 | journal des décisions | **fait pour sa première version** : `decisions/journal.md`, 133 fiches ; reste à compléter avec ce que le propriétaire n'a écrit nulle part (entretien du lot 4) |
 | 4 | entretien, puis cahier de la cible (vision, modèle économique, version 1, réglementaire) | **commencé** : entretien blocs 1 à 3 faits (`entretien/notes.md`), bloc 4 laissé ouvert pour l'agence ; cahier de la cible rédigé (`cible/cahier.md`) ; fichier confidentiel (modèle économique) **pas écrit**, hors dépôt |
-| 5 | exploitation, sécurité, plan de recette, annexes, points ouverts | à faire |
+| 5 | exploitation, sécurité, plan de recette, annexes, points ouverts | **fait pour sa première version** : plan de recette sur les 116 services (`recette/`), document de sécurité (`securite/`), exploitation et runbook (`exploitation/`), glossaire (`annexes/`), points ouverts consolidés (`points-ouverts.md`) |
 
 ## 3. Ce que contient le lot 1
 
@@ -77,6 +77,18 @@ Les tests `src/test/transmission-services.test.ts` et `src/test/transmission-rel
 | [`cible/cahier.md`](cible/cahier.md) | ce que l'agence doit faire, vision, périmètre (les 116 services, tous dans le périmètre, avec l'écart à combler pour chacun), partenaires et passerelles, règles de la maison à conserver, calendrier et risques, questions ouvertes |
 
 Le test `src/test/transmission-cible.test.ts` garde le cahier : il liste exactement les services du catalogue, sans secret ni chiffre de ce que la maison perçoit de tiers.
+
+## 3 quater. Ce que contient le lot 5
+
+| Fichier | Contenu |
+|---|---|
+| [`recette/informer-eduquer-outils.md`](recette/informer-eduquer-outils.md), [`recette/transactions.md`](recette/transactions.md), [`recette/compte-relation-interne.md`](recette/compte-relation-interne.md) | une fiche de recette par service (RC-…), avec étapes, résultat attendu, traces, cas limites, preuve à archiver et écart à combler ; onze parcours de bout en bout ; quinze scénarios négatifs de sécurité ; la liste de ce que la recette ne peut pas prouver sans le partenaire réel |
+| [`securite/securite.md`](securite/securite.md) | modèle de menace, authentification, autorisation, base, intégrité, secrets (noms seulement), intégrations ; registre de 37 constats (S-01…S-37) et 19 observations (X-01…X-19) ; 24 exigences pour la refonte (E-01…E-24) reliées aux constats |
+| [`exploitation/exploitation.md`](exploitation/exploitation.md) | architecture d'exécution, déploiement, base et migrations, tâches planifiées, variables (dont les noms réellement posés en production le 13 décembre 2026), supervision, runbook de vingt incidents, opérations manuelles du desk, liste de contrôle avant l'ouverture, classement des 368 scripts |
+| [`annexes/glossaire.md`](annexes/glossaire.md) | 90 termes de la zone, des instruments, du marché, des ordres et de la conformité, avec leur mention d'origine |
+| [`points-ouverts.md`](points-ouverts.md) | les 41 questions restées ouvertes dans tout le dossier, par destinataire : tranchées, à fermer par la refonte, propriétaire, conformité, agence |
+
+Le test `src/test/transmission-lot5.test.ts` garde ces fichiers : la recette couvre exactement les 116 services avec l'écart du cahier, les constats de sécurité et leurs exigences se renvoient l'un à l'autre, les points ouverts n'ont pas de doublon et couvrent ceux que le dossier cite.
 
 ## 4. Inventaire des sources
 
@@ -156,6 +168,8 @@ Chaque ligne renvoie à la fiche qui la porte ; une fiche non recoupée est une 
 | L'article 4 de la convention dit encore « code à usage unique » alors que la signature est passée au PIN du compte le 23 novembre 2026 | `decisions/journal.md`, DEC-073 |
 
 ## 6. Points ouverts du lot 1
+
+> **Version consolidée de tous les lots : [`points-ouverts.md`](points-ouverts.md).** Ce tableau garde les points tels qu'ils ont été écrits au lot 1.
 
 | Id | Question | Pour qui |
 |---|---|---|

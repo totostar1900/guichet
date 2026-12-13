@@ -1,0 +1,73 @@
+# Points ouverts consolidés
+
+> **Annexe du dossier de transmission**, rédigée le 13 décembre 2026. Elle réunit en un seul tableau les questions restées sans réponse dans les cinq lots : les points du lot 1 (PO-01 à PO-14), l'entretien (`entretien/notes.md`), le cahier de la cible (`cible/cahier.md`, section 10) et le journal des décisions (`decisions/journal.md`, questions ouvertes). Une ligne dit **qui doit répondre**, **ce que la réponse bloque** et **l'état au 13 décembre 2026**. Les états : **ouvert**, **tranché** (le propriétaire a répondu ; la réponse est citée) et **à fermer par la refonte** (connu, non traité sur l'existant, à résoudre par construction).
+
+Retour à l'[index](README.md).
+
+## 1. Ce qui est tranché
+
+| Id | Question | Réponse | Où |
+|---|---|---|---|
+| PO-01 | Quelle est l'attente de l'agence ? | Auditer, concevoir la suite, développer la version 1, exploiter après la livraison. | `entretien/notes.md`, bloc 1 |
+| PO-06 | Où va le fichier confidentiel (modèle économique, rétrocessions, commissionnement) ? | Hors du dépôt. Son support reste à choisir (PO-38). | `entretien/notes.md`, bloc 1 |
+| PO-07 | Où versionner le dossier ? | Dans le dépôt, sous `docs/transmission/`. | `README.md` |
+
+## 2. À fermer par la refonte
+
+Le propriétaire a décidé de **ne pas corriger l'existant** (13 décembre 2026) et a demandé une refonte. Ces constats doivent être fermés **par construction** dans la nouvelle plateforme, et la recette doit le prouver (`recette/` : scénarios négatifs de sécurité).
+
+| Id | Constat | Source |
+|---|---|---|
+| PO-08 | Un client connecté peut, selon les politiques et droits de colonne en production, modifier lui-même son statut KYC, son palier et ses mesures. | `existant/services.md`, CV-01 ; `existant/dette.md`, D-01 |
+| PO-09 | Le registre des personnes écartées est prévu dans une table lisible par tous. | CV-02 ; D-02 |
+| PO-10 | Code de signature tiré par un générateur non cryptographique ; webhook WhatsApp sans vérification de signature. | CV-03, CV-04 ; D-03, D-04 |
+| PO-11 | Accès trop large du Référentiel, fonctions sans garde, audit des frais qui écrit les champs « reçu de tiers », espèces sans second regard. | `README.md`, section 5 bis |
+
+## 3. Ouverts, pour le propriétaire
+
+| Id | Question | Bloque | Source |
+|---|---|---|---|
+| PO-15 | Le 31 janvier 2027 est-il la date de **livraison** de la version 1 ou de **mise en service** ? Quand l'exploitation commence-t-elle ? | le plan de l'agence | cahier, section 7 |
+| PO-16 | Nature exacte et état de l'agrément COSUMAF (obtenu, en cours, à déposer). | le périmètre réglementaire | entretien, bloc 3 |
+| PO-17 | Quelle banque partenaire, selon quel calendrier ? | l'argent des clients, le règlement | entretien, bloc 3 |
+| PO-18 | Orange et MTN : contrats, frais, et disponibilité de l'API dans chacun des six pays (le code actuel ne couvre que le Cameroun). | le mobile money réel | entretien ; journal, DEC-025 |
+| PO-19 | Format, préparation et fréquence des lots échangés avec la société de bourse partenaire et les sociétés de gestion ; un exemple vide sans donnée client. | les passerelles, la recette des ordres | entretien, bloc 4 |
+| PO-20 | Volumes de clients et d'ordres à l'ouverture et à douze mois. | le dimensionnement | entretien, bloc 4 |
+| PO-21 | Heures de service et taille de l'équipe de support. | l'exploitation | entretien, bloc 4 |
+| PO-22 | Les failles de la section 2 sont-elles fermées par construction, avec une revue de sécurité externe avant l'ouverture ? (Recommandé.) | le plan de sécurité | entretien, bloc 4 ; cahier, section 5 |
+| PO-23 | Migrer les profils et ordres existants, ou repartir à neuf ? | le plan de bascule | entretien, bloc 4 |
+| PO-24 | Une règle impose-t-elle que les données restent dans un pays ou une zone ? L'hébergement actuel est hors zone. | le choix d'hébergement | entretien, bloc 4 |
+| PO-25 | Les règles de la section 5 du cahier (ligne unique de frais, second regard, ton des mises en garde…) restent-elles toutes valables pour la refonte ? | la conception | cahier, section 5 |
+| PO-12 | Quel calcul fait foi quand deux fonctions divergent (rendement d'un bon, frais d'un fonds) ? | la recette des calculs | `existant/calculs.md` |
+| PO-31 | Que recouvre la notion de « marge » sur les prix des Trésors ? Retirée des maquettes sans être tranchée. | les maquettes de tarification | journal, DEC-042 |
+| PO-35 | Renommer la page « Éclairages » ? | la navigation | journal, DEC-100 |
+| PO-36 | État de la liste de mise en ligne (plans payants, clés d'alerte, liste d'équipe, revue juridique) : non lisible dans le dépôt. | la bascule | journal, DEC-123 |
+| PO-37 | Mode test du desk sur la Place de marché : retrait à dater. Il est posé en production par une variable d'environnement depuis le 13 décembre 2026. | l'ouverture | journal, DEC-023 |
+| PO-38 | Support du fichier confidentiel (document Claude Docs gardé par le propriétaire, ou rien d'écrit). | le fichier confidentiel | entretien |
+| PO-39 | Les décisions orales du propriétaire qui ne sont écrites nulle part : à recueillir par entretien. | le journal des décisions | journal, « Ce qui n'est pas relevé » |
+| PO-03 | D'où vient la sécurité par ligne des cinq tables absentes des migrations (`debit_batches`, `debit_draws`, `direct_debit_mandates`, `incoming_transfers`, `relectures_mesurees`) ? | l'audit des données | `README.md` |
+| PO-04 | Export du schéma complet de production (SQL) à joindre au dossier. | l'audit des données | `README.md` |
+
+## 4. Ouverts, pour la conformité et le juriste
+
+| Id | Question | Bloque | Source |
+|---|---|---|---|
+| PO-14 | L'article 4 de la convention dit « code à usage unique » alors que la signature est au PIN du compte depuis le 23 novembre 2026. Quel texte fait foi ? | la signature d'un ordre | journal, DEC-073 |
+| PO-26 | Étendue réelle de l'anglais : textes juridiques, aide, documents ; une traduction juridique est un projet validé par la conformité. | la livraison bilingue | cahier |
+| PO-27 | Les échéances internes sur les réclamations (accusé à 2 jours, réponse à 30 jours dans le code, 5 jours dans la doctrine) ne s'alignent sur rien. | le traitement des réclamations | journal, DEC-063 |
+| PO-28 | Place de marché : bloc 5 du contrat, clause d'exclusivité, rôle d'arrangeur, vérification de la détention, engagement de 48 heures, accès sans dossier approuvé, dépôt sans validation, option B du teneur. | la Place de marché | journal, DEC-016 à DEC-024 |
+| PO-29 | La COSUMAF impose-t-elle que le client voie les coûts avant de signer ? L'article 6 publié ne contient aucune grille. | la signature d'un ordre | journal, DEC-061 |
+| PO-30 | La méthodologie de l'indice BVMAC All Share est-elle confirmée par la BVMAC ? Le courrier existe ; son envoi n'est pas lisible. | la publication de l'indice | journal, DEC-035 |
+| PO-13 | Droits de réutilisation des données BVMAC, BEAC et des pièces d'émetteurs : aucune autorisation n'est versée au dépôt. | l'affichage et la republication | `existant/donnees.md` |
+| PO-32 | Les conventions de gestionnaires permettent-elles de montrer l'encours et le nombre de porteurs de nos clients ? | les fiches de fonds | journal, DEC-014 |
+
+## 5. Ouverts, pour l'agence
+
+| Id | Question | Source |
+|---|---|---|
+| PO-02 | Reformuler le contrôle de poste du dépôt actuel pour un poste sans `.env.local` (il le déclare bloquant à tort). Sans objet si l'agence repart de zéro. | `README.md` |
+| PO-05 | Relire les 8 routes sans garde reconnue lors de l'audit de sécurité. | `README.md` |
+| PO-33 | Choisir le fournisseur d'envoi des codes et des avis (SMS ou WhatsApp Business) ; WhatsApp est absent en production. | journal, DEC-086, DEC-090 |
+| PO-34 | Les films d'accueil et le teaser : récit, voix, recours à une IA générative, droits, relecture des prénoms par pays. | journal, DEC-114 |
+| PO-40 | Chiffrer volumes, hébergement, support et plan de bascule (PO-20 à PO-24) et les faire valider avant de concevoir. | cahier, section 6 |
+| PO-41 | Établir, par un essai contre une vraie base, ce que les politiques de sécurité garantissent réellement (aucun essai n'existe aujourd'hui). | `existant/dette.md` |
