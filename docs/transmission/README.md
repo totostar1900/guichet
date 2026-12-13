@@ -33,8 +33,8 @@
 | Lot | Contenu | État |
 |---|---|---|
 | **1** | référence générée, installation vérifiée, plan | **fait** (ce fichier et `reference/`) |
-| 2 | carte de l'existant : modules, calculs, données réelles ou simulées, dette | **commencé** : catalogue des services fait (`existant/services.md`) ; reste les calculs financiers avec exemples, le tableau des données réelles ou simulées, la dette, les écrans du desk un à un |
-| 3 | journal des décisions | à faire |
+| 2 | carte de l'existant : services, calculs, données réelles ou simulées, dette, écrans du desk | **fait pour sa première version** : sept fichiers sous `existant/` (voir 3 bis). Reste à approfondir : les écrans du client un à un, et les écrans du desk marqués « lus au niveau des en-têtes » |
+| 3 | journal des décisions | **fait pour sa première version** : `decisions/journal.md`, 133 fiches ; reste à compléter avec ce que le propriétaire n'a écrit nulle part (entretien du lot 4) |
 | 4 | entretien, puis cahier de la cible (vision, modèle économique, version 1, réglementaire) | à faire, **demande le propriétaire** |
 | 5 | exploitation, sécurité, plan de recette, annexes, points ouverts | à faire |
 
@@ -61,7 +61,13 @@ Les décomptes figurent en tête de chaque fichier (ils changent avec le code, d
 | [`existant/services-4-transactions.md`](existant/services-4-transactions.md) | fiches de la nature 4 : qui exécute chaque étape, cycle de vie, intégrations |
 | [`existant/services-5-7-compte-relation-interne.md`](existant/services-5-7-compte-relation-interne.md) | fiches des natures 5 à 7, annexe des champs du dossier KYC (noms seulement) |
 
-Le test `src/test/transmission-services.test.ts` garde la forme de ce catalogue (identifiants uniques, étiquette et preuve par fiche, synthèse alignée, aucun secret, aucun chiffre de ce que la maison perçoit de tiers).
+| [`existant/calculs.md`](existant/calculs.md) | 45 calculs (K-01…K-45), chacun avec un exemple **exécuté** sur la vraie fonction avec des valeurs inventées, les cas limites, le test qui le garde ; incohérences entre deux calculs de la même chose |
+| [`existant/donnees.md`](existant/donnees.md) | l'origine de chaque famille de données (réel, simulé, démonstration, saisi à la main), les chaînes d'alimentation, ce que l'application montre sans `.env.local`, les droits de réutilisation des sources ([INCONNU]) |
+| [`existant/dette.md`](existant/dette.md) | 45 fiches de dette technique (D-01…D-45), par gravité et effort ; attention : `docs/plan-dette.md` traite de la dette du **marché**, pas de la dette technique |
+| [`existant/desk-A-L.md`](existant/desk-A-L.md), [`existant/desk-M-Z.md`](existant/desk-M-Z.md) | 81 écrans du desk (DK-01…DK-43, DM-01…DM-38) : accès, lectures, écritures, audit, second regard, dépendances |
+| [`decisions/journal.md`](decisions/journal.md) | couche 4 : 133 décisions datées (DEC-001…DEC-133), quatorze renversements, chronologie, questions ouvertes |
+
+Les tests `src/test/transmission-services.test.ts` et `src/test/transmission-releves.test.ts` gardent la forme de ce catalogue (identifiants uniques, étiquette et preuve par fiche, synthèse alignée, aucun secret, aucun chiffre de ce que la maison perçoit de tiers).
 
 ## 4. Inventaire des sources
 
@@ -124,6 +130,22 @@ Ces écarts ne sont **pas corrigés** par le lot 1 : ils entrent dans la carte d
 |---|---|
 | 8 routes n'ont aucune garde reconnue au texte : `/auth/callback`, `/auth/session`, `/indice/note/[trimestre]/pdf`, `/indice/serie.csv`, `/offres/[id]/doc/[n]`, `/offres/[id]/fiche`, `/pieces/[id]`, `/societes/[mnemo]/rapport`. Sauf `/auth/*`, elles sont derrière la porte de connexion du proxy (`src/proxy.ts`). La route `/pieces/[id]` se dit publique par nature (copie d'une source publique) et est servie sous bac à sable. Ce n'est pas un défaut démontré : c'est une liste à relire dans l'audit de sécurité. | `[HYPOTHÈSE]` : point ouvert **PO-05** |
 
+## 5 bis. Constatations du lot 2 (lectures du 13 décembre 2026, non toutes recoupées)
+
+Chaque ligne renvoie à la fiche qui la porte ; une fiche non recoupée est une **lecture** du code, le fichier cité fait foi. Le propriétaire a décidé de **ne pas corriger** pour l'instant CV-01 et CV-02 ; les constats ci-dessous sont dans le même cas tant qu'il n'a pas décidé.
+
+| Constat | Où |
+|---|---|
+| Les actions de publication, de suppression et de remise à zéro du Référentiel n'exigent que le rôle desk et acceptent tous les types, dont le compte de règlement, le barème et le registre des personnes écartées : elles contournent les écrans réservés à la direction | `existant/desk-M-Z.md`, DM-14 |
+| Trois fonctions exportées de fichiers « use server » (`clientCash`, `demandesOuvertes`, `preferredChannel`) ne vérifient aucun accès ; les deux premières rendent des positions d'espèces. Leur appel de l'extérieur n'a pas été testé | `existant/desk-A-L.md` et `desk-M-Z.md`, DM-13 |
+| `arreterRegle` écrit dans le journal d'audit la règle de frais entière avant et après, champs « reçu de tiers » compris : le journal est lu par tout opérateur du desk | `existant/desk-A-L.md` (frais) |
+| Écritures sans `audit()` : ingestion du bulletin, note d'indice publiée, génération et marquage « signé » des documents, robot en mode « live » | `existant/desk-A-L.md`, `desk-M-Z.md` |
+| Des mouvements d'espèces (encaissement, versement, règlement d'ordre) se font d'une seule main, sans second regard | `existant/desk-A-L.md`, `desk-M-Z.md` |
+| Trois calculs du rendement d'un même bon donnent trois résultats (6,177 %, 6,322 %, 6,091 % pour 6 % sur 91 jours) ; le TRI d'une même OTA diffère entre deux fonctions ; les frais d'un fonds diffèrent entre l'estimation et `positionFor` | `existant/calculs.md`, section « Incohérences » |
+| Le mobile money peut tourner sur une passerelle simulée en production par une variable, et crédite alors la provision sans le dire à l'écran | `existant/donnees.md` |
+| Cinq tables sans sécurité par ligne dans les migrations ; aucun essai de sécurité contre une vraie base ; aucune sauvegarde restaurable ; aucune intégration continue ; 25 alertes `npm audit` dont une critique sur `next` | `existant/dette.md` |
+| L'article 4 de la convention dit encore « code à usage unique » alors que la signature est passée au PIN du compte le 23 novembre 2026 | `decisions/journal.md`, DEC-073 |
+
 ## 6. Points ouverts du lot 1
 
 | Id | Question | Pour qui |
@@ -137,6 +159,10 @@ Ces écarts ne sont **pas corrigés** par le lot 1 : ils entrent dans la carte d
 | PO-08 | **Sécurité, priorité haute.** Un client connecté peut, d'après les politiques et les droits de colonne en production, modifier lui-même `status`, `screening` et `review` de son dossier KYC et `tier`, `mesure*` de son profil (voir CV-01 dans `existant/services.md`). Confirmer sur une base de test, puis corriger par une migration. | le propriétaire, puis l'agence |
 | PO-09 | **Sécurité.** Le registre des personnes écartées est prévu pour la table `reference`, lisible par tous (CV-02). Aucune inscription n'existe aujourd'hui : le déplacer vers `desk_prive` avant la première. | le propriétaire |
 | PO-10 | Code de signature tiré par `Math.random` (CV-03) et webhook WhatsApp sans vérification de signature (CV-04). | l'agence |
+| PO-11 | Les constats de la section 5 bis (accès trop large du Référentiel, fonctions sans garde, audit des frais, espèces sans second regard) : à traiter ou à laisser à l'agence. | le propriétaire |
+| PO-12 | Quel calcul du rendement et des frais d'un fonds fait foi quand deux fonctions divergent ? (`existant/calculs.md`) | le propriétaire, puis l'agence |
+| PO-13 | Droits de réutilisation des données BVMAC, BEAC et des pièces d'émetteurs : aucune autorisation n'est versée au dépôt. | le propriétaire, la conformité |
+| PO-14 | L'article 4 de la convention de signature dit « code à usage unique » alors que la signature est au PIN : à corriger (texte juridique). | la conformité |
 | PO-07 | Où versionner ce dossier : dans le dépôt (`docs/transmission/`, choix retenu) ou hors dépôt ? | le propriétaire |
 
 ## 7. Règles du dossier
