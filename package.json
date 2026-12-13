@@ -16,7 +16,8 @@
     "dev:memory": "node scripts/dev-memory.mjs",
     "guide:shots": "node scripts/guide-shots.mjs",
     "poste": "node scripts/poste.mjs",
-    "clefs:env": "node scripts/clefs-d-environnement.mjs"
+    "clefs:env": "node scripts/clefs-d-environnement.mjs",
+    "transmission": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/transmission.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.125.0",

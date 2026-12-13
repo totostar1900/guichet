@@ -1,0 +1,133 @@
+# Dossier de transmission de Guichet (Purpose Capital)
+
+**Destinataire :** l'agence qui reprend le prototype pour l'analyser, concevoir la version industrielle, la développer, la déployer, l'exploiter et la maintenir.
+**Statut :** lot 1 sur 5. Ce fichier est le plan et l'état du dossier ; chaque lot ajoute ses fichiers à côté.
+
+> Ce qui n'est pas écrit dans ce dossier n'existe pas pour l'agence. Ce qui est écrit sans preuve ou sans étiquette est à ne pas croire.
+
+## 1. Comment lire le dossier
+
+### Les étiquettes de certitude
+
+| Étiquette | Sens | Comment on le sait |
+|---|---|---|
+| `[IMPLÉMENTÉ]` | présent et fonctionnel dans le code | fichier ou fonction cité |
+| `[PARTIEL]` | commencé, incomplet ou non branché | fichier cité + ce qui manque |
+| `[SIMULÉ]` | maquette, donnée fictive ou saisie à la main | source de la donnée citée |
+| `[DÉCIDÉ]` | décision prise, pas encore réalisée | date et raison données |
+| `[ENVISAGÉ]` | idée évoquée, non tranchée | — |
+| `[HYPOTHÈSE]` | déduction de l'auteur du dossier | à confirmer par le propriétaire |
+| `[INCONNU]` | information manquante | entre dans la liste des points ouverts |
+
+### Les quatre couches
+
+| Couche | Contenu | Écrite par | Peut être périmée ? |
+|---|---|---|---|
+| **1. Référence générée** | écrans et accès, routes, actions du serveur, tables, variables, tâches planifiées | un script, `npm run transmission` | **Non** : un test (`src/test/transmission-reference.test.ts`) échoue dès que le code et les fichiers divergent |
+| **2. Carte de l'existant** | ce qui est réel, partiel, simulé ; calculs financiers avec exemples ; données réelles ou fictives ; dette | rédigée depuis le code, avec preuves | Oui : datée, à relire à chaque lot |
+| **3. Cahier de la cible** | vision, segments, modèle économique, version 1 commercialisable, réglementaire, critères d'acceptation | le propriétaire, par entretien | Oui |
+| **4. Journal des décisions** | décisions structurantes, raison, alternatives écartées | historique du dépôt + propriétaire | Oui |
+
+## 2. État des lots
+
+| Lot | Contenu | État |
+|---|---|---|
+| **1** | référence générée, installation vérifiée, plan | **fait** (ce fichier et `reference/`) |
+| 2 | carte de l'existant : modules, calculs, données réelles ou simulées, dette | à faire |
+| 3 | journal des décisions | à faire |
+| 4 | entretien, puis cahier de la cible (vision, modèle économique, version 1, réglementaire) | à faire, **demande le propriétaire** |
+| 5 | exploitation, sécurité, plan de recette, annexes, points ouverts | à faire |
+
+## 3. Ce que contient le lot 1
+
+| Fichier | Contenu |
+|---|---|
+| [`reference/ecrans.md`](reference/ecrans.md) | chaque écran, son adresse, qui peut l'ouvrir |
+| [`reference/routes.md`](reference/routes.md) | routes du serveur (API, tâches, webhooks, exports), méthodes, garde |
+| [`reference/actions.md`](reference/actions.md) | actions du serveur appelables depuis le navigateur |
+| [`reference/tables.md`](reference/tables.md) | tables, colonnes, types, sécurité par ligne, énumérations |
+| [`reference/variables.md`](reference/variables.md) | variables d'environnement : noms, visibilité, rôle (jamais de valeur) |
+| [`reference/taches-planifiees.md`](reference/taches-planifiees.md) | les tâches de `vercel.json`, horaires en UTC |
+| `README.md` (ce fichier) | plan, sources, constatations, points ouverts |
+
+Les décomptes figurent en tête de chaque fichier (ils changent avec le code, donc ne sont pas répétés ici). Pour les régénérer : `npm run transmission`. Pour vérifier qu'elles sont à jour : `npm test` (le test `transmission-reference` échoue sinon).
+
+## 4. Inventaire des sources
+
+### Accessibles à l'auteur du dossier
+
+| Source | Utilisation |
+|---|---|
+| Le dépôt (`src/`, `supabase/migrations/`, `scripts/`, `vercel.json`, `.env.example`) | couches 1 et 2 |
+| Les documents du dépôt : `README.md`, `ETALON.md` (doctrine de design, 1 029 lignes), `CLAUDE.md` (règles de la maison), `OPERATIONS.md`, `DEPLOY.md`, `CHANTIERS.md`, `docs/`, `src/data/docs/*.ts` (pages d'aide et de documentation, datées) | couches 2 et 4 |
+| L'historique git (1 623 commits depuis le 14 septembre 2026) | couche 4 |
+| Les commentaires du code qui datent leurs décisions (« décidé le… ») | couche 4 |
+| La base Supabase de production, en **lecture de structure** (liste des tables, sécurité par ligne) | contrôle de la couche 1 |
+| Le projet Vercel : déploiements, noms des variables posées en production | contrôle des couches 1 et 8 |
+
+### Non accessibles : à fournir ou à demander
+
+| Manque | Conséquence |
+|---|---|
+| Les conversations des sessions antérieures à celle-ci (le projet date de plus de trois mois) | les raisons et les options écartées des premiers mois sont reconstituées depuis les commits, ou restent `[INCONNU]` |
+| Les contrats, l'agrément, les échanges avec la COSUMAF, la BVMAC, la BEAC, les banques, les sociétés de gestion | cahier de la cible : vous seul |
+| Le dispositif LBC/FT réel, les validations juridiques des textes du site | cahier de la cible, annexe conformité : vous seul |
+| Les comptes (domaine, hébergement, base, messagerie) : propriétaires et accès réels | exploitation : vous seul |
+| Les données de clients réels | **non lues, volontairement** |
+| Les documents que vous avez fournis hors dépôt (bulletins, communiqués, textes) | listés au lot 5 si vous m'en donnez l'inventaire |
+
+## 5. Constatations du lot 1 (faits vérifiés le 13 décembre 2026)
+
+### Installation
+
+| Fait | Étiquette |
+|---|---|
+| Depuis un clone vierge du dépôt : `npm ci` installe 614 paquets en environ 20 secondes. | `[IMPLÉMENTÉ]` |
+| Sans fichier `.env.local`, le serveur de développement démarre sur les données de démonstration en mémoire (`src/data/seed.ts`) et les pages `/`, `/aide`, `/connexion`, `/placements` répondent 200. | `[IMPLÉMENTÉ]` |
+| `npm run poste` (le contrôle de poste du dépôt) déclare **bloquant** l'absence de `.env.local`, alors que l'application tourne sans. Le message demande de le copier « depuis l'autre poste », ce qui n'a pas de sens pour l'agence. | `[PARTIEL]` : à reformuler ; point ouvert **PO-02** |
+| Version de Node : plancher 20.9, référence 22 (`.nvmrc`). Les essais ont tourné ici sous Node 22.23. | `[IMPLÉMENTÉ]` |
+
+### Documentation du dépôt : écarts constatés
+
+| Document | Ce qu'il dit | Ce qui est vrai |
+|---|---|---|
+| `README.md`, « Reprendre le développement » | « les 110 migrations, les essais, les 357 scripts » | **137 fichiers de migration** (numérotés de 0001 à 0138, le **numéro 0069 n'existe pas**), **368 scripts** |
+| `README.md`, « Brancher Supabase » | exécuter `0001_init.sql`, `0002_auth.sql`, puis `seed.sql` | il faut **toutes** les migrations dans l'ordre ; le chemin décrit est celui du 16 septembre |
+| `DEPLOY.md` | « 30 minutes », migrations « `0001` … `0011` » | même écart ; une grande partie des variables est apparue depuis (voir `reference/variables.md`) |
+| `OPERATIONS.md` | cahier d'exploitation du desk, détaillé | à relire page par page contre le code (lot 5) |
+
+Ces écarts ne sont **pas corrigés** par le lot 1 : ils entrent dans la carte de l'existant (lot 2), où chaque affirmation sera relue contre le code.
+
+### Base de données : code contre production
+
+| Fait | Étiquette |
+|---|---|
+| Les 66 tables de la base de production sont toutes déclarées par les migrations du dépôt. | `[IMPLÉMENTÉ]` |
+| Le code en déclare 67 : **`mobile_money_payments`** (migration `0138_versements_mobile_money.sql`) **n'est pas en production**. La passerelle de paiement est donc non branchée. | `[PARTIEL]` |
+| Sur les 66 tables en production, la sécurité par ligne est activée **sur toutes**. Mais cinq migrations ne l'écrivent pas : `debit_batches`, `debit_draws`, `direct_debit_mandates`, `incoming_transfers`, `relectures_mesurees`. Une base reconstruite par les seules migrations les laisserait ouvertes à la clé publique. D'où elle vient en production (réglage du projet ou action manuelle) : on ne le sait pas. | `[INCONNU]` : point ouvert **PO-03** |
+| Le lecteur de migrations n'écrit pas les politiques de sécurité, les fonctions, les déclencheurs ni les vues : `reference/tables.md` n'en dit que le nombre de politiques par table. Le schéma complet en SQL exigerait un export de la base ; il n'est pas dans le dépôt. | `[PARTIEL]` : point ouvert **PO-04** |
+
+### Routes : ce que la référence montre déjà
+
+| Fait | Étiquette |
+|---|---|
+| 8 routes n'ont aucune garde reconnue au texte : `/auth/callback`, `/auth/session`, `/indice/note/[trimestre]/pdf`, `/indice/serie.csv`, `/offres/[id]/doc/[n]`, `/offres/[id]/fiche`, `/pieces/[id]`, `/societes/[mnemo]/rapport`. Sauf `/auth/*`, elles sont derrière la porte de connexion du proxy (`src/proxy.ts`). La route `/pieces/[id]` se dit publique par nature (copie d'une source publique) et est servie sous bac à sable. Ce n'est pas un défaut démontré : c'est une liste à relire dans l'audit de sécurité. | `[HYPOTHÈSE]` : point ouvert **PO-05** |
+
+## 6. Points ouverts du lot 1
+
+| Id | Question | Pour qui |
+|---|---|---|
+| PO-01 | Quelle est la forme exacte de l'attente de l'agence : audit seul, conception, développement, exploitation ? (Le dossier suppose « audit, conception de la version industrielle, développement ».) | le propriétaire |
+| PO-02 | Faut-il reformuler `npm run poste` pour un poste qui n'a pas de `.env.local` (cas de l'agence) ? | le propriétaire, puis l'agence |
+| PO-03 | D'où vient la sécurité par ligne des cinq tables citées, en production ? Faut-il écrire une migration qui l'active ? | le propriétaire |
+| PO-04 | Export du schéma complet de production (SQL) à joindre au dossier. | le propriétaire |
+| PO-05 | Relire les 8 routes sans garde reconnue (liste ci-dessus) lors de l'audit de sécurité. | l'agence |
+| PO-06 | Confidentialité : le modèle économique, les rétrocessions et le commissionnement iront dans un fichier séparé à ne transmettre qu'après accord de confidentialité (recommandation acceptée le 13 décembre 2026). | le propriétaire |
+| PO-07 | Où versionner ce dossier : dans le dépôt (`docs/transmission/`, choix retenu) ou hors dépôt ? | le propriétaire |
+
+## 7. Règles du dossier
+
+- **Aucun secret** n'y est écrit : seulement le nom, le rôle et le lieu de stockage des variables.
+- **Aucune donnée personnelle** de client réel.
+- **Rien de ce qui touche à ce que la maison perçoit** (rétrocessions, part des droits, commissionnement) ne s'écrit dans les fichiers de ce dossier destinés à tous : cela ira dans le fichier séparé du lot 4 (voir PO-06).
+- Une affirmation sans fichier cité et sans étiquette est une erreur du dossier : la signaler.
