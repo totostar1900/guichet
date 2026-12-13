@@ -33,7 +33,7 @@
 | Lot | Contenu | État |
 |---|---|---|
 | **1** | référence générée, installation vérifiée, plan | **fait** (ce fichier et `reference/`) |
-| 2 | carte de l'existant : modules, calculs, données réelles ou simulées, dette | à faire |
+| 2 | carte de l'existant : modules, calculs, données réelles ou simulées, dette | **commencé** : catalogue des services fait (`existant/services.md`) ; reste les calculs financiers avec exemples, le tableau des données réelles ou simulées, la dette, les écrans du desk un à un |
 | 3 | journal des décisions | à faire |
 | 4 | entretien, puis cahier de la cible (vision, modèle économique, version 1, réglementaire) | à faire, **demande le propriétaire** |
 | 5 | exploitation, sécurité, plan de recette, annexes, points ouverts | à faire |
@@ -51,6 +51,17 @@
 | `README.md` (ce fichier) | plan, sources, constatations, points ouverts |
 
 Les décomptes figurent en tête de chaque fichier (ils changent avec le code, donc ne sont pas répétés ici). Pour les régénérer : `npm run transmission`. Pour vérifier qu'elles sont à jour : `npm test` (le test `transmission-reference` échoue sinon).
+
+## 3 bis. Ce que contient le lot 2 jusqu'ici
+
+| Fichier | Contenu |
+|---|---|
+| [`existant/services.md`](existant/services.md) | catalogue des services aux clients en **sept natures** (informer, éduquer, outils, transactions, compte et conformité, relation, interne) : synthèse, recoupements, relevés non recoupés, questions pour la conformité |
+| [`existant/services-1-3-informer-eduquer-outils.md`](existant/services-1-3-informer-eduquer-outils.md) | fiches des natures 1 à 3, avec la provenance des données (dix chaînes de chargement) |
+| [`existant/services-4-transactions.md`](existant/services-4-transactions.md) | fiches de la nature 4 : qui exécute chaque étape, cycle de vie, intégrations |
+| [`existant/services-5-7-compte-relation-interne.md`](existant/services-5-7-compte-relation-interne.md) | fiches des natures 5 à 7, annexe des champs du dossier KYC (noms seulement) |
+
+Le test `src/test/transmission-services.test.ts` garde la forme de ce catalogue (identifiants uniques, étiquette et preuve par fiche, synthèse alignée, aucun secret, aucun chiffre de ce que la maison perçoit de tiers).
 
 ## 4. Inventaire des sources
 
@@ -123,6 +134,9 @@ Ces écarts ne sont **pas corrigés** par le lot 1 : ils entrent dans la carte d
 | PO-04 | Export du schéma complet de production (SQL) à joindre au dossier. | le propriétaire |
 | PO-05 | Relire les 8 routes sans garde reconnue (liste ci-dessus) lors de l'audit de sécurité. | l'agence |
 | PO-06 | Confidentialité : le modèle économique, les rétrocessions et le commissionnement iront dans un fichier séparé à ne transmettre qu'après accord de confidentialité (recommandation acceptée le 13 décembre 2026). | le propriétaire |
+| PO-08 | **Sécurité, priorité haute.** Un client connecté peut, d'après les politiques et les droits de colonne en production, modifier lui-même `status`, `screening` et `review` de son dossier KYC et `tier`, `mesure*` de son profil (voir CV-01 dans `existant/services.md`). Confirmer sur une base de test, puis corriger par une migration. | le propriétaire, puis l'agence |
+| PO-09 | **Sécurité.** Le registre des personnes écartées est prévu pour la table `reference`, lisible par tous (CV-02). Aucune inscription n'existe aujourd'hui : le déplacer vers `desk_prive` avant la première. | le propriétaire |
+| PO-10 | Code de signature tiré par `Math.random` (CV-03) et webhook WhatsApp sans vérification de signature (CV-04). | l'agence |
 | PO-07 | Où versionner ce dossier : dans le dépôt (`docs/transmission/`, choix retenu) ou hors dépôt ? | le propriétaire |
 
 ## 7. Règles du dossier
