@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Guichet : dossier de transmission</title>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#ffffff; --rail:#efece4; --fg:#1d1b17; --fg2:#58534a; --fg3:#8a8479;
+  --line:#ddd8cc; --line2:#e9e5da; --accent:#8a5a00; --accent-bg:#f3e6c7; --code-bg:#efeadd;
+  --ok:#1d6b3a; --ok-bg:#dcefe2; --mid:#7a5a00; --mid-bg:#f5e8c4; --warn:#a24b00; --warn-bg:#fbe3cf; --bad:#a3231a; --bad-bg:#f8d9d5;
+  --mark:#ffe58a; --shadow:0 1px 2px rgba(40,30,10,.06),0 6px 20px rgba(40,30,10,.06);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15130f; --panel:#1d1a15; --rail:#1a1814; --fg:#ede8dc; --fg2:#b9b2a2; --fg3:#8a8474;
+    --line:#35312a; --line2:#2a2721; --accent:#e5b95c; --accent-bg:#3a2f16; --code-bg:#272319;
+    --ok:#7fd29b; --ok-bg:#16301f; --mid:#e2c46a; --mid-bg:#352c10; --warn:#f0a56b; --warn-bg:#3a2411; --bad:#f19a92; --bad-bg:#3d1b18;
+    --mark:#6b5a12; --shadow:none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15130f; --panel:#1d1a15; --rail:#1a1814; --fg:#ede8dc; --fg2:#b9b2a2; --fg3:#8a8474;
+  --line:#35312a; --line2:#2a2721; --accent:#e5b95c; --accent-bg:#3a2f16; --code-bg:#272319;
+  --ok:#7fd29b; --ok-bg:#16301f; --mid:#e2c46a; --mid-bg:#352c10; --warn:#f0a56b; --warn-bg:#3a2411; --bad:#f19a92; --bad-bg:#3d1b18;
+  --mark:#6b5a12; --shadow:none; color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:100vh}
+
+/* ——— Rail ——— */
+.rail{position:sticky;top:0;height:100vh;overflow:auto;background:var(--rail);border-right:1px solid var(--line);padding:20px 14px 20px max(14px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+.marque{padding:2px 8px 0}
+.marque .nom{font-weight:700;letter-spacing:.01em;font-size:1.05rem}
+.marque .sous{color:var(--fg2);font-size:.82rem;margin-top:2px}
+.recherche{position:relative}
+.recherche input{width:100%;font:inherit;font-size:.9rem;padding:9px 34px 9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+.recherche input::placeholder{color:var(--fg3)}
+.recherche input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.recherche kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%);font:inherit;font-size:.72rem;color:var(--fg3);border:1px solid var(--line);border-radius:5px;padding:0 5px;background:var(--rail)}
+.recherche .vider{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--fg3);font-size:1.1rem;cursor:pointer;padding:4px 8px;display:none}
+.groupe h2{font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--fg3);margin:14px 8px 5px;font-weight:600}
+.item{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:7px 10px;border-radius:9px;color:var(--fg2);text-decoration:none;font-size:.92rem;line-height:1.35;border:1px solid transparent}
+.item:hover{background:var(--panel);color:var(--fg)}
+.item.actif{background:var(--panel);color:var(--fg);font-weight:600;border-color:var(--line);box-shadow:var(--shadow)}
+.item.vide{opacity:.38}
+.item .n{font-size:.72rem;color:var(--accent);background:var(--accent-bg);border-radius:99px;padding:0 7px;display:none;font-weight:600}
+.item .n.on{display:inline}
+.plan{display:none;margin:2px 0 6px 14px;padding-left:10px;border-left:2px solid var(--line)}
+.plan.ouvert{display:block}
+.plan a{display:block;padding:3px 8px;font-size:.8rem;color:var(--fg2);text-decoration:none;line-height:1.35;border-radius:6px}
+.plan a:hover{color:var(--fg);background:var(--panel)}
+.plan a.cur{color:var(--accent);font-weight:600}
+.pied{margin-top:auto;padding:10px 8px 0;border-top:1px solid var(--line);color:var(--fg3);font-size:.76rem}
+.pied button{font:inherit;font-size:.76rem;color:var(--fg2);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:4px 9px;cursor:pointer;margin-top:6px}
+
+/* ——— Barre du haut (téléphone) ——— */
+.haut{display:none}
+
+/* ——— Contenu ——— */
+main{min-width:0;padding:34px max(32px,env(safe-area-inset-right,0px)) 80px 44px}
+.doc{max-width:980px;margin:0 auto}
+.fil{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:var(--fg3);font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.fil code{text-transform:none;letter-spacing:0;font-size:.76rem;background:none;padding:0;color:var(--fg3)}
+.doc h1{font-size:2rem;line-height:1.2;margin:.1em 0 .6em;letter-spacing:-.015em}
+.doc h2{font-size:1.4rem;line-height:1.3;margin:2.1em 0 .6em;padding-top:1.1em;border-top:1px solid var(--line);letter-spacing:-.01em}
+.doc h3{font-size:1.1rem;margin:1.7em 0 .45em;line-height:1.35}
+.doc h4{font-size:1rem;margin:1.4em 0 .3em}
+.doc p,.doc li{max-width:75ch}
+.doc p{margin:.7em 0}
+.doc ul,.doc ol{padding-left:1.4em;margin:.6em 0}
+.doc li{margin:.25em 0}
+.doc a{color:var(--accent);text-underline-offset:3px}
+.doc hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.doc code{font:.86em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code-bg);padding:.1em .38em;border-radius:5px;overflow-wrap:anywhere}
+.doc pre{background:var(--code-bg);padding:14px 16px;border-radius:10px;overflow:auto;font-size:.85rem;line-height:1.5}
+.doc pre code{background:none;padding:0;overflow-wrap:normal}
+.doc blockquote{margin:1.2em 0;padding:12px 18px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;color:var(--fg2);font-size:.95rem}
+.doc blockquote p{margin:.4em 0;max-width:none}
+.doc strong{font-weight:650}
+.tbl{overflow-x:auto;margin:1.1em 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.doc table{border-collapse:collapse;width:100%;font-size:.86rem;line-height:1.45}
+.doc th{background:var(--rail);text-align:left;font-weight:650;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--fg2);position:sticky;top:0}
+.doc th,.doc td{padding:8px 12px;border-bottom:1px solid var(--line2);vertical-align:top;min-width:70px}
+.doc td{overflow-wrap:anywhere}
+.doc tr:last-child td{border-bottom:0}
+.doc tbody tr:nth-child(even){background:color-mix(in srgb,var(--rail) 45%,transparent)}
+.lien-mort{border-bottom:1px dotted var(--fg3);cursor:help}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;padding:1px 7px;border-radius:99px;vertical-align:baseline;white-space:nowrap}
+.t-ok{color:var(--ok);background:var(--ok-bg)} .t-mid{color:var(--mid);background:var(--mid-bg)}
+.t-warn{color:var(--warn);background:var(--warn-bg)} .t-bad{color:var(--bad);background:var(--bad-bg)}
+.voisins{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:56px;padding-top:22px;border-top:1px solid var(--line)}
+.voisins a{display:block;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg);text-decoration:none}
+.voisins a small{display:block;color:var(--fg3);font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px}
+.voisins a:hover{border-color:var(--accent)}
+.voisins .suiv{text-align:right;grid-column:2}
+.aucun{max-width:60ch;margin:80px auto;color:var(--fg2)}
+
+/* ——— Téléphone ——— */
+@media (max-width: 900px){
+  .app{display:block}
+  .haut{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:10px;padding:10px max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));background:var(--rail);border-bottom:1px solid var(--line)}
+  .haut button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:9px;padding:6px 12px;cursor:pointer}
+  .haut .t{font-weight:650;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rail{position:fixed;inset:0 auto 0 0;width:min(86vw,340px);z-index:40;transform:translateX(-102%);transition:transform .18s ease;box-shadow:var(--shadow)}
+  body.menu .rail{transform:none}
+  .voile{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:35}
+  body.menu .voile{display:block}
+  main{padding:20px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+  .doc h1{font-size:1.55rem}
+  .voisins{grid-template-columns:1fr}
+  .voisins .suiv{grid-column:1;text-align:left}
+}
+@media (prefers-reduced-motion: reduce){.rail{transition:none}}
+@media print{.rail,.haut,.voile,.voisins{display:none!important}.app{display:block}.doc[hidden]{display:block!important}main{padding:0}}
+</style>
+</head>
+<body>
+<div class="haut"><button id="menu" aria-label="Ouvrir le menu">Menu</button><span class="t" id="ht">Dossier de transmission</span></div>
+<div class="voile" id="voile"></div>
+<div class="app">
+<aside class="rail" id="rail" aria-label="Sommaire du dossier">
+  <div class="marque"><div class="nom">Guichet</div><div class="sous">Dossier de transmission</div></div>
+  <div class="recherche"><input id="q" type="search" placeholder="Chercher dans le dossier" autocomplete="off" aria-label="Chercher dans le dossier"><kbd id="kbd">/</kbd><button class="vider" id="vider" aria-label="Effacer la recherche">×</button></div>
+  <nav id="nav">
+{{RAIL}}
+  </nav>
+  <div class="pied">Généré le 13 décembre 2026 à partir de <code>docs/transmission</code>{{COMMIT}}.<br>Confidentiel : à ne remettre qu'à l'agence.<br><button id="theme" type="button">Thème : automatique</button></div>
+</aside>
+<main id="main">
+{{SECTIONS}}
+</main>
+</div>
+<script id="index" type="application/json">{{INDEX}}</script>
+<script>
+(function(){
+  var INDEX = JSON.parse(document.getElementById('index').textContent);
+  var ORDRE = {{ORDRE}};
+  var LIB = {{LIBELLES}};
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var courant = null, terme = '';
+
+  /* ——— thème ——— */
+  var themeBtn = $('#theme'), modes = ['auto','light','dark'], libMode = {auto:'automatique',light:'clair',dark:'sombre'};
+  function lireTheme(){ try{return localStorage.getItem('guichet-dossier-theme')||'auto'}catch(e){return 'auto'} }
+  function poserTheme(m){
+    if(m==='auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme',m);
+    themeBtn.textContent = 'Thème : '+libMode[m];
+    try{localStorage.setItem('guichet-dossier-theme',m)}catch(e){}
+  }
+  poserTheme(lireTheme());
+  themeBtn.addEventListener('click',function(){ poserTheme(modes[(modes.indexOf(lireTheme())+1)%3]); });
+
+  /* ——— plan (titres h2) du document actif ——— */
+  function construirePlan(id){
+    $$('.plan').forEach(function(p){p.classList.remove('ouvert')});
+    var cible = $('.plan[data-plan="'+id+'"]'), art = $('#doc-'+id);
+    if(!cible||!art) return;
+    if(!cible.firstChild){
+      $$('h2',art).forEach(function(h){
+        if(!h.id) return;
+        var a = document.createElement('a'); a.href = '#'+h.id; a.textContent = h.textContent.replace(/^\s*\d+(\.\d+)*\.?\s+/,'');
+        cible.appendChild(a);
+      });
+    }
+    if(cible.firstChild) cible.classList.add('ouvert');
+  }
+
+  /* ——— voisins ——— */
+  $$('[data-voisins]').forEach(function(n){
+    var id = n.getAttribute('data-voisins'), i = ORDRE.indexOf(id), h='';
+    if(i>0) h += '<a href="#'+ORDRE[i-1]+'"><small>Précédent</small>'+LIB[ORDRE[i-1]]+'</a>';
+    if(i<ORDRE.length-1) h += '<a class="suiv" href="#'+ORDRE[i+1]+'"><small>Suivant</small>'+LIB[ORDRE[i+1]]+'</a>';
+    n.innerHTML = h;
+  });
+
+  /* ——— surlignage de la recherche dans le document affiché ——— */
+  function effacerMarques(art){
+    $$('mark',art).forEach(function(m){ var p=m.parentNode; p.replaceChild(document.createTextNode(m.textContent),m); p.normalize(); });
+  }
+  function marquer(art){
+    effacerMarques(art);
+    if(!terme||terme.length<2) return;
+    var w = document.createTreeWalker(art,NodeFilter.SHOW_TEXT,null), noeuds=[], n;
+    while((n=w.nextNode())) { if(n.nodeValue.toLowerCase().indexOf(terme)>-1 && !/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) noeuds.push(n); if(noeuds.length>1500) break; }
+    noeuds.forEach(function(nd){
+      var t = nd.nodeValue, l = t.toLowerCase(), i = 0, frag = document.createDocumentFragment(), j;
+      while((j = l.indexOf(terme,i))>-1){
+        frag.appendChild(document.createTextNode(t.slice(i,j)));
+        var m = document.createElement('mark'); m.textContent = t.slice(j,j+terme.length); frag.appendChild(m);
+        i = j+terme.length;
+      }
+      frag.appendChild(document.createTextNode(t.slice(i)));
+      nd.parentNode.replaceChild(frag,nd);
+    });
+  }
+
+  /* ——— affichage d'un document ——— */
+  function afficher(id, ancre){
+    if(ORDRE.indexOf(id)<0) id = 'index';
+    if(courant!==id){
+      $$('.doc').forEach(function(d){d.hidden = d.getAttribute('data-id')!==id});
+      $$('.item').forEach(function(a){a.classList.toggle('actif',a.getAttribute('data-id')===id)});
+      courant = id;
+      construirePlan(id);
+      $('#ht').textContent = LIB[id];
+      document.title = LIB[id]+' · Guichet, dossier de transmission';
+      window.scrollTo(0,0);
+    }
+    marquer($('#doc-'+id));
+    if(ancre){ var e = document.getElementById(ancre); if(e) e.scrollIntoView(); }
+    else if(terme){ var m = $('#doc-'+id+' mark'); if(m) m.scrollIntoView({block:'center'}); }
+    $$('.plan a').forEach(function(a){a.classList.toggle('cur', ancre && a.getAttribute('href')==='#'+ancre)});
+    document.body.classList.remove('menu');
+  }
+  function route(){
+    var h = decodeURIComponent((location.hash||'').slice(1));
+    if(!h){ afficher('index'); return; }
+    var i = h.indexOf('--');
+    if(i>0 && ORDRE.indexOf(h.slice(0,i))>-1) afficher(h.slice(0,i),h);
+    else afficher(h);
+  }
+  window.addEventListener('hashchange',route);
+
+  /* ——— recherche ——— */
+  var q = $('#q'), vider = $('#vider'), kbd = $('#kbd');
+  function compter(t,s){ var c=0,i=0; while((i=t.indexOf(s,i))>-1){c++;i+=s.length;} return c; }
+  function filtrer(){
+    terme = q.value.trim().toLowerCase();
+    vider.style.display = terme?'block':'none'; kbd.style.display = terme?'none':'block';
+    var premier = null;
+    $$('.item').forEach(function(a){
+      var id = a.getAttribute('data-id'), n = $('.n',a);
+      if(terme.length>=2){
+        var c = compter(INDEX[id],terme);
+        n.textContent = c>999?'999+':c; n.classList.toggle('on',c>0);
+        a.classList.toggle('vide',c===0);
+        if(c>0 && !premier) premier = id;
+      } else { n.classList.remove('on'); a.classList.remove('vide'); }
+    });
+    marquer($('#doc-'+courant));
+    return premier;
+  }
+  q.addEventListener('input',filtrer);
+  q.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){
+      var p = filtrer(), cur = $('.item[data-id="'+courant+'"] .n');
+      if(cur && cur.classList.contains('on') && !e.shiftKey){ var m = $('#doc-'+courant+' mark'); if(m){ m.scrollIntoView({block:'center'}); return; } }
+      if(p){ location.hash = '#'+p; setTimeout(function(){ var m = $('#doc-'+p+' mark'); if(m) m.scrollIntoView({block:'center'}); },0); }
+    }
+    if(e.key==='Escape'){ q.value=''; filtrer(); q.blur(); }
+  });
+  vider.addEventListener('click',function(){ q.value=''; filtrer(); q.focus(); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.nodeName)){ e.preventDefault(); document.body.classList.add('menu'); q.focus(); }
+  });
+
+  /* ——— menu téléphone ——— */
+  $('#menu').addEventListener('click',function(){ document.body.classList.toggle('menu'); });
+  $('#voile').addEventListener('click',function(){ document.body.classList.remove('menu'); });
+
+  route();
+})();
+</script>
+</body>
+</html>

@@ -17,7 +17,8 @@
     "guide:shots": "node scripts/guide-shots.mjs",
     "poste": "node scripts/poste.mjs",
     "clefs:env": "node scripts/clefs-d-environnement.mjs",
-    "transmission": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/transmission.mjs"
+    "transmission": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/transmission.mjs",
+    "transmission:html": "python3 scripts/dossier-html/build.py"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.125.0",
