@@ -34,6 +34,7 @@ PLAN = [
         ("points-ouverts", "points-ouverts.md", "Points ouverts (41)"),
     ]),
     ("La cible", [
+        ("cdc", "cible/cahier-des-charges.md", "Cahier des charges"),
         ("cahier", "cible/cahier.md", "Cahier de la cible"),
         ("entretien", "entretien/notes.md", "Entretien avec le propriétaire"),
     ]),

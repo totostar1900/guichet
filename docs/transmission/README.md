@@ -74,6 +74,7 @@ Les tests `src/test/transmission-services.test.ts` et `src/test/transmission-rel
 | Fichier | Contenu |
 |---|---|
 | [`entretien/notes.md`](entretien/notes.md) | réponses du propriétaire par bloc, avec leur certitude ([DÉCIDÉ], [INTERPRÉTÉ], [INCONNU]), et les questions restées ouvertes |
+| [`cible/cahier-des-charges.md`](cible/cahier-des-charges.md) | le **projet de cahier des charges** (14 décembre 2026) : exigences numérotées (fonctionnelles EF, données ED, partenaires EP, sécurité ES, non fonctionnelles EN), livrables, exploitation, recette et critères d'acceptation, gouvernance, planning, modèle de clauses ; **les cases que seul le propriétaire peut remplir restent [À COMPLÉTER]** (parties, budget, jalons, niveaux de service, garantie, pénalités), rien n'y est inventé |
 | [`cible/cahier.md`](cible/cahier.md) | ce que l'agence doit faire, vision, périmètre (les 116 services, tous dans le périmètre, avec l'écart à combler pour chacun), partenaires et passerelles, règles de la maison à conserver, calendrier et risques, questions ouvertes |
 
 Le test `src/test/transmission-cible.test.ts` garde le cahier : il liste exactement les services du catalogue, sans secret ni chiffre de ce que la maison perçoit de tiers.
