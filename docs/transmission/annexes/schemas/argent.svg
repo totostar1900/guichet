@@ -1,87 +1,157 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 573.0" width="1130" height="573.0" role="img" aria-label="Les fonds, la clôture de la collecte et la soumission à la séance">
-<style>
-.sv-bg{fill:var(--sv-bg,#fbfaf6)}
-.sv-t{font:11px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink,#1d1b17)}
-.sv-tag{font:700 9.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-warn,#a24b00);letter-spacing:.04em}
-.sv-lab{font:700 11px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a)}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1216 957" width="1216" height="957" role="img" aria-label="Les fonds, la clôture de la collecte et la soumission à la séance">
+<style>.sv-bg{fill:var(--sv-bg,#fbfaf6)}
+.sv-t{font:13.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink,#1d1b17)}
+.sv-tag{font:700 10.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-warn,#a24b00);letter-spacing:.05em}
+.sv-lab{font:700 12.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-on,#fff)}
+.sv-bart{font:700 10.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-on,#fff);letter-spacing:.04em}
+.sv-headt{font:700 12px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a);letter-spacing:.03em}
 .sv-head{fill:var(--sv-head,#e9e5da)}
-.sv-headt{font:700 11px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a)}
-.sv-box{fill:var(--sv-box,#fff);stroke:var(--sv-stroke,#b9b2a2);stroke-width:1.2}
-.sv-auto{stroke:var(--sv-accent,#2f7d4f);stroke-width:1.8}
-.sv-var{fill:var(--sv-var,#fff6e5);stroke:var(--sv-warn,#a24b00);stroke-dasharray:5 3}
-.sv-badge{fill:var(--sv-ink,#1d1b17)}
-.sv-badget{font:700 10px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-box,#fff)}
-.sv-ar{fill:none;stroke:var(--sv-ink2,#58534a);stroke-width:1.3}
-.sv-ard{stroke-dasharray:4 3}
-.sv-arl{font:italic 10px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a)}
-.sv-l0{fill:var(--sv-l0,#e9eef5)} .sv-l1{fill:var(--sv-l1,#f8eed7)} .sv-l2{fill:var(--sv-l2,#e1f0e6)}
-.sv-l3{fill:var(--sv-l3,#efe6f4)} .sv-l4{fill:var(--sv-l4,#dff0f2)} .sv-l5{fill:var(--sv-l5,#f7e4e1)}
-.sv-leg{font:10.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a)}
-</style>
-<defs><marker id="ar-argent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--sv-ink2,#58534a)"/></marker></defs>
-<rect class="sv-bg" width="1130" height="573.0"/>
-<rect class="sv-head" x="108" y="0" width="1022" height="26" rx="4"/>
-<text class="sv-headt" x="276.0" y="16.0" text-anchor="middle">Fonds</text>
-<text class="sv-headt" x="528.0" y="16.0" text-anchor="middle">Clôture</text>
-<line x1="444.0" y1="3" x2="444.0" y2="23" style="stroke:var(--sv-stroke,#b9b2a2)"/>
-<text class="sv-headt" x="696.0" y="16.0" text-anchor="middle">Soumission</text>
-<line x1="612.0" y1="3" x2="612.0" y2="23" style="stroke:var(--sv-stroke,#b9b2a2)"/>
-<text class="sv-headt" x="948.0" y="16.0" text-anchor="middle">Séance</text>
-<line x1="780.0" y1="3" x2="780.0" y2="23" style="stroke:var(--sv-stroke,#b9b2a2)"/>
-<rect class="sv-l0" x="0" y="30" width="1130" height="106.0" rx="4" opacity=".85"/>
-<text class="sv-lab" x="8" y="88.0">Client</text>
-<rect class="sv-l1" x="0" y="138.0" width="1130" height="106.0" rx="4" opacity=".85"/>
-<text class="sv-lab" x="8" y="196.0">Plateforme</text>
-<rect class="sv-l2" x="0" y="246.0" width="1130" height="106.0" rx="4" opacity=".85"/>
-<text class="sv-lab" x="8" y="297.5">Société de</text>
-<text class="sv-lab" x="8" y="310.5">bourse</text>
-<rect class="sv-l3" x="0" y="354.0" width="1130" height="92.5" rx="4" opacity=".85"/>
-<text class="sv-lab" x="8" y="405.25">SVT</text>
-<rect class="sv-l4" x="0" y="448.5" width="1130" height="92.5" rx="4" opacity=".85"/>
-<text class="sv-lab" x="8" y="493.25">Trésor ou</text>
-<text class="sv-lab" x="8" y="506.25">BEAC</text>
-<path class="sv-ar" d="M262,84.0 H276.0 V300.0 H290" marker-end="url(#ar-argent)"/>
-<path class="sv-ar" d="M430,300.0 H444.0 V192.0 H458" marker-end="url(#ar-argent)"/>
-<path class="sv-ar" d="M598,192.0 H612.0 V300.0 H626" marker-end="url(#ar-argent)"/>
-<path class="sv-ar" d="M766,300.0 H780.0 V401.25 H794" marker-end="url(#ar-argent)"/>
-<path class="sv-ar" d="M934,401.25 H948.0 V495.75 H962" marker-end="url(#ar-argent)"/>
-<path class="sv-ar sv-ard" d="M262,192.0 H276.0 V300.0 H290" marker-end="url(#ar-argent)"/>
-<rect class="sv-box" x="122" y="50.0" width="140" height="68.0" rx="7"/>
-<text class="sv-t" x="131" y="67.0">Envoie ses fonds avant</text>
-<text class="sv-t" x="131" y="80.5">l'heure limite :</text>
-<text class="sv-t" x="131" y="94.0">directement à la</text>
-<text class="sv-t" x="131" y="107.5">société</text>
-<circle class="sv-badge" cx="122" cy="50.0" r="9"/><text class="sv-badget" x="122" y="53.5" text-anchor="middle">1</text>
-<rect class="sv-box sv-var" x="122" y="158.0" width="140" height="68.0" rx="7"/>
-<text class="sv-tag" x="131" y="175.0">VARIANTE E</text>
-<text class="sv-t" x="131" y="188.5">Reçoit les fonds sur</text>
-<text class="sv-t" x="131" y="202.0">un compte dédié et les</text>
-<text class="sv-t" x="131" y="215.5">route vers la société</text>
-<rect class="sv-box" x="290" y="279.5" width="140" height="41.0" rx="7"/>
-<text class="sv-t" x="299" y="296.5">Confirme la réception,</text>
-<text class="sv-t" x="299" y="310.0">avec sa pièce</text>
-<circle class="sv-badge" cx="290" cy="279.5" r="9"/><text class="sv-badget" x="290" y="283.0" text-anchor="middle">2</text>
-<rect class="sv-box sv-auto" x="458" y="158.0" width="140" height="68.0" rx="7"/>
-<text class="sv-t" x="467" y="175.0">Clôt la collecte avant</text>
-<text class="sv-t" x="467" y="188.5">l'heure de la société</text>
-<text class="sv-t" x="467" y="202.0">; affiche les états</text>
-<text class="sv-t" x="467" y="215.5">déclarés</text>
-<circle class="sv-badge" cx="458" cy="158.0" r="9"/><text class="sv-badget" x="458" y="161.5" text-anchor="middle">3</text>
-<rect class="sv-box" x="626" y="266.0" width="140" height="68.0" rx="7"/>
-<text class="sv-t" x="635" y="283.0">Groupe les ordres,</text>
-<text class="sv-t" x="635" y="296.5">établit le bordereau,</text>
-<text class="sv-t" x="635" y="310.0">le remet à un SVT de</text>
-<text class="sv-t" x="635" y="323.5">la liste du communiqué</text>
-<circle class="sv-badge" cx="626" cy="266.0" r="9"/><text class="sv-badget" x="626" y="269.5" text-anchor="middle">4</text>
-<rect class="sv-box" x="794" y="374.0" width="140" height="54.5" rx="7"/>
-<text class="sv-t" x="803" y="391.0">Dépose les ordres à la</text>
-<text class="sv-t" x="803" y="404.5">séance avant l'heure</text>
-<text class="sv-t" x="803" y="418.0">limite du communiqué</text>
-<circle class="sv-badge" cx="794" cy="374.0" r="9"/><text class="sv-badget" x="794" y="377.5" text-anchor="middle">5</text>
-<rect class="sv-box" x="962" y="468.5" width="140" height="54.5" rx="7"/>
-<text class="sv-t" x="971" y="485.5">Tient la séance,</text>
-<text class="sv-t" x="971" y="499.0">adjuge, annonce les</text>
-<text class="sv-t" x="971" y="512.5">résultats avant 15 h</text>
-<circle class="sv-badge" cx="962" cy="468.5" r="9"/><text class="sv-badget" x="962" y="472.0" text-anchor="middle">6</text>
-<rect class="sv-box" x="122" y="552.0" width="16" height="10" rx="3"/><text class="sv-leg" x="144" y="561.0">étape</text><rect class="sv-box sv-auto" x="192" y="552.0" width="16" height="10" rx="3"/><text class="sv-leg" x="214" y="561.0">faite par la plateforme</text><rect class="sv-box sv-var" x="358" y="552.0" width="16" height="10" rx="3"/><text class="sv-leg" x="380" y="561.0">variante non décidée</text>
+.sv-box{fill:var(--sv-box,#fff);stroke:var(--sv-stroke,#b9b2a2);stroke-width:1.3}
+.sv-auto{stroke-width:2.4}
+.sv-var{fill:var(--sv-var,#fff6e5);stroke:var(--sv-warn,#a24b00);stroke-dasharray:6 4;stroke-width:1.8}
+.sv-money{stroke:var(--sv-money,#1a8f4c);stroke-width:2.6}
+.sv-numc{fill:var(--sv-on,#fff)}
+.sv-num{font:800 11.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sv-ar{fill:none;stroke:var(--sv-ink2,#58534a);stroke-width:1.6}
+.sv-arm{fill:none;stroke:var(--sv-money,#1a8f4c);stroke-width:4.2;stroke-linejoin:round}
+.sv-ard{stroke-dasharray:5 4}
+.sv-arl{font:italic 600 11.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a)}
+.sv-arlm{font:italic 700 11.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-money,#1a8f4c)}
+.sv-pill{fill:var(--sv-bg,#fbfaf6);stroke:none}
+.sv-chip{fill:var(--sv-chip,#efece4);stroke:none}
+.sv-chipt{font:600 11px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a)}
+.sv-leg{font:12px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a)}
+.sv-ico{fill:none;stroke:var(--sv-on,#fff);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sv-icoi{fill:none;stroke:var(--sv-ink2,#58534a);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sv-c-tresor{fill:var(--sv-r-tresor,#2f66c8)} .sv-s-tresor{stroke:var(--sv-r-tresor,#2f66c8)}
+.sv-c-sdb{fill:var(--sv-r-sdb,#b8740a)} .sv-s-sdb{stroke:var(--sv-r-sdb,#b8740a)}
+.sv-c-pf{fill:var(--sv-r-pf,#5b4bc4)} .sv-s-pf{stroke:var(--sv-r-pf,#5b4bc4)}
+.sv-c-desk{fill:var(--sv-r-desk,#5a6573)} .sv-s-desk{stroke:var(--sv-r-desk,#5a6573)}
+.sv-c-client{fill:var(--sv-r-client,#12847f)} .sv-s-client{stroke:var(--sv-r-client,#12847f)}
+.sv-c-svt{fill:var(--sv-r-svt,#b8435c)} .sv-s-svt{stroke:var(--sv-r-svt,#b8435c)}
+.sv-w-tresor{fill:var(--sv-r-tresor,#2f66c8);fill-opacity:.1}
+.sv-w-sdb{fill:var(--sv-r-sdb,#b8740a);fill-opacity:.1}
+.sv-w-pf{fill:var(--sv-r-pf,#5b4bc4);fill-opacity:.1}
+.sv-w-desk{fill:var(--sv-r-desk,#5a6573);fill-opacity:.1}
+.sv-w-client{fill:var(--sv-r-client,#12847f);fill-opacity:.1}
+.sv-w-svt{fill:var(--sv-r-svt,#b8435c);fill-opacity:.1}</style>
+<defs><marker id="ar-argent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--sv-ink2,#58534a)"/></marker><marker id="am-argent" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--sv-money,#1a8f4c)"/></marker></defs>
+<rect class="sv-bg" width="1216" height="957"/>
+<rect class="sv-head" x="112" y="0" width="1104" height="28" rx="5"/>
+<text class="sv-headt" x="298.0" y="18.0" text-anchor="middle">FONDS</text>
+<text class="sv-headt" x="574.0" y="18.0" text-anchor="middle">CLÔTURE</text>
+<line x1="482.0" y1="4" x2="482.0" y2="24" style="stroke:var(--sv-stroke,#b9b2a2)"/>
+<text class="sv-headt" x="758.0" y="18.0" text-anchor="middle">SOUMISSION</text>
+<line x1="666.0" y1="4" x2="666.0" y2="24" style="stroke:var(--sv-stroke,#b9b2a2)"/>
+<text class="sv-headt" x="1034.0" y="18.0" text-anchor="middle">SÉANCE</text>
+<line x1="850.0" y1="4" x2="850.0" y2="24" style="stroke:var(--sv-stroke,#b9b2a2)"/>
+<rect class="sv-w-client" x="0" y="34" width="1216" height="166" rx="6"/>
+<rect class="sv-c-client" x="0" y="34" width="104" height="166" rx="6"/>
+<g transform="translate(10,86.5) scale(1.0)" class="sv-ico"><path d="M12 4a4 4 0 100 8 4 4 0 000-8z M4 20c0-4 4-6 8-6s8 2 8 6"/></g>
+<text class="sv-lab" x="10" y="122.5">Client</text>
+<rect class="sv-w-pf" x="0" y="203" width="1216" height="183" rx="6"/>
+<rect class="sv-c-pf" x="0" y="203" width="104" height="183" rx="6"/>
+<g transform="translate(10,264.0) scale(1.0)" class="sv-ico"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4"/></g>
+<text class="sv-lab" x="10" y="300.0">Plateforme</text>
+<rect class="sv-w-sdb" x="0" y="389" width="1216" height="200" rx="6"/>
+<rect class="sv-c-sdb" x="0" y="389" width="104" height="200" rx="6"/>
+<g transform="translate(10,458.5) scale(1.0)" class="sv-ico"><path d="M4 8h16v11H4z M9 8V5h6v3 M4 13h16"/></g>
+<text class="sv-lab" x="10" y="494.5">Société de</text>
+<text class="sv-lab" x="10" y="509.5">bourse</text>
+<rect class="sv-w-svt" x="0" y="592" width="1216" height="149" rx="6"/>
+<rect class="sv-c-svt" x="0" y="592" width="104" height="149" rx="6"/>
+<g transform="translate(10,636.0) scale(1.0)" class="sv-ico"><path d="M14 4l6 6 M12 6l6 6-5 5-6-6z M4 20l7-7"/></g>
+<text class="sv-lab" x="10" y="672.0">SVT</text>
+<rect class="sv-w-tresor" x="0" y="744" width="1216" height="166" rx="6"/>
+<rect class="sv-c-tresor" x="0" y="744" width="104" height="166" rx="6"/>
+<g transform="translate(10,796.5) scale(1.0)" class="sv-ico"><path d="M3 10l9-6 9 6 M5 10v8 M9 10v8 M15 10v8 M19 10v8 M3 20h18"/></g>
+<text class="sv-lab" x="10" y="832.5">Trésor ou</text>
+<text class="sv-lab" x="10" y="847.5">BEAC</text>
+<path class="sv-ar" d="M466,490.5 H482.0 V296.0 H498" marker-end="url(#ar-argent)"/>
+<path class="sv-ar" d="M650,296.0 H666.0 V490.5 H682" marker-end="url(#ar-argent)"/>
+<path class="sv-ar" d="M834,490.5 H850.0 V668.0 H866" marker-end="url(#ar-argent)"/>
+<path class="sv-ar" d="M1018,668.0 H1034.0 V828.5 H1050" marker-end="url(#ar-argent)"/>
+<path class="sv-arm" d="M282,118.5 H298.0 V490.5 H314" marker-end="url(#am-argent)"/>
+<path class="sv-arm sv-ard" d="M282,296.0 H298.0 V490.5 H314" marker-end="url(#am-argent)"/>
+<rect class="sv-pill" x="306.0" y="293.5" width="39.6" height="19" rx="9.5"/>
+<text class="sv-arlm" x="313.0" y="307.5">FCFA</text>
+<rect class="sv-box sv-money" x="130" y="57.0" width="152" height="123" rx="9"/>
+<path class="sv-c-client" d="M130,83.0 V66.0 a9,9 0 0 1 9,-9 H273 a9,9 0 0 1 9,9 V83.0 z"/>
+<circle class="sv-numc" cx="146" cy="70.0" r="10"/><text class="sv-num" x="146" y="74.0" text-anchor="middle" style="fill:var(--sv-r-client,#12847f)">1</text>
+<text class="sv-bart" x="162" y="74.0">CLIENT</text>
+<g transform="translate(258,61.0) scale(0.75)" class="sv-ico"><path d="M12 4c4.4 0 8 1.1 8 2.5S16.4 9 12 9 4 7.9 4 6.5 7.6 4 12 4z M4 6.5v5C4 12.9 7.6 14 12 14s8-1.1 8-2.5v-5 M4 11.5v5C4 17.9 7.6 19 12 19s8-1.1 8-2.5v-5"/></g>
+<text class="sv-t" x="140" y="103.0">Envoie ses fonds</text>
+<text class="sv-t" x="140" y="120.0">directement à la</text>
+<text class="sv-t" x="140" y="137.0">société</text>
+<rect class="sv-chip" x="138" y="151.0" width="125.5" height="21" rx="10.5"/>
+<g transform="translate(144,155.0) scale(0.5416666666666666)" class="sv-icoi"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v4l3 2"/></g>
+<text class="sv-chipt" x="162" y="165.5">avant la limite</text>
+<rect class="sv-box sv-var" x="130" y="232.5" width="152" height="127" rx="9"/>
+<path class="sv-c-pf" d="M130,258.5 V241.5 a9,9 0 0 1 9,-9 H273 a9,9 0 0 1 9,9 V258.5 z"/>
+<text class="sv-bart" x="140" y="249.5">PLATEFORME</text>
+<g transform="translate(258,236.5) scale(0.75)" class="sv-ico"><path d="M12 4c4.4 0 8 1.1 8 2.5S16.4 9 12 9 4 7.9 4 6.5 7.6 4 12 4z M4 6.5v5C4 12.9 7.6 14 12 14s8-1.1 8-2.5v-5 M4 11.5v5C4 17.9 7.6 19 12 19s8-1.1 8-2.5v-5"/></g>
+<text class="sv-tag" x="140" y="278.5">VARIANTE E</text>
+<text class="sv-t" x="140" y="295.5">Reçoit les fonds</text>
+<text class="sv-t" x="140" y="312.5">sur un compte dédié</text>
+<text class="sv-t" x="140" y="329.5">et les route vers</text>
+<text class="sv-t" x="140" y="346.5">la société</text>
+<rect class="sv-box sv-money" x="314" y="435.5" width="152" height="110" rx="9"/>
+<path class="sv-c-sdb" d="M314,461.5 V444.5 a9,9 0 0 1 9,-9 H457 a9,9 0 0 1 9,9 V461.5 z"/>
+<circle class="sv-numc" cx="330" cy="448.5" r="10"/><text class="sv-num" x="330" y="452.5" text-anchor="middle" style="fill:var(--sv-r-sdb,#b8740a)">2</text>
+<text class="sv-bart" x="346" y="452.5">SOC. DE BOURSE</text>
+<g transform="translate(442,439.5) scale(0.75)" class="sv-ico"><path d="M4 12l5 5L20 6"/></g>
+<text class="sv-t" x="324" y="481.5">Confirme la</text>
+<text class="sv-t" x="324" y="498.5">réception des</text>
+<text class="sv-t" x="324" y="515.5">fonds, avec sa</text>
+<text class="sv-t" x="324" y="532.5">pièce</text>
+<rect class="sv-box sv-auto sv-s-pf" x="498" y="226.0" width="152" height="140" rx="9"/>
+<path class="sv-c-pf" d="M498,252.0 V235.0 a9,9 0 0 1 9,-9 H641 a9,9 0 0 1 9,9 V252.0 z"/>
+<circle class="sv-numc" cx="514" cy="239.0" r="10"/><text class="sv-num" x="514" y="243.0" text-anchor="middle" style="fill:var(--sv-r-pf,#5b4bc4)">3</text>
+<text class="sv-bart" x="530" y="243.0">PLATEFORME</text>
+<g transform="translate(626,230.0) scale(0.75)" class="sv-ico"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v4l3 2"/></g>
+<text class="sv-t" x="508" y="272.0">Clôt la collecte</text>
+<text class="sv-t" x="508" y="289.0">avant l'heure de la</text>
+<text class="sv-t" x="508" y="306.0">société ; affiche</text>
+<text class="sv-t" x="508" y="323.0">les états déclarés</text>
+<rect class="sv-chip" x="506" y="337.0" width="125.5" height="21" rx="10.5"/>
+<g transform="translate(512,341.0) scale(0.5416666666666666)" class="sv-icoi"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v4l3 2"/></g>
+<text class="sv-chipt" x="530" y="351.5">avant la séance</text>
+<rect class="sv-box" x="682" y="412.0" width="152" height="157" rx="9"/>
+<path class="sv-c-sdb" d="M682,438.0 V421.0 a9,9 0 0 1 9,-9 H825 a9,9 0 0 1 9,9 V438.0 z"/>
+<circle class="sv-numc" cx="698" cy="425.0" r="10"/><text class="sv-num" x="698" y="429.0" text-anchor="middle" style="fill:var(--sv-r-sdb,#b8740a)">4</text>
+<text class="sv-bart" x="714" y="429.0">SOC. DE BOURSE</text>
+<g transform="translate(810,416.0) scale(0.75)" class="sv-ico"><path d="M8 6h12 M8 12h12 M8 18h12 M4 6h1 M4 12h1 M4 18h1"/></g>
+<text class="sv-t" x="692" y="458.0">Groupe les ordres,</text>
+<text class="sv-t" x="692" y="475.0">établit le</text>
+<text class="sv-t" x="692" y="492.0">bordereau, le remet</text>
+<text class="sv-t" x="692" y="509.0">à un SVT du</text>
+<text class="sv-t" x="692" y="526.0">communiqué</text>
+<rect class="sv-chip" x="690" y="540.0" width="125.5" height="21" rx="10.5"/>
+<g transform="translate(696,544.0) scale(0.5416666666666666)" class="sv-icoi"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v4l3 2"/></g>
+<text class="sv-chipt" x="714" y="554.5">avant la limite</text>
+<rect class="sv-box" x="866" y="615.0" width="152" height="106" rx="9"/>
+<path class="sv-c-svt" d="M866,641.0 V624.0 a9,9 0 0 1 9,-9 H1009 a9,9 0 0 1 9,9 V641.0 z"/>
+<circle class="sv-numc" cx="882" cy="628.0" r="10"/><text class="sv-num" x="882" y="632.0" text-anchor="middle" style="fill:var(--sv-r-svt,#b8435c)">5</text>
+<text class="sv-bart" x="898" y="632.0">SVT</text>
+<g transform="translate(994,619.0) scale(0.75)" class="sv-ico"><path d="M14 4l6 6 M12 6l6 6-5 5-6-6z M4 20l7-7"/></g>
+<text class="sv-t" x="876" y="661.0">Dépose les ordres à</text>
+<text class="sv-t" x="876" y="678.0">la séance</text>
+<rect class="sv-chip" x="874" y="692.0" width="107.19999999999999" height="21" rx="10.5"/>
+<g transform="translate(880,696.0) scale(0.5416666666666666)" class="sv-icoi"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v4l3 2"/></g>
+<text class="sv-chipt" x="898" y="706.5">10 h ou 12 h</text>
+<rect class="sv-box" x="1050" y="767.0" width="152" height="123" rx="9"/>
+<path class="sv-c-tresor" d="M1050,793.0 V776.0 a9,9 0 0 1 9,-9 H1193 a9,9 0 0 1 9,9 V793.0 z"/>
+<circle class="sv-numc" cx="1066" cy="780.0" r="10"/><text class="sv-num" x="1066" y="784.0" text-anchor="middle" style="fill:var(--sv-r-tresor,#2f66c8)">6</text>
+<text class="sv-bart" x="1082" y="784.0">TRÉSOR / BEAC</text>
+<g transform="translate(1178,771.0) scale(0.75)" class="sv-ico"><path d="M14 4l6 6 M12 6l6 6-5 5-6-6z M4 20l7-7"/></g>
+<text class="sv-t" x="1060" y="813.0">Tient la séance,</text>
+<text class="sv-t" x="1060" y="830.0">adjuge, annonce les</text>
+<text class="sv-t" x="1060" y="847.0">résultats</text>
+<rect class="sv-chip" x="1058" y="861.0" width="95.0" height="21" rx="10.5"/>
+<g transform="translate(1064,865.0) scale(0.5416666666666666)" class="sv-icoi"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v4l3 2"/></g>
+<text class="sv-chipt" x="1082" y="875.5">avant 15 h</text>
+<line x1="130" y1="935" x2="164" y2="935" class="sv-ar" marker-end="url(#ar-argent)"/><text class="sv-leg" x="174" y="939">information, document</text>
+<line x1="330" y1="935" x2="364" y2="935" class="sv-arm" marker-end="url(#am-argent)"/><text class="sv-leg" x="376" y="939">argent</text>
+<rect x="446" y="927" width="22" height="16" rx="4" class="sv-box sv-auto sv-s-pf"/><text class="sv-leg" x="476" y="939">fait par la plateforme</text>
+<rect x="636" y="927" width="22" height="16" rx="4" class="sv-box sv-var"/><text class="sv-leg" x="666" y="939">variante non décidée</text>
 </svg>

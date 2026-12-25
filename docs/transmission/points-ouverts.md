@@ -65,7 +65,7 @@ Le propriétaire a décidé de **ne pas corriger l'existant** (13 décembre 2026
 | PO-28 | Place de marché : bloc 5 du contrat, clause d'exclusivité, rôle d'arrangeur, vérification de la détention, engagement de 48 heures, accès sans dossier approuvé, dépôt sans validation, option B du teneur. | la Place de marché | journal, DEC-016 à DEC-024 |
 | PO-29 | La COSUMAF impose-t-elle que le client voie les coûts avant de signer ? L'article 6 publié ne contient aucune grille. | la signature d'un ordre | journal, DEC-061 |
 | PO-30 | La méthodologie de l'indice BVMAC All Share est-elle confirmée par la BVMAC ? Le courrier existe ; son envoi n'est pas lisible. | la publication de l'indice | journal, DEC-035 |
-| PO-13 | Droits de réutilisation des données BVMAC, BEAC et des pièces d'émetteurs : aucune autorisation n'est versée au dépôt. | l'affichage et la republication | `existant/donnees.md` |
+| PO-13 | Droits de réutilisation des données BVMAC, BEAC et des pièces d'émetteurs : aucune autorisation n'est versée au dépôt ; les cinq communiqués sont toutefois versés au dossier **confidentiel** sur décision du propriétaire (26 décembre 2026), sans que leur republication publique soit établie. | l'affichage et la republication | `existant/donnees.md` |
 | PO-32 | Les conventions de gestionnaires permettent-elles de montrer l'encours et le nombre de porteurs de nos clients ? | les fiches de fonds | journal, DEC-014 |
 | PO-42 | Statut de la plateforme dans la place de marché des sociétés de bourse (démarchage, réception-transmission d'ordres, apport de clients). **Le propriétaire ne prévoit pas de consultation (DEC-138)** ; le dossier ne tranche pas. | le niveau d'outillage de la mise en relation | procédure SGI, 9.5 |
 

@@ -1,105 +1,182 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 519.0" width="1130" height="519.0" role="img" aria-label="De l'annonce de la société à l'ordre signé">
-<style>
-.sv-bg{fill:var(--sv-bg,#fbfaf6)}
-.sv-t{font:11px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink,#1d1b17)}
-.sv-tag{font:700 9.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-warn,#a24b00);letter-spacing:.04em}
-.sv-lab{font:700 11px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a)}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1216 856" width="1216" height="856" role="img" aria-label="De l'annonce de la société à l'ordre signé">
+<style>.sv-bg{fill:var(--sv-bg,#fbfaf6)}
+.sv-t{font:13.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink,#1d1b17)}
+.sv-tag{font:700 10.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-warn,#a24b00);letter-spacing:.05em}
+.sv-lab{font:700 12.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-on,#fff)}
+.sv-bart{font:700 10.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-on,#fff);letter-spacing:.04em}
+.sv-headt{font:700 12px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a);letter-spacing:.03em}
 .sv-head{fill:var(--sv-head,#e9e5da)}
-.sv-headt{font:700 11px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a)}
-.sv-box{fill:var(--sv-box,#fff);stroke:var(--sv-stroke,#b9b2a2);stroke-width:1.2}
-.sv-auto{stroke:var(--sv-accent,#2f7d4f);stroke-width:1.8}
-.sv-var{fill:var(--sv-var,#fff6e5);stroke:var(--sv-warn,#a24b00);stroke-dasharray:5 3}
-.sv-badge{fill:var(--sv-ink,#1d1b17)}
-.sv-badget{font:700 10px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-box,#fff)}
-.sv-ar{fill:none;stroke:var(--sv-ink2,#58534a);stroke-width:1.3}
-.sv-ard{stroke-dasharray:4 3}
-.sv-arl{font:italic 10px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a)}
-.sv-l0{fill:var(--sv-l0,#e9eef5)} .sv-l1{fill:var(--sv-l1,#f8eed7)} .sv-l2{fill:var(--sv-l2,#e1f0e6)}
-.sv-l3{fill:var(--sv-l3,#efe6f4)} .sv-l4{fill:var(--sv-l4,#dff0f2)} .sv-l5{fill:var(--sv-l5,#f7e4e1)}
-.sv-leg{font:10.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a)}
-</style>
-<defs><marker id="ar-annonce" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--sv-ink2,#58534a)"/></marker></defs>
-<rect class="sv-bg" width="1130" height="519.0"/>
-<rect class="sv-head" x="108" y="0" width="1022" height="26" rx="4"/>
-<text class="sv-headt" x="276.0" y="16.0" text-anchor="middle">Annonce</text>
-<text class="sv-headt" x="528.0" y="16.0" text-anchor="middle">Intérêt</text>
-<line x1="444.0" y1="3" x2="444.0" y2="23" style="stroke:var(--sv-stroke,#b9b2a2)"/>
-<text class="sv-headt" x="780.0" y="16.0" text-anchor="middle">Dossier</text>
-<line x1="612.0" y1="3" x2="612.0" y2="23" style="stroke:var(--sv-stroke,#b9b2a2)"/>
-<text class="sv-headt" x="1032.0" y="16.0" text-anchor="middle">Ordre</text>
-<line x1="948.0" y1="3" x2="948.0" y2="23" style="stroke:var(--sv-stroke,#b9b2a2)"/>
-<rect class="sv-l0" x="0" y="30" width="1130" height="119.5" rx="4" opacity=".85"/>
-<text class="sv-lab" x="8" y="88.25">Société de</text>
-<text class="sv-lab" x="8" y="101.25">bourse</text>
-<rect class="sv-l1" x="0" y="151.5" width="1130" height="119.5" rx="4" opacity=".85"/>
-<text class="sv-lab" x="8" y="216.25">Plateforme</text>
-<rect class="sv-l2" x="0" y="273.0" width="1130" height="92.5" rx="4" opacity=".85"/>
-<text class="sv-lab" x="8" y="324.25">Desk</text>
-<rect class="sv-l3" x="0" y="367.5" width="1130" height="119.5" rx="4" opacity=".85"/>
-<text class="sv-lab" x="8" y="432.25">Client</text>
-<path class="sv-ar" d="M262,90.75 H276.0 V212.25 H290" marker-end="url(#ar-annonce)"/>
-<path class="sv-ar" d="M360.0,253.0 V293.0" marker-end="url(#ar-annonce)"/>
-<path class="sv-ar" d="M430,212.25 H444.0 V428.25 H458" marker-end="url(#ar-annonce)"/>
-<path class="sv-ar" d="M598,428.25 H626" marker-end="url(#ar-annonce)"/>
-<path class="sv-ar" d="M766,428.25 H780.0 V90.75 H794" marker-end="url(#ar-annonce)"/>
-<text class="sv-arl" x="776.0" y="259.5" text-anchor="end">dossier partagé</text>
-<path class="sv-ar sv-ard" d="M766,428.25 H780.0 V212.25 H794" marker-end="url(#ar-annonce)"/>
-<path class="sv-ar" d="M934,90.75 H948.0 V212.25 H962" marker-end="url(#ar-annonce)"/>
-<path class="sv-ar" d="M1032.0,239.5 V394.25" marker-end="url(#ar-annonce)"/>
-<rect class="sv-box" x="122" y="50.0" width="140" height="81.5" rx="7"/>
-<text class="sv-t" x="131" y="67.0">Publie son annonce :</text>
-<text class="sv-t" x="131" y="80.5">taux ferme, décote,</text>
-<text class="sv-t" x="131" y="94.0">taux actuariel,</text>
-<text class="sv-t" x="131" y="107.5">minimum, heures</text>
-<text class="sv-t" x="131" y="121.0">limites, SVT utilisé</text>
-<circle class="sv-badge" cx="122" cy="50.0" r="9"/><text class="sv-badget" x="122" y="53.5" text-anchor="middle">1</text>
-<rect class="sv-box sv-auto" x="290" y="171.5" width="140" height="81.5" rx="7"/>
-<text class="sv-t" x="299" y="188.5">Vérifie la cohérence</text>
-<text class="sv-t" x="299" y="202.0">taux, décote, taux</text>
-<text class="sv-t" x="299" y="215.5">actuariel, prix ;</text>
-<text class="sv-t" x="299" y="229.0">publie sur la page de</text>
-<text class="sv-t" x="299" y="242.5">la séance</text>
-<circle class="sv-badge" cx="290" cy="171.5" r="9"/><text class="sv-badget" x="290" y="175.0" text-anchor="middle">2</text>
-<rect class="sv-box" x="290" y="293.0" width="140" height="54.5" rx="7"/>
-<text class="sv-t" x="299" y="310.0">Surveille ; peut</text>
-<text class="sv-t" x="299" y="323.5">retirer une annonce</text>
-<text class="sv-t" x="299" y="337.0">avec un motif</text>
-<circle class="sv-badge" cx="290" cy="293.0" r="9"/><text class="sv-badget" x="290" y="296.5" text-anchor="middle">3</text>
-<rect class="sv-box" x="458" y="394.25" width="140" height="68.0" rx="7"/>
-<text class="sv-t" x="467" y="411.25">Compare, trie et</text>
-<text class="sv-t" x="467" y="424.75">classe lui-même ;</text>
-<text class="sv-t" x="467" y="438.25">indique un montant</text>
-<text class="sv-t" x="467" y="451.75">(sans engagement)</text>
-<circle class="sv-badge" cx="458" cy="394.25" r="9"/><text class="sv-badget" x="458" y="397.75" text-anchor="middle">4</text>
-<rect class="sv-box" x="626" y="387.5" width="140" height="81.5" rx="7"/>
-<text class="sv-t" x="635" y="404.5">Remplit son dossier</text>
-<text class="sv-t" x="635" y="418.0">une seule fois (KYC) ;</text>
-<text class="sv-t" x="635" y="431.5">consent à le partager</text>
-<text class="sv-t" x="635" y="445.0">avec la société</text>
-<text class="sv-t" x="635" y="458.5">choisie</text>
-<circle class="sv-badge" cx="626" cy="387.5" r="9"/><text class="sv-badget" x="626" y="391.0" text-anchor="middle">5</text>
-<rect class="sv-box" x="794" y="56.75" width="140" height="68.0" rx="7"/>
-<text class="sv-t" x="803" y="73.75">Accepte le client ou</text>
-<text class="sv-t" x="803" y="87.25">le refuse (motif,</text>
-<text class="sv-t" x="803" y="100.75">délai borné) ; ouvre</text>
-<text class="sv-t" x="803" y="114.25">son compte-titres</text>
-<circle class="sv-badge" cx="794" cy="56.75" r="9"/><text class="sv-badget" x="794" y="60.25" text-anchor="middle">6</text>
-<rect class="sv-box sv-var" x="794" y="171.5" width="140" height="81.5" rx="7"/>
-<text class="sv-tag" x="803" y="188.5">VARIANTE E</text>
-<text class="sv-t" x="803" y="202.0">La plateforme est la</text>
-<text class="sv-t" x="803" y="215.5">seule cliente de la</text>
-<text class="sv-t" x="803" y="229.0">société ; le client</text>
-<text class="sv-t" x="803" y="242.5">reste anonyme</text>
-<rect class="sv-box sv-auto" x="962" y="185.0" width="140" height="54.5" rx="7"/>
-<text class="sv-t" x="971" y="202.0">Affiche l'état de la</text>
-<text class="sv-t" x="971" y="215.5">demande : déclaré par</text>
-<text class="sv-t" x="971" y="229.0">la société</text>
-<circle class="sv-badge" cx="962" cy="185.0" r="9"/><text class="sv-badget" x="962" y="188.5" text-anchor="middle">7</text>
-<rect class="sv-box" x="962" y="394.25" width="140" height="68.0" rx="7"/>
-<text class="sv-t" x="971" y="411.25">Signe l'ordre au PIN :</text>
-<text class="sv-t" x="971" y="424.75">montant, taux de</text>
-<text class="sv-t" x="971" y="438.25">l'annonce, plafond de</text>
-<text class="sv-t" x="971" y="451.75">dépense figé</text>
-<circle class="sv-badge" cx="962" cy="394.25" r="9"/><text class="sv-badget" x="962" y="397.75" text-anchor="middle">8</text>
-<rect class="sv-box" x="122" y="498.0" width="16" height="10" rx="3"/><text class="sv-leg" x="144" y="507.0">étape</text><rect class="sv-box sv-auto" x="192" y="498.0" width="16" height="10" rx="3"/><text class="sv-leg" x="214" y="507.0">faite par la plateforme</text><rect class="sv-box sv-var" x="358" y="498.0" width="16" height="10" rx="3"/><text class="sv-leg" x="380" y="507.0">variante non décidée</text>
+.sv-box{fill:var(--sv-box,#fff);stroke:var(--sv-stroke,#b9b2a2);stroke-width:1.3}
+.sv-auto{stroke-width:2.4}
+.sv-var{fill:var(--sv-var,#fff6e5);stroke:var(--sv-warn,#a24b00);stroke-dasharray:6 4;stroke-width:1.8}
+.sv-money{stroke:var(--sv-money,#1a8f4c);stroke-width:2.6}
+.sv-numc{fill:var(--sv-on,#fff)}
+.sv-num{font:800 11.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sv-ar{fill:none;stroke:var(--sv-ink2,#58534a);stroke-width:1.6}
+.sv-arm{fill:none;stroke:var(--sv-money,#1a8f4c);stroke-width:4.2;stroke-linejoin:round}
+.sv-ard{stroke-dasharray:5 4}
+.sv-arl{font:italic 600 11.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a)}
+.sv-arlm{font:italic 700 11.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-money,#1a8f4c)}
+.sv-pill{fill:var(--sv-bg,#fbfaf6);stroke:none}
+.sv-chip{fill:var(--sv-chip,#efece4);stroke:none}
+.sv-chipt{font:600 11px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a)}
+.sv-leg{font:12px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a)}
+.sv-ico{fill:none;stroke:var(--sv-on,#fff);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sv-icoi{fill:none;stroke:var(--sv-ink2,#58534a);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sv-c-tresor{fill:var(--sv-r-tresor,#2f66c8)} .sv-s-tresor{stroke:var(--sv-r-tresor,#2f66c8)}
+.sv-c-sdb{fill:var(--sv-r-sdb,#b8740a)} .sv-s-sdb{stroke:var(--sv-r-sdb,#b8740a)}
+.sv-c-pf{fill:var(--sv-r-pf,#5b4bc4)} .sv-s-pf{stroke:var(--sv-r-pf,#5b4bc4)}
+.sv-c-desk{fill:var(--sv-r-desk,#5a6573)} .sv-s-desk{stroke:var(--sv-r-desk,#5a6573)}
+.sv-c-client{fill:var(--sv-r-client,#12847f)} .sv-s-client{stroke:var(--sv-r-client,#12847f)}
+.sv-c-svt{fill:var(--sv-r-svt,#b8435c)} .sv-s-svt{stroke:var(--sv-r-svt,#b8435c)}
+.sv-w-tresor{fill:var(--sv-r-tresor,#2f66c8);fill-opacity:.1}
+.sv-w-sdb{fill:var(--sv-r-sdb,#b8740a);fill-opacity:.1}
+.sv-w-pf{fill:var(--sv-r-pf,#5b4bc4);fill-opacity:.1}
+.sv-w-desk{fill:var(--sv-r-desk,#5a6573);fill-opacity:.1}
+.sv-w-client{fill:var(--sv-r-client,#12847f);fill-opacity:.1}
+.sv-w-svt{fill:var(--sv-r-svt,#b8435c);fill-opacity:.1}</style>
+<defs><marker id="ar-annonce" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--sv-ink2,#58534a)"/></marker><marker id="am-annonce" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--sv-money,#1a8f4c)"/></marker></defs>
+<rect class="sv-bg" width="1216" height="856"/>
+<rect class="sv-head" x="112" y="0" width="1104" height="28" rx="5"/>
+<text class="sv-headt" x="298.0" y="18.0" text-anchor="middle">ANNONCE</text>
+<text class="sv-headt" x="574.0" y="18.0" text-anchor="middle">INTÉRÊT</text>
+<line x1="482.0" y1="4" x2="482.0" y2="24" style="stroke:var(--sv-stroke,#b9b2a2)"/>
+<text class="sv-headt" x="850.0" y="18.0" text-anchor="middle">DOSSIER</text>
+<line x1="666.0" y1="4" x2="666.0" y2="24" style="stroke:var(--sv-stroke,#b9b2a2)"/>
+<text class="sv-headt" x="1126.0" y="18.0" text-anchor="middle">ORDRE</text>
+<line x1="1034.0" y1="4" x2="1034.0" y2="24" style="stroke:var(--sv-stroke,#b9b2a2)"/>
+<rect class="sv-w-sdb" x="0" y="34" width="1216" height="200" rx="6"/>
+<rect class="sv-c-sdb" x="0" y="34" width="104" height="200" rx="6"/>
+<g transform="translate(10,103.5) scale(1.0)" class="sv-ico"><path d="M4 8h16v11H4z M9 8V5h6v3 M4 13h16"/></g>
+<text class="sv-lab" x="10" y="139.5">Société de</text>
+<text class="sv-lab" x="10" y="154.5">bourse</text>
+<rect class="sv-w-pf" x="0" y="237" width="1216" height="200" rx="6"/>
+<rect class="sv-c-pf" x="0" y="237" width="104" height="200" rx="6"/>
+<g transform="translate(10,306.5) scale(1.0)" class="sv-ico"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4"/></g>
+<text class="sv-lab" x="10" y="342.5">Plateforme</text>
+<rect class="sv-w-desk" x="0" y="440" width="1216" height="166" rx="6"/>
+<rect class="sv-c-desk" x="0" y="440" width="104" height="166" rx="6"/>
+<g transform="translate(10,492.5) scale(1.0)" class="sv-ico"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 9a3 3 0 100 6 3 3 0 000-6z"/></g>
+<text class="sv-lab" x="10" y="528.5">Desk</text>
+<rect class="sv-w-client" x="0" y="609" width="1216" height="200" rx="6"/>
+<rect class="sv-c-client" x="0" y="609" width="104" height="200" rx="6"/>
+<g transform="translate(10,678.5) scale(1.0)" class="sv-ico"><path d="M12 4a4 4 0 100 8 4 4 0 000-8z M4 20c0-4 4-6 8-6s8 2 8 6"/></g>
+<text class="sv-lab" x="10" y="714.5">Client</text>
+<path class="sv-ar" d="M282,135.5 H298.0 V338.5 H314" marker-end="url(#ar-annonce)"/>
+<path class="sv-ar" d="M390.0,417.0 V463.0" marker-end="url(#ar-annonce)"/>
+<path class="sv-ar" d="M466,338.5 H482.0 V710.5 H498" marker-end="url(#ar-annonce)"/>
+<path class="sv-ar" d="M650,710.5 H682" marker-end="url(#ar-annonce)"/>
+<path class="sv-ar" d="M834,710.5 H850.0 V135.5 H866" marker-end="url(#ar-annonce)"/>
+<path class="sv-ar sv-ard" d="M834,710.5 H850.0 V338.5 H866" marker-end="url(#ar-annonce)"/>
+<path class="sv-ar" d="M1018,135.5 H1034.0 V338.5 H1050" marker-end="url(#ar-annonce)"/>
+<path class="sv-ar" d="M1126.0,393.5 V632.0" marker-end="url(#ar-annonce)"/>
+<rect class="sv-pill" x="732.0" y="412.0" width="110.0" height="19" rx="9.5"/>
+<text class="sv-arl" x="739.0" y="426.0">dossier partagé</text>
+<rect class="sv-box" x="130" y="57.0" width="152" height="157" rx="9"/>
+<path class="sv-c-sdb" d="M130,83.0 V66.0 a9,9 0 0 1 9,-9 H273 a9,9 0 0 1 9,9 V83.0 z"/>
+<circle class="sv-numc" cx="146" cy="70.0" r="10"/><text class="sv-num" x="146" y="74.0" text-anchor="middle" style="fill:var(--sv-r-sdb,#b8740a)">1</text>
+<text class="sv-bart" x="162" y="74.0">SOC. DE BOURSE</text>
+<g transform="translate(258,61.0) scale(0.75)" class="sv-ico"><path d="M8 6h12 M8 12h12 M8 18h12 M4 6h1 M4 12h1 M4 18h1"/></g>
+<text class="sv-t" x="140" y="103.0">Publie son annonce</text>
+<text class="sv-t" x="140" y="120.0">: taux ferme,</text>
+<text class="sv-t" x="140" y="137.0">décote, taux</text>
+<text class="sv-t" x="140" y="154.0">actuariel, minimum,</text>
+<text class="sv-t" x="140" y="171.0">SVT utilisé</text>
+<rect class="sv-chip" x="138" y="185.0" width="125.5" height="21" rx="10.5"/>
+<g transform="translate(144,189.0) scale(0.5416666666666666)" class="sv-icoi"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v4l3 2"/></g>
+<text class="sv-chipt" x="162" y="199.5">avant la limite</text>
+<rect class="sv-box sv-auto sv-s-pf" x="314" y="260.0" width="152" height="157" rx="9"/>
+<path class="sv-c-pf" d="M314,286.0 V269.0 a9,9 0 0 1 9,-9 H457 a9,9 0 0 1 9,9 V286.0 z"/>
+<circle class="sv-numc" cx="330" cy="273.0" r="10"/><text class="sv-num" x="330" y="277.0" text-anchor="middle" style="fill:var(--sv-r-pf,#5b4bc4)">2</text>
+<text class="sv-bart" x="346" y="277.0">PLATEFORME</text>
+<g transform="translate(442,264.0) scale(0.75)" class="sv-ico"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4"/></g>
+<text class="sv-t" x="324" y="306.0">Vérifie la</text>
+<text class="sv-t" x="324" y="323.0">cohérence (taux,</text>
+<text class="sv-t" x="324" y="340.0">décote, prix) ;</text>
+<text class="sv-t" x="324" y="357.0">publie sur la page</text>
+<text class="sv-t" x="324" y="374.0">de la séance</text>
+<rect class="sv-chip" x="322" y="388.0" width="82.8" height="21" rx="10.5"/>
+<g transform="translate(328,392.0) scale(0.5416666666666666)" class="sv-icoi"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v4l3 2"/></g>
+<text class="sv-chipt" x="346" y="402.5">immédiat</text>
+<rect class="sv-box" x="314" y="463.0" width="152" height="123" rx="9"/>
+<path class="sv-c-desk" d="M314,489.0 V472.0 a9,9 0 0 1 9,-9 H457 a9,9 0 0 1 9,9 V489.0 z"/>
+<circle class="sv-numc" cx="330" cy="476.0" r="10"/><text class="sv-num" x="330" y="480.0" text-anchor="middle" style="fill:var(--sv-r-desk,#5a6573)">3</text>
+<text class="sv-bart" x="346" y="480.0">DESK</text>
+<g transform="translate(442,467.0) scale(0.75)" class="sv-ico"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M6 6l12 12"/></g>
+<text class="sv-t" x="324" y="509.0">Surveille ; peut</text>
+<text class="sv-t" x="324" y="526.0">retirer une</text>
+<text class="sv-t" x="324" y="543.0">annonce, avec motif</text>
+<rect class="sv-chip" x="322" y="557.0" width="113.3" height="21" rx="10.5"/>
+<g transform="translate(328,561.0) scale(0.5416666666666666)" class="sv-icoi"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v4l3 2"/></g>
+<text class="sv-chipt" x="346" y="571.5">à tout moment</text>
+<rect class="sv-box" x="498" y="655.5" width="152" height="110" rx="9"/>
+<path class="sv-c-client" d="M498,681.5 V664.5 a9,9 0 0 1 9,-9 H641 a9,9 0 0 1 9,9 V681.5 z"/>
+<circle class="sv-numc" cx="514" cy="668.5" r="10"/><text class="sv-num" x="514" y="672.5" text-anchor="middle" style="fill:var(--sv-r-client,#12847f)">4</text>
+<text class="sv-bart" x="530" y="672.5">CLIENT</text>
+<g transform="translate(626,659.5) scale(0.75)" class="sv-ico"><path d="M12 4v16 M6 20h12 M5 8h14 M5 8l-2 6a3 3 0 006 0z M19 8l-2 6a3 3 0 006 0z"/></g>
+<text class="sv-t" x="508" y="701.5">Compare, trie et</text>
+<text class="sv-t" x="508" y="718.5">classe lui-même ;</text>
+<text class="sv-t" x="508" y="735.5">indique un montant</text>
+<text class="sv-t" x="508" y="752.5">sans engagement</text>
+<rect class="sv-box" x="682" y="632.0" width="152" height="157" rx="9"/>
+<path class="sv-c-client" d="M682,658.0 V641.0 a9,9 0 0 1 9,-9 H825 a9,9 0 0 1 9,9 V658.0 z"/>
+<circle class="sv-numc" cx="698" cy="645.0" r="10"/><text class="sv-num" x="698" y="649.0" text-anchor="middle" style="fill:var(--sv-r-client,#12847f)">5</text>
+<text class="sv-bart" x="714" y="649.0">CLIENT</text>
+<g transform="translate(810,636.0) scale(0.75)" class="sv-ico"><path d="M12 4a4 4 0 100 8 4 4 0 000-8z M4 20c0-4 4-6 8-6s8 2 8 6"/></g>
+<text class="sv-t" x="692" y="678.0">Remplit son dossier</text>
+<text class="sv-t" x="692" y="695.0">une seule fois ;</text>
+<text class="sv-t" x="692" y="712.0">consent à le</text>
+<text class="sv-t" x="692" y="729.0">partager avec la</text>
+<text class="sv-t" x="692" y="746.0">société choisie</text>
+<rect class="sv-chip" x="690" y="760.0" width="136" height="21" rx="10.5"/>
+<g transform="translate(696,764.0) scale(0.5416666666666666)" class="sv-icoi"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v4l3 2"/></g>
+<text class="sv-chipt" x="714" y="774.5">KYC avant les fonds</text>
+<rect class="sv-box" x="866" y="65.5" width="152" height="140" rx="9"/>
+<path class="sv-c-sdb" d="M866,91.5 V74.5 a9,9 0 0 1 9,-9 H1009 a9,9 0 0 1 9,9 V91.5 z"/>
+<circle class="sv-numc" cx="882" cy="78.5" r="10"/><text class="sv-num" x="882" y="82.5" text-anchor="middle" style="fill:var(--sv-r-sdb,#b8740a)">6</text>
+<text class="sv-bart" x="898" y="82.5">SOC. DE BOURSE</text>
+<g transform="translate(994,69.5) scale(0.75)" class="sv-ico"><path d="M4 12l5 5L20 6"/></g>
+<text class="sv-t" x="876" y="111.5">Accepte ou refuse</text>
+<text class="sv-t" x="876" y="128.5">le client (motif) ;</text>
+<text class="sv-t" x="876" y="145.5">ouvre son compte-</text>
+<text class="sv-t" x="876" y="162.5">titres</text>
+<rect class="sv-chip" x="874" y="176.5" width="113.3" height="21" rx="10.5"/>
+<g transform="translate(880,180.5) scale(0.5416666666666666)" class="sv-icoi"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v4l3 2"/></g>
+<text class="sv-chipt" x="898" y="191.0">délai affiché</text>
+<rect class="sv-box sv-var" x="866" y="266.5" width="152" height="144" rx="9"/>
+<path class="sv-c-pf" d="M866,292.5 V275.5 a9,9 0 0 1 9,-9 H1009 a9,9 0 0 1 9,9 V292.5 z"/>
+<text class="sv-bart" x="876" y="283.5">PLATEFORME</text>
+<g transform="translate(994,270.5) scale(0.75)" class="sv-ico"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4"/></g>
+<text class="sv-tag" x="876" y="312.5">VARIANTE E</text>
+<text class="sv-t" x="876" y="329.5">La plateforme est</text>
+<text class="sv-t" x="876" y="346.5">la seule cliente de</text>
+<text class="sv-t" x="876" y="363.5">la société ; le</text>
+<text class="sv-t" x="876" y="380.5">client reste</text>
+<text class="sv-t" x="876" y="397.5">anonyme</text>
+<rect class="sv-box sv-auto sv-s-pf" x="1050" y="283.5" width="152" height="110" rx="9"/>
+<path class="sv-c-pf" d="M1050,309.5 V292.5 a9,9 0 0 1 9,-9 H1193 a9,9 0 0 1 9,9 V309.5 z"/>
+<circle class="sv-numc" cx="1066" cy="296.5" r="10"/><text class="sv-num" x="1066" y="300.5" text-anchor="middle" style="fill:var(--sv-r-pf,#5b4bc4)">7</text>
+<text class="sv-bart" x="1082" y="300.5">PLATEFORME</text>
+<g transform="translate(1178,287.5) scale(0.75)" class="sv-ico"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 9a3 3 0 100 6 3 3 0 000-6z"/></g>
+<text class="sv-t" x="1060" y="329.5">Affiche l'état de</text>
+<text class="sv-t" x="1060" y="346.5">la demande :</text>
+<text class="sv-t" x="1060" y="363.5">déclaré par la</text>
+<text class="sv-t" x="1060" y="380.5">société</text>
+<rect class="sv-box" x="1050" y="632.0" width="152" height="157" rx="9"/>
+<path class="sv-c-client" d="M1050,658.0 V641.0 a9,9 0 0 1 9,-9 H1193 a9,9 0 0 1 9,9 V658.0 z"/>
+<circle class="sv-numc" cx="1066" cy="645.0" r="10"/><text class="sv-num" x="1066" y="649.0" text-anchor="middle" style="fill:var(--sv-r-client,#12847f)">8</text>
+<text class="sv-bart" x="1082" y="649.0">CLIENT</text>
+<g transform="translate(1178,636.0) scale(0.75)" class="sv-ico"><path d="M4 20l1-5L16 4l4 4L9 19z M14 6l4 4"/></g>
+<text class="sv-t" x="1060" y="678.0">Signe l'ordre au</text>
+<text class="sv-t" x="1060" y="695.0">code : montant,</text>
+<text class="sv-t" x="1060" y="712.0">taux de l'annonce,</text>
+<text class="sv-t" x="1060" y="729.0">plafond de dépense</text>
+<text class="sv-t" x="1060" y="746.0">figé</text>
+<rect class="sv-chip" x="1058" y="760.0" width="131.6" height="21" rx="10.5"/>
+<g transform="translate(1064,764.0) scale(0.5416666666666666)" class="sv-icoi"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v4l3 2"/></g>
+<text class="sv-chipt" x="1082" y="774.5">avant la clôture</text>
+<line x1="130" y1="834" x2="164" y2="834" class="sv-ar" marker-end="url(#ar-annonce)"/><text class="sv-leg" x="174" y="838">information, document</text>
+<line x1="330" y1="834" x2="364" y2="834" class="sv-arm" marker-end="url(#am-annonce)"/><text class="sv-leg" x="376" y="838">argent</text>
+<rect x="446" y="826" width="22" height="16" rx="4" class="sv-box sv-auto sv-s-pf"/><text class="sv-leg" x="476" y="838">fait par la plateforme</text>
+<rect x="636" y="826" width="22" height="16" rx="4" class="sv-box sv-var"/><text class="sv-leg" x="666" y="838">variante non décidée</text>
 </svg>

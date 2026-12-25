@@ -1,6 +1,6 @@
 # Les communiqués d'annonce du Trésor : OTA et BTA, ce qu'ils contiennent, d'où ils viennent, le temps dont on dispose
 
-> **Annexe du dossier de transmission, écrite le 26 décembre 2026** à partir de **cinq communiqués** remis par le propriétaire (PDF). Elle décrit ce que ces pièces contiennent, ce qui les rend difficiles à traiter et le temps dont la plateforme dispose. **Les PDF ne sont pas versés au dépôt** (droits de réutilisation inconnus, PO-13) : ils sont décrits ici, jamais recopiés en entier. Le processus de publication sur la plateforme est dans `procedure-adjudication-sgi.md` (phase 1).
+> **Annexe du dossier de transmission, écrite le 26 décembre 2026** à partir de **cinq communiqués** remis par le propriétaire (PDF). Elle décrit ce que ces pièces contiennent, ce qui les rend difficiles à traiter et le temps dont la plateforme dispose. **Les PDF sont versés au dépôt** (`communiques/`) sur décision du propriétaire du 26 décembre 2026 ; les droits de réutilisation **vis-à-vis des Trésors** restent à établir (PO-13), ce qui limite l'usage à ce dossier **confidentiel** et interdit de les republier sur la plateforme sans cet établissement. Le processus de publication sur la plateforme est dans `procedure-adjudication-sgi.md` (phase 1).
 >
 > **Marques.** **[OBSERVÉ]** : lu dans l'une des cinq pièces. **[DÉCIDÉ]** : dit par le propriétaire. **[INTERPRÉTÉ]** : lecture de l'auteur. **[HYPOTHÈSE]**, **[INCONNU]**, **[PROPOSÉ]** : comme ailleurs dans le dossier.
 
@@ -38,6 +38,22 @@ Il s'agit d'**obligations du Trésor assimilables (OTA)** et de **bons du Tréso
 Signataires : le directeur général du Trésor « pour le ministre » (Congo), le directeur de cabinet du ministre (RCA), la vice-ministre chargée du Trésor (Guinée équatoriale). Chaque pièce porte un **cachet** et une **signature manuscrite**.
 
 *L'échantillon couvre **trois** pays sur six. Aucune pièce du Cameroun, du Gabon ni du Tchad n'a été lue.*
+
+### Les pièces elles-mêmes
+
+Les cinq PDF sont **versés au dépôt** (`annexes/communiques/`) **sur décision du propriétaire du 26 décembre 2026** [DÉCIDÉ]. Dans le dossier HTML, **un clic sur une image télécharge le PDF**. Ce sont des **scans** : rien n'y est sélectionnable.
+
+![1. Congo, BTA 26 semaines, séance du 29 décembre 2026 (n° 00656)](communiques/congo-bta-26-semaines-2026-12-29-1.jpg)
+
+![2. Congo, BTA 52 semaines, séance du 29 décembre 2026 (n° 00657)](communiques/congo-bta-52-semaines-2026-12-29-1.jpg)
+
+![3. Congo, OTA 5 ans, abondement, séance du 22 décembre 2026 (n° 00653)](communiques/congo-ota-5-ans-abondement-2026-12-22-1.jpg)
+
+![4. RCA, communiqué d'annonce n° 0852, page 1 sur 2 (séance du 14 décembre 2026)](communiques/rca-communique-0852-2026-12-14-1.jpg)
+
+![4. RCA, communiqué d'annonce n° 0852, page 2 sur 2](communiques/rca-communique-0852-2026-12-14-2.jpg)
+
+![5. Guinée équatoriale, émission par syndication domestique, séance du 29 décembre 2026](communiques/guinee-equatoriale-syndication-2026-12-29-1.jpg)
 
 ## 3. Anatomie d'un communiqué : ce qu'on y lit
 
@@ -110,7 +126,7 @@ Ce que cela impose [INTERPRÉTÉ] :
 - **Les émetteurs** sont les **Trésors nationaux**, un par pays : Cameroun, Congo, Gabon, Guinée équatoriale, RCA, Tchad.
 - **Aucune entité ne les centralise** [DÉCIDÉ, propriétaire] : ils sont **éparpillés**. Les canaux relevés **dans le prototype** : la page « Annonces et communiqués » de la BEAC (lue par `parseBeacRows`), les courriels, WhatsApp, des PDF et des photos arrivés dans la boîte d'entrée (`../existant/donnees.md`) ; les banques SVT relaient à leurs clients ; **les canaux propres à chaque Trésor : [INCONNU]**.
 - **Le format** : les cinq PDF sont des **scans sans couche de texte** (`pdftotext` n'en tire rien) [OBSERVÉ] : cachets, signatures manuscrites, tampons de date, mises en page différentes d'un pays à l'autre (une lettre dactylographiée pour la Guinée équatoriale, un scan avec coordonnées téléphoniques pour la RCA). **Il faut lire l'image**, pas extraire du texte : c'est ce que fait déjà le prototype (un modèle de lecture, `readEmissionNotice`).
-- **Les droits** : la réutilisation de ces documents n'est pas établie (PO-13).
+- **Les droits** : le propriétaire a décidé de verser les cinq PDF à ce dossier confidentiel (26 décembre 2026). **Leur réutilisation publique n'est pas établie** (PO-13) : une société qui dépose un communiqué sur la plateforme le fait sous sa responsabilité, et l'affichage du PDF aux clients est subordonné à cet établissement.
 - **La décision du propriétaire** : la plateforme **ouvre ses portes aux acteurs du marché**, qui y **postent leurs communiqués**, de préférence en PDF, ou à la main. Voir `procedure-adjudication-sgi.md`, phase 1.
 
 ## 7. Anomalies relevées dans ces cinq pièces

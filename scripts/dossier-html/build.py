@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Rend docs/transmission/**/*.md en une page HTML autonome avec un rail à gauche."""
 import json
+import base64
 import os
 import posixpath
 import re
@@ -129,6 +130,18 @@ for groupe, liste in PLAN:
             svg = open(os.path.join(RACINE, _dossier, src), encoding="utf-8").read().strip()
             return f'<figure class="schema">{svg}<figcaption>{alt}</figcaption></figure>'
         corps = re.sub(r'<p><img alt="([^"]*)" src="(schemas/[^"]+\.svg)" ?/></p>', un_schema, corps)
+        def une_piece(m, _dossier=posixpath.dirname(chemin)):
+            alt, src = m.group(1), m.group(2)
+            base = re.sub(r"-\d+\.jpg$", "", src)
+            jpg = base64.b64encode(open(os.path.join(RACINE, _dossier, src), "rb").read()).decode()
+            img = f'<img alt="{alt}" src="data:image/jpeg;base64,{jpg}" loading="lazy">'
+            if not src.endswith("-1.jpg"):      # page suivante : le PDF est déjà porté par la page 1
+                return f'<figure class="piece">{img}<figcaption>{alt}</figcaption></figure>'
+            pdf = base64.b64encode(open(os.path.join(RACINE, _dossier, base + ".pdf"), "rb").read()).decode()
+            nom = os.path.basename(base) + ".pdf"
+            return (f'<figure class="piece"><a download="{nom}" href="data:application/pdf;base64,{pdf}" title="Télécharger le PDF">{img}</a>'
+                    f'<figcaption>{alt} · cliquer sur l\'image pour télécharger le PDF</figcaption></figure>')
+        corps = re.sub(r'<p><img alt="([^"]*)" src="(communiques/[^"]+\.jpg)" ?/></p>', une_piece, corps)
         corps = re.sub(r"<table>", '<div class="tbl"><table>', corps)
         corps = re.sub(r"</table>", "</table></div>", corps)
         corps = RE_TAG.sub(lambda m: f'<span class="tag t-{TAG_CLASSE[m.group(1)]}">{m.group(1)}</span>', corps)
