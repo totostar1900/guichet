@@ -1514,6 +1514,15 @@ Preuve : `docs/transmission/entretien/notes.md`
 Certitude : [DÉCIDÉ]
 Preuve : `docs/transmission/entretien/notes.md`
 
+### DEC-141 — Le sondage d'avant séance est un service à part, réservé à des partenaires privilégiés, qui simulent la participation du public
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Décision : le sondage d'avant séance est un service différent de l'adjudication, un environnement distinct de la plateforme avec sa page dédiée. Seuls certains partenaires privilégiés ont le droit de sonder, en simulant la participation du public à la ligne qu'ils poussent. Les intentions sont retenues pour une utilisation ultérieure. OTA et BTA sont concernés. Le sondage capture les rendements demandés avec une marge ±, de même la date de l'opération, la ligne, le pays, les montants. Le prototype (sondage ouvert au desk et à tous les clients, sans marge, sans partenaire privilégié) ne correspond pas encore : voir `annexes/sondage-avant-seance.md`.
+- État : [DÉCIDÉ] pour la description ; la sémantique des marges, l'usage ultérieur et le choix des partenaires restent ouverts (PO-52 à PO-56)
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
 ## Chronologie courte
 
 - 2026-09-14 : socle (offres, intentions, desk, KYC, documents, WhatsApp, marché secondaire, ingestion du bulletin de la cote) en une journée de 25 commits (DEC-001, DEC-057, DEC-058, DEC-117).
@@ -1581,4 +1590,4 @@ Preuve : `docs/transmission/entretien/notes.md`
 - **Production** : aucune donnée de production, aucun client, aucune clé n'a été lu ; l'état de la mise en ligne au 2026-12-13 est donc inconnu.
 - **Décisions orales non écrites** : les décisions du propriétaire absentes des commits, commentaires et skills ne peuvent pas apparaître ici ; les dates et mots rapportés sont ceux des sources.
 - **Corps de commit des 1 600 commits** : parcourus par sujets (tous), par corps pour environ 150 d'entre eux choisis sur motifs de décision.
-- 2026-12-26 : place de marché des sociétés de bourse : plusieurs vendeurs, taux ferme, abonnement, pas de frais client (DEC-134 à DEC-138) ; communiqués déposés par les acteurs du marché et validés par la société qui les dépose (DEC-139) ; prises fermes seulement, totalité ou minimum (DEC-140).
+- 2026-12-26 : place de marché des sociétés de bourse : plusieurs vendeurs, taux ferme, abonnement, pas de frais client (DEC-134 à DEC-138) ; communiqués déposés par les acteurs du marché et validés par la société qui les dépose (DEC-139) ; prises fermes seulement, totalité ou minimum (DEC-140). Le sondage d'avant séance devient un service à part, réservé à des partenaires privilégiés (DEC-141).

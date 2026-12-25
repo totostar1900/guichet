@@ -27,8 +27,9 @@ FONT = 'ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif
 # mot-clé du nom de couloir -> (clé de couleur, nom court, icône)
 ROLES = [("trésor", "tresor", "Trésor / BEAC", "bank"), ("svt", "svt", "SVT", "gavel"),
          ("société", "sdb", "Soc. de bourse", "briefcase"), ("plateforme", "pf", "Plateforme", "shield"),
-         ("desk", "desk", "Desk", "eye"), ("client", "client", "Client", "user")]
-COULEURS = {"tresor": "#2f66c8", "sdb": "#b8740a", "pf": "#5b4bc4", "desk": "#5a6573", "client": "#12847f", "svt": "#b8435c"}
+         ("desk", "desk", "Desk", "eye"), ("client", "client", "Client", "user"),
+         ("partenaire", "part", "Partenaire", "star")]
+COULEURS = {"tresor": "#2f66c8", "sdb": "#b8740a", "pf": "#5b4bc4", "desk": "#5a6573", "client": "#12847f", "svt": "#b8435c", "part": "#a8329a"}
 
 ICONES = {
     "doc": "M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h7",
@@ -46,6 +47,7 @@ ICONES = {
     "ban": "M12 4a8 8 0 100 16 8 8 0 000-16z M6 6l12 12",
     "pen": "M4 20l1-5L16 4l4 4L9 19z M14 6l4 4",
     "box": "M4 8l8-4 8 4v9l-8 4-8-4z M4 8l8 4 8-4 M12 12v9",
+    "star": "M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",
     "scale": "M12 4v16 M6 20h12 M5 8h14 M5 8l-2 6a3 3 0 006 0z M19 8l-2 6a3 3 0 006 0z",
 }
 
@@ -332,6 +334,26 @@ def reglement():
     return s
 
 
+def sondage():
+    s = Schema("sondage", "Le sondage d'avant séance : un partenaire sonde une ligne, le public simule sa participation",
+               ["Partenaire privilégié", "Plateforme", "Desk", "Clients"], 6,
+               [("Préparer", 0, 0), ("Ouvrir", 1, 1), ("Répondre", 2, 3), ("Lire", 4, 4), ("Après", 5, 5)])
+    s.boite("a", 0, 0, "Compose la ligne à sonder : OTA ou BTA, pays, ligne, rendement visé, date et taille de l'opération", 1, delai="avant l'annonce", ico="pen")
+    s.boite("b", 1, 1, "Contrôle la fiche, la marque « simulation » et ouvre le sondage dans son espace", 2, "auto", delai="immédiat", ico="shield")
+    s.boite("c", 2, 1, "Peut suspendre un sondage, avec motif [à confirmer]", 3, delai="à tout moment", ico="ban")
+    s.boite("d", 3, 2, "Voient la ligne ; disent rendement demandé ± marge, date ± marge, montants ; ou passent", 4, ico="user")
+    s.boite("e", 1, 3, "Retient chaque intention (horodatée, modifiable) ; rien n'engage, rien ne se signe", 5, "auto", ico="doc")
+    s.boite("f", 1, 4, "Agrège : combien de clients, pour quels montants, à chaque rendement et chaque date", 6, "auto", ico="scale")
+    s.boite("g", 0, 4, "Lit la demande agrégée, sans les noms ; ajuste sa ligne", 7, ico="eye")
+    s.boite("h", 0, 5, "Pousse sa ligne vers le Trésor ou renonce", 8, ico="send")
+    s.boite("i", 1, 5, "Conserve les intentions pour un usage ultérieur", 9, "auto", ico="box")
+    s.boite("j", 3, 5, "Prévenu si une séance correspond ; confirme alors un ordre ferme", None, "variant", "à décider", ico="check")
+    for a, b in [("a", "b"), ("b", "c"), ("b", "d"), ("d", "e"), ("e", "f"), ("f", "g"), ("g", "h"), ("f", "i")]:
+        s.fleche(a, b)
+    s.fleche("i", "j", style="dashed")
+    return s
+
+
 class Chrono:
     """Une frise d'échéances (pas à l'échelle) : un jalon, qui le tient, sa contrainte."""
     nom = "chronologie"
@@ -391,7 +413,7 @@ def chrono():
     return Chrono()
 
 
-SCHEMAS = [communique, annonce, argent, reglement, chrono]
+SCHEMAS = [communique, annonce, argent, reglement, chrono, sondage]
 
 if __name__ == "__main__":
     os.makedirs(SORTIE, exist_ok=True)

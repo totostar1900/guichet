@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1216 860" width="1216" height="860" role="img" aria-label="Le sondage d'avant séance : un partenaire sonde une ligne, le public simule sa participation">
+<style>.sv-bg{fill:var(--sv-bg,#fbfaf6)}
+.sv-t{font:13.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink,#1d1b17)}
+.sv-tag{font:700 10.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-warn,#a24b00);letter-spacing:.05em}
+.sv-lab{font:700 12.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-on,#fff)}
+.sv-bart{font:700 10.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-on,#fff);letter-spacing:.04em}
+.sv-headt{font:700 12px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a);letter-spacing:.03em}
+.sv-head{fill:var(--sv-head,#e9e5da)}
+.sv-box{fill:var(--sv-box,#fff);stroke:var(--sv-stroke,#b9b2a2);stroke-width:1.3}
+.sv-auto{stroke-width:2.4}
+.sv-var{fill:var(--sv-var,#fff6e5);stroke:var(--sv-warn,#a24b00);stroke-dasharray:6 4;stroke-width:1.8}
+.sv-money{stroke:var(--sv-money,#1a8f4c);stroke-width:2.6}
+.sv-numc{fill:var(--sv-on,#fff)}
+.sv-num{font:800 11.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sv-ar{fill:none;stroke:var(--sv-ink2,#58534a);stroke-width:1.6}
+.sv-arm{fill:none;stroke:var(--sv-money,#1a8f4c);stroke-width:4.2;stroke-linejoin:round}
+.sv-ard{stroke-dasharray:5 4}
+.sv-arl{font:italic 600 11.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a)}
+.sv-arlm{font:italic 700 11.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-money,#1a8f4c)}
+.sv-pill{fill:var(--sv-bg,#fbfaf6);stroke:none}
+.sv-chip{fill:var(--sv-chip,#efece4);stroke:none}
+.sv-chipt{font:600 11px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a)}
+.sv-leg{font:12px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--sv-ink2,#58534a)}
+.sv-ico{fill:none;stroke:var(--sv-on,#fff);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sv-icoi{fill:none;stroke:var(--sv-ink2,#58534a);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sv-c-tresor{fill:var(--sv-r-tresor,#2f66c8)} .sv-s-tresor{stroke:var(--sv-r-tresor,#2f66c8)}
+.sv-c-sdb{fill:var(--sv-r-sdb,#b8740a)} .sv-s-sdb{stroke:var(--sv-r-sdb,#b8740a)}
+.sv-c-pf{fill:var(--sv-r-pf,#5b4bc4)} .sv-s-pf{stroke:var(--sv-r-pf,#5b4bc4)}
+.sv-c-desk{fill:var(--sv-r-desk,#5a6573)} .sv-s-desk{stroke:var(--sv-r-desk,#5a6573)}
+.sv-c-client{fill:var(--sv-r-client,#12847f)} .sv-s-client{stroke:var(--sv-r-client,#12847f)}
+.sv-c-svt{fill:var(--sv-r-svt,#b8435c)} .sv-s-svt{stroke:var(--sv-r-svt,#b8435c)}
+.sv-c-part{fill:var(--sv-r-part,#a8329a)} .sv-s-part{stroke:var(--sv-r-part,#a8329a)}
+.sv-w-tresor{fill:var(--sv-r-tresor,#2f66c8);fill-opacity:.1}
+.sv-w-sdb{fill:var(--sv-r-sdb,#b8740a);fill-opacity:.1}
+.sv-w-pf{fill:var(--sv-r-pf,#5b4bc4);fill-opacity:.1}
+.sv-w-desk{fill:var(--sv-r-desk,#5a6573);fill-opacity:.1}
+.sv-w-client{fill:var(--sv-r-client,#12847f);fill-opacity:.1}
+.sv-w-svt{fill:var(--sv-r-svt,#b8435c);fill-opacity:.1}
+.sv-w-part{fill:var(--sv-r-part,#a8329a);fill-opacity:.1}</style>
+<defs><marker id="ar-sondage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--sv-ink2,#58534a)"/></marker><marker id="am-sondage" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--sv-money,#1a8f4c)"/></marker></defs>
+<rect class="sv-bg" width="1216" height="860"/>
+<rect class="sv-head" x="112" y="0" width="1104" height="28" rx="5"/>
+<text class="sv-headt" x="206.0" y="18.0" text-anchor="middle">PRÉPARER</text>
+<text class="sv-headt" x="390.0" y="18.0" text-anchor="middle">OUVRIR</text>
+<line x1="298.0" y1="4" x2="298.0" y2="24" style="stroke:var(--sv-stroke,#b9b2a2)"/>
+<text class="sv-headt" x="666.0" y="18.0" text-anchor="middle">RÉPONDRE</text>
+<line x1="482.0" y1="4" x2="482.0" y2="24" style="stroke:var(--sv-stroke,#b9b2a2)"/>
+<text class="sv-headt" x="942.0" y="18.0" text-anchor="middle">LIRE</text>
+<line x1="850.0" y1="4" x2="850.0" y2="24" style="stroke:var(--sv-stroke,#b9b2a2)"/>
+<text class="sv-headt" x="1126.0" y="18.0" text-anchor="middle">APRÈS</text>
+<line x1="1034.0" y1="4" x2="1034.0" y2="24" style="stroke:var(--sv-stroke,#b9b2a2)"/>
+<rect class="sv-w-part" x="0" y="34" width="1216" height="217" rx="6"/>
+<rect class="sv-c-part" x="0" y="34" width="104" height="217" rx="6"/>
+<g transform="translate(10,112.0) scale(1.0)" class="sv-ico"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></g>
+<text class="sv-lab" x="10" y="148.0">Partenaire</text>
+<text class="sv-lab" x="10" y="163.0">privilégié</text>
+<rect class="sv-w-pf" x="0" y="254" width="1216" height="200" rx="6"/>
+<rect class="sv-c-pf" x="0" y="254" width="104" height="200" rx="6"/>
+<g transform="translate(10,323.5) scale(1.0)" class="sv-ico"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4"/></g>
+<text class="sv-lab" x="10" y="359.5">Plateforme</text>
+<rect class="sv-w-desk" x="0" y="457" width="1216" height="166" rx="6"/>
+<rect class="sv-c-desk" x="0" y="457" width="104" height="166" rx="6"/>
+<g transform="translate(10,509.5) scale(1.0)" class="sv-ico"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 9a3 3 0 100 6 3 3 0 000-6z"/></g>
+<text class="sv-lab" x="10" y="545.5">Desk</text>
+<rect class="sv-w-client" x="0" y="626" width="1216" height="187" rx="6"/>
+<rect class="sv-c-client" x="0" y="626" width="104" height="187" rx="6"/>
+<g transform="translate(10,689.0) scale(1.0)" class="sv-ico"><path d="M12 4a4 4 0 100 8 4 4 0 000-8z M4 20c0-4 4-6 8-6s8 2 8 6"/></g>
+<text class="sv-lab" x="10" y="725.0">Clients</text>
+<path class="sv-ar" d="M282,144.0 H298.0 V355.5 H314" marker-end="url(#ar-sondage)"/>
+<path class="sv-ar" d="M390.0,434.0 V480.0" marker-end="url(#ar-sondage)"/>
+<path class="sv-ar" d="M466,355.5 H482.0 V721.0 H498" marker-end="url(#ar-sondage)"/>
+<path class="sv-ar" d="M650,721.0 H666.0 V355.5 H682" marker-end="url(#ar-sondage)"/>
+<path class="sv-ar" d="M834,355.5 H866" marker-end="url(#ar-sondage)"/>
+<path class="sv-ar" d="M942.0,292.0 V199.0" marker-end="url(#ar-sondage)"/>
+<path class="sv-ar" d="M1018,144.0 H1050" marker-end="url(#ar-sondage)"/>
+<path class="sv-ar" d="M1018,355.5 H1050" marker-end="url(#ar-sondage)"/>
+<path class="sv-ar sv-ard" d="M1126.0,402.0 V657.5" marker-end="url(#ar-sondage)"/>
+<rect class="sv-box" x="130" y="57.0" width="152" height="174" rx="9"/>
+<path class="sv-c-part" d="M130,83.0 V66.0 a9,9 0 0 1 9,-9 H273 a9,9 0 0 1 9,9 V83.0 z"/>
+<circle class="sv-numc" cx="146" cy="70.0" r="10"/><text class="sv-num" x="146" y="74.0" text-anchor="middle" style="fill:var(--sv-r-part,#a8329a)">1</text>
+<text class="sv-bart" x="162" y="74.0">PARTENAIRE</text>
+<g transform="translate(258,61.0) scale(0.75)" class="sv-ico"><path d="M4 20l1-5L16 4l4 4L9 19z M14 6l4 4"/></g>
+<text class="sv-t" x="140" y="103.0">Compose la ligne à</text>
+<text class="sv-t" x="140" y="120.0">sonder : OTA ou</text>
+<text class="sv-t" x="140" y="137.0">BTA, pays, ligne,</text>
+<text class="sv-t" x="140" y="154.0">rendement visé,</text>
+<text class="sv-t" x="140" y="171.0">date et taille de</text>
+<text class="sv-t" x="140" y="188.0">l'opération</text>
+<rect class="sv-chip" x="138" y="202.0" width="125.5" height="21" rx="10.5"/>
+<g transform="translate(144,206.0) scale(0.5416666666666666)" class="sv-icoi"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v4l3 2"/></g>
+<text class="sv-chipt" x="162" y="216.5">avant l'annonce</text>
+<rect class="sv-box sv-auto sv-s-pf" x="314" y="277.0" width="152" height="157" rx="9"/>
+<path class="sv-c-pf" d="M314,303.0 V286.0 a9,9 0 0 1 9,-9 H457 a9,9 0 0 1 9,9 V303.0 z"/>
+<circle class="sv-numc" cx="330" cy="290.0" r="10"/><text class="sv-num" x="330" y="294.0" text-anchor="middle" style="fill:var(--sv-r-pf,#5b4bc4)">2</text>
+<text class="sv-bart" x="346" y="294.0">PLATEFORME</text>
+<g transform="translate(442,281.0) scale(0.75)" class="sv-ico"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4"/></g>
+<text class="sv-t" x="324" y="323.0">Contrôle la fiche,</text>
+<text class="sv-t" x="324" y="340.0">la marque «</text>
+<text class="sv-t" x="324" y="357.0">simulation » et</text>
+<text class="sv-t" x="324" y="374.0">ouvre le sondage</text>
+<text class="sv-t" x="324" y="391.0">dans son espace</text>
+<rect class="sv-chip" x="322" y="405.0" width="82.8" height="21" rx="10.5"/>
+<g transform="translate(328,409.0) scale(0.5416666666666666)" class="sv-icoi"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v4l3 2"/></g>
+<text class="sv-chipt" x="346" y="419.5">immédiat</text>
+<rect class="sv-box" x="314" y="480.0" width="152" height="123" rx="9"/>
+<path class="sv-c-desk" d="M314,506.0 V489.0 a9,9 0 0 1 9,-9 H457 a9,9 0 0 1 9,9 V506.0 z"/>
+<circle class="sv-numc" cx="330" cy="493.0" r="10"/><text class="sv-num" x="330" y="497.0" text-anchor="middle" style="fill:var(--sv-r-desk,#5a6573)">3</text>
+<text class="sv-bart" x="346" y="497.0">DESK</text>
+<g transform="translate(442,484.0) scale(0.75)" class="sv-ico"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M6 6l12 12"/></g>
+<text class="sv-t" x="324" y="526.0">Peut suspendre un</text>
+<text class="sv-t" x="324" y="543.0">sondage, avec motif</text>
+<text class="sv-t" x="324" y="560.0">[à confirmer]</text>
+<rect class="sv-chip" x="322" y="574.0" width="113.3" height="21" rx="10.5"/>
+<g transform="translate(328,578.0) scale(0.5416666666666666)" class="sv-icoi"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v4l3 2"/></g>
+<text class="sv-chipt" x="346" y="588.5">à tout moment</text>
+<rect class="sv-box" x="498" y="649.0" width="152" height="144" rx="9"/>
+<path class="sv-c-client" d="M498,675.0 V658.0 a9,9 0 0 1 9,-9 H641 a9,9 0 0 1 9,9 V675.0 z"/>
+<circle class="sv-numc" cx="514" cy="662.0" r="10"/><text class="sv-num" x="514" y="666.0" text-anchor="middle" style="fill:var(--sv-r-client,#12847f)">4</text>
+<text class="sv-bart" x="530" y="666.0">CLIENT</text>
+<g transform="translate(626,653.0) scale(0.75)" class="sv-ico"><path d="M12 4a4 4 0 100 8 4 4 0 000-8z M4 20c0-4 4-6 8-6s8 2 8 6"/></g>
+<text class="sv-t" x="508" y="695.0">Voient la ligne ;</text>
+<text class="sv-t" x="508" y="712.0">disent rendement</text>
+<text class="sv-t" x="508" y="729.0">demandé ± marge,</text>
+<text class="sv-t" x="508" y="746.0">date ± marge,</text>
+<text class="sv-t" x="508" y="763.0">montants ; ou</text>
+<text class="sv-t" x="508" y="780.0">passent</text>
+<rect class="sv-box sv-auto sv-s-pf" x="682" y="283.5" width="152" height="144" rx="9"/>
+<path class="sv-c-pf" d="M682,309.5 V292.5 a9,9 0 0 1 9,-9 H825 a9,9 0 0 1 9,9 V309.5 z"/>
+<circle class="sv-numc" cx="698" cy="296.5" r="10"/><text class="sv-num" x="698" y="300.5" text-anchor="middle" style="fill:var(--sv-r-pf,#5b4bc4)">5</text>
+<text class="sv-bart" x="714" y="300.5">PLATEFORME</text>
+<g transform="translate(810,287.5) scale(0.75)" class="sv-ico"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h7"/></g>
+<text class="sv-t" x="692" y="329.5">Retient chaque</text>
+<text class="sv-t" x="692" y="346.5">intention</text>
+<text class="sv-t" x="692" y="363.5">(horodatée,</text>
+<text class="sv-t" x="692" y="380.5">modifiable) ; rien</text>
+<text class="sv-t" x="692" y="397.5">n'engage, rien ne</text>
+<text class="sv-t" x="692" y="414.5">se signe</text>
+<rect class="sv-box sv-auto sv-s-pf" x="866" y="292.0" width="152" height="127" rx="9"/>
+<path class="sv-c-pf" d="M866,318.0 V301.0 a9,9 0 0 1 9,-9 H1009 a9,9 0 0 1 9,9 V318.0 z"/>
+<circle class="sv-numc" cx="882" cy="305.0" r="10"/><text class="sv-num" x="882" y="309.0" text-anchor="middle" style="fill:var(--sv-r-pf,#5b4bc4)">6</text>
+<text class="sv-bart" x="898" y="309.0">PLATEFORME</text>
+<g transform="translate(994,296.0) scale(0.75)" class="sv-ico"><path d="M12 4v16 M6 20h12 M5 8h14 M5 8l-2 6a3 3 0 006 0z M19 8l-2 6a3 3 0 006 0z"/></g>
+<text class="sv-t" x="876" y="338.0">Agrège : combien de</text>
+<text class="sv-t" x="876" y="355.0">clients, pour quels</text>
+<text class="sv-t" x="876" y="372.0">montants, à chaque</text>
+<text class="sv-t" x="876" y="389.0">rendement et chaque</text>
+<text class="sv-t" x="876" y="406.0">date</text>
+<rect class="sv-box" x="866" y="89.0" width="152" height="110" rx="9"/>
+<path class="sv-c-part" d="M866,115.0 V98.0 a9,9 0 0 1 9,-9 H1009 a9,9 0 0 1 9,9 V115.0 z"/>
+<circle class="sv-numc" cx="882" cy="102.0" r="10"/><text class="sv-num" x="882" y="106.0" text-anchor="middle" style="fill:var(--sv-r-part,#a8329a)">7</text>
+<text class="sv-bart" x="898" y="106.0">PARTENAIRE</text>
+<g transform="translate(994,93.0) scale(0.75)" class="sv-ico"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 9a3 3 0 100 6 3 3 0 000-6z"/></g>
+<text class="sv-t" x="876" y="135.0">Lit la demande</text>
+<text class="sv-t" x="876" y="152.0">agrégée, sans les</text>
+<text class="sv-t" x="876" y="169.0">noms ; ajuste sa</text>
+<text class="sv-t" x="876" y="186.0">ligne</text>
+<rect class="sv-box" x="1050" y="97.5" width="152" height="93" rx="9"/>
+<path class="sv-c-part" d="M1050,123.5 V106.5 a9,9 0 0 1 9,-9 H1193 a9,9 0 0 1 9,9 V123.5 z"/>
+<circle class="sv-numc" cx="1066" cy="110.5" r="10"/><text class="sv-num" x="1066" y="114.5" text-anchor="middle" style="fill:var(--sv-r-part,#a8329a)">8</text>
+<text class="sv-bart" x="1082" y="114.5">PARTENAIRE</text>
+<g transform="translate(1178,101.5) scale(0.75)" class="sv-ico"><path d="M3 11l18-8-8 18-2-8z"/></g>
+<text class="sv-t" x="1060" y="143.5">Pousse sa ligne</text>
+<text class="sv-t" x="1060" y="160.5">vers le Trésor ou</text>
+<text class="sv-t" x="1060" y="177.5">renonce</text>
+<rect class="sv-box sv-auto sv-s-pf" x="1050" y="309.0" width="152" height="93" rx="9"/>
+<path class="sv-c-pf" d="M1050,335.0 V318.0 a9,9 0 0 1 9,-9 H1193 a9,9 0 0 1 9,9 V335.0 z"/>
+<circle class="sv-numc" cx="1066" cy="322.0" r="10"/><text class="sv-num" x="1066" y="326.0" text-anchor="middle" style="fill:var(--sv-r-pf,#5b4bc4)">9</text>
+<text class="sv-bart" x="1082" y="326.0">PLATEFORME</text>
+<g transform="translate(1178,313.0) scale(0.75)" class="sv-ico"><path d="M4 8l8-4 8 4v9l-8 4-8-4z M4 8l8 4 8-4 M12 12v9"/></g>
+<text class="sv-t" x="1060" y="355.0">Conserve les</text>
+<text class="sv-t" x="1060" y="372.0">intentions pour un</text>
+<text class="sv-t" x="1060" y="389.0">usage ultérieur</text>
+<rect class="sv-box sv-var" x="1050" y="657.5" width="152" height="127" rx="9"/>
+<path class="sv-c-client" d="M1050,683.5 V666.5 a9,9 0 0 1 9,-9 H1193 a9,9 0 0 1 9,9 V683.5 z"/>
+<text class="sv-bart" x="1060" y="674.5">CLIENT</text>
+<g transform="translate(1178,661.5) scale(0.75)" class="sv-ico"><path d="M4 12l5 5L20 6"/></g>
+<text class="sv-tag" x="1060" y="703.5">À DÉCIDER</text>
+<text class="sv-t" x="1060" y="720.5">Prévenu si une</text>
+<text class="sv-t" x="1060" y="737.5">séance correspond ;</text>
+<text class="sv-t" x="1060" y="754.5">confirme alors un</text>
+<text class="sv-t" x="1060" y="771.5">ordre ferme</text>
+<line x1="130" y1="838" x2="164" y2="838" class="sv-ar" marker-end="url(#ar-sondage)"/><text class="sv-leg" x="174" y="842">information, document</text>
+<line x1="330" y1="838" x2="364" y2="838" class="sv-arm" marker-end="url(#am-sondage)"/><text class="sv-leg" x="376" y="842">argent</text>
+<rect x="446" y="830" width="22" height="16" rx="4" class="sv-box sv-auto sv-s-pf"/><text class="sv-leg" x="476" y="842">fait par la plateforme</text>
+<rect x="636" y="830" width="22" height="16" rx="4" class="sv-box sv-var"/><text class="sv-leg" x="666" y="842">variante non décidée</text>
+</svg>

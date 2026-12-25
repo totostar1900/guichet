@@ -32,7 +32,7 @@ else:
 PLAN = [
     ("Vue d'ensemble", [
         ("index", "README.md", "Plan du dossier"),
-        ("points-ouverts", "points-ouverts.md", "Points ouverts (51)"),
+        ("points-ouverts", "points-ouverts.md", "Points ouverts (56)"),
     ]),
     ("La cible", [
         ("cdc", "cible/cahier-des-charges.md", "Cahier des charges"),
@@ -51,7 +51,7 @@ PLAN = [
         ("desk-m-z", "existant/desk-M-Z.md", "Écrans du desk, M à Z"),
     ]),
     ("Les décisions", [
-        ("journal", "decisions/journal.md", "Journal des décisions (140)"),
+        ("journal", "decisions/journal.md", "Journal des décisions (141)"),
     ]),
     ("La recette", [
         ("recette-1-3", "recette/informer-eduquer-outils.md", "Informer, éduquer, outils"),
@@ -66,6 +66,7 @@ PLAN = [
         ("communiques", "annexes/communiques-du-tresor.md", "Les communiqués d'annonce (OTA, BTA)"),
         ("adjudication", "annexes/adjudication-de-bout-en-bout.md", "L'adjudication de bout en bout"),
         ("procedure-sgi", "annexes/procedure-adjudication-sgi.md", "Procédure cible : sociétés de bourse, workflow"),
+    ("sondage", "annexes/sondage-avant-seance.md", "Le sondage d'avant séance (service à part)"),
         ("glossaire", "annexes/glossaire.md", "Glossaire (90 termes)"),
     ]),
     ("Référence générée du code", [
@@ -135,13 +136,15 @@ for groupe, liste in PLAN:
             base = re.sub(r"-\d+\.jpg$", "", src)
             jpg = base64.b64encode(open(os.path.join(RACINE, _dossier, src), "rb").read()).decode()
             img = f'<img alt="{alt}" src="data:image/jpeg;base64,{jpg}" loading="lazy">'
-            if not src.endswith("-1.jpg"):      # page suivante : le PDF est déjà porté par la page 1
-                return f'<figure class="piece">{img}<figcaption>{alt}</figcaption></figure>'
-            pdf = base64.b64encode(open(os.path.join(RACINE, _dossier, base + ".pdf"), "rb").read()).decode()
+            cl = "piece mobile" if "mobile" in src else "piece"
+            pdf_chemin = os.path.join(RACINE, _dossier, base + ".pdf")
+            if not src.endswith("-1.jpg") or not os.path.exists(pdf_chemin):   # une capture, ou la page suivante d'un PDF
+                return f'<figure class="{cl}">{img}<figcaption>{alt}</figcaption></figure>'
+            pdf = base64.b64encode(open(pdf_chemin, "rb").read()).decode()
             nom = os.path.basename(base) + ".pdf"
-            return (f'<figure class="piece"><a download="{nom}" href="data:application/pdf;base64,{pdf}" title="Télécharger le PDF">{img}</a>'
+            return (f'<figure class="{cl}"><a download="{nom}" href="data:application/pdf;base64,{pdf}" title="Télécharger le PDF">{img}</a>'
                     f'<figcaption>{alt} · cliquer sur l\'image pour télécharger le PDF</figcaption></figure>')
-        corps = re.sub(r'<p><img alt="([^"]*)" src="(communiques/[^"]+\.jpg)" ?/></p>', une_piece, corps)
+        corps = re.sub(r'<p><img alt="([^"]*)" src="((?:communiques|sondage)/[^"]+\.jpg)" ?/></p>', une_piece, corps)
         corps = re.sub(r"<table>", '<div class="tbl"><table>', corps)
         corps = re.sub(r"</table>", "</table></div>", corps)
         corps = RE_TAG.sub(lambda m: f'<span class="tag t-{TAG_CLASSE[m.group(1)]}">{m.group(1)}</span>', corps)
