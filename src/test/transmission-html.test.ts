@@ -32,3 +32,23 @@ describe("dossier HTML : le plan couvre tous les fichiers", () => {
     expect(readFileSync(join(process.cwd(), ".gitignore"), "utf8")).toMatch(/^\.mesure\/$/m);
   });
 });
+
+describe("dossier HTML : les schémas", () => {
+  const dossier = join(RACINE, "annexes", "schemas");
+  const svgs = readdirSync(dossier).filter((n) => n.endsWith(".svg"));
+  const textes = mds(RACINE).map((f) => readFileSync(join(RACINE, f), "utf8")).join("\n");
+
+  it("chaque image d'un document existe", () => {
+    const cites = [...textes.matchAll(/!\[[^\]]*\]\(schemas\/([\w-]+\.svg)\)/g)].map((m) => m[1]);
+    expect(cites.filter((n) => !svgs.includes(n))).toEqual([]);
+  });
+  it("chaque schéma est cité par un document", () => {
+    expect(svgs.filter((n) => !textes.includes(`schemas/${n}`))).toEqual([]);
+  });
+  it("un schéma s'ouvre seul : les couleurs ont une valeur de repli", () => {
+    for (const n of svgs) {
+      const svg = readFileSync(join(dossier, n), "utf8");
+      expect(svg.match(/var\(--sv-[\w-]+\)/g) ?? [], n).toEqual([]);
+    }
+  });
+});

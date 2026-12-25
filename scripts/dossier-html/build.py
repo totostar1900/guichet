@@ -31,7 +31,7 @@ else:
 PLAN = [
     ("Vue d'ensemble", [
         ("index", "README.md", "Plan du dossier"),
-        ("points-ouverts", "points-ouverts.md", "Points ouverts (48)"),
+        ("points-ouverts", "points-ouverts.md", "Points ouverts (50)"),
     ]),
     ("La cible", [
         ("cdc", "cible/cahier-des-charges.md", "Cahier des charges"),
@@ -50,7 +50,7 @@ PLAN = [
         ("desk-m-z", "existant/desk-M-Z.md", "Écrans du desk, M à Z"),
     ]),
     ("Les décisions", [
-        ("journal", "decisions/journal.md", "Journal des décisions (138)"),
+        ("journal", "decisions/journal.md", "Journal des décisions (139)"),
     ]),
     ("La recette", [
         ("recette-1-3", "recette/informer-eduquer-outils.md", "Informer, éduquer, outils"),
@@ -62,8 +62,9 @@ PLAN = [
         ("exploitation", "exploitation/exploitation.md", "Exploitation et runbook"),
     ]),
     ("Annexes", [
+        ("communiques", "annexes/communiques-du-tresor.md", "Les communiqués d'annonce (OTA, BTA)"),
         ("adjudication", "annexes/adjudication-de-bout-en-bout.md", "L'adjudication de bout en bout"),
-        ("procedure-sgi", "annexes/procedure-adjudication-sgi.md", "Procédure avec les SGI et rôle de la plateforme"),
+        ("procedure-sgi", "annexes/procedure-adjudication-sgi.md", "Procédure cible : sociétés de bourse, workflow"),
         ("glossaire", "annexes/glossaire.md", "Glossaire (90 termes)"),
     ]),
     ("Référence générée du code", [
@@ -77,13 +78,13 @@ PLAN = [
 ]
 
 chemin_vers_id = {chemin: i for _, docs in PLAN for i, chemin, _ in docs}
-TAGS = "IMPLÉMENTÉ|PARTIEL|SIMULÉ|HYPOTHÈSE|INCONNU|DÉCIDÉ|PROPOSÉ|ENVISAGÉ|REVENU SUR|INTERPRÉTÉ|RÉEL|DÉMO|DÉFINITION DU PRODUIT|EXPLICATION TIRÉE DU CODE|À FAIRE VALIDER PAR LA CONFORMITÉ"
+TAGS = "IMPLÉMENTÉ|PARTIEL|SIMULÉ|HYPOTHÈSE|INCONNU|DÉCIDÉ|PROPOSÉ|ENVISAGÉ|REVENU SUR|INTERPRÉTÉ|OBSERVÉ|À VÉRIFIER|RÉEL|DÉMO|DÉFINITION DU PRODUIT|EXPLICATION TIRÉE DU CODE|À FAIRE VALIDER PAR LA CONFORMITÉ"
 RE_TAG = re.compile(r"\[(" + TAGS + r")\]")
 TAG_CLASSE = {
     "IMPLÉMENTÉ": "ok", "RÉEL": "ok", "DÉCIDÉ": "ok", "DÉFINITION DU PRODUIT": "ok",
     "PARTIEL": "mid", "PROPOSÉ": "mid", "INTERPRÉTÉ": "mid", "EXPLICATION TIRÉE DU CODE": "mid",
     "SIMULÉ": "warn", "DÉMO": "warn", "HYPOTHÈSE": "warn", "ENVISAGÉ": "warn", "REVENU SUR": "warn",
-    "INCONNU": "bad", "À FAIRE VALIDER PAR LA CONFORMITÉ": "bad",
+    "OBSERVÉ": "ok", "À VÉRIFIER": "warn", "INCONNU": "bad", "À FAIRE VALIDER PAR LA CONFORMITÉ": "bad",
 }
 
 
@@ -123,6 +124,11 @@ for groupe, liste in PLAN:
         titre = re.search(r"^# (.+)$", brut, re.M)
         titre = titre.group(1).strip() if titre else libelle
         corps = reecrire_liens(corps, posixpath.dirname(chemin))
+        def un_schema(m, _dossier=posixpath.dirname(chemin)):
+            alt, src = m.group(1), m.group(2)
+            svg = open(os.path.join(RACINE, _dossier, src), encoding="utf-8").read().strip()
+            return f'<figure class="schema">{svg}<figcaption>{alt}</figcaption></figure>'
+        corps = re.sub(r'<p><img alt="([^"]*)" src="(schemas/[^"]+\.svg)" ?/></p>', un_schema, corps)
         corps = re.sub(r"<table>", '<div class="tbl"><table>', corps)
         corps = re.sub(r"</table>", "</table></div>", corps)
         corps = RE_TAG.sub(lambda m: f'<span class="tag t-{TAG_CLASSE[m.group(1)]}">{m.group(1)}</span>', corps)

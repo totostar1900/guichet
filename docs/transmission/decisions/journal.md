@@ -1496,6 +1496,15 @@ Preuve : `docs/transmission/entretien/notes.md`
 Certitude : [DÉCIDÉ]
 Preuve : `docs/transmission/entretien/notes.md`
 
+### DEC-139 — Les communiqués d'annonce sont déposés par les acteurs du marché, lus, validés par la société qui les dépose, et archivés
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026, avec cinq communiqués joints)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Décision : aucune entité ne centralise les communiqués du Trésor ; la plateforme ouvre ses portes aux acteurs du marché, qui y déposent leurs communiqués, de préférence en PDF, ou à la main ; chaque PDF est lu et retranscrit, validé par la société de bourse qui le dépose avant publication, et archivé ; le desk ne valide pas en temps réel, mais peut retirer un communiqué dont il constate une erreur. Une publication se fait pour un OTA ou un BTA, avec une ou plusieurs lignes, éventuellement par abondement.
+- État : [DÉCIDÉ]
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
 ## Chronologie courte
 
 - 2026-09-14 : socle (offres, intentions, desk, KYC, documents, WhatsApp, marché secondaire, ingestion du bulletin de la cote) en une journée de 25 commits (DEC-001, DEC-057, DEC-058, DEC-117).
@@ -1563,4 +1572,4 @@ Preuve : `docs/transmission/entretien/notes.md`
 - **Production** : aucune donnée de production, aucun client, aucune clé n'a été lu ; l'état de la mise en ligne au 2026-12-13 est donc inconnu.
 - **Décisions orales non écrites** : les décisions du propriétaire absentes des commits, commentaires et skills ne peuvent pas apparaître ici ; les dates et mots rapportés sont ceux des sources.
 - **Corps de commit des 1 600 commits** : parcourus par sujets (tous), par corps pour environ 150 d'entre eux choisis sur motifs de décision.
-- 2026-12-26 : place de marché des sociétés de bourse : plusieurs vendeurs, taux ferme, abonnement, pas de frais client (DEC-134 à DEC-138).
+- 2026-12-26 : place de marché des sociétés de bourse : plusieurs vendeurs, taux ferme, abonnement, pas de frais client (DEC-134 à DEC-138) ; communiqués déposés par les acteurs du marché et validés par la société qui les dépose (DEC-139).

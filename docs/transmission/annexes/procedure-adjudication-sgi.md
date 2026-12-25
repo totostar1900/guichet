@@ -1,6 +1,6 @@
 # Procédure opérationnelle de l'adjudication, du communiqué à la livraison des titres : la place de marché des sociétés de bourse
 
-> **Annexe du dossier de transmission, mise à jour le 26 décembre 2026 après les réponses du propriétaire** (`../entretien/notes.md`, bloc 5 ; `../decisions/journal.md`, DEC-134 à DEC-138). Elle décrit la procédure **cible** d'une adjudication quand **plusieurs sociétés de bourse** publient sur la plateforme leurs annonces de participation, de la publication du communiqué à la livraison des titres : étapes, parcours de l'ordre, approbations, parcours de l'argent, documents, échanges, délais, et **rôle du desk**. Elle complète `adjudication-de-bout-en-bout.md`, qui décrit le service **tel que le prototype le fait**, avec la maison pour seule intermédiaire.
+> **Annexe du dossier de transmission, mise à jour le 26 décembre 2026 après les réponses du propriétaire** (`../entretien/notes.md`, bloc 5 ; `../decisions/journal.md`, DEC-134 à DEC-139). Elle décrit la procédure **cible** d'une adjudication quand **plusieurs sociétés de bourse** publient sur la plateforme leurs annonces de participation, de la publication du communiqué à la livraison des titres : étapes, parcours de l'ordre, approbations, parcours de l'argent, documents, échanges, délais, et **rôle du desk**. Elle complète `communiques-du-tresor.md` (les communiqués eux-mêmes) et `adjudication-de-bout-en-bout.md`, qui décrit le service **tel que le prototype le fait**, avec la maison pour seule intermédiaire.
 >
 > **Marques.** **[DÉCIDÉ]** : dit par le propriétaire. **[INTERPRÉTÉ]** : lecture de l'auteur d'une réponse du propriétaire. **[PROPOSÉ]** : proposition de l'auteur du dossier, à valider. **[INCONNU]** : réponse manquante, reprise en section 11. **[IMPLÉMENTÉ]** : présent dans le prototype. Rien ici ne tient lieu d'avis juridique. Rien de ce que la maison perçoit d'un partenaire n'y est écrit ; les montants d'abonnement, s'il y en a, sont dans le fichier confidentiel hors dépôt.
 >
@@ -43,36 +43,88 @@ Retour à l'[index](../README.md).
 | **Teneur de compte, dépositaire** | inscrit les titres, confirme le règlement-livraison | [INCONNU] |
 | **Conformité, COSUMAF** | agrément des sociétés, démarchage, lutte contre le blanchiment, conservation | [INCONNU] ; consultation non prévue (DEC-138) |
 
-## 3. Vue globale
+## 3. Vue globale : le workflow, rôle par rôle
 
-```
- TRÉSOR/BEAC          SOCIÉTÉ DE BOURSE (pro)          PLATEFORME / DESK             INVESTISSEUR           SVT
- ───────────          ───────────────────────          ─────────────────             ────────────           ───
- communiqué ─────────► lit, décide de participer
-                       publie son annonce ──────────► vérifie la cohérence ─────────► voit TOUTES les
-                       (taux ferme, décote,           (taux, décote, actuariel)       annonces d'une séance,
-                        actuariel, conditions)        publie                          trie et compare lui-même
-                                                                                      exprime son intérêt
-                                                      ◄──────────────────────────────┘
-                                                      le client CHOISIT de partager son dossier
-                       ◄──── demande (identité + dossier + montant + taux accepté) ───┘     [anonymat levé ici]
-                       accepte le client, ouvre le compte-titres
-                       ──── réponse ───────────────► statut visible ───────────────► ordre signé
-                       ◄──── ordre signé ───────────────────────────────────────────┘
-                                                                                      paiement DIRECT à la société
-                       encaisse
-                       groupe les ordres, bordereau ──────────────────────────────────────────────────► reçoit
-                                                                                                         dépose à la séance
-                                                                                                         ◄── résultats
-                       ◄───────────────────────────────────────────────────────────── résultats ◄───────┘
-                       alloue ses clients ──► résultats ─► avis ───────────────────► servi / non servi
-                       règle le SVT ───────────────────────────────────────────────────────────────────► livre
-                       inscrit les titres au compte du client
-                       confirme ───────────────────► position, avis ───────────────► titres reçus
-                       restitue le trop-perçu, s'il y en a
-```
+Cinq schémas, lus **de gauche à droite**, **un couloir par rôle**. Les numéros renvoient aux tableaux qui suivent chaque schéma. Les boîtes à **bord vert** sont faites **par la plateforme** ; celles à **bord orange pointillé** sont des **variantes non décidées** (variante E, § 9.7). Les délais cités viennent de cinq communiqués réels (`communiques-du-tresor.md`).
 
 **Les six temps.** (1) Accréditation, une fois. (2) Communiqué et annonces. (3) Intérêt, partage de dossier. (4) Ordre et paiement. (5) Séance et résultats. (6) Règlement-livraison et vie du titre.
+
+### 3.1 Les échéances d'une séance
+
+![Les échéances d'une séance, du communiqué à la remise des titres](schemas/chronologie.svg)
+
+*Pas à l'échelle. S est le jour de la séance ; V la date de valeur. Dans les cinq pièces lues, V = S + 2 jours calendaires, avant 15 h ; les résultats tombent le jour de S, avant 15 h ; l'heure limite de souscription est de 10 h ou 12 h, ou n'est pas écrite.*
+
+### 3.2 Publier un communiqué
+
+![Publier un communiqué d'annonce sur la plateforme](schemas/communique.svg)
+
+| N° | Qui | Ce qui se passe | Contrainte |
+|---|---|---|---|
+| 1 | Trésor ou BEAC | publie le communiqué : PDF signé, cacheté, numéroté ; **aucune entité ne les centralise** | 3 à 6 jours avant la séance |
+| 2 | Société de bourse | récupère le PDF et le **dépose** (ou saisit à la main) | le jour même |
+| 3 | Plateforme | **lit** le PDF (des scans) et propose la retranscription, **chaque champ avec sa confiance** | minutes |
+| 4 | Société de bourse | **relit contre le PDF** affiché à côté, corrige, complète, **valide** : la validation **l'engage** | avant l'heure de clôture |
+| 5 | Plateforme | **contrôles de cohérence** (§ phase 1a), détection d'un doublon ; si écart, **renvoi à l'étape 4** ; sinon **publie** et **archive** le PDF | immédiat |
+| 6 | Société de bourse | publie ses **annonces** sur ce communiqué (§ 3.3) | après publication |
+| 7 | Desk | **ne valide pas en temps réel** ; surveille ; **peut retirer** un communiqué erroné, avec motif, et avertit les clients concernés | à tout moment |
+| 8 | Clients | lisent dates, heures limites, SVT ; le PDF source reste consultable | |
+
+### 3.3 De l'annonce de la société à l'ordre signé
+
+![De l'annonce de la société à l'ordre signé](schemas/annonce.svg)
+
+| N° | Qui | Ce qui se passe | Contrainte |
+|---|---|---|---|
+| 1 | Société de bourse | publie son **annonce** : taux ferme, décote, taux actuariel, minimum, heures limites, SVT utilisé | heure limite de la société **avant** celle du communiqué |
+| 2 | Plateforme | vérifie la **cohérence** (taux, décote, taux actuariel, prix), publie sur la page de la séance | immédiat |
+| 3 | Desk | surveille ; peut **retirer** une annonce avec un motif | à tout moment |
+| 4 | Client | **compare, trie et classe lui-même** ; indique un montant, sans engagement | |
+| 5 | Client | remplit son **dossier une seule fois** ; **consent** à le partager avec la société choisie | KYC établi **avant** l'envoi des fonds |
+| 6 | Société de bourse | **accepte ou refuse** le client (motif, délai borné) ; ouvre son compte-titres | délai affiché |
+| 7 | Plateforme | affiche l'état : **déclaré par la société** | |
+| 8 | Client | **signe l'ordre** au PIN : montant, taux de l'annonce, plafond de dépense figé | avant la clôture |
+
+### 3.4 Les fonds, la clôture de la collecte, la soumission
+
+![Les fonds, la clôture de la collecte et la soumission à la séance](schemas/argent.svg)
+
+| N° | Qui | Ce qui se passe | Contrainte |
+|---|---|---|---|
+| 1 | Client | envoie ses fonds **à la société** (variante E : à la plateforme, qui les route) | **avant** l'heure limite ; l'heure exigée par le Trésor ou le SVT n'est écrite dans **aucune** des cinq pièces [INCONNU] |
+| 2 | Société de bourse | **confirme la réception**, avec sa pièce | |
+| 3 | Plateforme | **clôt la collecte** avant l'heure de la société ; affiche les états **déclarés** | séance moins quelques heures |
+| 4 | Société de bourse | groupe les ordres, établit le **bordereau**, le remet à **un SVT de la liste du communiqué** | avant l'heure limite du communiqué |
+| 5 | SVT | **dépose les ordres** à la séance | 10 h, 12 h ou heure non écrite |
+| 6 | Trésor ou BEAC | tient la séance, **adjuge**, annonce les résultats | avant 15 h le jour de la séance |
+
+### 3.5 Résultats, règlement-livraison, remise des titres
+
+![Résultats, règlement-livraison et remise des titres](schemas/reglement.svg)
+
+| N° | Qui | Ce qui se passe | Contrainte |
+|---|---|---|---|
+| 1 | Trésor ou BEAC | publie les **résultats** : taux ou prix servis, montants | S, avant 15 h |
+| 2 | SVT | **informe la société** de ce qui est servi | |
+| 3 | Société de bourse | **alloue ses clients** (prorata, arrondi à l'entier inférieur) et saisit le résultat de chaque ordre | entre S et V |
+| 4 | Plateforme | **contrôle** : servi au plus égal au demandé, coût au plus égal au plafond signé, cohérent avec le communiqué | immédiat |
+| 5 | Client | reçoit l'avis **servi / non servi** ; le non-servi est **restitué** | |
+| 6 | Société de bourse | à la **date de valeur**, règle le SVT ; les titres sont inscrits au nom du client | V, avant 15 h |
+| 7 | SVT | livre les titres, reçoit le règlement | V |
+| 8 | Société de bourse | **confirme** le règlement-livraison avec sa pièce | |
+| 9 | Plateforme | met à jour la **position**, l'ordre passe à **réglé**, envoie l'**avis d'opéré** | |
+| 10 | Client | **titres reçus** ; coupons et remboursement suivent | variante E : après cession |
+
+### 3.6 Le rôle de chacun : ce qu'il décide, ce qu'il engage, ce qu'il ne fait pas
+
+| Rôle | Il décide ou valide | Il engage | Il ne fait pas |
+|---|---|---|---|
+| **Trésor, BEAC** | l'émission, les volumes, les dates, les résultats | la signature du communiqué | ne publie pas sur la plateforme ; ne traite pas les clients |
+| **SVT** | dépose les ordres à la séance, reçoit le règlement, livre | ses obligations de spécialiste agréé | n'annonce pas de taux au client ; sa relation avec la plateforme est [INCONNU] |
+| **Société de bourse** | **valide la retranscription** du communiqué qu'elle dépose ; fixe son **taux ferme** ; **accepte ou refuse** un client ; alloue | l'exactitude de sa retranscription et de son annonce ; l'exécution, la livraison, la restitution | ne publie pas sans accréditation ; ne choisit pas un SVT hors de la liste du communiqué |
+| **Plateforme** | accrédite ; contrôle la cohérence ; archive le PDF et la preuve du consentement | la fidélité de la transmission, la disponibilité, la loyauté de l'affichage | ne valide pas le fond d'un communiqué ; ne fixe pas le taux d'une autre société ; n'exécute pas ; ne garde ni fonds ni titres (variante C) |
+| **Desk** | **retire** un communiqué ou une annonce erronés, avec motif ; modère après coup ; assiste le client | la motivation et la traçabilité de ses retraits | **ne valide pas en temps réel** ; ne classe pas ; ne conseille pas |
+| **Client** | choisit, compare, consent, signe, paie | l'exactitude de ses déclarations ; ses fonds | n'a pas à lire le PDF (il peut) |
 
 ## 4. Les phases en détail
 
@@ -86,15 +138,69 @@ Chaque phase dit : **qui**, **ce qui se passe**, **approbations**, **ordres**, *
 - **Documents :** dossier d'accréditation, contrat, annexe d'abonnement (montants : fichier confidentiel).
 - **Friction :** une seule fois ; c'est le prix de la confiance : « les sociétés autorisées par la plateforme ».
 
-### Phase 1 · Communiqué du Trésor et annonces des sociétés
+### Phase 1 · Le communiqué est publié, puis les sociétés annoncent
 
-- **Qui :** le Trésor ou la BEAC publie le communiqué ; chaque société poste son annonce ; le desk, qui est aussi publieur, poste les siennes (compte propre ou tiers).
+#### 1a · Publier le communiqué [DÉCIDÉ, 26 décembre 2026, DEC-139]
+
+**Le problème.** Les communiqués du Trésor sont **éparpillés** et **aucune entité ne les centralise** (`communiques-du-tresor.md`, § 6). **La réponse du propriétaire** : la plateforme **ouvre ses portes aux acteurs du marché** (société de bourse accréditée, desk), qui y **postent leurs communiqués**, **de préférence en PDF**, ou **à la main**.
+
+- **Dépôt.** La société dépose le PDF (ou saisit les champs).
+- **Lecture et retranscription.** Le PDF est **lu** et **retranscrit** champ par champ, chaque champ avec sa **confiance** ; ce qui est **supposé** (une heure absente, un titre composé) est marqué « à vérifier ». C'est **ce que le desk fait déjà** dans le prototype (file « À valider », `src/lib/intake/annonce.ts`, brouillon avec confiance par champ). Les cinq pièces lues sont des **scans sans couche de texte** : la lecture se fait **sur l'image**.
+- **Validation par la société qui dépose.** Elle **relit contre le PDF** affiché à côté, corrige, complète et **valide**. La validation est **un acte horodaté, signé d'un utilisateur pro avec son second facteur** : elle **engage la société** sur l'exactitude de la retranscription [INTERPRÉTÉ].
+- **Le desk ne valide pas en temps réel** [DÉCIDÉ]. Il **peut retirer** un communiqué dont il constate une erreur [DÉCIDÉ ; « déposer » lu comme « retirer de la publication », à confirmer] : **motif écrit**, journal d'audit, **avis aux clients** qui avaient exprimé un intérêt, PDF conservé.
+- **Publication et archivage.** Dès que les contrôles passent : le communiqué est **publié**, le **PDF est archivé** avec son **empreinte**, la **version**, le **déposant**, le **valideur**, l'**horodatage**.
+- **Ce que lit le client.** La retranscription, avec la mention *« Retranscription publiée par [société] le [date] ; seul le communiqué officiel fait foi »* et le lien vers le PDF (sous réserve des droits de réutilisation, PO-13).
+- **Correction.** La société qui a déposé **corrige** : une **nouvelle version** est publiée, l'ancienne est conservée, les **annonces liées** et les clients qui avaient exprimé un intérêt sont **avertis**.
+- **Doublon.** Un communiqué est identifié par **(pays, n° d'ordre)**. Si une autre société dépose le même, il est **rattaché** au communiqué existant (pas de seconde copie) ; elle peut le **confirmer** (« confirmé par n sociétés ») ou **signaler un écart**, que le desk examine [PROPOSÉ].
+- **Authenticité.** La plateforme **ne peut pas prouver** qu'un PDF est authentique : elle garantit **qui l'a déposé** et qu'il est **archivé**. Garde-fous [PROPOSÉ] : seules les sociétés accréditées déposent ; recoupement avec la page de la BEAC lorsqu'elle existe ; signalement d'un client vers le desk ; **suspension** d'un déposant fautif.
+
+**Contrôles de cohérence à la validation** [PROPOSÉ] (ce qu'aurait signalé chacune des anomalies de `communiques-du-tresor.md`, § 7) :
+
+1. les **jours de la semaine** correspondent aux dates écrites (« mercredi 16 août 2026 » est faux : un dimanche) ;
+2. l'**ordre des dates** : date du document ≤ heure limite ≤ résultats ≤ règlement = valeur, **valeur après la séance** ;
+3. **valeur − séance** voisin de **2 jours** (alerte sinon) ;
+4. **nominal selon l'instrument** : 1 000 000 pour un BTA, 10 000 pour un OTA (alerte sinon) ;
+5. **code d'émission** : préfixe du pays ↔ pays émetteur ; type et échéance cohérents avec les champs (sans analyser la date abrégée du code) ;
+6. **BTA** : la durée en semaines × 7 = échéance − date de valeur (26 semaines : 182 jours ; 52 : 364) ;
+7. **OTA par abondement** : échéance après la valeur ; **durée restante** calculée de l'échéance, non de la désignation ;
+8. **volume** : montant ÷ nominal = nombre de titres, lorsque les deux sont écrits ;
+9. **heure absente** : convention 12 h 00, **signalée** ; heure limite avant l'annonce des résultats ;
+10. **liste des SVT** non vide ; **doublon** (pays, n° d'ordre).
+
+**Éléments clés à publier, pour un OTA et pour un BTA.** *« Communiqué »* : fait public, le même pour tous. *« Annonce »* : propre à chaque société (1b). *« Calculé »* : par la plateforme.
+
+| Élément | **OTA** | **BTA** | Nature |
+|---|---|---|---|
+| Pays, émetteur, **n° du communiqué**, date du document, signataire | oui | oui | communiqué (le couple **pays + n°** identifie le document) |
+| **Procédure** : adjudication, abondement, rachat de ligne, syndication domestique | oui | oui | communiqué |
+| Désignation et **durée d'origine** | « 3 ans », « 5 ans » | « 26 semaines », « 52 semaines » | communiqué |
+| **Code d'émission** (une ligne, un code) | oui | oui | communiqué |
+| **Échéance** | oui | oui | communiqué |
+| **Valeur nominale** unitaire | **10 000 FCFA** | **1 000 000 FCFA** | communiqué |
+| **Volume** | millions ou milliards de FCFA, ou nombre de titres | idem | communiqué |
+| **Intérêt** | **taux du coupon**, versé annuellement ; date du dernier coupon (abondement) | **précompté, aucun taux dans le communiqué** : le taux du Trésor s'adjuge (DEC-029) ; le taux qu'une société propose est **le sien**, dans son annonce | communiqué |
+| **Date et heure limite** de souscription | oui (heure parfois absente) | oui | communiqué |
+| **Annonce des résultats** (date, heure) | oui | oui | communiqué |
+| **Règlement et valeur** | oui | oui | communiqué |
+| **Liste des SVT** du communiqué | oui | oui | communiqué |
+| **Lignes à racheter** (si rachat) | code, échéance, volume | idem | communiqué |
+| **PDF source**, empreinte, version, déposant, valideur, horodatage | oui | oui | plateforme |
+| **Durée restante**, coupon couru | oui | sans objet | calculé |
+| **Prix, décaissement, décote, taux actuariel** pour un montant donné | rendement (K-03) | précompte (K-05) | calculé, **une seule formule officielle** (PO-45) |
+| **Temps restant** avant la clôture (jours ouvrés, heures) | oui | oui | calculé |
+| **Taux ferme ou prix**, décote, taux actuariel, minimum, multiples, **heure limite de la société**, **date limite des fonds**, **SVT utilisé** (dans la liste), capacité (compte propre ou tiers), pièces demandées | oui | oui | **annonce** de la société |
+
+#### 1b · Les annonces des sociétés
+
+
+- **Qui :** chaque société accréditée poste son annonce **sur une ligne d'un communiqué déjà publié (1a)** ; le desk, qui est aussi publieur, poste les siennes (compte propre ou tiers). Une société annonce **avant** l'heure limite du communiqué et fixe sa **propre** heure limite, plus tôt.
 - **L'annonce est structurée, pas un texte libre.** Elle porte : la séance (pays, titre, OTA ou BTA, date), **le taux ferme** offert au client, avec ses grandeurs liées : **décote** et **taux actuariel** pour un bon, **prix** et **rendement** pour une obligation ; le montant minimum et les multiples ; l'**heure limite de réception des ordres de la société** ; la **date limite de réception des fonds** ; les pièces demandées ; l'étiquette de capacité : *compte propre / pour tiers* et pour qui.
 - **Une seule grandeur saisie, le reste dérivé.** La société saisit **le taux ou le prix** ; **la plateforme calcule** décote, taux actuariel, prix, décaissement pour un montant donné, avec **une seule formule officielle** (K-03, K-05). Si la société saisit plusieurs grandeurs, la plateforme **vérifie qu'elles se recoupent** et refuse sinon. **Cette formule officielle reste à fixer** : le dossier relève trois rendements différents pour un même bon (EF-02 du cahier des charges, `../existant/calculs.md`, K-05). Comparer des vendeurs sur une formule qui change selon la page n'est pas tenable.
 - **Ce que la plateforme affiche à côté du taux** pour que le client reste réaliste : les **résultats des séances précédentes** (taux servis, taux moyen, tension) que le prototype calcule déjà (`niveau-marche`, `tension-adjudication`), avec une phrase simple : le taux est ferme, **il n'est servi que si la séance l'accepte**. Le ton suit `ETALON.md` § 10 : rassurer sans rien retirer.
 - **Approbations :** la plateforme **contrôle la cohérence** (formules, dates par rapport au communiqué, heure limite avant la séance, coordonnées inchangées depuis l'accréditation) ; **pas de validation de fond a priori** pour une société accréditée qui reste dans ses conditions d'accréditation [PROPOSÉ] ; un écart (taux hors d'une bande de plausibilité, date incohérente) **attend le desk**. Le desk surveille et peut **retirer** une annonce avec motif.
 - **Affichage :** la page d'une séance **liste toutes les annonces** de cette séance ; **aucun classement n'est imposé** : le client trie et filtre lui-même (par taux, par société, par minimum, par heure limite) (DEC-137). L'ordre par défaut est **neutre** (par exemple l'heure de publication) et dit comme tel ; **jamais** un « meilleur taux » mis en avant par la plateforme.
-- **Documents :** communiqué (source), annonce, fiche de séance.
+- **Documents :** annonce, fiche de séance ; le communiqué reste la source.
+
 
 ### Phase 2 · L'investisseur compare et exprime son intérêt
 
@@ -202,7 +308,8 @@ Avis de coupon à J-3 et J, remboursement à l'échéance ; le gain d'un bon est
 
 | De | Vers | Message | Canal v1 | Canal cible |
 |---|---|---|---|---|
-| Trésor, BEAC | sociétés, plateforme | communiqué, résultats | PDF, courriel, site | lecture automatique |
+| Trésor, BEAC | sociétés de bourse | communiqué, résultats | PDF, courriel, site ; **aucune entité ne les centralise** | |
+| Société de bourse | plateforme | **communiqué déposé** (PDF), retranscription **validée** | dépôt dans l'espace pro | lecture directe, interface programmable |
 | Société | plateforme | annonce ; état du lot, des paiements, du règlement ; résultats | **espace pro** (formulaires, dépôt de fichiers) | interface programmable |
 | Plateforme | société | demandes de clients avec dossier partagé ; ordres signés ; consentements | page ou lot de l'espace pro | interface programmable |
 | Société | SVT | bordereau, annexes | manuel [DÉCIDÉ] | passerelle (long terme) |
@@ -475,3 +582,7 @@ Déjà présent dans le prototype (base, **non suffisant**) : journal d'espèces
 | 11 | **Six pays** : une société par pays ? un SVT par pays ? règles locales | multiplie les cas |
 | 12 | **Retrait de consentement** et conservation : durée côté société, droit à l'effacement | protection des données |
 | 13 | **Niveaux d'abonnement** et outils inclus (à traiter **dans le fichier confidentiel**) | modèle économique |
+| 14 | **Qui peut déposer un communiqué** : seulement une société de bourse accréditée, ou aussi un SVT, un Trésor, une société de gestion ? La validation exige-t-elle deux personnes de la société ? | confiance dans la source (PO-49) |
+| 15 | **Responsabilité d'une retranscription fausse** (une date, une heure limite) qui fait manquer une séance à un client ; clause avec la société qui valide ; PDF falsifié | risque principal du communiqué |
+| 16 | **Syndication domestique, rachat de ligne, communiqué à plusieurs lignes** : la version 1 les traite-t-elle (RCA, Guinée équatoriale) ? | périmètre (PO-50) |
+| 17 | **Heure à laquelle le Trésor ou le SVT exige les fonds** : aucune des cinq pièces ne l'écrit, seule la date de règlement l'est | friction, clôture de la collecte |
