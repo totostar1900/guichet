@@ -439,19 +439,18 @@ def changement_partenaire():
 
 
 def boursier():
-    s = Schema("marche-boursier", "Marché boursier : un ordre sur la cote passe par l'intermédiaire agréé",
-               ["Client", "Plateforme", "Intermédiaire agréé", "Société de bourse"], 6,
+    s = Schema("marche-boursier", "Marché boursier : l'intermédiaire agréé, membre de la BVMAC, exécute au nom du client",
+               ["Client", "Plateforme", "Intermédiaire agréé"], 6,
                [("Ordre", 0, 1), ("Fonds", 2, 2), ("Exécution", 3, 4), ("Règlement", 5, 5)])
     s.boite("a", 0, 0, "Choisit une action ou une obligation cotée ; signe l'ordre par son code ; plafond « au plus »", 1, ico="pen")
     s.boite("b", 1, 1, "Contrôle : KYC, sous-compte titres, plafond ; estimation avec une ligne de frais", 2, "auto", ico="shield")
     s.boite("c", 0, 2, "Alimente la provision si elle ne couvre pas l'achat (compte d'opérations, même RIB)", 3, "money", delai="avant l'ordre", ico="coins")
-    s.boite("d", 1, 3, "Transmet l'ordre à l'intermédiaire par l'interface", 4, "auto", ico="send")
-    s.boite("e", 2, 3, "Revoit le dossier ; regroupe les ordres ; les passe à l'exécution", 5, ico="eye")
-    s.boite("f", 3, 4, "Exécute sur la BVMAC ; confirme prix et quantité", 6, "variant", "à décider", ico="scale")
-    s.boite("g", 2, 5, "Reçoit la confirmation ; règlement-livraison à la date de valeur", 7, "money", delai="date de valeur", ico="box")
-    s.boite("h", 1, 5, "Position à jour ; avis d'opéré ; mouvement d'espèces écrit", 8, "auto", ico="doc")
-    s.boite("i", 0, 5, "Voit sa position et son avis d'opéré", 9, ico="eye")
-    for a, b in [("a", "b"), ("b", "c"), ("c", "d"), ("d", "e"), ("e", "f"), ("f", "g"), ("g", "h"), ("h", "i")]:
+    s.boite("d", 1, 3, "Transmet l'ordre à l'intermédiaire par l'interface ; apporteur d'affaires seulement", 4, "auto", ico="send")
+    s.boite("e", 2, 4, "Revoit le dossier ; exécute directement sur la BVMAC, au nom du client ; confirme prix et quantité", 5, ico="scale")
+    s.boite("g", 2, 5, "Règlement-livraison à la date de valeur ; titres inscrits au nom du client", 6, "money", delai="date de valeur", ico="box")
+    s.boite("h", 1, 5, "Position à jour ; avis d'opéré ; mouvement d'espèces écrit", 7, "auto", ico="doc")
+    s.boite("i", 0, 5, "Voit sa position et son avis d'opéré", 8, ico="eye")
+    for a, b in [("a", "b"), ("b", "c"), ("c", "d"), ("d", "e"), ("e", "g"), ("g", "h"), ("h", "i")]:
         s.fleche(a, b)
     return s
 

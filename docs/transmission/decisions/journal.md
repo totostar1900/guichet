@@ -1594,6 +1594,17 @@ Preuve : `docs/transmission/entretien/notes.md`
 Certitude : [DÉCIDÉ]
 Preuve : `docs/transmission/entretien/notes.md`
 
+### DEC-149 — Sur le marché boursier, l'intermédiaire agréé exécute directement à la BVMAC, au nom du client ; la plateforme est purement apporteur d'affaires
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Contexte : l'annexe de la procédure du marché boursier posait la question de l'exécution (le code ne dit pas qui passe l'ordre à la bourse) et celle d'une société de bourse distincte (PO-69).
+- Décision : Purpose exécute à la BVMAC directement, au nom du client ; Purpose a l'agrément. Dans le marché financier, la plateforme est purement apporteur d'affaires ; Purpose, ou un autre partenaire agréé, fait tout le travail.
+- Options écartées : une société de bourse distincte entre l'intermédiaire et la bourse ; l'exécution par la plateforme (DEC-003).
+- État : [DÉCIDÉ] ; titres au nom du client (lu, pas dit) et convention de compte du client avec l'intermédiaire restent à confirmer (PO-73)
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
 ## Chronologie courte
 
 - 2026-09-14 : socle (offres, intentions, desk, KYC, documents, WhatsApp, marché secondaire, ingestion du bulletin de la cote) en une journée de 25 commits (DEC-001, DEC-057, DEC-058, DEC-117).
@@ -1664,4 +1675,4 @@ Preuve : `docs/transmission/entretien/notes.md`
 - **Production** : aucune donnée de production, aucun client, aucune clé n'a été lu ; l'état de la mise en ligne au 2026-12-13 est donc inconnu.
 - **Décisions orales non écrites** : les décisions du propriétaire absentes des commits, commentaires et skills ne peuvent pas apparaître ici ; les dates et mots rapportés sont ceux des sources.
 - **Corps de commit des 1 600 commits** : parcourus par sujets (tous), par corps pour environ 150 d'entre eux choisis sur motifs de décision.
-- 2026-12-26 : place de marché des sociétés de bourse : plusieurs vendeurs, taux ferme, abonnement, pas de frais client (DEC-134 à DEC-138) ; communiqués déposés par les acteurs du marché et validés par la société qui les dépose (DEC-139) ; prises fermes seulement, totalité ou minimum (DEC-140). Le sondage d'avant séance devient un service à part, réservé à des partenaires privilégiés, sans marge : rendement minimum, montant fixe, date en plage (DEC-141, DEC-142), a une durée limitée avec push et fermeture automatique (DEC-143) ; les partenaires sont définis par identité et rôle (DEC-144) et la gestion des fonds est déléguée (DEC-145), puis la plateforme redevient apporteur d'affaires, le client choisit le fonds et le partenaire est remplaçable (DEC-146) ; chaque service passe par un partenaire de choix, l'adjudication en omnibus avec titres livrés en deux temps (DEC-147) ; les comptes d'opérations sont des comptes cantonnés auxquels le partenaire est associé, RIB inchangé (DEC-148).
+- 2026-12-26 : place de marché des sociétés de bourse : plusieurs vendeurs, taux ferme, abonnement, pas de frais client (DEC-134 à DEC-138) ; communiqués déposés par les acteurs du marché et validés par la société qui les dépose (DEC-139) ; prises fermes seulement, totalité ou minimum (DEC-140). Le sondage d'avant séance devient un service à part, réservé à des partenaires privilégiés, sans marge : rendement minimum, montant fixe, date en plage (DEC-141, DEC-142), a une durée limitée avec push et fermeture automatique (DEC-143) ; les partenaires sont définis par identité et rôle (DEC-144) et la gestion des fonds est déléguée (DEC-145), puis la plateforme redevient apporteur d'affaires, le client choisit le fonds et le partenaire est remplaçable (DEC-146) ; chaque service passe par un partenaire de choix, l'adjudication en omnibus avec titres livrés en deux temps (DEC-147) ; les comptes d'opérations sont des comptes cantonnés auxquels le partenaire est associé, RIB inchangé (DEC-148) ; sur le marché boursier l'intermédiaire exécute au nom du client, la plateforme est apporteur d'affaires (DEC-149).

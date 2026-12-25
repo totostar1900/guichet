@@ -1,6 +1,6 @@
 # Les partenaires de la plateforme : identité, rôle, droits
 
-> **Annexe du dossier de transmission, écrite le 26 décembre 2026** après la demande du propriétaire (DEC-144 à DEC-148) : « chaque partenaire est défini par son identité et son rôle », avec une extension aux standards internationaux. Elle dit **qui sont les partenaires**, **ce que chacun fournit et peut faire**, **ce que la plateforme exige de lui**, **ce qu'il voit et ne voit jamais**.
+> **Annexe du dossier de transmission, écrite le 26 décembre 2026** après la demande du propriétaire (DEC-144 à DEC-149) : « chaque partenaire est défini par son identité et son rôle », avec une extension aux standards internationaux. Elle dit **qui sont les partenaires**, **ce que chacun fournit et peut faire**, **ce que la plateforme exige de lui**, **ce qu'il voit et ne voit jamais**.
 >
 > **Marques :** [DÉCIDÉ] dit par le propriétaire · [OBSERVÉ] vu dans le dépôt · [PROPOSÉ] proposition de l'auteur · [INCONNU] réponse manquante. **Les références internationales du § 7 sont celles de l'auteur, citées de mémoire et non vérifiées par un juriste [PROPOSÉ]** : elles servent de grille de questions pour la conformité, pas d'avis de droit. Dans la zone CEMAC, les textes applicables sont ceux de l'autorité de marché (COSUMAF), de la commission bancaire (COBAC) et du groupe d'action contre le blanchiment (GABAC) [À FAIRE VÉRIFIER].
 >
@@ -31,7 +31,7 @@ La plateforme **ne détient ni fonds ni titres en propre** dans la variante reco
 
 | Service | Partenaire | Montage | Contact direct entre les parties ? |
 |---|---|---|---|
-| **Marché boursier** | Purpose Capital (ou un autre partenaire) | le partenaire reçoit et exécute les ordres | **non** |
+| **Marché boursier** | Purpose Capital (ou un autre partenaire) | l'intermédiaire agréé **exécute directement à la BVMAC, au nom du client** ; la plateforme est **purement apporteur d'affaires** (DEC-149) | **non** |
 | **Accès aux fonds** | partenaire agréé | tripartite, option 1 (§ 5 D) ; **ordres consolidés** auprès des sociétés de gestion | **non** |
 | **Adjudications** | intermédiaire agréé, **en compte omnibus** | **les ordres sont consolidés** ; les **sociétés de bourse choisies par les clients** présentent l'offre **sous la bannière du partenaire** ; **titres livrés en deux temps** (`procedure-adjudication-sgi.md`, section 13) | **non** : le client ne contacte pas la société de bourse |
 | **Marché secondaire** | aucun : **la plateforme met en relation** acheteur et vendeur | communication facilitée ; **règlement-livraison par un partenaire agréé** [INTERPRÉTÉ] | **oui, seul service** où les parties se parlent |

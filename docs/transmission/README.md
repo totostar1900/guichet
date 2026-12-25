@@ -34,7 +34,7 @@
 |---|---|---|
 | **1** | référence générée, installation vérifiée, plan | **fait** (ce fichier et `reference/`) |
 | 2 | carte de l'existant : services, calculs, données réelles ou simulées, dette, écrans du desk | **fait pour sa première version** : sept fichiers sous `existant/` (voir 3 bis). Reste à approfondir : les écrans du client un à un, et les écrans du desk marqués « lus au niveau des en-têtes » |
-| 3 | journal des décisions | **fait pour sa première version** : `decisions/journal.md`, 148 fiches ; reste à compléter avec ce que le propriétaire n'a écrit nulle part (entretien du lot 4) |
+| 3 | journal des décisions | **fait pour sa première version** : `decisions/journal.md`, 149 fiches ; reste à compléter avec ce que le propriétaire n'a écrit nulle part (entretien du lot 4) |
 | 4 | entretien, puis cahier de la cible (vision, modèle économique, version 1, réglementaire) | **commencé** : entretien blocs 1 à 3 faits (`entretien/notes.md`), bloc 4 laissé ouvert pour l'agence ; cahier de la cible rédigé (`cible/cahier.md`) ; fichier confidentiel (modèle économique) **pas écrit**, hors dépôt |
 | 5 | exploitation, sécurité, plan de recette, annexes, points ouverts | **fait pour sa première version** : plan de recette sur les 116 services (`recette/`), document de sécurité (`securite/`), exploitation et runbook (`exploitation/`), glossaire (`annexes/`), points ouverts consolidés (`points-ouverts.md`) |
 
@@ -65,7 +65,7 @@ Les décomptes figurent en tête de chaque fichier (ils changent avec le code, d
 | [`existant/donnees.md`](existant/donnees.md) | l'origine de chaque famille de données (réel, simulé, démonstration, saisi à la main), les chaînes d'alimentation, ce que l'application montre sans `.env.local`, les droits de réutilisation des sources ([INCONNU]) |
 | [`existant/dette.md`](existant/dette.md) | 45 fiches de dette technique (D-01…D-45), par gravité et effort ; attention : `docs/plan-dette.md` traite de la dette du **marché**, pas de la dette technique |
 | [`existant/desk-A-L.md`](existant/desk-A-L.md), [`existant/desk-M-Z.md`](existant/desk-M-Z.md) | 81 écrans du desk (DK-01…DK-43, DM-01…DM-38) : accès, lectures, écritures, audit, second regard, dépendances |
-| [`decisions/journal.md`](decisions/journal.md) | couche 4 : 148 décisions datées (DEC-001…DEC-148), dix-sept renversements, chronologie, questions ouvertes |
+| [`decisions/journal.md`](decisions/journal.md) | couche 4 : 149 décisions datées (DEC-001…DEC-149), dix-sept renversements, chronologie, questions ouvertes |
 
 Les tests `src/test/transmission-services.test.ts` et `src/test/transmission-releves.test.ts` gardent la forme de ce catalogue (identifiants uniques, étiquette et preuve par fiche, synthèse alignée, aucun secret, aucun chiffre de ce que la maison perçoit de tiers).
 
@@ -94,7 +94,7 @@ Le test `src/test/transmission-cible.test.ts` garde le cahier : il liste exactem
 | [`annexes/procedure-marche-boursier.md`](annexes/procedure-marche-boursier.md) | la **procédure cible d'un ordre sur la cote** : intermédiaire agréé, compte d'opérations, écarts avec le prototype (PO-69, PO-70) |
 | [`annexes/procedure-marche-secondaire.md`](annexes/procedure-marche-secondaire.md) | la **procédure cible du marché secondaire** : contact entre les parties, règlement par l'intermédiaire (PO-71, PO-72) |
 | [`annexes/glossaire.md`](annexes/glossaire.md) | 90 termes de la zone, des instruments, du marché, des ordres et de la conformité, avec leur mention d'origine |
-| [`points-ouverts.md`](points-ouverts.md) | les 72 questions restées ouvertes dans tout le dossier, par destinataire : tranchées, à fermer par la refonte, propriétaire, conformité, agence |
+| [`points-ouverts.md`](points-ouverts.md) | les 73 questions restées ouvertes dans tout le dossier, par destinataire : tranchées, à fermer par la refonte, propriétaire, conformité, agence |
 
 Le test `src/test/transmission-lot5.test.ts` garde ces fichiers : la recette couvre exactement les 116 services avec l'écart du cahier, les constats de sécurité et leurs exigences se renvoient l'un à l'autre, les points ouverts n'ont pas de doublon et couvrent ceux que le dossier cite.
 

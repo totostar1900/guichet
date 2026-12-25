@@ -12,6 +12,7 @@ Retour à l'[index](README.md).
 | PO-06 | Où va le fichier confidentiel (modèle économique, rétrocessions, commissionnement) ? | Hors du dépôt. Son support reste à choisir (PO-38). | `entretien/notes.md`, bloc 1 |
 | PO-47 | Place de marché (la société garde client, fonds et titres) ou courtier qui route vers plusieurs sociétés ? | **Tranché le 26 décembre 2026 : un intermédiaire agréé en compte omnibus** ; la société de bourse présente l'offre sous la bannière du partenaire (DEC-147). Variante C écartée. | `annexes/procedure-adjudication-sgi.md`, section 13 |
 | PO-54 | Sondage : la marge ± est-elle symétrique ou seulement une borne basse ? | **Sans objet : la marge est retirée.** Le client dit le rendement minimum pour lequel il serait partant, le montant est fixe, la date est une plage (DEC-142). | `annexes/sondage-avant-seance.md`, § 5 |
+| PO-69 | Marché boursier : qui exécute à la BVMAC ? | **Tranché le 26 décembre 2026 : l'intermédiaire agréé (Purpose ou un autre partenaire agréé) exécute directement, au nom du client** (DEC-149). La part « titres au nom du client » est lue, non dite : PO-73. | `annexes/procedure-marche-boursier.md` |
 | PO-07 | Où versionner le dossier ? | Dans le dépôt, sous `docs/transmission/`. | `README.md` |
 
 ## 2. À fermer par la refonte
@@ -72,10 +73,10 @@ Le propriétaire a décidé de **ne pas corriger l'existant** (13 décembre 2026
 | PO-66 | Compte d'opérations cantonné : qui en est le titulaire (banque, fiduciaire, séquestre) ? La banque (qui a refusé un compte par client le 9 octobre 2026) accepte-t-elle un compte unique auquel plusieurs partenaires successifs sont associés ? Même question pour le compte marchand ou portefeuille de monnaie mobile : quelle personne morale, quel opérateur ? | le montage de l'argent, l'agrément | `annexes/partenaires.md`, § 1 ter |
 | PO-67 | « Associer » le partenaire au compte : procuration pour donner des ordres, ou désignation pour lire ? Si la plateforme désigne qui peut débiter le compte, a-t-elle le contrôle de fait des fonds clients (qualification, PO-57, PO-60) ? | le statut, la responsabilité | idem |
 | PO-68 | Avis de changement à la banque : double validation, second canal, délai avant premier mouvement, responsabilité en cas d'erreur de partenaire ; sort des sommes reçues pendant la bascule | le contrat avec la banque, la fraude | idem |
-| PO-69 | Marché boursier : qui exécute à la BVMAC (Purpose Capital est-elle membre, ou passe-t-elle par une autre société) ? Titres au nom du client chez le dépositaire, ou en deux temps comme l'adjudication ? | l'architecture de l'ordre, la conservation | `annexes/procedure-marche-boursier.md`, section 8 |
 | PO-70 | Marché boursier : que devient l'appariement interne (T-06), fermé par défaut ? Quelle interface entre la plateforme et l'intermédiaire, quel délai de confirmation ? | l'exécution, DEC-003 | idem |
 | PO-71 | Marché secondaire : à quel moment les parties se connaissent-elles (accord de principe, signature, ou messagerie sans noms) ? | le contact direct, l'anonymat, le contournement | `annexes/procedure-marche-secondaire.md`, section 8 |
 | PO-72 | Marché secondaire : qui règle (intermédiaire du compte d'opérations ou teneurs de compte des parties) ; statut de l'arrangeur ; valeur de l'accord de principe ; détention vérifiée avant publication | le règlement, la conformité | idem |
+| PO-73 | Marché boursier : titres inscrits au nom du client (lu, non dit) ; le client signe-t-il une convention de compte avec l'intermédiaire, comme l'option 1 des fonds ? Quel dépositaire ? | la conservation, le contrat | `annexes/procedure-marche-boursier.md`, section 8 |
 
 ## 4. Ouverts, pour la conformité et le juriste
 

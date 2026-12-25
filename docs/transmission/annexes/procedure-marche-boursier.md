@@ -1,6 +1,6 @@
 # Le marché boursier : la procédure cible d'un ordre sur la cote
 
-> **Annexe du dossier de transmission, rédigée le 26 décembre 2026.** Elle décrit **la procédure cible** d'un ordre d'achat ou de vente sur la cote (actions et obligations de la BVMAC), à la lumière des décisions de la place de marché (DEC-134 à DEC-148). **Ce n'est pas une décision** : le propriétaire a dit seulement que **le marché boursier passe par Purpose Capital** (DEC-147) ; **tout le reste est [PROPOSÉ]**, à valider.
+> **Annexe du dossier de transmission, rédigée le 26 décembre 2026.** Elle décrit **la procédure cible** d'un ordre d'achat ou de vente sur la cote (actions et obligations de la BVMAC), à la lumière des décisions de la place de marché (DEC-134 à DEC-148). **Ce n'est pas une décision** : le propriétaire a dit que **Purpose Capital exécute directement à la BVMAC, au nom du client, avec son propre agrément**, et que la plateforme est **purement apporteur d'affaires** (DEC-149) ; **le reste est [PROPOSÉ]**, à valider.
 >
 > **Marques.** **[DÉCIDÉ]** dit par le propriétaire. **[IMPLÉMENTÉ]** présent dans le prototype. **[PROPOSÉ]** proposition de l'auteur du dossier. **[INCONNU]** réponse manquante, reprise en section 8. Rien ici ne tient lieu d'avis juridique. Rien de ce que la maison perçoit d'un partenaire n'y est écrit.
 
@@ -10,21 +10,20 @@ Retour à l'[index](../README.md). Le détail du code est dans [Transactions](..
 
 **Aujourd'hui** [IMPLÉMENTÉ, PARTIEL] : le client signe un ordre, le desk le marque « transmise », saisit **à la main** le prix et la quantité exécutés, puis le règlement. **Aucun lien** avec une société de bourse, la BVMAC ou le dépositaire. Le code ne dit pas qui passe l'ordre à la bourse (T-05).
 
-**Cible** [PROPOSÉ] : la plateforme **recueille et contrôle** l'ordre, puis le **transmet à un intermédiaire agréé** (Purpose Capital, DEC-147) qui le **passe à l'exécution** ; l'argent transite par le **compte d'opérations cantonné** (DEC-148) ; la plateforme **met à jour la position** sur confirmation.
+**Cible** [PROPOSÉ] : la plateforme **recueille et contrôle** l'ordre, puis le **transmet à l'intermédiaire agréé** (Purpose Capital ou un autre partenaire agréé), qui, **membre de la BVMAC**, **l'exécute directement, au nom du client** [DÉCIDÉ, DEC-149] ; l'argent transite par le **compte d'opérations cantonné** (DEC-148) ; la plateforme **met à jour la position** sur confirmation.
 
-![Marché boursier : un ordre sur la cote passe par l'intermédiaire agréé](schemas/marche-boursier.svg)
+![Marché boursier : l'intermédiaire agréé, membre de la BVMAC, exécute au nom du client](schemas/marche-boursier.svg)
 
 | N° | Qui | Ce qui se passe |
 |---|---|---|
 | 1 | Client | choisit une action ou une obligation cotée ; **signe l'ordre par son code** ; plafond « au plus » à l'achat |
 | 2 | Plateforme | contrôle : **KYC**, **sous-compte titres ouvert**, plafond ; **estimation avec une seule ligne de frais** |
 | 3 | Client | **alimente la provision** si elle ne couvre pas l'achat, sur le **compte d'opérations cantonné** (même RIB, DEC-148) |
-| 4 | Plateforme | **transmet l'ordre** à l'intermédiaire par l'interface |
-| 5 | Intermédiaire agréé | **revoit le dossier** (second niveau, sous sa responsabilité) ; **regroupe** les ordres ; les passe à l'exécution |
-| 6 | Société de bourse | **exécute sur la BVMAC** ; confirme prix et quantité [INCONNU : qui est cette société, 8.1] |
-| 7 | Intermédiaire agréé | reçoit la confirmation ; **règlement-livraison** à la date de valeur |
-| 8 | Plateforme | **position à jour**, **avis d'opéré**, **mouvement d'espèces écrit** |
-| 9 | Client | voit sa position et son avis d'opéré |
+| 4 | Plateforme | **transmet l'ordre** à l'intermédiaire par l'interface ; **apporteur d'affaires seulement** |
+| 5 | Intermédiaire agréé | **revoit le dossier** (second niveau, sous sa responsabilité) ; **exécute directement sur la BVMAC, au nom du client** ; confirme prix et quantité |
+| 6 | Intermédiaire agréé | **règlement-livraison** à la date de valeur ; **titres inscrits au nom du client** [INTERPRÉTÉ] |
+| 7 | Plateforme | **position à jour**, **avis d'opéré**, **mouvement d'espèces écrit** |
+| 8 | Client | voit sa position et son avis d'opéré |
 
 ## 2. Les acteurs [PROPOSÉ]
 
@@ -32,12 +31,11 @@ Retour à l'[index](../README.md). Le détail du code est dans [Transactions](..
 |---|---|---|
 | **Client** | décide, signe | son dossier, son code personnel |
 | **Plateforme** | interface : recueille, contrôle, transmet, informe | **ni fonds ni titres** ; le journal des ordres |
-| **Intermédiaire agréé** (Purpose Capital) | **reçoit et transmet les ordres**, tient le KYC complet, règle | accès au compte d'opérations (association, DEC-148) ; registre par client |
-| **Société de bourse, membre de la BVMAC** | **exécute** | rien du client ; elle voit l'intermédiaire |
-| **Dépositaire, teneur de compte** | conserve les titres, inscrit | les titres [au nom du client ou en deux temps : PO-69] |
+| **Intermédiaire agréé** (Purpose Capital ou un autre partenaire agréé) | **a l'agrément et le statut de membre** ; **fait tout le travail** : KYC complet, exécution **directe à la BVMAC au nom du client**, règlement | accès au compte d'opérations (association, DEC-148) ; compte du client à son nom |
+| **Dépositaire, teneur de compte** | conserve les titres, inscrit | les titres, **au nom du client** [INTERPRÉTÉ] |
 | **Banque** | tient le compte d'opérations cantonné | l'argent, en compte cantonné |
 
-**La limite posée en 2026 (DEC-003)** : *la maison transmet à la BVMAC et n'exécute rien*. La plateforme **n'exécute donc jamais** ; elle transmet. Cela vaut encore, avec un intermédiaire entre elle et la bourse.
+**La limite posée en 2026 (DEC-003)** : *la maison transmet à la BVMAC et n'exécute rien*. La plateforme **n'exécute donc jamais** ; elle transmet. **Elle est purement apporteur d'affaires** (DEC-149) : **l'intermédiaire agréé exécute, au nom du client**.
 
 ## 3. L'argent [PROPOSÉ]
 
@@ -70,7 +68,7 @@ Retour à l'[index](../README.md). Le détail du code est dans [Transactions](..
 
 ## 6. Exemple fictif
 
-> **Exemple fictif.** M. Nzamba veut acheter **10 actions** d'une société cotée, plafond **120 000 FCFA**. Il signe ; la plateforme vérifie son dossier et son sous-compte titres, puis affiche l'estimation avec **une ligne de frais**. Sa provision couvre **90 000** : il vire **30 000** sur le compte d'opérations (même RIB que d'habitude). L'ordre part chez l'intermédiaire, qui le passe à la société de bourse. L'exécution est confirmée à **11 800** par action (**118 000** au total) : sous le plafond. À la date de valeur, le règlement est confirmé ; la plateforme **écrit le débit**, met à jour la position et envoie l'avis d'opéré. Tous les noms et montants sont inventés.
+> **Exemple fictif.** M. Nzamba veut acheter **10 actions** d'une société cotée, plafond **120 000 FCFA**. Il signe ; la plateforme vérifie son dossier et son sous-compte titres, puis affiche l'estimation avec **une ligne de frais**. Sa provision couvre **90 000** : il vire **30 000** sur le compte d'opérations (même RIB que d'habitude). L'ordre part chez l'intermédiaire, qui l'exécute directement à la BVMAC au nom de M. Nzamba. L'exécution est confirmée à **11 800** par action (**118 000** au total) : sous le plafond. À la date de valeur, le règlement est confirmé ; la plateforme **écrit le débit**, met à jour la position et envoie l'avis d'opéré. Tous les noms et montants sont inventés.
 
 ## 7. Ce que cela change dans le dossier
 
@@ -84,8 +82,8 @@ Retour à l'[index](../README.md). Le détail du code est dans [Transactions](..
 
 | N° | Question | Point ouvert |
 |---|---|---|
-| 8.1 | **Qui exécute à la BVMAC** : Purpose Capital est-elle **elle-même membre** (société de bourse) ou passe-t-elle par une autre société ? Le code ne le dit pas. | **PO-69** |
-| 8.2 | **Où sont les titres** : au nom du client chez le dépositaire, ou **en deux temps** comme l'adjudication (au nom de l'intermédiaire, puis du client) ? | **PO-69** |
+| 8.1 | ~~Qui exécute à la BVMAC~~ : **tranché**, l'intermédiaire agréé exécute directement, au nom du client (DEC-149). | tranché |
+| 8.2 | **Titres au nom du client** : lu comme **inscrits au nom du client** (exécution au nom du client) et **non en deux temps** comme l'adjudication ; à confirmer, ainsi que **la convention de compte du client avec l'intermédiaire** (le client la signe-t-il, comme l'option 1 des fonds ?) | **PO-73** |
 | 8.3 | **Que devient l'appariement interne** (T-06) : retiré, ou confié à l'intermédiaire ? | **PO-70** |
 | 8.4 | **Quelle interface** entre la plateforme et l'intermédiaire (API, fichier, saisie) ? Quel délai de confirmation ? | **PO-70** |
 | 8.5 | **Qui paie les frais de bourse** et comment sont-ils inclus dans la ligne unique du client ? | cahier 17 |
