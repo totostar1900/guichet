@@ -50,6 +50,25 @@ Six questions posées le 13 décembre 2026 ; le propriétaire a répondu qu'elle
 5. Migration des profils et ordres existants, ou départ à neuf.
 6. Exigence éventuelle de localisation des données (pays ou zone) ; l'hébergement actuel est hors zone.
 
+## Bloc 5 : la place de marché des sociétés de bourse (26 décembre 2026)
+
+Réponses du propriétaire après la discussion sur le rôle du desk (`../annexes/procedure-adjudication-sgi.md`).
+
+| Question | Réponse | Certitude |
+|---|---|---|
+| Combien de sociétés de bourse ? | **Plusieurs**, non plus une seule partenaire. Elles publient leurs annonces et leurs conditions de participation aux enchères (taux, taux actuariel, décote). | [DÉCIDÉ] |
+| La page Adjudications | Elle devient une **place de marché** : le même produit peut avoir **un prix différent selon le vendeur**. | [DÉCIDÉ] |
+| Qui publie ? | Plus seulement le desk : **tous ceux qui ont un accès professionnel** à la plateforme. Le desk publie aussi, **pour compte propre ou pour compte de tiers**. | [DÉCIDÉ] |
+| Seules les sociétés accréditées publient ? | Oui : « seules les sociétés autorisées par la plateforme » (message du 26 décembre). | [DÉCIDÉ] |
+| Le taux d'une annonce | **Ferme, mais non garanti** : la livraison dépend des résultats de l'adjudication ; le client doit rester réaliste sur ses chances d'être servi. | [DÉCIDÉ] |
+| Anonymat du client vis-à-vis de la société de bourse | Question posée par le propriétaire : « comment le client peut-il rester celui de la société dans une anonymité totale ? si pas possible, cela reviendrait à fournir le client à la société ». **Lecture : l'anonymat total est impossible** (la société doit connaître son client et ouvrir un compte-titres à son nom) ; la plateforme apporte le client avec son consentement. À confirmer. | [INTERPRÉTÉ] |
+| Consulter la conformité sur le statut de la plateforme | « Pas besoin. » Consigné ; la question reste écrite dans les points ouverts. | [DÉCIDÉ] |
+| Classement des annonces | Le client fait ses propres affichages, tris et classements. | [DÉCIDÉ] |
+| Frais et revenus | **Le client ne paie pas de frais.** Les sociétés de bourse paient **un abonnement** à la plateforme, dû **exécution ou non**, parce qu'il sera difficile de contrôler l'exécution jusqu'au bout. | [DÉCIDÉ] |
+| Idée évoquée plus tard le même jour | La plateforme pourrait **ouvrir les comptes-titres** de ses clients, **transférer les fonds** des clients intéressés à la société de bourse, **exiger de la société la livraison** dans le compte des clients ou, pour plus d'anonymat, **dans le compte-titres d'opération de la plateforme**, qui restituerait les titres aux clients. Discutée, **non décidée**. | [ENVISAGÉ] |
+| Suite de l'idée, même jour | Pour garder l'anonymat : la plateforme est **officiellement la cliente de la société de bourse**, **route les fonds** (le Trésor exige qu'ils soient disponibles), la société **investit au nom de la plateforme** et **livre les titres à son nom** ; la plateforme **les remet ensuite aux clients réels** (« marché primaire suivi du secondaire », en quelques jours) et **promet** aux clients de leur livrer les titres à leur nom **si la proposition est retenue**. Développée en variante E (`../annexes/procedure-adjudication-sgi.md`, 9.7) ; **non décidée**. | [ENVISAGÉ] |
+| Précision, même jour | Le propriétaire juge **E2 (achat-revente) et E3 (promesse) assez similaires** : elles ne diffèrent que par le langage du contrat avec le client (promesse de livraison, non nécessairement revente ; ou revente à zéro frais). Le contrat est **à rédiger**, **signé automatiquement**, et **valable sous condition que le client ait acheminé ses fonds à temps et que son KYC soit bien établi**. | [ENVISAGÉ] |
+
 ## Questions restées ouvertes
 
 - Mise en service ou livraison au 31 janvier ?

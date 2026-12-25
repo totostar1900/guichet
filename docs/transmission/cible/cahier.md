@@ -147,6 +147,9 @@ Le tableau suivant dit, pour chaque service, **l'écart à combler** : « Reprod
 
 ## 4. Les partenaires et les passerelles
 
+> **Mise à jour du 26 décembre 2026 (à intégrer après validation du propriétaire).** Il n'y aura plus une seule société de bourse partenaire mais plusieurs, accréditées, qui publient leurs annonces sur une place de marché où le prix varie selon le vendeur, sans frais pour le client et contre un abonnement (DEC-134 à DEC-138). Les sections qui parlent d'« **une** société de bourse partenaire » sont à lire à la lumière de `../annexes/procedure-adjudication-sgi.md`.
+
+
 | Partenaire | Rôle | État | Certitude |
 |---|---|---|---|
 | Banque partenaire | détient l'argent des clients | **à choisir** | [DÉCIDÉ] ; choix [INCONNU] |

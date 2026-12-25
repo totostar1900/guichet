@@ -1451,6 +1451,51 @@ Preuve : `.claude/skills/guichet-ad/SKILL.md`
 Certitude : [DÉCIDÉ]
 Preuve : `docs/design-refs/README.md`
 
+### DEC-134 — Plusieurs sociétés de bourse publient sur la plateforme, et la page Adjudications devient une place de marché
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Décision : plusieurs sociétés de bourse accréditées publient leurs annonces et leurs conditions (taux, taux actuariel, décote) ; le même produit peut avoir un prix différent selon le vendeur ; tout détenteur d'un accès professionnel publie ; le desk publie aussi, pour compte propre ou pour tiers ; seules les sociétés accréditées par la plateforme publient. Renverse la règle « seul le desk fixe le prix d'une offre » pour ces annonces ; complète DEC-014 (espace gestionnaire).
+- État : [DÉCIDÉ]
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
+### DEC-135 — Le taux d'une annonce est ferme, la livraison n'est pas garantie
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Décision : le taux annoncé est ferme, mais la livraison dépend des résultats de l'adjudication ; le client doit rester réaliste sur ses chances d'être servi. Complète DEC-029 (le taux d'un bon s'adjuge, il ne se promet pas) : le taux de l'annonce s'engage, la quantité servie ne s'engage pas.
+- État : [DÉCIDÉ]
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
+### DEC-136 — Le client ne paie pas de frais sur ces annonces ; les sociétés de bourse paient un abonnement
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Décision : aucun frais côté client ; abonnement des sociétés à la plateforme, dû qu'un ordre s'exécute ou non, parce que la plateforme ne peut pas contrôler l'exécution jusqu'au bout. Restreint la portée de DEC-049 et DEC-050 (une ligne de frais) : sur ces annonces, le prix est le taux annoncé. Les montants vivent dans le fichier confidentiel hors dépôt.
+- État : [DÉCIDÉ]
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
+### DEC-137 — Le client fait ses propres affichages, tris et classements
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Décision : la plateforme n'impose aucun classement des annonces ; le client trie et filtre.
+- État : [DÉCIDÉ]
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
+### DEC-138 — Le propriétaire ne prévoit pas de consulter la conformité sur le statut de la plateforme
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026 (« pas besoin »))
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Décision : consigné tel quel ; le dossier ne tranche pas la question (démarchage, réception-transmission d'ordres, apport de clients), qui reste visible dans les points ouverts.
+- État : [DÉCIDÉ]
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
 ## Chronologie courte
 
 - 2026-09-14 : socle (offres, intentions, desk, KYC, documents, WhatsApp, marché secondaire, ingestion du bulletin de la cote) en une journée de 25 commits (DEC-001, DEC-057, DEC-058, DEC-117).
@@ -1518,3 +1563,4 @@ Preuve : `docs/design-refs/README.md`
 - **Production** : aucune donnée de production, aucun client, aucune clé n'a été lu ; l'état de la mise en ligne au 2026-12-13 est donc inconnu.
 - **Décisions orales non écrites** : les décisions du propriétaire absentes des commits, commentaires et skills ne peuvent pas apparaître ici ; les dates et mots rapportés sont ceux des sources.
 - **Corps de commit des 1 600 commits** : parcourus par sujets (tous), par corps pour environ 150 d'entre eux choisis sur motifs de décision.
+- 2026-12-26 : place de marché des sociétés de bourse : plusieurs vendeurs, taux ferme, abonnement, pas de frais client (DEC-134 à DEC-138).

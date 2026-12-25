@@ -31,7 +31,7 @@ else:
 PLAN = [
     ("Vue d'ensemble", [
         ("index", "README.md", "Plan du dossier"),
-        ("points-ouverts", "points-ouverts.md", "Points ouverts (41)"),
+        ("points-ouverts", "points-ouverts.md", "Points ouverts (48)"),
     ]),
     ("La cible", [
         ("cdc", "cible/cahier-des-charges.md", "Cahier des charges"),
@@ -50,7 +50,7 @@ PLAN = [
         ("desk-m-z", "existant/desk-M-Z.md", "Écrans du desk, M à Z"),
     ]),
     ("Les décisions", [
-        ("journal", "decisions/journal.md", "Journal des décisions (133)"),
+        ("journal", "decisions/journal.md", "Journal des décisions (138)"),
     ]),
     ("La recette", [
         ("recette-1-3", "recette/informer-eduquer-outils.md", "Informer, éduquer, outils"),
@@ -62,6 +62,8 @@ PLAN = [
         ("exploitation", "exploitation/exploitation.md", "Exploitation et runbook"),
     ]),
     ("Annexes", [
+        ("adjudication", "annexes/adjudication-de-bout-en-bout.md", "L'adjudication de bout en bout"),
+        ("procedure-sgi", "annexes/procedure-adjudication-sgi.md", "Procédure avec les SGI et rôle de la plateforme"),
         ("glossaire", "annexes/glossaire.md", "Glossaire (90 termes)"),
     ]),
     ("Référence générée du code", [

@@ -47,6 +47,12 @@ Le propriétaire a décidé de **ne pas corriger l'existant** (13 décembre 2026
 | PO-39 | Les décisions orales du propriétaire qui ne sont écrites nulle part : à recueillir par entretien. | le journal des décisions | journal, « Ce qui n'est pas relevé » |
 | PO-03 | D'où vient la sécurité par ligne des cinq tables absentes des migrations (`debit_batches`, `debit_draws`, `direct_debit_mandates`, `incoming_transfers`, `relectures_mesurees`) ? | l'audit des données | `README.md` |
 | PO-04 | Export du schéma complet de production (SQL) à joindre au dossier. | l'audit des données | `README.md` |
+| PO-43 | Où se signe l'ordre sur une annonce d'une société de bourse : dans la plateforme (PIN du compte) ou dans son espace ? Valeur probante de la signature pour la société. | l'ordre, la preuve | procédure SGI, phase 4 |
+| PO-44 | À quelle date l'argent est-il exigé (soumission au SVT ou date de valeur) ? Règles de la séance et de l'allocation (prix unique, soumissions non concurrentielles, quotas). | la friction du client, le calcul des résultats | procédure SGI, phases 5 et 7 |
+| PO-45 | Quelle formule officielle pour le taux actuariel, la décote et le rendement (trois rendements différents aujourd'hui) ? | la comparaison de vendeurs | `existant/calculs.md`, K-05 |
+| PO-46 | Annonces de la maison : pour compte propre, des frais du barème ou un taux sans frais comme les autres ? Pour compte de tiers : qui est la contrepartie du client ? | EF-04, le barème, la responsabilité | procédure SGI, question 7 |
+| PO-47 | Place de marché (abonnement, la société garde client, fonds et titres) ou courtier qui route vers plusieurs sociétés (garde des fonds et des titres, livraison contre paiement, compte d'opération collectif) ? Idée du 26 décembre 2026, **non décidée**. Dépend de l'agrément (PO-16) et du modèle de revenus. | l'architecture de la place, le statut, les revenus | procédure SGI, 9.6 |
+| PO-48 | Variante E (la plateforme, cliente de la société, puis remise des titres aux clients) : une société de bourse candidate ouvrirait-elle un compte omnibus à la plateforme, et à quelles conditions (statut, contrôles, garanties) ? Quelle qualification juridique du montage (mandat, achat-revente, promesse de vente) et quel traitement fiscal par pays ? | la faisabilité de E, la protection des titres des clients | procédure SGI, 9.7 |
 
 ## 4. Ouverts, pour la conformité et le juriste
 
@@ -60,6 +66,7 @@ Le propriétaire a décidé de **ne pas corriger l'existant** (13 décembre 2026
 | PO-30 | La méthodologie de l'indice BVMAC All Share est-elle confirmée par la BVMAC ? Le courrier existe ; son envoi n'est pas lisible. | la publication de l'indice | journal, DEC-035 |
 | PO-13 | Droits de réutilisation des données BVMAC, BEAC et des pièces d'émetteurs : aucune autorisation n'est versée au dépôt. | l'affichage et la republication | `existant/donnees.md` |
 | PO-32 | Les conventions de gestionnaires permettent-elles de montrer l'encours et le nombre de porteurs de nos clients ? | les fiches de fonds | journal, DEC-014 |
+| PO-42 | Statut de la plateforme dans la place de marché des sociétés de bourse (démarchage, réception-transmission d'ordres, apport de clients). **Le propriétaire ne prévoit pas de consultation (DEC-138)** ; le dossier ne tranche pas. | le niveau d'outillage de la mise en relation | procédure SGI, 9.5 |
 
 ## 5. Ouverts, pour l'agence
 

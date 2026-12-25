@@ -20,12 +20,12 @@ Marques : **[DÉCIDÉ]** (dit par le propriétaire), **[PROPOSÉ]** (proposé pa
 | Catalogue des services | `existant/services.md` et ses trois relevés | ce que chaque service fait aujourd'hui, avec sa preuve dans le code |
 | Calculs | `existant/calculs.md` | 45 calculs financiers avec exemples chiffrés (K-01 à K-45) |
 | Données | `existant/donnees.md` | l'origine de chaque famille de données (réel, simulé, démonstration) |
-| Journal des décisions | `decisions/journal.md` | 133 décisions (DEC-001 à DEC-133) |
+| Journal des décisions | `decisions/journal.md` | 138 décisions (DEC-001 à DEC-138) |
 | Plan de recette | `recette/*.md` | une fiche par service (RC-…) et les parcours de bout en bout |
 | Sécurité | `securite/securite.md` | constats (S, X) et 24 exigences (E-01 à E-24) |
 | Exploitation | `exploitation/exploitation.md` | l'exploitation actuelle, 20 incidents types, la liste de contrôle de bascule |
 | Glossaire | `annexes/glossaire.md` | 90 termes |
-| Points ouverts | `points-ouverts.md` | 41 questions sans réponse |
+| Points ouverts | `points-ouverts.md` | 48 questions sans réponse |
 
 **1.5 Ordre de priorité en cas de contradiction** [PROPOSÉ] : (1) le présent cahier ; (2) les décisions du propriétaire datées postérieurement au dossier, consignées par écrit ; (3) le cahier de la cible ; (4) le plan de recette ; (5) la sécurité et l'exploitation ; (6) le catalogue, les calculs et les données ; (7) le code du prototype. **Une contradiction entre le code et le dossier se signale, elle ne se tranche pas seule** : l'agence la remonte au propriétaire (voir 12.2).
 
@@ -84,6 +84,9 @@ Le dossier est lu par des **développeurs** et un **chef de projet** [DÉCIDÉ].
 | **ED-06** | **Conservation et effacement :** durées par catégorie approuvées par la conformité (E-21). Les textes actuels parlent de dix ans pour l'identification et les ordres ; aucune durée n'est codée aujourd'hui. |
 
 ## 6. Exigences sur les partenaires et les passerelles
+
+> **Mise à jour du 26 décembre 2026 (à intégrer après validation du propriétaire).** Il n'y aura plus une seule société de bourse partenaire mais plusieurs, accréditées, qui publient leurs annonces sur une place de marché où le prix varie selon le vendeur, sans frais pour le client et contre un abonnement (DEC-134 à DEC-138). Les sections qui parlent d'« **une** société de bourse partenaire » sont à lire à la lumière de `../annexes/procedure-adjudication-sgi.md`.
+
 
 | Partenaire | Rôle | Mode à la livraison | Exigence |
 |---|---|---|---|
