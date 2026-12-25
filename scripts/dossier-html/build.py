@@ -33,7 +33,7 @@ else:
 PLAN = [
     ("Par où commencer", [
         ("index", "README.md", "Plan du dossier"),
-        ("points-ouverts", "points-ouverts.md", "Points ouverts (80)"),
+        ("points-ouverts", "points-ouverts.md", "Points ouverts (81)"),
         ("cdc", "cible/cahier-des-charges.md", "Cahier des charges"),
     ]),
     ("La cible", [
@@ -52,7 +52,7 @@ PLAN = [
         ("desk-m-z", "existant/desk-M-Z.md", "Écrans du desk, M à Z"),
     ]),
     ("Les décisions", [
-        ("journal", "decisions/journal.md", "Journal des décisions (154)"),
+        ("journal", "decisions/journal.md", "Journal des décisions (155)"),
     ]),
     ("La recette", [
         ("recette-1-3", "recette/informer-eduquer-outils.md", "Informer, éduquer, outils"),
@@ -221,12 +221,13 @@ PROCEDURES = [
         ("Procédure cible : le gré à gré professionnel", "proc-secondaire", None, "annexe"),
         ("Annonce, négociation, contrat (T-24 à T-26)", "services-4", "T-24 ·", "existant"),
         ("Inscription des professionnels (§ 2 bis)", "proc-secondaire", "2 bis.", "annexe"),
+        ("Information et séance de croisement (§ 4 bis)", "proc-secondaire", "4 bis.", "annexe"),
         ("Recette de l'annonce", "recette-4", "RC-T-24 ·", "recette"),
     ]),
     ("Gré à gré particuliers", "#c0392b", [
         ("Procédure cible : le gré à gré particuliers", "proc-particuliers", None, "annexe"),
-        ("Appariement assisté (§ 8 bis)", "proc-particuliers", "8 bis.", "annexe"),
-        ("Questions ouvertes (PO-76 à PO-80)", "points-ouverts", None, "questions"),
+        ("Information et séance de croisement (§ 8 bis)", "proc-particuliers", "8 bis.", "annexe"),
+        ("Questions ouvertes (PO-76 à PO-81)", "points-ouverts", None, "questions"),
     ]),
     ("Sondage d'avant séance", "#a8329a", [
         ("Le service, écrans, exemple", "sondage", None, "annexe"),

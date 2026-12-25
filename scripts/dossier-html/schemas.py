@@ -491,6 +491,22 @@ def secondaire_particuliers():
     return s
 
 
+def croisement():
+    s = Schema("croisement", "Séance de croisement : un prix unique, des ordres réservés, un règlement par le partenaire",
+               ["Client", "Plateforme", "Intermédiaire agréé"], 6,
+               [("Ordres", 0, 2), ("Heure limite", 3, 3), ("Croisement", 4, 4), ("Résultat", 5, 5)])
+    s.boite("a", 0, 0, "Dépose un ordre : titre, quantité, prix limite ; son titre ou ses fonds sont réservés", 1, "money", ico="pen")
+    s.boite("b", 1, 1, "Contrôle l'ordre ; publie un prix indicatif et un volume, sans noms", 2, "auto", ico="eye")
+    s.boite("c", 0, 2, "Peut réviser ou annuler son ordre jusqu'à l'heure limite", 3, delai="heure limite", ico="user")
+    s.boite("d", 1, 3, "À l'heure fixe : calcule le prix unique qui échange le plus de titres", 4, "auto", ico="scale")
+    s.boite("e", 2, 4, "Alloue au prorata ; écritures internes ; libère le reste", 5, "money", ico="coins")
+    s.boite("f", 1, 5, "Publie prix et volume comme repère observé ; avis d'opéré", 6, "auto", ico="doc")
+    s.boite("g", 0, 5, "Reçoit ses titres ou ses fonds ; l'ordre non servi est reconduit ou libéré", 7, ico="check")
+    for a, b in [("a", "b"), ("b", "c"), ("c", "d"), ("d", "e"), ("e", "f"), ("f", "g")]:
+        s.fleche(a, b)
+    return s
+
+
 class Chrono:
     """Une frise d'échéances (pas à l'échelle) : un jalon, qui le tient, sa contrainte."""
     nom = "chronologie"
@@ -550,7 +566,7 @@ def chrono():
     return Chrono()
 
 
-SCHEMAS = [communique, annonce, argent, reglement, chrono, sondage, fonds_kyc, fonds_ordres, adjudication_omnibus, changement_partenaire, boursier, secondaire, secondaire_particuliers]
+SCHEMAS = [communique, annonce, argent, reglement, chrono, sondage, fonds_kyc, fonds_ordres, adjudication_omnibus, changement_partenaire, boursier, secondaire, secondaire_particuliers, croisement]
 
 if __name__ == "__main__":
     os.makedirs(SORTIE, exist_ok=True)

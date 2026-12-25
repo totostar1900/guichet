@@ -68,6 +68,17 @@ Retour à l'[index](../README.md). Le détail du code est dans [Transactions](..
 - **Séquestre** : le prototype l'a **éteint par défaut** ; il devient **le compte d'opérations** [INTERPRÉTÉ].
 - **Frais** : **une ligne par partie**, convenue dans une fourchette (`fraisPermis`) ; ce que la maison perçoit n'est écrit nulle part ici.
 
+## 4 bis. L'information et la séance de croisement [DÉCIDÉ, DEC-155]
+
+**Décision du propriétaire** : **faire de même chez les professionnels** : **information (A) et croisement automatique (C), sans suggestion**. La mécanique est celle de la section 8 bis de [`procedure-marche-secondaire-particuliers.md`](procedure-marche-secondaire-particuliers.md) ; **la séance des professionnels est distincte** de celle des particuliers [INTERPRÉTÉ].
+
+| Différence | Gré à gré professionnel |
+|---|---|
+| **Qui dépose un ordre** | **la société de bourse inscrite**, pour son compte ou celui de ses clients (PO-79) |
+| **Contact direct** | **maintenu** (DEC-147) **en plus** de la séance : **deux voies**, l'accord direct **ou** la séance [PO-81] |
+| **Seuils** | **tailles plus grandes**, **facial minimum** (1 000 000 FCFA par défaut) ; **seuil d'affichage de l'indicatif** à fixer |
+| **Règlement** | par l'intermédiaire, **entre teneurs de compte** si besoin (PO-72) |
+
 ## 5. Les contrôles [PROPOSÉ]
 
 | Contrôle | Contenu | Fait par |

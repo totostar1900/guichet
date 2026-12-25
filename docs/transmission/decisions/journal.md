@@ -1660,6 +1660,17 @@ Preuve : `docs/transmission/entretien/notes.md`
 Certitude : [DÉCIDÉ]
 Preuve : `docs/transmission/entretien/notes.md`
 
+### DEC-155 — Gré à gré : information (A) et croisement automatique (C), sans suggestion, chez les particuliers comme chez les professionnels
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Contexte : DEC-154 laissait ouverte la forme de l'appariement assisté (PO-80) ; trois niveaux avaient été proposés : information seule, suggestions non contraignantes, croisement automatique.
+- Décision : retenir l'information (A) et le croisement automatique (C), sans suggestion ; faire de même chez les professionnels.
+- Options écartées : les suggestions non contraignantes (B).
+- État : [DÉCIDÉ] pour le principe ; fréquence de la séance, règle de prix, bande, répartition, coexistence avec la discussion et qualification du moteur restent ouverts (PO-81, PO-76)
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
 ## Chronologie courte
 
 - 2026-09-14 : socle (offres, intentions, desk, KYC, documents, WhatsApp, marché secondaire, ingestion du bulletin de la cote) en une journée de 25 commits (DEC-001, DEC-057, DEC-058, DEC-117).
