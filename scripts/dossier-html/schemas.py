@@ -438,6 +438,42 @@ def changement_partenaire():
     return s
 
 
+def boursier():
+    s = Schema("marche-boursier", "Marché boursier : un ordre sur la cote passe par l'intermédiaire agréé",
+               ["Client", "Plateforme", "Intermédiaire agréé", "Société de bourse"], 6,
+               [("Ordre", 0, 1), ("Fonds", 2, 2), ("Exécution", 3, 4), ("Règlement", 5, 5)])
+    s.boite("a", 0, 0, "Choisit une action ou une obligation cotée ; signe l'ordre par son code ; plafond « au plus »", 1, ico="pen")
+    s.boite("b", 1, 1, "Contrôle : KYC, sous-compte titres, plafond ; estimation avec une ligne de frais", 2, "auto", ico="shield")
+    s.boite("c", 0, 2, "Alimente la provision si elle ne couvre pas l'achat (compte d'opérations, même RIB)", 3, "money", delai="avant l'ordre", ico="coins")
+    s.boite("d", 1, 3, "Transmet l'ordre à l'intermédiaire par l'interface", 4, "auto", ico="send")
+    s.boite("e", 2, 3, "Revoit le dossier ; regroupe les ordres ; les passe à l'exécution", 5, ico="eye")
+    s.boite("f", 3, 4, "Exécute sur la BVMAC ; confirme prix et quantité", 6, "variant", "à décider", ico="scale")
+    s.boite("g", 2, 5, "Reçoit la confirmation ; règlement-livraison à la date de valeur", 7, "money", delai="date de valeur", ico="box")
+    s.boite("h", 1, 5, "Position à jour ; avis d'opéré ; mouvement d'espèces écrit", 8, "auto", ico="doc")
+    s.boite("i", 0, 5, "Voit sa position et son avis d'opéré", 9, ico="eye")
+    for a, b in [("a", "b"), ("b", "c"), ("c", "d"), ("d", "e"), ("e", "f"), ("f", "g"), ("g", "h"), ("h", "i")]:
+        s.fleche(a, b)
+    return s
+
+
+def secondaire():
+    s = Schema("marche-secondaire", "Marché secondaire : les parties se parlent, l'intermédiaire règle la livraison contre paiement",
+               ["Client vendeur", "Plateforme", "Client acheteur", "Intermédiaire agréé"], 6,
+               [("Annonce", 0, 1), ("Négociation", 2, 3), ("Contrat", 4, 4), ("Règlement", 5, 5)])
+    s.boite("a", 0, 0, "Dépose une annonce : titre, taux, échéance, nominal, prix ; elle est anonyme", 1, ico="pen")
+    s.boite("b", 1, 1, "Publie tout de suite ; modère après coup ; vérifie la détention", 2, "auto", ico="shield")
+    s.boite("c", 2, 2, "Propose un prix et une quantité", 3, ico="user")
+    s.boite("d", 0, 3, "Accepte, décline ou contre-propose (dix tours au plus, 48 h par prix)", 4, delai="48 h", ico="scale")
+    s.boite("e", 1, 3, "Accord de principe ; met les parties en contact", 5, "variant", "à décider", ico="send")
+    s.boite("f", 2, 4, "Lit le contrat d'échange, frais convenus, et le signe par son code", 6, delai="72 h", ico="pen")
+    s.boite("g", 3, 4, "Bloque les titres du vendeur et les fonds de l'acheteur", 7, "money", ico="coins")
+    s.boite("h", 3, 5, "Livre les titres contre paiement ; confirme", 8, "money", ico="box")
+    s.boite("i", 1, 5, "Positions à jour ; avis d'opéré aux deux parties", 9, "auto", ico="doc")
+    for a, b in [("a", "b"), ("b", "c"), ("c", "d"), ("d", "e"), ("e", "f"), ("f", "g"), ("g", "h"), ("h", "i")]:
+        s.fleche(a, b)
+    return s
+
+
 class Chrono:
     """Une frise d'échéances (pas à l'échelle) : un jalon, qui le tient, sa contrainte."""
     nom = "chronologie"
@@ -497,7 +533,7 @@ def chrono():
     return Chrono()
 
 
-SCHEMAS = [communique, annonce, argent, reglement, chrono, sondage, fonds_kyc, fonds_ordres, adjudication_omnibus, changement_partenaire]
+SCHEMAS = [communique, annonce, argent, reglement, chrono, sondage, fonds_kyc, fonds_ordres, adjudication_omnibus, changement_partenaire, boursier, secondaire]
 
 if __name__ == "__main__":
     os.makedirs(SORTIE, exist_ok=True)

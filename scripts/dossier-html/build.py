@@ -33,7 +33,7 @@ else:
 PLAN = [
     ("Par où commencer", [
         ("index", "README.md", "Plan du dossier"),
-        ("points-ouverts", "points-ouverts.md", "Points ouverts (68)"),
+        ("points-ouverts", "points-ouverts.md", "Points ouverts (72)"),
         ("cdc", "cible/cahier-des-charges.md", "Cahier des charges"),
     ]),
     ("La cible", [
@@ -67,6 +67,8 @@ PLAN = [
         ("communiques", "annexes/communiques-du-tresor.md", "Les communiqués d'annonce (OTA, BTA)"),
         ("adjudication", "annexes/adjudication-de-bout-en-bout.md", "L'adjudication de bout en bout"),
         ("procedure-sgi", "annexes/procedure-adjudication-sgi.md", "Procédure cible : sociétés de bourse, workflow"),
+        ("proc-boursier", "annexes/procedure-marche-boursier.md", "Procédure cible : le marché boursier"),
+        ("proc-secondaire", "annexes/procedure-marche-secondaire.md", "Procédure cible : le marché secondaire"),
         ("sondage", "annexes/sondage-avant-seance.md", "Le sondage d'avant séance (service à part)"),
         ("partenaires", "annexes/partenaires.md", "Les partenaires : identité, rôle, droits"),
         ("glossaire", "annexes/glossaire.md", "Glossaire (90 termes)"),
@@ -195,6 +197,7 @@ OUVERTS = points_ouverts()
 # Les procédures distinctes : chaque entrée renvoie à une section qui existe déjà (document, début du titre, genre).
 PROCEDURES = [
     ("Marché boursier", "#2f7d6d", [
+        ("Procédure cible : l'ordre sur la cote", "proc-boursier", None, "annexe"),
         ("Ordre sur la cote (T-05)", "services-4", "T-05 ·", "existant"),
         ("Appariement interne (T-06)", "services-4", "T-06 ·", "existant"),
         ("Partenaire : Purpose Capital", "partenaires", "1 bis.", "annexe"),
@@ -214,6 +217,7 @@ PROCEDURES = [
         ("Omnibus, titres en deux temps (DEC-147)", "journal", "DEC-147", "décision"),
     ]),
     ("Marché secondaire", "#b4540a", [
+        ("Procédure cible : l'échange entre clients", "proc-secondaire", None, "annexe"),
         ("Annonce, négociation, contrat (T-24 à T-26)", "services-4", "T-24 ·", "existant"),
         ("Contact direct des parties", "partenaires", "1 bis.", "annexe"),
         ("Recette de l'annonce", "recette-4", "RC-T-24 ·", "recette"),
