@@ -4,6 +4,8 @@
 >
 > **Marques.** **[DÉCIDÉ]** dit par le propriétaire. **[IMPLÉMENTÉ]** présent dans le prototype. **[PARTIEL]** en partie. **[PROPOSÉ]** proposition de l'auteur du dossier. **[INCONNU]** réponse manquante, reprise en section 8. Rien ici ne tient lieu d'avis juridique.
 
+> **Mise à jour du 26 décembre 2026 (DEC-153).** Cette annexe décrit le **marché secondaire professionnel**. **Les particuliers ont un service à part**, décrit dans [`procedure-marche-secondaire-particuliers.md`](procedure-marche-secondaire-particuliers.md). Les **sociétés de bourse s'enregistrent comme professionnelles** auprès de la plateforme (section 2 bis).
+
 Retour à l'[index](../README.md). Le détail du code est dans [Transactions](../existant/services-4-transactions.md), section 7 (fiches T-24 à T-26) ; la recette dans [la recette des transactions](../recette/transactions.md), fiches RC-T-24 à RC-T-26.
 
 ## 1. En une page
@@ -36,6 +38,12 @@ Retour à l'[index](../README.md). Le détail du code est dans [Transactions](..
 | **Teneur de compte** | bloque et livre les titres | les titres du vendeur, puis de l'acheteur |
 | **Banque** | compte d'opérations cantonné | l'argent, en compte cantonné |
 | **Arrangeur** | aujourd'hui Purpose Capital, qui **fixe les frais de chaque partie dans une fourchette** | rien du client |
+
+## 2 bis. L'inscription des professionnels [DÉCIDÉ, DEC-153]
+
+**Règle** (propos du propriétaire). Sur le marché secondaire professionnel, **les sociétés de bourse s'enregistrent comme professionnelles auprès de la plateforme**, avec **leur KYC, leur agrément et toutes les informations nécessaires**. Le contenu est celui de la **fiche d'identité commune** de `partenaires.md` (§ 2) : agrément vérifié à la source, bénéficiaires effectifs, personnes habilitées avec logins nominatifs et double validation, compte de règlement validé par un second canal.
+
+**Ce qui reste à trancher** (PO-79) : **les clients des sociétés de bourse** peuvent-ils être publiés **sous la bannière de la société** ? **Un professionnel peut-il vendre ou acheter pour son compte propre** et pour ses clients ? **Comment se distingue-t-il** d'un particulier qui entrerait sur ce marché ?
 
 ## 3. Le contact direct : ce qui est décidé et ce qui ne l'est pas
 

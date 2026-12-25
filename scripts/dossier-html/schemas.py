@@ -473,6 +473,24 @@ def secondaire():
     return s
 
 
+def secondaire_particuliers():
+    s = Schema("marche-secondaire-particuliers", "Marché secondaire des particuliers : vente validée, titre mis de côté, échange par le partenaire",
+               ["Client vendeur", "Plateforme", "Client acheteur", "Intermédiaire agréé"], 6,
+               [("Mise en vente", 0, 2), ("Annonce", 3, 3), ("Accord", 4, 4), ("Échange", 5, 5)])
+    s.boite("a", 0, 0, "Demande à vendre un titre : quantité, prix souhaité", 1, ico="pen")
+    s.boite("b", 1, 1, "Valide la demande : dossier, titre, prix par rapport au repère", 2, "auto", delai="sous un jour ouvré", ico="shield")
+    s.boite("c", 3, 2, "Reçoit ou bloque le titre sur le compte titres dédié ; confirme qu'il est disponible", 3, "money", ico="box")
+    s.boite("d", 1, 3, "Publie l'annonce validée, sans nom du vendeur", 4, "auto", ico="send")
+    s.boite("e", 2, 3, "Consulte, ouvre la discussion anonyme avec le vendeur", 5, ico="eye")
+    s.boite("f", 0, 4, "Discute ; s'accorde sur le prix et la quantité ; confirme", 6, ico="user")
+    s.boite("g", 1, 4, "Fige l'accord ; les deux le signent par leur code", 7, "auto", delai="48 h", ico="pen")
+    s.boite("h", 3, 5, "Bloque les fonds de l'acheteur ; livre les titres par écriture interne", 8, "money", ico="scale")
+    s.boite("i", 1, 5, "Avis d'opéré aux deux ; positions à jour", 9, "auto", ico="doc")
+    for a, b in [("a", "b"), ("b", "c"), ("c", "d"), ("d", "e"), ("e", "f"), ("f", "g"), ("g", "h"), ("h", "i")]:
+        s.fleche(a, b)
+    return s
+
+
 class Chrono:
     """Une frise d'échéances (pas à l'échelle) : un jalon, qui le tient, sa contrainte."""
     nom = "chronologie"
@@ -532,7 +550,7 @@ def chrono():
     return Chrono()
 
 
-SCHEMAS = [communique, annonce, argent, reglement, chrono, sondage, fonds_kyc, fonds_ordres, adjudication_omnibus, changement_partenaire, boursier, secondaire]
+SCHEMAS = [communique, annonce, argent, reglement, chrono, sondage, fonds_kyc, fonds_ordres, adjudication_omnibus, changement_partenaire, boursier, secondaire, secondaire_particuliers]
 
 if __name__ == "__main__":
     os.makedirs(SORTIE, exist_ok=True)

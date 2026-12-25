@@ -1,6 +1,6 @@
 # Les partenaires de la plateforme : identité, rôle, droits
 
-> **Annexe du dossier de transmission, écrite le 26 décembre 2026** après la demande du propriétaire (DEC-144 à DEC-150) : « chaque partenaire est défini par son identité et son rôle », avec une extension aux standards internationaux. Elle dit **qui sont les partenaires**, **ce que chacun fournit et peut faire**, **ce que la plateforme exige de lui**, **ce qu'il voit et ne voit jamais**.
+> **Annexe du dossier de transmission, écrite le 26 décembre 2026** après la demande du propriétaire (DEC-144 à DEC-153) : « chaque partenaire est défini par son identité et son rôle », avec une extension aux standards internationaux. Elle dit **qui sont les partenaires**, **ce que chacun fournit et peut faire**, **ce que la plateforme exige de lui**, **ce qu'il voit et ne voit jamais**.
 >
 > **Marques :** [DÉCIDÉ] dit par le propriétaire · [OBSERVÉ] vu dans le dépôt · [PROPOSÉ] proposition de l'auteur · [INCONNU] réponse manquante. **Les références internationales du § 7 sont celles de l'auteur, citées de mémoire et non vérifiées par un juriste [PROPOSÉ]** : elles servent de grille de questions pour la conformité, pas d'avis de droit. Dans la zone CEMAC, les textes applicables sont ceux de l'autorité de marché (COSUMAF), de la commission bancaire (COBAC) et du groupe d'action contre le blanchiment (GABAC) [À FAIRE VÉRIFIER].
 >
@@ -34,7 +34,8 @@ La plateforme **ne détient ni fonds ni titres en propre** dans la variante reco
 | **Marché boursier** | Purpose Capital (ou un autre partenaire) | l'intermédiaire agréé **exécute directement à la BVMAC, au nom du client** ; la plateforme est **purement apporteur d'affaires** (DEC-149) | **non** |
 | **Accès aux fonds** | partenaire agréé | tripartite, option 1 (§ 5 D) ; **ordres consolidés** auprès des sociétés de gestion | **non** |
 | **Adjudications** | intermédiaire agréé, **en compte omnibus** | **les ordres sont consolidés** ; les **sociétés de bourse choisies par les clients** présentent l'offre **sous la bannière du partenaire** ; **titres livrés en deux temps** (`procedure-adjudication-sgi.md`, section 13) | **non** : le client ne contacte pas la société de bourse |
-| **Marché secondaire** | aucun : **la plateforme met en relation** acheteur et vendeur | communication facilitée ; **règlement-livraison par un partenaire agréé** [INTERPRÉTÉ] | **oui, seul service** où les parties se parlent |
+| **Marché secondaire professionnel** | aucun : **la plateforme met en relation** les sociétés de bourse **inscrites comme professionnelles** (DEC-153) | communication facilitée ; **règlement-livraison par un partenaire agréé** [INTERPRÉTÉ] | **oui, seul service** où les parties se parlent |
+| **Marché secondaire des particuliers** (DEC-153) | **un partenaire unique** : il **reçoit le titre** sur un compte dédié, **confirme sa disponibilité**, **règle l'échange** | vente **validée par la plateforme et le partenaire** ; **messagerie anonyme** ; `procedure-marche-secondaire-particuliers.md` | **non** : discussion **anonyme** dans la plateforme |
 
 **Ce que cela veut dire** : le même intermédiaire peut servir plusieurs services, ou **un par service** ; c'est le propriétaire qui choisit (PO-63). **Dans tous les cas** : **la notion d'omnibus est présente** (le partenaire est le client des sociétés de bourse et des sociétés de gestion), **le partenaire connaît les clients**, **les contrats nomment le partenaire dans un champ modifiable**, et **le client garde un accès de dernier recours** (PO-60).
 
@@ -100,11 +101,20 @@ La plateforme **ne détient ni fonds ni titres en propre** dans la variante reco
 | Marché secondaire | **le compte du règlement** (blocage, livraison contre paiement) | l'intermédiaire agréé |
 | Argent | **aucun compte au nom du client** : le **compte d'opérations cantonné** est commun (DEC-148) | la banque |
 
-**Ce que je conteste, à trancher** (PO-74)
-- **« Avant toute transaction » : tout d'un coup ou par service ?** Ouvrir **tous** les comptes à l'inscription **retarde** le premier ordre (délai du partenaire) et **fait remplir** des conventions pour des services inutilisés. **Standard occidental** : l'ouverture **par produit, au moment du premier besoin**, avec **un dossier commun déjà prêt**. **Recommandation** [PROPOSÉ] : **dossier commun à l'inscription, compte ouvert au premier ordre d'un service** ; la règle du propriétaire reste vraie : **aucun ordre avant l'ouverture**.
-- **Un refus du partenaire.** Un partenaire peut refuser un client que la plateforme a accepté : **le client le voit-il, peut-il choisir un autre partenaire** ? [INCONNU]
-- **Le délai.** Combien de jours le partenaire met-il à ouvrir un compte ? Le prototype ne le sait pas : l'ouverture du sous-compte SVT est **manuelle**.
-- **Plusieurs partenaires, plusieurs comptes** : un client avec Purpose pour la bourse et un autre partenaire pour les fonds **signe deux conventions** ; la plateforme doit **suivre les deux** et **les rouvrir en cas de changement de partenaire** (DEC-148).
+**Réponses du propriétaire, 26 décembre 2026** [DÉCIDÉ, DEC-151]
+
+| Question | Réponse |
+|---|---|
+| Tous les comptes à l'inscription, ou par service ? | **Par service**, et non tout d'un coup |
+| Un partenaire peut-il refuser un client ? | **Oui**, et **le client n'a aucun recours**, puisque le partenaire est **unique par typologie de service** |
+| Délai d'ouverture | **Jusqu'à 5 jours ouvrés**, selon la validation du KYC ; **des pièces complémentaires peuvent être demandées à tout moment** |
+| Plusieurs partenaires, plusieurs conventions | **Un partenaire unique par typologie de service**. **Une convention globale** qui **ne nomme pas** le partenaire, de sorte qu'un changement de partenaire **ne déclenche pas de mise à jour des conventions**, mais **une information aux clients existants** |
+
+**Ce que j'en conclus et ce que je conteste** (PO-75)
+- **Par service** : le dossier commun est fait une fois (EM-08), **le compte s'ouvre au premier ordre du service**, dans un délai pouvant aller à **5 jours ouvrés** ; l'écran dit **« en cours d'ouverture »**, avec la liste des pièces. **Pendant ce temps le client peut lire, pas ordonner.**
+- **Pièces complémentaires à tout moment** : l'état du compte passe à **« à compléter »** ; **le client est prévenu**, un **délai** lui est donné ; **faut-il geler les ordres** tant que la pièce manque ? [PROPOSÉ : gel des **nouveaux** ordres seulement, jamais celui d'une **vente** déjà signée].
+- **Refus sans recours.** Le refus d'un partenaire unique enferme le client hors du service. **Standard occidental** : un refus est **motivé**, le client peut **demander un réexamen** et saisir **un médiateur** ; refuser sans recours est **juridiquement fragile** et **difficile à défendre devant la COSUMAF** [à vérifier]. **Recommandation** [PROPOSÉ] : **refus motivé au client, réexamen par la plateforme** (elle peut **réorienter vers un autre partenaire accrédité du même service** si la direction le décide), **voie de réclamation** et **médiateur**.
+- **Convention globale sans partenaire.** Elle tient pour **les conditions de la plateforme**. **Deux choses ne tiennent pas sans nom** : **la convention de compte du partenaire** (le compte s'ouvre **chez** quelqu'un), et **le transfert d'un encours d'un partenaire à l'autre** (il faut en général **l'ordre du client** ou **une clause qui l'autorise**). **Recommandation** [PROPOSÉ] : **convention globale + annexe « partenaires » publique et versionnée** ; changement = **information avec préavis (30 jours)**, **sortie sans frais** et **consentement exprès seulement si les conditions changent sensiblement** (frais, garde, pays, protection) (PO-62).
 
 ## 2. La fiche d'identité commune à tout partenaire [PROPOSÉ]
 

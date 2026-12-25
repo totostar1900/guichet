@@ -1616,6 +1616,39 @@ Preuve : `docs/transmission/entretien/notes.md`
 Certitude : [DÉCIDÉ]
 Preuve : `docs/transmission/entretien/notes.md`
 
+### DEC-151 — L'ouverture des comptes se fait par service ; le partenaire peut refuser sans recours ; délai de 5 jours ouvrés ; une convention globale sans nom de partenaire
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (messages du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Contexte : PO-74 (DEC-150) posait quatre questions sur l'ouverture des comptes.
+- Décision : (1) par service et non tout d'un coup ; (2) le partenaire peut refuser et le client n'a aucun recours, le partenaire étant unique par service ; (3) le délai dépend de la validation du KYC, jusqu'à 5 jours ouvrés, et des pièces complémentaires peuvent être demandées à tout moment ; (4) un partenaire unique par typologie de service, avec une convention globale qui ne nomme pas le partenaire, pour qu'un changement de partenaire ne déclenche pas de mise à jour des conventions mais une information aux clients existants.
+- Options écartées : l'ouverture de tous les comptes à l'inscription.
+- État : [DÉCIDÉ] ; le recours (réexamen, médiateur) et la forme de l'information de changement restent ouverts (PO-75)
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
+### DEC-152 — Recommandations acceptées sur l'ouverture des comptes : refus motivé, gel des seuls nouveaux ordres, convention globale avec annexe publique
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026, « ok pour les reco 1 à 4 »)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Contexte : PO-75 (DEC-151) : l'auteur du dossier a recommandé quatre règles sur l'ouverture des comptes.
+- Décision : (1) le compte s'ouvre au premier ordre de chaque service, le client lit sans ordonner entre-temps ; (2) quand une pièce manque, les nouveaux ordres sont gelés, jamais une vente déjà signée ; (3) un refus du partenaire est motivé, avec réexamen par la plateforme, une voie de réclamation et un médiateur, la plateforme pouvant réorienter vers un autre partenaire accrédité du même service si la direction le décide ; (4) convention globale sans nom de partenaire, avec une annexe publique et versionnée des partenaires, un préavis de 30 jours, une sortie sans frais, et le consentement exprès seulement si les conditions changent sensiblement.
+- Options écartées : refus sans motif ni recours ; transfert d'encours sans ordre du client.
+- État : [DÉCIDÉ] ; délai du réexamen et identité du médiateur à fixer (PO-75)
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
+### DEC-153 — Le marché secondaire se fait en deux services : professionnel (sociétés de bourse inscrites) et particuliers (vente validée, titre mis de côté, discussion anonyme, échange par le partenaire)
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Contexte : la place de marché actuelle est réservée aux professionnels (DEC-147) ; l'ouverture aux particuliers a été discutée.
+- Décision : marché secondaire professionnel : les sociétés de bourse s'enregistrent comme professionnelles auprès de la plateforme, avec leur KYC, leur agrément et les informations nécessaires ; la plateforme met en relation. Service dédié aux particuliers : un ordre de vente requiert l'approbation de la plateforme ; toute annonce de vente passe par une validation de la plateforme et de son partenaire ; le client dépose le titre dans un compte titres dédié pour validation et pour garantir sa disponibilité ; l'annonce est ensuite publiée ; acheteur et vendeur discutent anonymement sur la plateforme et s'accordent sur le prix et la quantité ; l'échange d'argent contre titre est opéré par le partenaire. Le service concerne principalement les particuliers, les professionnels pouvant s'y mêler.
+- Options écartées : l'ouverture complète sans validation ; un seul marché secondaire pour tous.
+- État : [DÉCIDÉ] pour le parcours ; qualification, compte dédié, messagerie et règles des professionnels dans le service des particuliers restent ouverts (PO-76 à PO-79)
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
 ## Chronologie courte
 
 - 2026-09-14 : socle (offres, intentions, desk, KYC, documents, WhatsApp, marché secondaire, ingestion du bulletin de la cote) en une journée de 25 commits (DEC-001, DEC-057, DEC-058, DEC-117).
