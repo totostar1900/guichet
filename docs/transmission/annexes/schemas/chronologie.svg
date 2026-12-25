@@ -71,9 +71,9 @@
 <path d="M349.0,225.0 V208.0 a9,9 0 0 1 9,-9 H546.0 a9,9 0 0 1 9,9 V225.0 z" style="fill:var(--sv-r-client,#12847f)"/>
 <text class="sv-bart" x="359.0" y="216.0">CLIENT</text>
 <g transform="translate(531.0,203.0) scale(0.75)" class="sv-ico"><path d="M4 20l1-5L16 4l4 4L9 19z M14 6l4 4"/></g>
-<text class="sv-t" style="font-weight:700" x="359.0" y="245.0">Intérêt, KYC, signature</text>
-<text class="sv-leg" x="359.0" y="264.0">KYC établi avant l'envoi</text>
-<text class="sv-leg" x="359.0" y="281.0">des fonds</text>
+<text class="sv-t" style="font-weight:700" x="359.0" y="245.0">Choix, KYC, ordre ferme</text>
+<text class="sv-leg" x="359.0" y="264.0">totalité ou minimum ; KYC</text>
+<text class="sv-leg" x="359.0" y="281.0">avant les fonds</text>
 <line x1="564.0" y1="153.0" x2="564.0" y2="131.0" style="stroke:var(--sv-r-pf,#5b4bc4);stroke-width:2.2"/>
 <circle cx="564.0" cy="165.0" r="12" style="fill:var(--sv-r-pf,#5b4bc4)"/><text class="sv-num sv-numc" x="564.0" y="169.2" text-anchor="middle">5</text>
 <rect class="sv-box" x="461.0" y="47.0" width="206" height="84" rx="9"/>

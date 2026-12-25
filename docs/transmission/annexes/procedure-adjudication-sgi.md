@@ -1,6 +1,6 @@
 # Procédure opérationnelle de l'adjudication, du communiqué à la livraison des titres : la place de marché des sociétés de bourse
 
-> **Annexe du dossier de transmission, mise à jour le 26 décembre 2026 après les réponses du propriétaire** (`../entretien/notes.md`, bloc 5 ; `../decisions/journal.md`, DEC-134 à DEC-139). Elle décrit la procédure **cible** d'une adjudication quand **plusieurs sociétés de bourse** publient sur la plateforme leurs annonces de participation, de la publication du communiqué à la livraison des titres : étapes, parcours de l'ordre, approbations, parcours de l'argent, documents, échanges, délais, et **rôle du desk**. Elle complète `communiques-du-tresor.md` (les communiqués eux-mêmes) et `adjudication-de-bout-en-bout.md`, qui décrit le service **tel que le prototype le fait**, avec la maison pour seule intermédiaire.
+> **Annexe du dossier de transmission, mise à jour le 26 décembre 2026 après les réponses du propriétaire** (`../entretien/notes.md`, bloc 5 ; `../decisions/journal.md`, DEC-134 à DEC-140). Elle décrit la procédure **cible** d'une adjudication quand **plusieurs sociétés de bourse** publient sur la plateforme leurs annonces de participation, de la publication du communiqué à la livraison des titres : étapes, parcours de l'ordre, approbations, parcours de l'argent, documents, échanges, délais, et **rôle du desk**. Elle complète `communiques-du-tresor.md` (les communiqués eux-mêmes) et `adjudication-de-bout-en-bout.md`, qui décrit le service **tel que le prototype le fait**, avec la maison pour seule intermédiaire.
 >
 > **Marques.** **[DÉCIDÉ]** : dit par le propriétaire. **[INTERPRÉTÉ]** : lecture de l'auteur d'une réponse du propriétaire. **[PROPOSÉ]** : proposition de l'auteur du dossier, à valider. **[INCONNU]** : réponse manquante, reprise en section 11. **[IMPLÉMENTÉ]** : présent dans le prototype. Rien ici ne tient lieu d'avis juridique. Rien de ce que la maison perçoit d'un partenaire n'y est écrit ; les montants d'abonnement, s'il y en a, sont dans le fichier confidentiel hors dépôt.
 >
@@ -37,7 +37,7 @@ Retour à l'[index](../README.md).
 | **Société de bourse accréditée** (utilisateur pro) | publie ses annonces et son taux ferme ; accepte les clients, ouvre le compte-titres ; groupe les ordres, transmet au SVT ; reçoit les résultats ; alloue ; règle ; livre les titres au compte du client ; paie l'abonnement | [DÉCIDÉ] |
 | **Plateforme** | accrédite ; fournit l'espace pro, la place de marché, les outils (estimation, dossier, suivi) ; perçoit l'abonnement | [DÉCIDÉ] |
 | **Desk** de la plateforme | accrédite et modère ; vérifie la cohérence des annonces ; assiste le client (premier niveau) ; surveille la qualité des sociétés ; publie lui-même pour compte propre ou pour tiers | [DÉCIDÉ] (publier) ; le reste [PROPOSÉ] |
-| **Investisseur (client)** | consulte, compare, exprime son intérêt, partage son dossier, signe, paie, reçoit les titres | [IMPLÉMENTÉ] (dossier, signature) |
+| **Investisseur (client)** | consulte, compare, choisit une annonce, partage son dossier, **signe un ordre ferme** (totalité, ou partiel avec minimum), paie, reçoit les titres | [IMPLÉMENTÉ] (dossier, signature) |
 | **Banque partenaire** | détient l'argent des clients **pour les services de la maison** ; hors adjudication des sociétés de bourse | [DÉCIDÉ], à choisir |
 | **Mobile money** | peut servir au client à payer la société de bourse, selon l'interface qu'elle offre | [INCONNU] |
 | **Teneur de compte, dépositaire** | inscrit les titres, confirme le règlement-livraison | [INCONNU] |
@@ -45,9 +45,9 @@ Retour à l'[index](../README.md).
 
 ## 3. Vue globale : le workflow, rôle par rôle
 
-Cinq schémas, lus **de gauche à droite**, **un couloir par rôle**. Les numéros renvoient aux tableaux qui suivent chaque schéma. Les boîtes à **bord vert** sont faites **par la plateforme** ; celles à **bord orange pointillé** sont des **variantes non décidées** (variante E, § 9.7). Les délais cités viennent de cinq communiqués réels (`communiques-du-tresor.md`).
+Cinq schémas, lus **de gauche à droite**, **un couloir par rôle**. Les numéros renvoient aux tableaux qui suivent chaque schéma. Les boîtes à **bord vert** sont faites **par la plateforme** ; celles à **bord orange pointillé** sont des **variantes non décidées** (variante E, § 9.7). Les délais cités viennent de cinq communiqués réels (`communiques-du-tresor.md`). **Un exemple chiffré, vu du client, de la société et de la plateforme, est en section 12.**
 
-**Les six temps.** (1) Accréditation, une fois. (2) Communiqué et annonces. (3) Intérêt, partage de dossier. (4) Ordre et paiement. (5) Séance et résultats. (6) Règlement-livraison et vie du titre.
+**Les six temps.** (1) Accréditation, une fois. (2) Communiqué et annonces. (3) Choix de l'annonce, partage de dossier. (4) Ordre et paiement. (5) Séance et résultats. (6) Règlement-livraison et vie du titre.
 
 ### 3.1 Les échéances d'une séance
 
@@ -79,11 +79,11 @@ Cinq schémas, lus **de gauche à droite**, **un couloir par rôle**. Les numér
 | 1 | Société de bourse | publie son **annonce** : taux ferme, décote, taux actuariel, minimum, heures limites, SVT utilisé | heure limite de la société **avant** celle du communiqué |
 | 2 | Plateforme | vérifie la **cohérence** (taux, décote, taux actuariel, prix), publie sur la page de la séance | immédiat |
 | 3 | Desk | surveille ; peut **retirer** une annonce avec un motif | à tout moment |
-| 4 | Client | **compare, trie et classe lui-même** ; indique un montant, sans engagement | |
+| 4 | Client | **compare, trie et classe lui-même** ; **simule** son décaissement (un calcul, pas un engagement) | |
 | 5 | Client | remplit son **dossier une seule fois** ; **consent** à le partager avec la société choisie | KYC établi **avant** l'envoi des fonds |
 | 6 | Société de bourse | **accepte ou refuse** le client (motif, délai borné) ; ouvre son compte-titres | délai affiché |
 | 7 | Plateforme | affiche l'état : **déclaré par la société** | |
-| 8 | Client | **signe l'ordre** au PIN : montant, taux de l'annonce, plafond de dépense figé | avant la clôture |
+| 8 | Client | **signe un ordre ferme** au code : montant, **totalité ou partiel avec minimum**, taux de l'annonce, plafond de dépense figé | avant la clôture |
 
 ### 3.4 Les fonds, la clôture de la collecte, la soumission
 
@@ -106,8 +106,8 @@ Cinq schémas, lus **de gauche à droite**, **un couloir par rôle**. Les numér
 |---|---|---|---|
 | 1 | Trésor ou BEAC | publie les **résultats** : taux ou prix servis, montants | S, avant 15 h |
 | 2 | SVT | **informe la société** de ce qui est servi | |
-| 3 | Société de bourse | **alloue ses clients** (prorata, arrondi à l'entier inférieur) et saisit le résultat de chaque ordre | entre S et V |
-| 4 | Plateforme | **contrôle** : servi au plus égal au demandé, coût au plus égal au plafond signé, cohérent avec le communiqué | immédiat |
+| 3 | Société de bourse | **alloue ses clients** (prorata, arrondi à l'entier inférieur, **en respectant « totalité » ou le minimum de chaque ordre**) et saisit le résultat de chaque ordre | entre S et V |
+| 4 | Plateforme | **contrôle** : servi égal à 0 ou compris entre le minimum et le demandé, coût au plus égal au plafond signé, cohérent avec le communiqué | immédiat |
 | 5 | Client | reçoit l'avis **servi / non servi** ; le non-servi est **restitué** | |
 | 6 | Société de bourse | à la **date de valeur**, règle le SVT ; les titres sont inscrits au nom du client | V, avant 15 h |
 | 7 | SVT | livre les titres, reçoit le règlement | V |
@@ -202,18 +202,20 @@ Chaque phase dit : **qui**, **ce qui se passe**, **approbations**, **ordres**, *
 - **Documents :** annonce, fiche de séance ; le communiqué reste la source.
 
 
-### Phase 2 · L'investisseur compare et exprime son intérêt
+### Phase 2 · L'investisseur compare et choisit une annonce
+
+> **Pas de sondage dans l'adjudication** [DÉCIDÉ, DEC-140]. Il n'existe **que des prises fermes** : le client ne « manifeste » pas un intérêt, il **passe un ordre**. Le sondage d'avant séance (le recueil de la demande attendue) est **un service à part**, que le dossier décrira plus tard ; il n'entre dans aucune des phases ci-dessous, et la société de bourse **n'en reçoit aucun compte agrégé**.
 
 - **Qui :** le client, sur la page de la séance.
-- **Ce qui se passe :** il compare, choisit une annonce, indique un **montant**. La plateforme montre le **décaissement estimé** et le **taux ferme sous réserve d'adjudication**. L'intérêt est **non engageant** (équivalent de l'« appétit » du prototype).
-- **Ce que le client doit comprendre :** (1) le taux est ferme ; (2) **la quantité servie est incertaine** : plus le taux est favorable à la société (donc moins à lui), plus il a de chances d'être servi, et inversement ; (3) il peut ne rien recevoir ; (4) dans ce cas rien n'est dû. La phrase exacte est un **texte de risque** : il suit `ETALON.md` § 10 et est validé par qui de droit.
+- **Ce qui se passe :** il compare les annonces et en choisit une. Un **simulateur** lui montre, pour un montant et une annonce, le **décaissement estimé** et le **taux ferme sous réserve d'adjudication**. C'est **un calcul, pas un engagement** : rien n'est transmis à une société, rien n'est enregistré comme demande.
+- **Ce que le client doit comprendre :** (1) le taux est ferme ; (2) **la quantité servie est incertaine** : plus le taux est favorable à la société (donc moins à lui), plus il a de chances d'être servi, et inversement ; (3) il peut ne rien recevoir ; (4) dans ce cas rien n'est dû, et ses fonds lui sont restitués. La phrase exacte est un **texte de risque** : il suit `ETALON.md` § 10 et est validé par qui de droit.
 - **Argent :** aucun.
 
 ### Phase 3 · Partage du dossier avec la société choisie : où l'anonymat s'arrête
 
 - **Pourquoi l'anonymat total est impossible ici** [INTERPRÉTÉ] : la société de bourse est la **contrepartie réglementée** : elle doit connaître son client (obligations de lutte contre le blanchiment, ouverture d'un compte-titres **au nom du client**, titres inscrits à son nom). Une société qui ne sait pas qui est son client ne peut ni ouvrir le compte, ni livrer les titres. La Place de marché de gré à gré peut garder l'anonymat entre acheteur et vendeur parce que **la plateforme est l'arrangeur** (`docs/place-de-marche.md`) ; ici elle ne l'est pas. Le choix du propriétaire revient donc à **fournir le client à la société de bourse** : la plateforme **apporte** le client.
 - **Ce qui reste protégé :**
-  - **Avant la décision du client**, la société ne voit que des **comptes agrégés** : « 12 investisseurs intéressés, pour tant de FCFA » ; jamais une identité.
+  - **Avant la décision du client**, la société ne voit **rien de lui** : ni identité, ni nombre d'« intéressés », ni montant agrégé (il n'y a pas de sondage, DEC-140). Elle ne connaît que les ordres **fermes** de ceux qui ont partagé leur dossier.
   - **À la décision**, le client lit un écran qui dit : *« Je partage mon dossier avec [société] pour qu'elle ouvre mon compte-titres et traite mon ordre »*, et ce qui est partagé (identité, pièces, canaux, profil investisseur). Il **confirme**, par un acte, sinon rien ne part. La plateforme garde la **preuve du consentement**.
   - **La société ne reçoit que ce dont elle a besoin** pour cette séance et ce client ; le client peut **retirer son consentement** pour la suite ; la société reste tenue par ses propres obligations de conservation.
 - **Pourquoi c'est aussi le gain principal de temps :** le client remplit son dossier **une seule fois**, chez la plateforme, et le partage à chaque société qu'il choisit.
@@ -224,8 +226,14 @@ Chaque phase dit : **qui**, **ce qui se passe**, **approbations**, **ordres**, *
 ### Phase 4 · L'ordre
 
 - **Qui :** le client ; la société.
-- **Ce qui se passe :** le client confirme son ordre : **montant, taux accepté (celui de l'annonce)**, plafond de dépense figé. **Où se signe l'ordre ? [INCONNU]** (question 3) : (a) **dans la plateforme**, avec le PIN du compte, et le bulletin horodaté est remis à la société comme pièce ; (b) **dans l'espace de la société**, avec sa propre convention. La valeur probante de (a) pour la société et pour un tiers est à établir ; la plateforme peut offrir les deux, **au choix de chaque société à l'accréditation**.
-- **Ordres (états proposés)** : *Intérêt* → *Dossier partagé* → *Accepté par la société* (ou *Refusé*) → *Ordre signé* → *Transmis au SVT* (déclaré par la société) → *Servi* / *Non servi* → *Réglé* ; côtés : *Retiré*, *Annulé*. Les états du prototype (`recue`, `confirmee`, `transmise`, `servie`, `non_servie`, `reglee`, `annulee`) en sont la base ; **« dossier partagé » et « accepté par la société » sont nouveaux** [PROPOSÉ].
+- **Ce qui se passe :** le client **signe un ordre ferme** : **montant, taux accepté (celui de l'annonce)**, plafond de dépense figé, et **sa façon d'être servi** (voir ci-dessous).
+- **La façon d'être servi, que le client doit choisir** [DÉCIDÉ, DEC-140] : aucune case n'est pré-cochée, l'ordre ne se signe pas tant que le client n'a pas répondu.
+  1. **Uniquement la totalité** de la somme (tout ou rien) : l'ordre est servi **pour tout le montant demandé, ou pas du tout**.
+  2. **Partiellement** : le client **fixe le minimum** en dessous duquel il ne veut plus rien ; l'ordre est servi **pour au moins ce minimum, au plus le montant demandé, ou pas du tout**.
+  - **Contraintes de saisie** [PROPOSÉ] : le minimum est **au plus égal au montant demandé**, **au moins égal au minimum de l'annonce**, et **un multiple de la valeur nominale** (10 000 FCFA pour un OTA, 1 000 000 FCFA pour un BTA) ; « totalité » est un minimum égal au montant, **écrit comme tel**.
+  - **Règle de contrôle** : la quantité servie vaut **0, ou une valeur entre le minimum et le montant demandé** ; pour « totalité », **0 ou le montant**. Un résultat hors de ces valeurs est refusé à la saisie de la société.
+  - **Les fonds** : le client verse le **montant demandé** (le plafond), jamais le seul minimum ; la partie non servie lui est **restituée**. **Où se signe l'ordre ? [INCONNU]** (question 3) : (a) **dans la plateforme**, avec le PIN du compte, et le bulletin horodaté est remis à la société comme pièce ; (b) **dans l'espace de la société**, avec sa propre convention. La valeur probante de (a) pour la société et pour un tiers est à établir ; la plateforme peut offrir les deux, **au choix de chaque société à l'accréditation**.
+- **Ordres (états proposés)** : *Dossier partagé* → *Accepté par la société* (ou *Refusé*) → *Ordre ferme signé* → *Transmis au SVT* (déclaré par la société) → *Servi* / *Non servi* → *Réglé* ; côtés : *Retiré*, *Annulé*. Les états du prototype (`recue`, `confirmee`, `transmise`, `servie`, `non_servie`, `reglee`, `annulee`) en sont la base ; **« dossier partagé » et « accepté par la société » sont nouveaux** [PROPOSÉ].
 - **Approbations :** signature du client ; acceptation de la société ; le desk n'intervient ni ne valide.
 - **Documents :** bulletin d'ordre signé, accusé de la société.
 
@@ -248,7 +256,8 @@ Chaque phase dit : **qui**, **ce qui se passe**, **approbations**, **ordres**, *
 
 - **Qui :** le SVT dépose ; la BEAC tient la séance ; le Trésor adjuge ; le SVT informe la société ; la société alloue à ses clients et publie le résultat de chaque ordre sur la plateforme (saisie ou lot).
 - **Règles de la séance et de l'allocation :** [INCONNU] (question 5).
-- **Ce que la plateforme contrôle :** quantité servie au plus égale à la quantité demandée ; coût au taux ferme au plus égal au plafond signé ; cohérence avec le communiqué de résultats (taux servi, montants).
+- **Allocation et façon d'être servi.** La société alloue **ses clients** (prorata, arrondi à l'entier inférieur) **en respectant le mode de chaque ordre** : un ordre « totalité » qui ne peut pas être servi **en entier** passe à **non servi** (ses fonds sont restitués) ; un ordre partiel dont la part prorata, arrondie, est **inférieure à son minimum**, passe à **non servi**. **L'ordre dans lequel la société retire ces ordres et redistribue ce qui reste est [INCONNU]** (question 18).
+- **Ce que la plateforme contrôle :** quantité servie **égale à 0, ou comprise entre le minimum du client et son montant** (pour « totalité » : 0 ou le montant) ; coût au taux ferme au plus égal au plafond signé ; cohérence avec le communiqué de résultats (taux servi, montants).
 - **Avis au client :** *servi* (titres, taux, montant à régler s'il reste dû) ou *non servi* (rien n'est dû).
 - **Argent :** à ce stade rien ne bouge côté plateforme.
 
@@ -289,7 +298,7 @@ Avis de coupon à J-3 et J, remboursement à l'échéance ; le gain d'un bon est
 | Dossier d'accréditation, contrat d'abonnement | société, plateforme | plateforme, société | Phase 0 |
 | Communiqué du Trésor, de la BEAC | Trésor, BEAC | sociétés, plateforme | Phase 1 |
 | Annonce structurée (taux ferme, décote, taux actuariel, conditions) | société, desk | clients, via la plateforme | Phase 1 |
-| Accusé d'intérêt | plateforme | client | Phase 2 |
+| Simulation du décaissement (non engageante) | plateforme | client | Phase 2 |
 | Dossier client, pièces, attestations | client | plateforme, puis société avec consentement | Phase 3 |
 | Preuve du consentement au partage | plateforme | société | Phase 3 |
 | Convention de compte de la société | société | client | Phase 3 |
@@ -315,7 +324,7 @@ Avis de coupon à J-3 et J, remboursement à l'échéance ; le gain d'un bon est
 | Société | SVT | bordereau, annexes | manuel [DÉCIDÉ] | passerelle (long terme) |
 | SVT | société | accusé, résultats, confirmation de livraison | manuel | passerelle |
 | Plateforme | client | accusés, acceptation, résultats, avis | WhatsApp, courriel, notification, suivi dans l'application | idem |
-| Client | plateforme | intérêt, dossier, signature | application | idem |
+| Client | plateforme | choix, dossier, ordre ferme | application | idem |
 
 **Principe :** à chaque flèche, un **accusé** ; à chaque lot, une **empreinte** ; à chaque message d'un tiers, la marque *déclaré* (par lui) ou *confirmé* (par une pièce) [PROPOSÉ].
 
@@ -324,7 +333,7 @@ Avis de coupon à J-3 et J, remboursement à l'échéance ; le gain d'un bon est
 | Où | Cause | Remède |
 |---|---|---|
 | Entre communiqué et annonce | saisie manuelle | annonce structurée, grandeurs dérivées par la plateforme, contrôles automatiques : publication en minutes |
-| Entre intérêt et ordre | dossier à refaire chez chaque société | **dossier unique**, partage avec consentement |
+| Entre choix et ordre | dossier à refaire chez chaque société | **dossier unique**, partage avec consentement |
 | Entre demande et acceptation | la société répond lentement | délai d'acceptation **affiché**, mesuré, comparé entre sociétés ; relance automatique |
 | Paiement | virement lent, coordonnées incertaines | coordonnées issues de l'accréditation ; référence stable ; paiement guidé |
 | Résultats | saisie manuelle par la société | lot structuré ; contrôles de cohérence |
@@ -428,7 +437,7 @@ Marque : **[ENVISAGÉ]**, non décidée (`../entretien/notes.md`, bloc 5 ; PO-47
 #### Le parcours
 
 ```
- CLIENTS ─(1) intérêt + provision ─► PLATEFORME ─(2) fonds routés, ordre groupé ─► SOCIÉTÉ ─(3) soumission ─► SVT / Trésor
+ CLIENTS ─(1) ordre ferme + provision ─► PLATEFORME ─(2) fonds routés, ordre groupé ─► SOCIÉTÉ ─(3) soumission ─► SVT / Trésor
     ▲                                    │  « promesse : titres à votre nom si retenu »                          │
     │                                    │                                                                       ▼
     │                                    ◄────────(5) titres livrés AU NOM DE LA PLATEFORME ◄───── séance, résultats, valeur
@@ -437,7 +446,7 @@ Marque : **[ENVISAGÉ]**, non décidée (`../entretien/notes.md`, bloc 5 ; PO-47
 
 | Temps | Qui | Ce qui se passe | Argent | Titres | Le client voit |
 |---|---|---|---|---|---|
-| **S − n** | client, plateforme | intérêt ; **promesse conditionnelle** ; fonds mis en provision | client → compte clients (banque partenaire) | rien | « promesse de livraison si servi » |
+| **S − n** | client, plateforme | ordre ferme ; **promesse conditionnelle** ; fonds mis en provision | client → compte clients (banque partenaire) | rien | « promesse de livraison si servi » |
 | **S − 1** | plateforme | clôture de sa collecte ; calcule l'ordre **groupé par annonce** ; route les fonds | compte clients → **société** (avant l'exigence du Trésor) | rien | « ordre transmis » |
 | **S** | société, SVT | soumission **au nom de la plateforme** ; séance | fonds chez la société | rien | « en séance » |
 | **S + résultats** | société, plateforme | allocation à la plateforme ; **la plateforme répartit entre ses clients** (règle publiée, arrondis) | le non-servi est restitué | rien | « servi : x titres » ou « non servi » |
@@ -586,3 +595,80 @@ Déjà présent dans le prototype (base, **non suffisant**) : journal d'espèces
 | 15 | **Responsabilité d'une retranscription fausse** (une date, une heure limite) qui fait manquer une séance à un client ; clause avec la société qui valide ; PDF falsifié | risque principal du communiqué |
 | 16 | **Syndication domestique, rachat de ligne, communiqué à plusieurs lignes** : la version 1 les traite-t-elle (RCA, Guinée équatoriale) ? | périmètre (PO-50) |
 | 17 | **Heure à laquelle le Trésor ou le SVT exige les fonds** : aucune des cinq pièces ne l'écrit, seule la date de règlement l'est | friction, clôture de la collecte |
+| 18 | **Allocation avec des ordres « totalité » et des minimums** : dans quel ordre la société les retire-t-elle quand le prorata ne les satisfait pas, et redistribue-t-elle le reliquat aux autres ? La règle est-elle publiée avant la séance ? | équité entre clients, résidus (PO-51) |
+
+## 12. Un exemple de bout en bout, avec des personnes fictives
+
+> **Tout est fictif, sauf le communiqué** : la ligne est celle du communiqué du Congo n° 00656 (BTA 26 semaines, séance du mardi 29 décembre 2026, valeur le jeudi 31 décembre, 15 000 M FCFA, nominal 1 000 000 FCFA, échéance le 1ᵉʳ juillet 2027, soit 182 jours). Les personnes, la société (« **Brazza Valeurs** »), le SVT (« **SVT-A** »), les taux, les heures et les montants sont **inventés** pour montrer le déroulement ; aucune ne désigne une personne ou une société réelle. Les heures marquées **(hypothèse)** ne figurent pas dans le communiqué. Le prix suit une **formule indicative** (décote = taux × jours ÷ 360) ; la formule officielle n'est pas arrêtée (PO-45). **L'exemple tient dans quatre jours ouvrés** : le 25 décembre est férié, le 26 et le 27 tombent un week-end.
+
+### 12.1 Le décor
+
+| Élément | Valeur dans l'exemple |
+|---|---|
+| Titre | BTA 26 semaines du Congo, code `CG1200002232`, échéance 1ᵉʳ juillet 2027 |
+| Annonce de Brazza Valeurs | **taux ferme 5,00 %**, minimum 1 bon, fonds à recevoir **avant le lundi 28 décembre, 16 h** (hypothèse), clôture de ses ordres à **17 h** (hypothèse), SVT utilisé : **SVT-A** (dans la liste du communiqué) |
+| Prix d'un bon à ce taux | décote = 1 000 000 × 5 % × 182 ÷ 360 = **25 278 FCFA** ; prix = **974 722 FCFA** |
+| Ce que Brazza Valeurs soumet au SVT | **600 bons**, la somme des ordres fermes de ses clients |
+| Ce que le Trésor sert à Brazza Valeurs | **420 bons**, soit 70 % de la soumission (hypothèse) |
+| Frais pour le client | **aucun** (DEC-136) ; Brazza Valeurs paie un abonnement à la plateforme, dû qu'un ordre s'exécute ou non (montant dans le fichier confidentiel) |
+
+### 12.2 Vu par le client : deux clients, deux façons d'être servi
+
+**M. Ngoma** (fictif, Brazzaville, KYC déjà établi sur la plateforme) veut **12 bons** et accepte d'en recevoir **au moins 8** : il choisit **« partiellement, minimum 8 bons »**. **Mme Okemba** (fictive) veut **20 bons** et ne veut **que la totalité** : elle choisit **« uniquement la totalité »**.
+
+| Quand | M. Ngoma voit et fait | Ce que cela change pour lui |
+|---|---|---|
+| Lundi 28 déc., 9 h 40 | la page de la séance liste **les annonces des sociétés** ; il trie par taux et retient Brazza Valeurs (5,00 %) | rien n'est transmis à personne |
+| 9 h 45 | le **simulateur** montre : 12 bons = **11 696 664 FCFA** au plus ; « taux ferme sous réserve d'adjudication ; vous pouvez ne rien recevoir » | un calcul, **aucun engagement** (pas de sondage) |
+| 10 h 05 | il **partage son dossier** avec Brazza Valeurs (consentement lu et confirmé) | la société voit son identité **à partir de là seulement** |
+| 10 h 40 | Brazza Valeurs **l'accepte** ; notification | il peut ordonner |
+| 11 h 05 | il **signe l'ordre ferme** : 12 bons, taux 5,00 %, plafond 11 696 664 FCFA, **« partiellement, minimum 8 bons »** (la case n'est pas pré-cochée) | l'ordre l'**engage** |
+| 14 h 20 | il **vire** 11 696 664 FCFA à Brazza Valeurs, avant 16 h (variante C) | l'argent va **à la société**, pas à la plateforme |
+| 15 h 10 | « **fonds reçus** — déclaré par Brazza Valeurs » | état déclaré, pas constaté par la plateforme |
+| Mercredi 30 déc., matin | « **servi : 8 bons** » ; coût **7 797 776 FCFA** ; **3 898 888 FCFA à restituer** | 8,4 arrondi à 8, **égal à son minimum** : il est servi |
+| Jeudi 31 déc., 16 h | « **titres reçus** » ; avis d'opéré ; position mise à jour | échéance le 1ᵉʳ juillet 2027 |
+
+**Mme Okemba**, même parcours jusqu'à la signature (**20 bons, 19 494 440 FCFA, « uniquement la totalité »**). Le mercredi matin, avis : **« non servi »**. Sa part prorata serait de 14 bons, **moins que les 20 demandés** : **rien n'est dû** et ses **19 494 440 FCFA lui sont restitués** en entier.
+
+### 12.3 Vu par la société de bourse (Brazza Valeurs)
+
+**Avant le lundi 9 h.** Elle a déposé le communiqué n° 00656 le jeudi 24 au soir (PDF), relu la retranscription, **validé** : elle engage sa responsabilité sur les dates. Puis elle a publié son annonce (taux 5,00 %, minimum 1 bon, SVT-A, heures).
+
+**Lundi.** Elle voit arriver des dossiers, **accepte ou refuse** chaque client (délai affiché), **confirme la réception de chaque virement**. À 17 h elle **clôt** : le carnet est de **600 bons**.
+
+| Client | Demandé | Façon d'être servi | Part au prorata (70 %) | Résultat |
+|---|---|---|---|---|
+| M. Ngoma | 12 | minimum 8 | 8,4 → **8** | **servi 8** (≥ 8) |
+| Mme Okemba | 20 | totalité | 14 | **non servi** (14 < 20) |
+| M. Mabiala | 100 | minimum 50 | 70 | **servi 70** |
+| Mme Tchicaya | 8 | totalité | 5,6 | **non servi** |
+| 36 autres ordres (partiels) | 460 | minimums faibles | 322 | **servis 322** (arrondis inclus) |
+| **Total** | **600** | | **420** | **servis 400 ; 20 bons restent** |
+
+**Mardi.** À 8 h 30 (hypothèse) elle remet son **bordereau** à SVT-A : 600 bons au taux de son annonce. La séance se tient ; le Trésor annonce ses résultats avant 15 h ; SVT-A l'informe qu'elle est servie de **420 bons**. Elle **alloue** comme ci-dessus et **saisit** le résultat de chaque ordre sur la plateforme.
+
+**Les 20 bons qui restent** viennent des ordres « totalité » écartés et des arrondis. **Ce qu'elle en fait n'est pas décidé** : redistribuer aux ordres partiels, les garder pour compte propre, ou autre règle **publiée avant la séance** (question 18, PO-51). L'exemple ne tranche pas.
+
+**Jeudi 31.** À la date de valeur elle **règle SVT-A**, les titres sont **inscrits au nom des clients servis**, elle **confirme** le règlement-livraison sur la plateforme, avec sa pièce, et **restitue** les fonds non servis (3 898 888 FCFA à M. Ngoma, 19 494 440 à Mme Okemba, etc.) dans un délai qu'elle affiche.
+
+### 12.4 Vu par la plateforme
+
+| Moment | Ce que la plateforme fait | Ce qu'elle ne fait pas |
+|---|---|---|
+| Jeu. 24 déc. au soir | reçoit le PDF, le **lit**, propose la retranscription avec la confiance de chaque champ ; Brazza Valeurs corrige et **valide** ; contrôles de cohérence (jours de la semaine, ordre des dates, valeur = séance + 2, nominal 1 000 000, durée 182 jours = 26 semaines) ; **archive** le PDF, **publie** | ne valide pas le fond du communiqué ; **le desk n'a rien à faire** |
+| Lun. 9 h | **publie** l'annonce après contrôle de cohérence (taux, décote, prix) | ne fixe pas le taux de Brazza Valeurs ; ne classe pas les annonces |
+| Lun. 9 h 40 à 11 h 05 | affiche les annonces à **chaque client, qui les trie lui-même** ; fait le **simulateur** ; recueille le **consentement** et le conserve ; transmet le dossier ; enregistre l'**ordre ferme** avec **sa façon d'être servi** (refuse de signer sans choix ; refuse un minimum de 0 ou supérieur au montant) | ne transmet **aucune** intention à la société avant l'ordre (pas de sondage) |
+| Lun. jusqu'à 15 h 10 | affiche « fonds reçus **déclaré par** Brazza Valeurs » | **ne reçoit ni ne garde l'argent** (variante C) |
+| Lun. 17 h | **clôt la collecte** avant l'heure de la société | |
+| Mar. ou mer. | publie le résultat de chaque ordre **après contrôle** : servi = **0** ou **entre le minimum et le montant** (pour « totalité » : 0 ou le montant), coût ≤ plafond signé, cohérent avec le communiqué de résultats ; **refuserait** « servi 6 » pour M. Ngoma (minimum 8) ou « servi 12 » pour Mme Okemba (20, totalité) | n'**alloue** pas : c'est Brazza Valeurs qui répartit |
+| Mar. ou mer., avis | envoie à chaque client son avis **servi** ou **non servi**, et le montant **à restituer attendu** | n'effectue pas la restitution |
+| Jeu. 31 | reçoit la confirmation de règlement-livraison, met à jour les **positions**, passe l'ordre à **réglé**, envoie l'**avis d'opéré** | |
+| Toujours | **journal d'audit** : qui a déposé, validé, annoncé, consenti, saisi, avant et après ; abonnement de Brazza Valeurs **dû**, qu'un ordre ait été servi ou non | **aucun frais** pour le client ; aucune commission dans un écran |
+
+### 12.5 Ce que l'exemple suppose, et ce qu'il laisse ouvert
+
+- **Variante C** (paiement direct à la société) : en variante E, l'argent de M. Ngoma passerait par la plateforme (compte dédié) et le titre lui serait remis après cession.
+- **Prix et taux** : formule indicative, non arrêtée (PO-45) ; le client paie **le prix de l'annonce quel que soit le taux d'adjudication du Trésor** (DEC-135).
+- **Heures non écrites dans le communiqué** (limite de souscription, heure d'exigibilité des fonds) : choisies par l'exemple (PO-44).
+- **Allocation des ordres « totalité » et du reliquat** : **ouverte** (PO-51).
+- **Restitution** : délai et moyen à fixer avec la société ; non tranché (voir aussi la question 9, défaillance d'une société).

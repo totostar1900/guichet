@@ -271,16 +271,16 @@ def communique():
 def annonce():
     s = Schema("annonce", "De l'annonce de la société à l'ordre signé",
                ["Société de bourse", "Plateforme", "Desk", "Client"], 6,
-               [("Annonce", 0, 1), ("Intérêt", 2, 2), ("Dossier", 3, 4), ("Ordre", 5, 5)])
+               [("Annonce", 0, 1), ("Choix", 2, 2), ("Dossier", 3, 4), ("Ordre", 5, 5)])
     s.boite("a", 0, 0, "Publie son annonce : taux ferme, décote, taux actuariel, minimum, SVT utilisé", 1, delai="avant la limite", ico="list")
     s.boite("b", 1, 1, "Vérifie la cohérence (taux, décote, prix) ; publie sur la page de la séance", 2, "auto", delai="immédiat", ico="shield")
     s.boite("c", 2, 1, "Surveille ; peut retirer une annonce, avec motif", 3, delai="à tout moment", ico="ban")
-    s.boite("d", 3, 2, "Compare, trie et classe lui-même ; indique un montant sans engagement", 4, ico="scale")
+    s.boite("d", 3, 2, "Compare, trie et classe lui-même ; simule son décaissement (sans engagement)", 4, ico="scale")
     s.boite("e", 3, 3, "Remplit son dossier une seule fois ; consent à le partager avec la société choisie", 5, delai="KYC avant les fonds", ico="user")
     s.boite("f", 0, 4, "Accepte ou refuse le client (motif) ; ouvre son compte-titres", 6, delai="délai affiché", ico="check")
     s.boite("g", 1, 4, "La plateforme est la seule cliente de la société ; le client reste anonyme", None, "variant", "variante E", ico="shield")
     s.boite("h", 1, 5, "Affiche l'état de la demande : déclaré par la société", 7, "auto", ico="eye")
-    s.boite("i", 3, 5, "Signe l'ordre au code : montant, taux de l'annonce, plafond de dépense figé", 8, delai="avant la clôture", ico="pen")
+    s.boite("i", 3, 5, "Signe un ordre ferme : montant, totalité ou minimum, taux, plafond figé", 8, delai="avant la clôture", ico="pen")
     for a, b in [("a", "b"), ("b", "c"), ("b", "d"), ("d", "e")]:
         s.fleche(a, b)
     s.fleche("e", "f", "dossier partagé", cote="l")
@@ -314,8 +314,8 @@ def reglement():
                [("Résultats", 0, 1), ("Allocation", 2, 3), ("Règlement-livraison", 4, 4), ("Remise", 5, 5)])
     s.boite("a", 0, 0, "Publie les résultats : taux ou prix servis, montants", 1, delai="S, avant 15 h", ico="gavel")
     s.boite("b", 1, 1, "Informe la société de ce qui est servi", 2, ico="send")
-    s.boite("c", 2, 2, "Alloue ses clients (prorata, entier inférieur) et saisit chaque résultat", 3, delai="entre S et V", ico="scale")
-    s.boite("d", 3, 3, "Contrôle : servi ≤ demandé, coût ≤ plafond signé, cohérent avec le communiqué", 4, "auto", delai="immédiat", ico="shield")
+    s.boite("c", 2, 2, "Alloue ses clients (prorata, totalité ou minimum respectés) et saisit chaque résultat", 3, delai="entre S et V", ico="scale")
+    s.boite("d", 3, 3, "Contrôle : servi = 0 ou entre minimum et demandé, coût ≤ plafond", 4, "auto", delai="immédiat", ico="shield")
     s.boite("e", 4, 3, "Reçoit l'avis servi ou non servi ; le non-servi est restitué", 5, "money", ico="coins")
     s.boite("f", 2, 4, "À la date de valeur, règle le SVT ; titres inscrits au nom du client", 6, "money", delai="V, avant 15 h", ico="coins")
     s.boite("g", 1, 4, "Livre les titres et reçoit le règlement", 7, "money", delai="V", ico="box")
@@ -340,7 +340,7 @@ class Chrono:
         ("Communiqué daté", "Trésor", "3 à 6 jours avant la séance (exemples lus)", "doc"),
         ("Publié sur la plateforme", "Société de bourse", "le jour même, sans validation du desk", "send"),
         ("Annonces des sociétés", "Société de bourse", "taux ferme, conditions, SVT utilisé", "list"),
-        ("Intérêt, KYC, signature", "Client", "KYC établi avant l'envoi des fonds", "pen"),
+        ("Choix, KYC, ordre ferme", "Client", "totalité ou minimum ; KYC avant les fonds", "pen"),
         ("Clôture de la collecte", "Plateforme", "avant celle de la société", "clock"),
         ("Clôture de la société", "Société de bourse", "avant celle du SVT", "clock"),
         ("Heure limite du communiqué", "SVT", "séance S : 10 h, 12 h ou heure non écrite", "gavel"),

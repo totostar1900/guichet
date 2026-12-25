@@ -39,7 +39,7 @@
 <rect class="sv-bg" width="1216" height="856"/>
 <rect class="sv-head" x="112" y="0" width="1104" height="28" rx="5"/>
 <text class="sv-headt" x="298.0" y="18.0" text-anchor="middle">ANNONCE</text>
-<text class="sv-headt" x="574.0" y="18.0" text-anchor="middle">INTÉRÊT</text>
+<text class="sv-headt" x="574.0" y="18.0" text-anchor="middle">CHOIX</text>
 <line x1="482.0" y1="4" x2="482.0" y2="24" style="stroke:var(--sv-stroke,#b9b2a2)"/>
 <text class="sv-headt" x="850.0" y="18.0" text-anchor="middle">DOSSIER</text>
 <line x1="666.0" y1="4" x2="666.0" y2="24" style="stroke:var(--sv-stroke,#b9b2a2)"/>
@@ -109,15 +109,16 @@
 <rect class="sv-chip" x="322" y="557.0" width="113.3" height="21" rx="10.5"/>
 <g transform="translate(328,561.0) scale(0.5416666666666666)" class="sv-icoi"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v4l3 2"/></g>
 <text class="sv-chipt" x="346" y="571.5">à tout moment</text>
-<rect class="sv-box" x="498" y="655.5" width="152" height="110" rx="9"/>
-<path class="sv-c-client" d="M498,681.5 V664.5 a9,9 0 0 1 9,-9 H641 a9,9 0 0 1 9,9 V681.5 z"/>
-<circle class="sv-numc" cx="514" cy="668.5" r="10"/><text class="sv-num" x="514" y="672.5" text-anchor="middle" style="fill:var(--sv-r-client,#12847f)">4</text>
-<text class="sv-bart" x="530" y="672.5">CLIENT</text>
-<g transform="translate(626,659.5) scale(0.75)" class="sv-ico"><path d="M12 4v16 M6 20h12 M5 8h14 M5 8l-2 6a3 3 0 006 0z M19 8l-2 6a3 3 0 006 0z"/></g>
-<text class="sv-t" x="508" y="701.5">Compare, trie et</text>
-<text class="sv-t" x="508" y="718.5">classe lui-même ;</text>
-<text class="sv-t" x="508" y="735.5">indique un montant</text>
-<text class="sv-t" x="508" y="752.5">sans engagement</text>
+<rect class="sv-box" x="498" y="647.0" width="152" height="127" rx="9"/>
+<path class="sv-c-client" d="M498,673.0 V656.0 a9,9 0 0 1 9,-9 H641 a9,9 0 0 1 9,9 V673.0 z"/>
+<circle class="sv-numc" cx="514" cy="660.0" r="10"/><text class="sv-num" x="514" y="664.0" text-anchor="middle" style="fill:var(--sv-r-client,#12847f)">4</text>
+<text class="sv-bart" x="530" y="664.0">CLIENT</text>
+<g transform="translate(626,651.0) scale(0.75)" class="sv-ico"><path d="M12 4v16 M6 20h12 M5 8h14 M5 8l-2 6a3 3 0 006 0z M19 8l-2 6a3 3 0 006 0z"/></g>
+<text class="sv-t" x="508" y="693.0">Compare, trie et</text>
+<text class="sv-t" x="508" y="710.0">classe lui-même ;</text>
+<text class="sv-t" x="508" y="727.0">simule son</text>
+<text class="sv-t" x="508" y="744.0">décaissement (sans</text>
+<text class="sv-t" x="508" y="761.0">engagement)</text>
 <rect class="sv-box" x="682" y="632.0" width="152" height="157" rx="9"/>
 <path class="sv-c-client" d="M682,658.0 V641.0 a9,9 0 0 1 9,-9 H825 a9,9 0 0 1 9,9 V658.0 z"/>
 <circle class="sv-numc" cx="698" cy="645.0" r="10"/><text class="sv-num" x="698" y="649.0" text-anchor="middle" style="fill:var(--sv-r-client,#12847f)">5</text>
@@ -167,11 +168,11 @@
 <circle class="sv-numc" cx="1066" cy="645.0" r="10"/><text class="sv-num" x="1066" y="649.0" text-anchor="middle" style="fill:var(--sv-r-client,#12847f)">8</text>
 <text class="sv-bart" x="1082" y="649.0">CLIENT</text>
 <g transform="translate(1178,636.0) scale(0.75)" class="sv-ico"><path d="M4 20l1-5L16 4l4 4L9 19z M14 6l4 4"/></g>
-<text class="sv-t" x="1060" y="678.0">Signe l'ordre au</text>
-<text class="sv-t" x="1060" y="695.0">code : montant,</text>
-<text class="sv-t" x="1060" y="712.0">taux de l'annonce,</text>
-<text class="sv-t" x="1060" y="729.0">plafond de dépense</text>
-<text class="sv-t" x="1060" y="746.0">figé</text>
+<text class="sv-t" x="1060" y="678.0">Signe un ordre</text>
+<text class="sv-t" x="1060" y="695.0">ferme : montant,</text>
+<text class="sv-t" x="1060" y="712.0">totalité ou</text>
+<text class="sv-t" x="1060" y="729.0">minimum, taux,</text>
+<text class="sv-t" x="1060" y="746.0">plafond figé</text>
 <rect class="sv-chip" x="1058" y="760.0" width="131.6" height="21" rx="10.5"/>
 <g transform="translate(1064,764.0) scale(0.5416666666666666)" class="sv-icoi"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v4l3 2"/></g>
 <text class="sv-chipt" x="1082" y="774.5">avant la clôture</text>
