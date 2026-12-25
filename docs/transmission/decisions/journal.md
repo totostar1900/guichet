@@ -1557,7 +1557,18 @@ Preuve : `docs/transmission/entretien/notes.md`
 - Contexte : DEC-002 posait que la maison « distribue, ne gère pas », faute d'agrément de gestion ; le prototype retire tout mandat à un tiers.
 - Décision : côté fonds, la plateforme opte pour la gestion déléguée : elle collecte les fonds auprès des clients et les investit de manière groupée dans les fonds sélectionnés.
 - Options écartées : aucune consignée ; deux montages décrits dans l'annexe (mandat de gestion, ou gestion par un partenaire agréé).
-- État : [DÉCIDÉ] pour le principe ; **heurte DEC-002** : qualification et agrément à établir avant tout développement (PO-57)
+- État : [REVENU SUR] par DEC-146 (la plateforme apporte, elle ne collecte ni n'investit)
+Certitude : [REVENU SUR]
+Preuve : `docs/transmission/entretien/notes.md`
+
+### DEC-146 — La plateforme est apporteur d'affaires ; chaque service s'appuie sur un partenaire agréé, remplaçable ; le client choisit le fonds
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (messages du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Contexte : DEC-145 faisait collecter et investir les fonds des clients par la plateforme ; DEC-002 posait que la maison ne gère pas.
+- Décision : la plateforme est un apporteur d'affaires, une solution digitale et non un gestionnaire de fonds. Sur tous les services elle s'appuie sur un partenaire agréé : le marché boursier avec Purpose Capital, l'adjudication avec les sociétés de bourse que les clients choisissent, l'investissement dans les fonds avec un partenaire agréé, le marché secondaire en intermédiaire entre acheteur et vendeur, pour faciliter leur communication. Le client choisit le fonds ; la plateforme et son partenaire exécutent son ordre. La plateforme doit pouvoir changer de partenaire facilement et transporter l'encours vers un autre partenaire rapidement : les contrats qui nomment le partenaire sont dynamiques. Les données personnelles sont transmises au partenaire. Purpose Capital fait de la gestion individuelle sous mandat (déclaré par le propriétaire, à documenter : DEC-002 disait que la maison n'a pas d'agrément de gestion).
+- Options écartées : la gestion par la plateforme (DEC-145).
+- État : [DÉCIDÉ] ; le montage de contrat est ouvert (PO-60) : le propriétaire a aussi écrit que le mandat est entre la plateforme et le client, que les partenaires ne doivent rien au client et que le compte est omnibus, ce qui diffère du montage tripartite illustré
 Certitude : [DÉCIDÉ]
 Preuve : `docs/transmission/entretien/notes.md`
 
@@ -1601,6 +1612,7 @@ Preuve : `docs/transmission/entretien/notes.md`
 | Arbitrage B « 32 px entre bandes » (dans DEC-102/103) | DEC-102 : 28 px | 2026-10-31 et 2026-11-01 |
 | Barre qui cède son titre (dans DEC-103) | DEC-106 la barre dit le lieu | 2026-10-31 |
 | Validation avant publication d'une annonce de la Place | DEC-019 dépôt immédiat | 2026-12-07 |
+| DEC-145 la plateforme collecte les fonds des clients et les investit de façon groupée | DEC-146 la plateforme apporte, le client choisit le fonds, un partenaire agréé exécute | 2026-12-26 |
 
 ## Questions que le journal laisse ouvertes
 
@@ -1628,4 +1640,4 @@ Preuve : `docs/transmission/entretien/notes.md`
 - **Production** : aucune donnée de production, aucun client, aucune clé n'a été lu ; l'état de la mise en ligne au 2026-12-13 est donc inconnu.
 - **Décisions orales non écrites** : les décisions du propriétaire absentes des commits, commentaires et skills ne peuvent pas apparaître ici ; les dates et mots rapportés sont ceux des sources.
 - **Corps de commit des 1 600 commits** : parcourus par sujets (tous), par corps pour environ 150 d'entre eux choisis sur motifs de décision.
-- 2026-12-26 : place de marché des sociétés de bourse : plusieurs vendeurs, taux ferme, abonnement, pas de frais client (DEC-134 à DEC-138) ; communiqués déposés par les acteurs du marché et validés par la société qui les dépose (DEC-139) ; prises fermes seulement, totalité ou minimum (DEC-140). Le sondage d'avant séance devient un service à part, réservé à des partenaires privilégiés, sans marge : rendement minimum, montant fixe, date en plage (DEC-141, DEC-142), a une durée limitée avec push et fermeture automatique (DEC-143) ; les partenaires sont définis par identité et rôle (DEC-144) et la gestion des fonds est déléguée (DEC-145).
+- 2026-12-26 : place de marché des sociétés de bourse : plusieurs vendeurs, taux ferme, abonnement, pas de frais client (DEC-134 à DEC-138) ; communiqués déposés par les acteurs du marché et validés par la société qui les dépose (DEC-139) ; prises fermes seulement, totalité ou minimum (DEC-140). Le sondage d'avant séance devient un service à part, réservé à des partenaires privilégiés, sans marge : rendement minimum, montant fixe, date en plage (DEC-141, DEC-142), a une durée limitée avec push et fermeture automatique (DEC-143) ; les partenaires sont définis par identité et rôle (DEC-144) et la gestion des fonds est déléguée (DEC-145), puis la plateforme redevient apporteur d'affaires, le client choisit le fonds et le partenaire est remplaçable (DEC-146).

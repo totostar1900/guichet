@@ -1,6 +1,6 @@
 # Les partenaires de la plateforme : identité, rôle, droits
 
-> **Annexe du dossier de transmission, écrite le 26 décembre 2026** après la demande du propriétaire (DEC-144, DEC-145) : « chaque partenaire est défini par son identité et son rôle », avec une extension aux standards internationaux. Elle dit **qui sont les partenaires**, **ce que chacun fournit et peut faire**, **ce que la plateforme exige de lui**, **ce qu'il voit et ne voit jamais**.
+> **Annexe du dossier de transmission, écrite le 26 décembre 2026** après la demande du propriétaire (DEC-144, DEC-145, DEC-146) : « chaque partenaire est défini par son identité et son rôle », avec une extension aux standards internationaux. Elle dit **qui sont les partenaires**, **ce que chacun fournit et peut faire**, **ce que la plateforme exige de lui**, **ce qu'il voit et ne voit jamais**.
 >
 > **Marques :** [DÉCIDÉ] dit par le propriétaire · [OBSERVÉ] vu dans le dépôt · [PROPOSÉ] proposition de l'auteur · [INCONNU] réponse manquante. **Les références internationales du § 7 sont celles de l'auteur, citées de mémoire et non vérifiées par un juriste [PROPOSÉ]** : elles servent de grille de questions pour la conformité, pas d'avis de droit. Dans la zone CEMAC, les textes applicables sont ceux de l'autorité de marché (COSUMAF), de la commission bancaire (COBAC) et du groupe d'action contre le blanchiment (GABAC) [À FAIRE VÉRIFIER].
 >
@@ -20,10 +20,10 @@ La plateforme **ne détient ni fonds ni titres en propre** dans la variante reco
 | **A. Partenaire d'adjudication** | sociétés de bourse accréditées (plusieurs) | publie les communiqués et les annonces, reçoit les ordres, alloue, livre | **non construit** : aucun espace professionnel, aucune accréditation, aucun login de société [OBSERVÉ, cahier des charges 4.2] |
 | **B. Partenaire du marché boursier** | la société de bourse par qui **transitent les ordres** sur le marché | reçoit, exécute et confirme les ordres des clients ; règlement-livraison | **partiel** : la maison est elle-même société de bourse agréée ; le desk saisit les ordres [OBSERVÉ] |
 | **C. Partenaires bancaires** | banque(s) et opérateurs de monnaie mobile | détiennent les fonds des clients, versent, retirent, rapprochent | **partiel** : mobile money construit pour le Cameroun, pas de banque réelle [OBSERVÉ, EP-01, EP-02] |
-| **D. Partenaires fonds** | sociétés de gestion et leur dépositaire | reçoivent les souscriptions, rachats, calculent la valeur liquidative | **partiel** : lots manuels ; espace gestionnaire en lecture seule, sur invitation (DEC-014) |
+| **D. Partenaires fonds** | **un partenaire agréé** (Purpose Capital ou un gestionnaire) qui souscrit pour le client auprès des **sociétés de gestion** | reçoit les ordres du client, souscrit auprès de **plusieurs** gestionnaires, tient le registre par client | **partiel** : lots manuels ; espace gestionnaire en lecture seule, sur invitation (DEC-014) ; **apport d'ordres tripartite** : non construit |
 | **E. Partenaire privilégié du sondage** | à définir (PO-52) | sonde une ligne avant l'annonce | **non construit** (`sondage-avant-seance.md`) |
 
-**Nouveau le 26 décembre 2026** : côté fonds, la plateforme **opte pour la gestion déléguée** : elle **collecte les fonds des clients** et les **investit de manière groupée** dans des fonds sélectionnés [DÉCIDÉ, DEC-145]. **Cela renverse DEC-002** (« Purpose Capital distribue, ne gère pas ») et touche à l'**agrément** : voir § 5 D et PO-57.
+**Précisé le 26 décembre 2026** : **la plateforme est apporteur d'affaires**, pas gestionnaire ; sur chaque service elle s'appuie sur un partenaire agréé, remplaçable, et **le client choisit le fonds** [DÉCIDÉ, DEC-146]. **DEC-145** (« la plateforme collecte et investit ») est **revenue sur** par DEC-146. Le montage de contrat est à trancher (PO-60) : voir § 5 D.
 
 ## 2. La fiche d'identité commune à tout partenaire [PROPOSÉ]
 
@@ -108,24 +108,108 @@ Le propriétaire demande « les logins (personnes initiant les transactions et c
 
 **Ce que la plateforme fait de son côté.** **Rapprochement quotidien** entre le grand livre des clients et le relevé (écart zéro ou écart expliqué le jour même), **aucun virement vers un RIB non validé**, **aucun ordre de virement exécuté par une seule personne**.
 
-### D. Les partenaires fonds
+### D. Les partenaires fonds : l'apport d'ordres, montage tripartite (option 1)
 
-**Rôle des partenaires.** La **société de gestion** gère le fonds et publie la valeur liquidative ; le **dépositaire** garde les actifs et contrôle la société de gestion ; l'**agent de transfert** tient le registre des porteurs. Ils reçoivent les **souscriptions et rachats** (EP-04) et confirment les parts.
+**Les principes** [DÉCIDÉ, DEC-146, 26 décembre 2026] :
 
-**Identité exigée.** Celle du § 2, avec : **agrément du fonds** et de la société de gestion, **règlement** et **document d'information clé** du fonds, **calendrier de centralisation** (heure limite, jour de valeur), **frais du fonds** (la ligne « frais du fonds » que la maison ne détaille pas au client, DEC-046).
+- La plateforme est **un apporteur d'affaires**, une **solution digitale**, pas un gestionnaire de fonds.
+- **Sur tous les services la plateforme s'appuie sur un partenaire agréé** : marché boursier avec Purpose Capital ; adjudication avec les sociétés de bourse que **les clients choisissent** ; fonds avec **un partenaire agréé** ; marché secondaire : la plateforme **met en relation** l'acheteur et le vendeur et facilite leur communication.
+- **Le client choisit le fonds** ; la plateforme et son partenaire **exécutent l'ordre du client**. Il n'y a **aucune décision d'investissement** de leur part : ce n'est donc **pas de la gestion**, mais de la **réception-transmission d'ordres**. (Purpose Capital fait aussi de la gestion individuelle sous mandat [DÉCLARÉ par le propriétaire, à documenter, PO-57] ; cette licence n'est pas celle qui sert ici.)
+- **Le partenaire doit pouvoir changer vite**, avec **transfert de l'encours** vers un autre partenaire ; les contrats qui nomment le partenaire sont donc **dynamiques**.
+- **Les données personnelles du client sont transmises au partenaire.**
 
-**La gestion déléguée** [DÉCIDÉ, DEC-145] : la plateforme **collecte les fonds des clients** et les **investit de manière groupée** dans les fonds sélectionnés. Cela change le rôle de la plateforme : **elle ne se contente plus de transmettre l'ordre du client**, elle **détient un mandat** et **décide de l'allocation** entre fonds. Deux montages sont envisageables, **à faire qualifier par la conformité** (PO-57) :
+**Le montage illustré** [PROPOSÉ, à la demande du propriétaire] : l'**option 1**, dite **tripartite**. Le client signe **deux textes** par un seul parcours : les **conditions de la plateforme** (modèle de la plateforme) et la **convention de compte du partenaire** (modèle du partenaire, avec son nom rempli par la plateforme). Le compte est **ouvert au nom du client** chez le partenaire et **opéré par la plateforme** ; **toute instruction passe par la plateforme** ; **le client dispose d'un accès direct de dernier recours** si la plateforme disparaît.
 
-| Montage | Principe | Ce qu'il exige |
+> **Écart avec ce que le propriétaire a écrit, à trancher (PO-60).** Le propriétaire a décrit **un mandat entre la plateforme et le client**, des **partenaires qui ne doivent rien au client** et **un compte omnibus** que le client ne peut pas contourner. Cette combinaison fait de la plateforme **le seul client du partenaire** (variante E) et un **mandataire** : elle n'est alors plus un simple apporteur et peut relever d'un agrément propre. L'option 1 garde le contrôle du parcours et le changement de partenaire **sans** ce risque. Le propriétaire a demandé l'illustration de l'option 1 ; **il ne l'a pas encore retenue**.
+
+**Ce que l'on contrôle avant le premier ordre, et qui contrôle**
+
+![Option 1 : le partenaire puis le client sont contrôlés avant le premier ordre dans un fonds](schemas/fonds-kyc.svg)
+
+| N° | Qui | Ce qui se passe |
 |---|---|---|
-| **M1. Mandat de gestion** | chaque client **donne mandat** ; la plateforme (ou une société de gestion de portefeuille partenaire) **souscrit en bloc** au nom des clients, et **répartit les parts** entre eux | **agrément de gestion de portefeuille** (la plateforme ou un partenaire agréé) ; **registre** par client ; **politique d'allocation** écrite |
-| **M2. Gestion par un partenaire agréé** | la plateforme **collecte et oriente**, une **société de gestion agréée** gère le portefeuille groupé selon une politique d'investissement | la plateforme reste **apporteur et administrateur** ; la **responsabilité de la gestion** est celle de la société agréée |
+| 1 | Intermédiaire agréé | dépose sa fiche (agrément, bénéficiaires effectifs, compte cantonné, personnes habilitées) |
+| 2 | Plateforme | **revue KYB** : agrément vérifié **à la source**, sanctions, diligence ; convention ; accrédite |
+| 3 | Client | s'inscrit : identité, adresse, origine des fonds, résidence fiscale, profil de risque |
+| 4 | Plateforme | **contrôle de premier niveau** : pièces lisibles, sanctions et personnes exposées ; **dossier partagé** (une seule fois, EM-08) |
+| 5 | Client | choisit le partenaire, **signe les conditions de la plateforme et la convention du partenaire** |
+| 6 | Plateforme | transmet le dossier et la convention, **avec le consentement** du client |
+| 7 | Intermédiaire agréé | **revoit le dossier sous sa propre responsabilité** ; accepte ou refuse |
+| 8 | Intermédiaire agréé | **ouvre le compte au nom du client** ; compte de dépôt cantonné |
+| 9 | Plateforme | **opère le compte par interface** ; ne reçoit ni fonds ni titres |
+| 10 | Client | peut passer un ordre ; dossier revu **chaque année** |
+| 11 | Intermédiaire agréé | **surveille en continu** : alertes, mise à jour du KYC, gel en cas de sanction |
 
-**Recommandation de l'auteur** [PROPOSÉ] : **M2** tant que la maison n'a pas d'agrément de gestion (DEC-002 : « société de bourse sans agrément de gestion »), car M1 la placerait **hors de son agrément**. Mais c'est **le propriétaire qui décide**, et la **conformité qui qualifie**.
+**Le contrôle du client (KYC)** [PROPOSÉ]. La plateforme fait le **premier niveau**, une seule fois pour tous les partenaires. **Le partenaire reste responsable de son propre contrôle** : le premier niveau de la plateforme ne le décharge que si un **contrat de recours à un tiers** le prévoit et que le régulateur l'admet (PO-58).
 
-**Ce qu'il faut dans tous les cas** (standard) : **ségrégation** des fonds des clients des fonds de la maison ; **registre** qui dit **à quel client appartient quelle part** (transparence, « look-through ») ; **règle d'agrégation et d'allocation des ordres** écrite **avant** l'investissement (pro rata, arrondis, reliquat, comme PO-51) ; **profil du client** (adéquation, tolérance au risque, horizon) **avant** d'ouvrir ce service ; **relevé périodique** au client ; **frais lisibles** (une seule ligne de frais totaux, règle de la maison) ; **gestion des conflits d'intérêts** (la plateforme choisit des fonds : lien avec ce que les fonds lui versent, **qui reste confidentiel mais doit être déclaré à la conformité**) ; **heures limites** de centralisation et **prix inconnu à l'avance** (valeur liquidative calculée après) ; **rachats** : délai de règlement du fonds contre promesse faite au client.
+| Contrainte | Contenu | Fait par |
+|---|---|---|
+| **Identité** | pièce d'identité valide ; **preuve de vie** (autoportrait contrôlé) | plateforme, puis partenaire |
+| **Adresse** | justificatif de moins de trois mois | plateforme |
+| **Origine des fonds, patrimoine** | déclaration ; justificatifs **au-delà d'un seuil** [seuil INCONNU] | plateforme, puis partenaire |
+| **Personne politiquement exposée, sanctions** | dépistage **à l'entrée**, puis **en continu** | plateforme **et** partenaire |
+| **Résidence fiscale, nationalité** | déclaration pour l'échange d'informations fiscales [applicabilité dans la zone à vérifier] | partenaire |
+| **Profil de l'investisseur** | connaissances, expérience, tolérance au risque, horizon ; **test de caractère approprié** même sans conseil | plateforme, rejoué par le partenaire |
+| **Personne morale** | statuts, immatriculation, **bénéficiaires effectifs**, représentants et pouvoirs | plateforme, puis partenaire |
+| **Compte de retrait** | **au nom du client** seulement | plateforme et partenaire |
+| **Consentement** | partage des données avec le partenaire **nommé** ; conditions ; convention | client, journalisé |
 
-**Contradiction à lever.** L'application **retire** aujourd'hui tout mandat à un tiers (« le client est SEUL à passer ses transactions », `acts-actions.ts`, DEC-002) et **le client signe lui-même ses ordres de fonds**. La gestion déléguée **inverse ce principe** pour les fonds : il faut **décider** si elle est **en plus** (le client peut garder l'ordre direct) ou **à la place**.
+**Le contrôle du partenaire (KYB)** [PROPOSÉ]. Il vaut pour **Purpose Capital comme pour un gestionnaire agréé** : la même fiche (§ 2), les mêmes pièces.
+
+| Contrainte | Contenu | Fait par |
+|---|---|---|
+| **Agrément** | autorité, numéro, **périmètre exact** (réception-transmission d'ordres, gestion, conservation), date, validité | plateforme, **à la source**, alerte avant échéance |
+| **Dirigeants et bénéficiaires effectifs** | honorabilité, sanctions, personnes exposées | plateforme et conformité |
+| **Compte cantonné** | titulaire, intitulé « clients », banque agréée, RIB **validé par un second canal** | plateforme |
+| **Personnes habilitées** | logins nominatifs, **deux facteurs**, **double validation** (§ 3) | plateforme |
+| **Chaîne de règlement** | dépositaire, teneur de compte, sociétés de gestion servies [INCONNU] | plateforme, par questionnaire |
+| **Diligence** | gouvernance, continuité d'activité, sécurité (attestation), incidents | plateforme, **chaque année** |
+| **Convention** | **devoirs envers le client** (meilleure exécution, plaintes, conservation séparée), **accès de dernier recours**, **réversibilité**, confidentialité, délai de réponse au KYC | direction |
+| **Règle d'allocation et registre** | politique d'agrégation publiée avant l'ordre ; **registre** qui dit quelle part appartient à quel client | partenaire, contrôlé à l'entrée |
+
+**Purpose Capital ou un gestionnaire agréé : ce qui diffère** [PROPOSÉ]
+
+| Sujet | Purpose Capital | Gestionnaire agréé partenaire |
+|---|---|---|
+| Fiche et KYB | **à faire aussi** : aucun droit acquis | idem |
+| Agrément à vérifier | société de bourse (**réception-transmission d'ordres**) ; licence de gestion déclarée, sans objet ici | **périmètre précis** : doit couvrir la réception d'ordres et la souscription de fonds pour compte de clients |
+| Conflit d'intérêts | **à déclarer si la plateforme et Purpose sont liées** ; ouverture à d'autres partenaires aux mêmes conditions (PO-61) | à déclarer si un lien existe |
+| Interface | même **interface standard** pour les deux | idem |
+
+**Plusieurs fonds, plusieurs gestionnaires**
+
+Le client passe **des ordres de placement dans plusieurs fonds, auprès de plusieurs gestionnaires**. Le partenaire est **le même** : c'est lui qui souscrit auprès de chaque société de gestion. Deux conséquences : **un ordre du client donne autant de lignes que de fonds**, et **le partenaire agrège** les ordres de tous ses clients par fonds et par date de valeur.
+
+![Un client place des ordres dans plusieurs fonds auprès de plusieurs gestionnaires](schemas/fonds-ordres.svg)
+
+| N° | Qui | Ce qui se passe |
+|---|---|---|
+| 1 | Client | choisit trois fonds de deux gestionnaires, un **montant par fonds**, et signe |
+| 2 | Plateforme | contrôle : KYC à jour, profil, plafond ; **le prix n'est pas connu** (valeur liquidative du jour de valeur) |
+| 3 | Client | **verse le total** sur le compte cantonné du partenaire, **jamais** à la plateforme |
+| 4 | Intermédiaire agréé | reçoit les fonds sur un compte **au nom du client** |
+| 5 | Plateforme | **éclate** l'ordre en trois lignes, une par fonds, et les transmet |
+| 6 | Intermédiaire agréé | **agrège** par fonds et par date de valeur ; règle d'allocation publiée |
+| 7 | Sociétés de gestion | reçoivent la **souscription en bloc** et calculent la valeur liquidative |
+| 8 | Intermédiaire agréé | reçoit les parts confirmées, **rapproche**, les **répartit** entre clients (registre) |
+| 9 | Plateforme | met à jour la position du client **fonds par fonds** ; avis d'opéré |
+| 10 | Client | voit **trois positions et un seul relevé**, sans voir les autres clients |
+
+> **Exemple fictif.** Mme Okemba place **300 000 FCFA** dans le fonds A (gestionnaire X), **200 000** dans le fonds B (gestionnaire Y) et **100 000** dans le fonds C (gestionnaire X) : **600 000 FCFA** en un virement sur son compte cantonné. Le partenaire regroupe ses trois lignes avec celles de ses autres clients : **la société X reçoit une souscription en bloc pour A et une pour C**, **la société Y une pour B**. Le nombre de parts est connu **après** la valeur liquidative du jour de valeur ; **le partenaire répartit ensuite** les parts entre ses clients. Mme Okemba lit **trois positions sur un relevé** ; **aucun gestionnaire ne reçoit une pièce d'identité** : il voit un **souscripteur unique, le partenaire**. Tous les noms et montants sont inventés.
+
+**L'anonymat à l'égard des gestionnaires de fonds ultimes** : il **subsiste, mais seulement à ce niveau**. **Le partenaire connaît ses clients** (KYC, registre) et **la plateforme aussi** ; **le régulateur peut toujours remonter** jusqu'à chaque client.
+
+**Changer de partenaire, et transporter l'encours** [PROPOSÉ]
+
+| Étape | Ce qui se passe |
+|---|---|
+| 1. Contrat-cadre | un **modèle de contrat à champs** : le nom du partenaire, son agrément, son compte, ses conditions ; **chaque version est numérotée** et **chaque acceptation du client est conservée** avec la version et le partenaire |
+| 2. Annonce | le client est **prévenu** du changement, avec le **préavis** [30 jours, repris de la règle des frais, à confirmer] et la raison |
+| 3. Choix du client | **il accepte, refuse ou sort** : un changement silencieux de la contrepartie de son argent n'est pas admis dans la plupart des cadres |
+| 4. Transfert | **de partenaire à partenaire** (portabilité des positions) quand la société de gestion l'accepte ; sinon rachat puis souscription, avec le coût et le délai **dits au client** |
+| 5. Journal | auteur, date, avant et après, pour chaque client |
+
+**Accès de dernier recours.** Si la plateforme disparaît ou est suspendue, **le client peut s'adresser directement au partenaire** pour récupérer ses avoirs ; le partenaire garde le **registre par client**. C'est la **contrepartie** du fait que toute instruction passe par la plateforme.
 
 ### E. Le partenaire privilégié du sondage
 
@@ -135,7 +219,7 @@ Le propriétaire demande « les logins (personnes initiant les transactions et c
 
 | Information | A. Adjudication | B. Marché | C. Bancaire | D. Fonds | E. Sondage |
 |---|---|---|---|---|---|
-| Identité du client | **après consentement** | pour ses seuls ordres | comptes concernés | souscripteur final selon le montage (M1 : registre ; M2 : le groupe) | **jamais** (sans accord) |
+| Identité du client | **après consentement** | pour ses seuls ordres | comptes concernés | **le partenaire seul la connaît** ; la société de gestion voit un souscripteur unique | **jamais** (sans accord) |
 | Ordre du client | le sien | le sien | non | agrégé | non |
 | RIB du client | pour sa restitution | non | oui | non | non |
 | Annonces d'un autre partenaire | **non** | non | non | non | non |
@@ -167,16 +251,17 @@ Le propriétaire demande « les logins (personnes initiant les transactions et c
 3. **Un contrôle de l'agrément** à l'entrée et à échéance, **alerte** avant expiration.
 4. **Un registre des RIB** avec **double validation**, **second canal**, **délai** avant premier paiement.
 5. **Un rapprochement quotidien** bancaire (EP-01).
-6. **Pour la gestion déléguée** : registre des parts par client, politique d'allocation, profil et adéquation, relevés périodiques ; **tout cela après décision du propriétaire et qualification de la conformité**.
+6. **Pour les fonds** : contrat-cadre à champs versionné, signature en un parcours de deux textes, éclatement d'un ordre en lignes par fonds, rapprochement avec le partenaire, **accès de dernier recours**, transfert d'encours ; **le montage final attend la décision du propriétaire** (PO-60).
 
-**Exigences correspondantes dans le cahier des charges** : EP-08 à EP-12 (section 6, après EP-06).
+**Exigences correspondantes dans le cahier des charges** : EP-08 à EP-14 (section 6, après EP-06).
 
 ## 9. Questions bloquantes
 
 | N° | Question | Point ouvert |
 |---|---|---|
-| 1 | **La gestion déléguée** : M1 ou M2 ? **qui détient l'agrément** de gestion ? en plus de l'ordre direct ou à la place ? | **PO-57** |
-| 2 | **L'accréditation** d'un partenaire : qui décide (direction seule ?), sur quels critères, quelles pièces, avec quelle revue annuelle ? | **PO-58** |
-| 3 | **Les logins des partenaires** : double validation obligatoire pour toutes les sociétés, ou seulement au-delà d'un seuil ? un second canal pour les RIB ? | PO-58 |
-| 4 | **Le partenaire du marché boursier** : qui, avec quel dépositaire et quel teneur de compte ? Une seule société, ou plusieurs ? | PO-58 |
-| 5 | **La banque** : laquelle, quel compte cantonné, quel calendrier (EP-01) ? | cahier des charges 17 |
+| 1 | **Le montage de contrat des fonds** : tripartite (option 1) ou mandat de la plateforme avec compte omnibus (point 7 du propriétaire) ? | **PO-60** |
+| 2 | **Le statut de la plateforme** dans la zone (apporteur d'affaires, agent, mandataire) et **la licence de gestion de Purpose** : numéro, périmètre, date | **PO-57** |
+| 3 | **Le lien entre la plateforme et Purpose Capital** ; conflit d'intérêts ; ouverture à d'autres partenaires aux mêmes conditions | **PO-61** |
+| 4 | **Changer de partenaire** : préavis, droit de refus ou de sortie du client, portabilité des positions | **PO-62** |
+| 5 | **L'accréditation** d'un partenaire : qui décide, sur quels critères, quelles pièces ; double validation pour toutes les sociétés ; second canal pour les RIB ; qui est le partenaire du marché boursier, avec quel dépositaire | **PO-58** |
+| 6 | **La banque** : laquelle, quel compte cantonné, quel calendrier (EP-01) | cahier des charges 17 |

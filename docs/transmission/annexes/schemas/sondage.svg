@@ -30,13 +30,17 @@
 .sv-c-client{fill:var(--sv-r-client,#12847f)} .sv-s-client{stroke:var(--sv-r-client,#12847f)}
 .sv-c-svt{fill:var(--sv-r-svt,#b8435c)} .sv-s-svt{stroke:var(--sv-r-svt,#b8435c)}
 .sv-c-part{fill:var(--sv-r-part,#a8329a)} .sv-s-part{stroke:var(--sv-r-part,#a8329a)}
+.sv-c-int{fill:var(--sv-r-int,#8b5e34)} .sv-s-int{stroke:var(--sv-r-int,#8b5e34)}
+.sv-c-ges{fill:var(--sv-r-ges,#1f8fae)} .sv-s-ges{stroke:var(--sv-r-ges,#1f8fae)}
 .sv-w-tresor{fill:var(--sv-r-tresor,#2f66c8);fill-opacity:.1}
 .sv-w-sdb{fill:var(--sv-r-sdb,#b8740a);fill-opacity:.1}
 .sv-w-pf{fill:var(--sv-r-pf,#5b4bc4);fill-opacity:.1}
 .sv-w-desk{fill:var(--sv-r-desk,#5a6573);fill-opacity:.1}
 .sv-w-client{fill:var(--sv-r-client,#12847f);fill-opacity:.1}
 .sv-w-svt{fill:var(--sv-r-svt,#b8435c);fill-opacity:.1}
-.sv-w-part{fill:var(--sv-r-part,#a8329a);fill-opacity:.1}</style>
+.sv-w-part{fill:var(--sv-r-part,#a8329a);fill-opacity:.1}
+.sv-w-int{fill:var(--sv-r-int,#8b5e34);fill-opacity:.1}
+.sv-w-ges{fill:var(--sv-r-ges,#1f8fae);fill-opacity:.1}</style>
 <defs><marker id="ar-sondage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--sv-ink2,#58534a)"/></marker><marker id="am-sondage" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--sv-money,#1a8f4c)"/></marker></defs>
 <rect class="sv-bg" width="1216" height="864"/>
 <rect class="sv-head" x="112" y="0" width="1104" height="28" rx="5"/>

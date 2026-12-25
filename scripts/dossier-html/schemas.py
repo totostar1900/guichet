@@ -26,10 +26,11 @@ FONT = 'ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif
 
 # mot-clé du nom de couloir -> (clé de couleur, nom court, icône)
 ROLES = [("trésor", "tresor", "Trésor / BEAC", "bank"), ("svt", "svt", "SVT", "gavel"),
+         ("société de gestion", "ges", "Gestionnaire", "coins"), ("intermédiaire", "int", "Intermédiaire", "scale"),
          ("société", "sdb", "Soc. de bourse", "briefcase"), ("plateforme", "pf", "Plateforme", "shield"),
          ("desk", "desk", "Desk", "eye"), ("client", "client", "Client", "user"),
          ("partenaire", "part", "Partenaire", "star")]
-COULEURS = {"tresor": "#2f66c8", "sdb": "#b8740a", "pf": "#5b4bc4", "desk": "#5a6573", "client": "#12847f", "svt": "#b8435c", "part": "#a8329a"}
+COULEURS = {"tresor": "#2f66c8", "sdb": "#b8740a", "pf": "#5b4bc4", "desk": "#5a6573", "client": "#12847f", "svt": "#b8435c", "part": "#a8329a", "int": "#8b5e34", "ges": "#1f8fae"}
 
 ICONES = {
     "doc": "M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h7",
@@ -354,6 +355,49 @@ def sondage():
     return s
 
 
+def fonds_kyc():
+    s = Schema("fonds-kyc", "Option 1 : le partenaire puis le client sont contrôlés avant le premier ordre dans un fonds",
+               ["Client", "Plateforme", "Intermédiaire agréé"], 6,
+               [("Le partenaire entre", 0, 1), ("Le client entre", 2, 4), ("Premier ordre", 5, 5)])
+    s.boite("a", 2, 0, "Dépose sa fiche : agrément, bénéficiaires effectifs, compte cantonné, personnes habilitées", 1, ico="doc")
+    s.boite("b", 1, 1, "Revue KYB : agrément vérifié à la source, sanctions, diligence ; convention ; accrédite", 2, "auto", delai="avant tout client", ico="shield")
+    s.boite("c", 0, 2, "S'inscrit : identité, adresse, origine des fonds, résidence fiscale, profil de risque", 3, ico="user")
+    s.boite("d", 1, 2, "Contrôle de premier niveau : pièces lisibles, sanctions et PPE ; dossier partagé", 4, "auto", ico="shield")
+    s.boite("e", 0, 3, "Choisit le partenaire, signe les conditions de la plateforme et la convention du partenaire", 5, ico="pen")
+    s.boite("g", 1, 3, "Transmet le dossier et la convention, avec le consentement du client", 6, "auto", ico="send")
+    s.boite("f", 2, 3, "Revoit le dossier sous sa propre responsabilité ; accepte ou refuse", 7, ico="eye")
+    s.boite("h", 2, 4, "Ouvre le compte au nom du client ; compte de dépôt cantonné", 8, ico="coins")
+    s.boite("i", 1, 4, "Opère le compte par interface ; ne reçoit ni fonds ni titres", 9, "auto", ico="shield")
+    s.boite("j", 0, 5, "Peut passer un ordre ; dossier revu chaque année", 10, ico="check")
+    s.boite("k", 2, 5, "Surveille en continu : alertes, mise à jour du KYC, gel si sanction", 11, ico="eye")
+    for a, b in [("a", "b"), ("b", "d"), ("c", "d"), ("d", "e"), ("e", "g"), ("g", "f"), ("f", "h"), ("h", "i"), ("i", "j"), ("h", "k")]:
+        s.fleche(a, b)
+    return s
+
+
+def fonds_ordres():
+    s = Schema("fonds-ordres", "Un client place des ordres dans plusieurs fonds auprès de plusieurs gestionnaires",
+               ["Client", "Plateforme", "Intermédiaire agréé", "Société de gestion X", "Société de gestion Y"], 6,
+               [("Ordres", 0, 1), ("Fonds du client", 2, 2), ("Agrégation", 3, 3), ("Souscription", 4, 4), ("Confirmation", 5, 5)])
+    s.boite("a", 0, 0, "Choisit trois fonds de deux gestionnaires, un montant par fonds ; signe", 1, ico="pen")
+    s.boite("b", 1, 1, "Contrôle : KYC à jour, profil, plafond ; prix inconnu, valeur liquidative du jour", 2, "auto", ico="shield")
+    s.boite("c", 0, 2, "Verse le total sur le compte cantonné du partenaire, jamais à la plateforme", 3, "money", delai="avant l'heure limite", ico="coins")
+    s.boite("d", 2, 2, "Reçoit les fonds sur un compte au nom du client", 4, "money", ico="coins")
+    s.boite("e", 1, 3, "Éclate l'ordre en trois lignes, une par fonds, et les transmet", 5, "auto", ico="send")
+    s.boite("f", 2, 3, "Agrège les ordres de tous ses clients par fonds et par date de valeur", 6, ico="scale")
+    s.boite("g", 3, 4, "Fonds A et C : reçoit la souscription en bloc ; calcule la valeur liquidative", 7, ico="doc")
+    s.boite("h", 4, 4, "Fonds B : reçoit la souscription en bloc ; calcule la valeur liquidative", 7, ico="doc")
+    s.boite("i", 2, 5, "Reçoit les parts confirmées ; rapproche ; les répartit entre clients (registre)", 8, ico="check")
+    s.boite("j", 1, 5, "Met à jour la position du client, fonds par fonds ; avis d'opéré", 9, "auto", ico="doc")
+    s.boite("k", 0, 5, "Voit trois positions et un seul relevé, sans voir les autres clients", 10, ico="eye")
+    for a, b in [("a", "b"), ("b", "c"), ("e", "f"), ("g", "i"), ("h", "i"), ("i", "j"), ("j", "k"), ("d", "e")]:
+        s.fleche(a, b)
+    s.fleche("c", "d", "FCFA", argent=True)
+    s.fleche("f", "g", "souscription", argent=True)
+    s.fleche("f", "h", argent=True)
+    return s
+
+
 class Chrono:
     """Une frise d'échéances (pas à l'échelle) : un jalon, qui le tient, sa contrainte."""
     nom = "chronologie"
@@ -413,7 +457,7 @@ def chrono():
     return Chrono()
 
 
-SCHEMAS = [communique, annonce, argent, reglement, chrono, sondage]
+SCHEMAS = [communique, annonce, argent, reglement, chrono, sondage, fonds_kyc, fonds_ordres]
 
 if __name__ == "__main__":
     os.makedirs(SORTIE, exist_ok=True)
