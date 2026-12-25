@@ -125,6 +125,11 @@ for groupe, liste in PLAN:
         md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc"],
                                extension_configs={"toc": {"slugify": lambda v, s, _i=i: f"{_i}--{slug(v)}", "permalink": False}})
         corps = md.convert(brut)
+        def _aplatir(ts):
+            for t in ts:
+                yield t["id"], t["name"]
+                yield from _aplatir(t["children"])
+        titres = list(_aplatir(md.toc_tokens))
         titre = re.search(r"^# (.+)$", brut, re.M)
         titre = titre.group(1).strip() if titre else libelle
         corps = reecrire_liens(corps, posixpath.dirname(chemin))
@@ -152,7 +157,7 @@ for groupe, liste in PLAN:
         corps = RE_TAG.sub(lambda m: f'<span class="tag t-{TAG_CLASSE[m.group(1)]}">{m.group(1)}</span>', corps)
         texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corps))
         docs.append({"id": i, "groupe": groupe, "libelle": libelle, "titre": titre, "chemin": "docs/transmission/" + chemin,
-                     "html": corps, "texte": texte.lower()})
+                     "html": corps, "texte": texte.lower(), "titres": titres})
 
 # Pastilles du rail : « récent » (modifié il y a moins de RECENT_JOURS jours, ou pas encore commité)
 # et « n PO » (points ouverts, au sens de points-ouverts.md, cités par le document).
@@ -187,6 +192,63 @@ def points_ouverts():
 RECENTS = fichiers_recents()
 OUVERTS = points_ouverts()
 
+# Les procédures distinctes : chaque entrée renvoie à une section qui existe déjà (document, début du titre, genre).
+PROCEDURES = [
+    ("Marché boursier", "#2f7d6d", [
+        ("Ordre sur la cote (T-05)", "services-4", "T-05 ·", "existant"),
+        ("Appariement interne (T-06)", "services-4", "T-06 ·", "existant"),
+        ("Partenaire : Purpose Capital", "partenaires", "1 bis.", "annexe"),
+        ("Recette de l'ordre sur la cote", "recette-4", "RC-T-05 ·", "recette"),
+    ]),
+    ("Fonds", "#8b5e34", [
+        ("Souscrire des parts (T-13)", "services-4", "T-13 ·", "existant"),
+        ("Racheter, arbitrer (T-14, T-15)", "services-4", "T-14 ·", "existant"),
+        ("Option 1 tripartite, KYC, plusieurs fonds", "partenaires", "D.", "annexe"),
+        ("Apporteur d'affaires (DEC-146)", "journal", "DEC-146", "décision"),
+    ]),
+    ("Adjudication", "#5b47c6", [
+        ("Les communiqués d'annonce", "communiques", None, "annexe"),
+        ("De bout en bout, avec exemple", "adjudication", None, "annexe"),
+        ("Procédure cible, omnibus (§ 13)", "procedure-sgi", "13.", "annexe"),
+        ("Se porter preneur (T-07 à T-09)", "services-4", "T-07 ·", "existant"),
+        ("Omnibus, titres en deux temps (DEC-147)", "journal", "DEC-147", "décision"),
+    ]),
+    ("Marché secondaire", "#b4540a", [
+        ("Annonce, négociation, contrat (T-24 à T-26)", "services-4", "T-24 ·", "existant"),
+        ("Contact direct des parties", "partenaires", "1 bis.", "annexe"),
+        ("Recette de l'annonce", "recette-4", "RC-T-24 ·", "recette"),
+    ]),
+    ("Sondage d'avant séance", "#a8329a", [
+        ("Le service, écrans, exemple", "sondage", None, "annexe"),
+        ("Sondage d'avant séance (T-10)", "services-4", "T-10 ·", "existant"),
+        ("Durée limitée (DEC-143)", "journal", "DEC-143", "décision"),
+        ("Points ouverts du sondage", "points-ouverts", None, "questions"),
+    ]),
+]
+
+
+def lien_de_procedure(doc_id, debut):
+    if debut is None:
+        return doc_id
+    d = next(x for x in docs if x["id"] == doc_id)
+    for hid, nom in d["titres"]:
+        if nom.startswith(debut):
+            return hid
+    sys.exit(f"Procédure : aucun titre de « {doc_id} » ne commence par « {debut} »")
+
+
+procs_html = ['<div class="rl"><span>Les procédures</span><span class="gn">%d</span></div><div class="procs">' % len(PROCEDURES)]
+for nom, couleur, entrees in PROCEDURES:
+    procs_html.append(f'<div class="proc" style="--c:{couleur}"><button class="pt" type="button" aria-expanded="false">'
+                      f'<span class="chev" aria-hidden="true"></span><span class="dot"></span><span class="pn">{nom}</span>'
+                      f'<span class="gn">{len(entrees)}</span></button><div class="pc">')
+    for lib, doc_id, debut, genre in entrees:
+        h = lien_de_procedure(doc_id, debut)
+        procs_html.append(f'<a class="pe" href="#{h}" data-doc="{doc_id}" data-h="{h}"><span class="lib">{lib}</span><small>{genre}</small></a>')
+    procs_html.append("</div></div>")
+procs_html.append('</div><div class="rl"><span>Les documents</span></div>')
+
+
 rail = []
 for n, (groupe, liste) in enumerate(PLAN):
     depart = n == 0
@@ -207,6 +269,8 @@ for n, (groupe, liste) in enumerate(PLAN):
                     f'<span class="pas">{pas}</span><span class="n"></span></a>'
                     f'<div class="plan" data-plan="{i}"></div>')
     rail.append("</div></div>")
+    if depart:
+        rail.extend(procs_html)
 
 sections = "\n".join(
     f'<article class="doc" id="doc-{d["id"]}" data-id="{d["id"]}" hidden>'

@@ -61,6 +61,24 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 ui-sans-serif,s
 .chev{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
 .groupe.ouvert .chev{transform:rotate(45deg)}
 .groupe:not(.ouvert) .gc{display:none}
+
+.rl{display:flex;align-items:center;padding:6px 8px 0;margin-bottom:-6px;font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--fg3);font-weight:600}
+.rl .gn{margin-left:auto;font-size:.68rem;font-weight:500}
+.procs{display:flex;flex-direction:column;gap:2px}
+.pt{display:flex;width:100%;align-items:center;gap:9px;font:inherit;font-size:.92rem;font-weight:600;color:var(--fg);background:none;border:1px solid transparent;border-radius:9px;padding:8px 8px;cursor:pointer;text-align:left}
+.pt:hover{background:var(--panel)}
+.pt:focus-visible,.pe:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.pt .gn{margin-left:auto;font-size:.68rem;font-weight:500;color:var(--fg3)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.proc.ouvert>.pt{background:var(--panel);border-color:var(--line)}
+.proc.ouvert .chev{transform:rotate(45deg)}
+.proc:not(.ouvert) .pc{display:none}
+.pc{margin:3px 0 6px 20px;border-left:2px solid var(--c);padding-left:8px}
+.pe{display:flex;gap:8px;align-items:baseline;padding:5px 8px;border-radius:7px;color:var(--fg2);text-decoration:none;font-size:.85rem;line-height:1.35}
+.pe small{margin-left:auto;flex:none;font-size:.6rem;text-transform:uppercase;letter-spacing:.05em;color:var(--fg3)}
+.pe:hover{background:var(--panel);color:var(--fg)}
+.pe.actif{background:var(--accent-bg);color:var(--fg);font-weight:600}
+.cherche .procs,.cherche .rl{display:none}
 .depart{counter-reset:etape;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 4px 4px}
 .depart .gt{color:var(--accent)}
 .depart .item .lib::before{counter-increment:etape;content:counter(etape);display:inline-block;width:1.35em;height:1.35em;line-height:1.35em;text-align:center;border-radius:50%;background:var(--accent-bg);color:var(--accent);font-size:.72rem;font-weight:700;margin-right:8px}
@@ -207,6 +225,18 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
     if(cible.firstChild) cible.classList.add('ouvert');
   }
 
+
+  /* ——— procédures : une s'ouvre avec le document ou la section lue ——— */
+  $$('.proc .pt').forEach(function(b){ b.addEventListener('click',function(){
+    var p = b.parentNode, o = !p.classList.contains('ouvert'); p.classList.toggle('ouvert',o); b.setAttribute('aria-expanded',o?'true':'false'); }); });
+  function marquerProcedure(id,ancre){
+    var liens = $$('.pe'), cible = null;
+    liens.forEach(function(a){ a.classList.remove('actif'); });
+    if(ancre) cible = liens.filter(function(a){ return a.getAttribute('data-h')===ancre; })[0];
+    if(!cible) cible = liens.filter(function(a){ return a.getAttribute('data-h')===id; })[0];
+    if(cible){ cible.classList.add('actif'); var p = cible.closest('.proc'); p.classList.add('ouvert'); $('.pt',p).setAttribute('aria-expanded','true'); }
+  }
+
   /* ——— groupes repliables : le groupe du document affiché s'ouvre, les autres restent comme laissés ——— */
   function basculer(g,ouvrir){
     var o = ouvrir===undefined ? !g.classList.contains('ouvert') : ouvrir;
@@ -279,6 +309,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
       window.scrollTo(0,0);
     }
     marquer($('#doc-'+id));
+    marquerProcedure(id,ancre);
     if(ancre){ var e = document.getElementById(ancre); if(e) e.scrollIntoView(); }
     else if(terme){ var m = $('#doc-'+id+' mark'); if(m) m.scrollIntoView({block:'center'}); }
     $$('.plan a').forEach(function(a){a.classList.toggle('cur', ancre && a.getAttribute('href')==='#'+ancre)});
