@@ -6,6 +6,8 @@
 >
 > **Vocabulaire.** « Société de bourse » (SDB) et « SGI » (société de gestion et d'intermédiation) sont employés comme synonymes par le propriétaire [HYPOTHÈSE : à confirmer]. « SVT » : spécialiste en valeurs du Trésor, la banque agréée qui dépose les ordres à l'adjudication (texte d'aide du prototype).
 
+> **Mise à jour du 26 décembre 2026 (DEC-147).** Le propriétaire a décidé que l'adjudication passe par **un intermédiaire partenaire agréé en compte omnibus** ; **la section 13 l'emporte sur les sections 3 à 12** (variante C), qui ne sont pas encore réécrites.
+
 Retour à l'[index](../README.md).
 
 ## 1. Ce qui est décidé, et ce que cela change
@@ -672,3 +674,56 @@ Déjà présent dans le prototype (base, **non suffisant**) : journal d'espèces
 - **Heures non écrites dans le communiqué** (limite de souscription, heure d'exigibilité des fonds) : choisies par l'exemple (PO-44).
 - **Allocation des ordres « totalité » et du reliquat** : **ouverte** (PO-51).
 - **Restitution** : délai et moyen à fixer avec la société ; non tranché (voir aussi la question 9, défaillance d'une société).
+
+
+## 13. Le montage retenu le 26 décembre 2026 : un intermédiaire agréé, un compte omnibus, des titres livrés en deux temps [DÉCIDÉ, DEC-147]
+
+> **Cette section l'emporte sur les sections 3 à 12.** Celles-ci décrivent le parcours de la **variante C** (le client paie directement la société de bourse, qui le connaît et lui livre ses titres). Le propriétaire a décidé ensuite que **la plateforme centralise l'adjudication à travers un intermédiaire partenaire agréé**, ce qui introduit **la notion d'omnibus** même dans l'adjudication. **Les sections 3 à 12 ne sont pas encore réécrites** : le propriétaire doit d'abord confirmer les points de la fin de cette section.
+
+**Ce qui est décidé** (propos du propriétaire, repris dans `../entretien/notes.md`) :
+
+1. **La plateforme agit comme interface de communication** : elle **centralise les transactions auprès de l'intermédiaire partenaire agréé**.
+2. **L'intermédiaire a accès à tout le KYC** et aux détails des clients et de leurs participations.
+3. **Le partenaire route les fonds consolidés vers les sociétés de bourse choisies par les clients.**
+4. **Ces sociétés présentent les fonds aux SVT pour la procédure d'enchères sous la bannière du partenaire agréé, et non pour chaque client.**
+5. **Les titres sont livrés en deux temps** : **d'abord au nom du partenaire**, qui **les alloue ensuite aux noms des clients**.
+6. **Le client choisit toujours la société de bourse** dont il retient l'annonce (DEC-134), et **passe toujours un ordre ferme** (totalité, ou partiel avec minimum : DEC-140).
+
+![Adjudication avec un intermédiaire agréé : ordres consolidés, titres livrés en deux temps](schemas/adjudication-omnibus.svg)
+
+| N° | Qui | Ce qui se passe |
+|---|---|---|
+| 1 | Client | choisit une annonce d'une société de bourse ; **ordre ferme** (totalité, ou partiel avec minimum) ; signe |
+| 2 | Plateforme | contrôle, **centralise les ordres de tous les clients** et les transmet au partenaire |
+| 3 | Client | **verse les fonds sur le compte cantonné du partenaire** (plus à la société de bourse) |
+| 4 | Intermédiaire agréé | **détient tout le KYC** ; **consolide** par société de bourse et par annonce ; **route les fonds** |
+| 5 | Société de bourse choisie | reçoit les fonds **consolidés** ; **présente l'offre au SVT sous la bannière du partenaire** |
+| 6 | SVT | tient la séance ; publie les résultats |
+| 7 | Société de bourse | reçoit les titres servis, **au nom du partenaire** |
+| 8 | Intermédiaire agréé | titres inscrits à son nom ; **alloue aux clients** (totalité, minimum) ; **restitue le non-servi** |
+| 9 | Intermédiaire agréé | **second temps** : titres inscrits **au nom de chaque client** |
+| 10 | Plateforme | avis d'opéré, position à jour, ordre par ordre |
+| 11 | Client | voit ses titres, **à son nom** ; **ne contacte pas** la société de bourse |
+
+**Ce que cela change dans ce qui précède**
+
+| Sujet | Avant (variante C, sections 3 à 12) | Maintenant (DEC-147) |
+|---|---|---|
+| **Qui est le client de la société de bourse** | **chaque client** | **le partenaire agréé seul** |
+| **Qui connaît le client** | la société, après consentement (EM-08) | **le partenaire** ; la société **voit le partenaire**, non les clients [INTERPRÉTÉ, à confirmer] |
+| **L'anonymat du client** | incompatible (EM-08) | **atteint à l'égard de la société de bourse et du SVT** ; le partenaire et la plateforme connaissent le client |
+| **Où va l'argent** | du client à la société | **du client au compte cantonné du partenaire**, puis **consolidé** vers chaque société |
+| **Qui soumet au SVT** | la société, pour chaque client | la société, **pour le partenaire** (un seul ordre consolidé par annonce) |
+| **Qui alloue entre clients** | **la société** (prorata, totalité, minimum) | **le partenaire**, qui reçoit un résultat global et applique **la règle de chaque ordre** (PO-51 devient la règle du partenaire) |
+| **La livraison** | titres au nom du client | **deux temps** : au nom du partenaire, puis au nom de chaque client (PO-64) |
+| **Le consentement du client** | partager son dossier avec la société choisie | **transmettre son dossier au partenaire** (même parcours que pour les fonds) |
+| **Le rôle de la société de bourse** | **tout le parcours client** | **présenter l'offre**, recevoir les fonds consolidés et les titres, **sans relation avec les clients** |
+
+**Dans les trois services bancarisés**, la même logique s'applique : **un partenaire de choix par service** (boursier, fonds, adjudication), **la plateforme comme interface et centralisation**. **Seul le marché secondaire permet un contact direct entre les parties** (`partenaires.md`, § 1 bis).
+
+**Ce qui reste à confirmer** (PO-63 à PO-65)
+- **Qui est l'intermédiaire de l'adjudication** : Purpose Capital, ou un autre partenaire ? Le même que pour le marché boursier et pour les fonds, ou un partenaire par service ?
+- **La société de bourse voit-elle les clients ?** L'auteur lit « non » (elle voit le partenaire) ; le propriétaire dit que le partenaire seul a le KYC.
+- **Le SVT accepte-t-il une soumission au nom d'un intermédiaire qui regroupe des clients** ? Que dit la règle de l'adjudication (soumission concurrentielle ou non, plafonds par soumissionnaire, montants minimaux) ? [INCONNU]
+- **Le second temps** : qui tient les comptes-titres des clients, dans quel délai, qui répond d'un titre entre les deux temps, comment les coupons et le remboursement reviennent aux clients.
+- **L'allocation entre clients au niveau du partenaire** : règle publiée avant la séance, ordre de retrait des « totalité », sort du reliquat (PO-51).

@@ -1572,6 +1572,17 @@ Preuve : `docs/transmission/entretien/notes.md`
 Certitude : [DÉCIDÉ]
 Preuve : `docs/transmission/entretien/notes.md`
 
+### DEC-147 — Un partenaire de choix par service ; l'adjudication passe par un intermédiaire agréé en omnibus, avec des titres livrés en deux temps ; seul le marché secondaire met les parties en contact
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (messages du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Contexte : la procédure des sections 3 à 12 de l'annexe adjudication suivait la variante C (le client paie la société de bourse, qui le connaît) ; l'anonymat du client vis-à-vis de la société était resté une question ouverte (bloc 5).
+- Décision : pour l'adjudication, le workflow prend en compte l'intermédiaire partenaire agréé qui fait le lien entre les clients et les sociétés de bourse que les clients ont choisies ; la notion d'omnibus est donc présente aussi dans l'adjudication. La plateforme agit comme interface de communication et centralise les transactions auprès de l'intermédiaire, qui a accès à tout le KYC et aux détails des clients et des participations. Le partenaire route les fonds consolidés vers les sociétés de bourse choisies ; celles-ci présentent les fonds aux SVT pour la procédure d'enchères sous la bannière du partenaire agréé et non pour chaque client. Les titres sont livrés en deux temps : d'abord au nom du partenaire, qui les alloue ensuite aux noms des clients. Principe général : la plateforme centralise les services à travers un partenaire de choix par service, pour le boursier, l'accès aux fonds et les adjudications ; seul le service de marché secondaire permet un contact direct entre les parties.
+- Options écartées : la variante C (paiement direct du client à la société de bourse), qui était la version 1 recommandée de l'annexe.
+- État : [DÉCIDÉ] pour le principe ; ce que voit la société de bourse, l'identité de l'intermédiaire, la livraison en deux temps et l'allocation au niveau du partenaire restent ouverts (PO-63 à PO-65)
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
 ## Chronologie courte
 
 - 2026-09-14 : socle (offres, intentions, desk, KYC, documents, WhatsApp, marché secondaire, ingestion du bulletin de la cote) en une journée de 25 commits (DEC-001, DEC-057, DEC-058, DEC-117).
@@ -1612,6 +1623,7 @@ Preuve : `docs/transmission/entretien/notes.md`
 | Arbitrage B « 32 px entre bandes » (dans DEC-102/103) | DEC-102 : 28 px | 2026-10-31 et 2026-11-01 |
 | Barre qui cède son titre (dans DEC-103) | DEC-106 la barre dit le lieu | 2026-10-31 |
 | Validation avant publication d'une annonce de la Place | DEC-019 dépôt immédiat | 2026-12-07 |
+| Version 1 recommandée de l'adjudication : variante C, paiement direct du client à la société (annexe procédure SGI, EM-10) | DEC-147 intermédiaire agréé en omnibus | 2026-12-26 |
 | DEC-145 la plateforme collecte les fonds des clients et les investit de façon groupée | DEC-146 la plateforme apporte, le client choisit le fonds, un partenaire agréé exécute | 2026-12-26 |
 
 ## Questions que le journal laisse ouvertes
@@ -1640,4 +1652,4 @@ Preuve : `docs/transmission/entretien/notes.md`
 - **Production** : aucune donnée de production, aucun client, aucune clé n'a été lu ; l'état de la mise en ligne au 2026-12-13 est donc inconnu.
 - **Décisions orales non écrites** : les décisions du propriétaire absentes des commits, commentaires et skills ne peuvent pas apparaître ici ; les dates et mots rapportés sont ceux des sources.
 - **Corps de commit des 1 600 commits** : parcourus par sujets (tous), par corps pour environ 150 d'entre eux choisis sur motifs de décision.
-- 2026-12-26 : place de marché des sociétés de bourse : plusieurs vendeurs, taux ferme, abonnement, pas de frais client (DEC-134 à DEC-138) ; communiqués déposés par les acteurs du marché et validés par la société qui les dépose (DEC-139) ; prises fermes seulement, totalité ou minimum (DEC-140). Le sondage d'avant séance devient un service à part, réservé à des partenaires privilégiés, sans marge : rendement minimum, montant fixe, date en plage (DEC-141, DEC-142), a une durée limitée avec push et fermeture automatique (DEC-143) ; les partenaires sont définis par identité et rôle (DEC-144) et la gestion des fonds est déléguée (DEC-145), puis la plateforme redevient apporteur d'affaires, le client choisit le fonds et le partenaire est remplaçable (DEC-146).
+- 2026-12-26 : place de marché des sociétés de bourse : plusieurs vendeurs, taux ferme, abonnement, pas de frais client (DEC-134 à DEC-138) ; communiqués déposés par les acteurs du marché et validés par la société qui les dépose (DEC-139) ; prises fermes seulement, totalité ou minimum (DEC-140). Le sondage d'avant séance devient un service à part, réservé à des partenaires privilégiés, sans marge : rendement minimum, montant fixe, date en plage (DEC-141, DEC-142), a une durée limitée avec push et fermeture automatique (DEC-143) ; les partenaires sont définis par identité et rôle (DEC-144) et la gestion des fonds est déléguée (DEC-145), puis la plateforme redevient apporteur d'affaires, le client choisit le fonds et le partenaire est remplaçable (DEC-146) ; chaque service passe par un partenaire de choix, l'adjudication en omnibus avec titres livrés en deux temps (DEC-147).

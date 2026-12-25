@@ -398,6 +398,29 @@ def fonds_ordres():
     return s
 
 
+def adjudication_omnibus():
+    s = Schema("adjudication-omnibus", "Adjudication avec un intermédiaire agréé : ordres consolidés, titres livrés en deux temps",
+               ["Client", "Plateforme", "Intermédiaire agréé", "Société de bourse choisie", "SVT"], 6,
+               [("Ordre", 0, 1), ("Fonds", 2, 2), ("Séance", 3, 3), ("Titres", 4, 5)])
+    s.boite("a", 0, 0, "Choisit une annonce d'une société de bourse ; ordre ferme : totalité, ou partiel avec minimum ; signe", 1, ico="pen")
+    s.boite("b", 1, 1, "Contrôle, centralise les ordres de tous les clients et les transmet au partenaire", 2, "auto", ico="send")
+    s.boite("c", 0, 2, "Verse les fonds sur le compte cantonné du partenaire", 3, "money", delai="avant l'heure limite", ico="coins")
+    s.boite("d", 2, 2, "Détient tout le KYC ; consolide par société de bourse et par annonce ; route les fonds", 4, "money", ico="scale")
+    s.boite("f", 3, 3, "Reçoit les fonds consolidés ; présente l'offre au SVT sous la bannière du partenaire", 5, "money", ico="briefcase")
+    s.boite("g", 4, 3, "Tient la séance ; publie les résultats", 6, ico="gavel")
+    s.boite("h", 3, 4, "Reçoit les titres servis, au nom du partenaire", 7, "money", delai="date de valeur", ico="box")
+    s.boite("i", 2, 4, "Titres inscrits à son nom ; alloue aux clients (totalité, minimum) ; restitue le non-servi", 8, ico="scale")
+    s.boite("j", 2, 5, "Second temps : titres inscrits au nom de chaque client", 9, "money", ico="box")
+    s.boite("k", 1, 5, "Avis d'opéré ; position à jour, ordre par ordre", 10, "auto", ico="doc")
+    s.boite("l", 0, 5, "Voit ses titres, à son nom ; ne contacte pas la société de bourse", 11, ico="eye")
+    for a, b in [("a", "b"), ("b", "c"), ("f", "g"), ("g", "h"), ("h", "i"), ("i", "j"), ("j", "k"), ("k", "l")]:
+        s.fleche(a, b)
+    s.fleche("b", "d", "ordres")
+    s.fleche("c", "d", "FCFA", argent=True)
+    s.fleche("d", "f", "fonds consolidés", argent=True)
+    return s
+
+
 class Chrono:
     """Une frise d'échéances (pas à l'échelle) : un jalon, qui le tient, sa contrainte."""
     nom = "chronologie"
@@ -457,7 +480,7 @@ def chrono():
     return Chrono()
 
 
-SCHEMAS = [communique, annonce, argent, reglement, chrono, sondage, fonds_kyc, fonds_ordres]
+SCHEMAS = [communique, annonce, argent, reglement, chrono, sondage, fonds_kyc, fonds_ordres, adjudication_omnibus]
 
 if __name__ == "__main__":
     os.makedirs(SORTIE, exist_ok=True)

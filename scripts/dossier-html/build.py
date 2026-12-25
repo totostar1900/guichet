@@ -33,7 +33,7 @@ else:
 PLAN = [
     ("Par où commencer", [
         ("index", "README.md", "Plan du dossier"),
-        ("points-ouverts", "points-ouverts.md", "Points ouverts (61)"),
+        ("points-ouverts", "points-ouverts.md", "Points ouverts (65)"),
         ("cdc", "cible/cahier-des-charges.md", "Cahier des charges"),
     ]),
     ("La cible", [
@@ -52,7 +52,7 @@ PLAN = [
         ("desk-m-z", "existant/desk-M-Z.md", "Écrans du desk, M à Z"),
     ]),
     ("Les décisions", [
-        ("journal", "decisions/journal.md", "Journal des décisions (146)"),
+        ("journal", "decisions/journal.md", "Journal des décisions (147)"),
     ]),
     ("La recette", [
         ("recette-1-3", "recette/informer-eduquer-outils.md", "Informer, éduquer, outils"),

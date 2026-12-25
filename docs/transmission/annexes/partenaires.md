@@ -1,6 +1,6 @@
 # Les partenaires de la plateforme : identité, rôle, droits
 
-> **Annexe du dossier de transmission, écrite le 26 décembre 2026** après la demande du propriétaire (DEC-144, DEC-145, DEC-146) : « chaque partenaire est défini par son identité et son rôle », avec une extension aux standards internationaux. Elle dit **qui sont les partenaires**, **ce que chacun fournit et peut faire**, **ce que la plateforme exige de lui**, **ce qu'il voit et ne voit jamais**.
+> **Annexe du dossier de transmission, écrite le 26 décembre 2026** après la demande du propriétaire (DEC-144 à DEC-147) : « chaque partenaire est défini par son identité et son rôle », avec une extension aux standards internationaux. Elle dit **qui sont les partenaires**, **ce que chacun fournit et peut faire**, **ce que la plateforme exige de lui**, **ce qu'il voit et ne voit jamais**.
 >
 > **Marques :** [DÉCIDÉ] dit par le propriétaire · [OBSERVÉ] vu dans le dépôt · [PROPOSÉ] proposition de l'auteur · [INCONNU] réponse manquante. **Les références internationales du § 7 sont celles de l'auteur, citées de mémoire et non vérifiées par un juriste [PROPOSÉ]** : elles servent de grille de questions pour la conformité, pas d'avis de droit. Dans la zone CEMAC, les textes applicables sont ceux de l'autorité de marché (COSUMAF), de la commission bancaire (COBAC) et du groupe d'action contre le blanchiment (GABAC) [À FAIRE VÉRIFIER].
 >
@@ -24,6 +24,19 @@ La plateforme **ne détient ni fonds ni titres en propre** dans la variante reco
 | **E. Partenaire privilégié du sondage** | à définir (PO-52) | sonde une ligne avant l'annonce | **non construit** (`sondage-avant-seance.md`) |
 
 **Précisé le 26 décembre 2026** : **la plateforme est apporteur d'affaires**, pas gestionnaire ; sur chaque service elle s'appuie sur un partenaire agréé, remplaçable, et **le client choisit le fonds** [DÉCIDÉ, DEC-146]. **DEC-145** (« la plateforme collecte et investit ») est **revenue sur** par DEC-146. Le montage de contrat est à trancher (PO-60) : voir § 5 D.
+
+## 1 bis. Un partenaire de choix par service [DÉCIDÉ, DEC-147]
+
+**Principe général.** La plateforme **centralise chaque service à travers un partenaire agréé de son choix**. Elle est l'**interface** : elle recueille les ordres, contrôle, transmet, informe. Le partenaire **tient le KYC complet**, **détient les comptes**, **consolide** et **exécute**.
+
+| Service | Partenaire | Montage | Contact direct entre les parties ? |
+|---|---|---|---|
+| **Marché boursier** | Purpose Capital (ou un autre partenaire) | le partenaire reçoit et exécute les ordres | **non** |
+| **Accès aux fonds** | partenaire agréé | tripartite, option 1 (§ 5 D) ; **ordres consolidés** auprès des sociétés de gestion | **non** |
+| **Adjudications** | intermédiaire agréé, **en compte omnibus** | **les ordres sont consolidés** ; les **sociétés de bourse choisies par les clients** présentent l'offre **sous la bannière du partenaire** ; **titres livrés en deux temps** (`procedure-adjudication-sgi.md`, section 13) | **non** : le client ne contacte pas la société de bourse |
+| **Marché secondaire** | aucun : **la plateforme met en relation** acheteur et vendeur | communication facilitée ; **règlement-livraison par un partenaire agréé** [INTERPRÉTÉ] | **oui, seul service** où les parties se parlent |
+
+**Ce que cela veut dire** : le même intermédiaire peut servir plusieurs services, ou **un par service** ; c'est le propriétaire qui choisit (PO-63). **Dans tous les cas** : **la notion d'omnibus est présente** (le partenaire est le client des sociétés de bourse et des sociétés de gestion), **le partenaire connaît les clients**, **les contrats nomment le partenaire dans un champ modifiable**, et **le client garde un accès de dernier recours** (PO-60).
 
 ## 2. La fiche d'identité commune à tout partenaire [PROPOSÉ]
 
@@ -82,7 +95,7 @@ Le propriétaire demande « les logins (personnes initiant les transactions et c
 
 **Identité exigée.** Toute la fiche du § 2, avec l'**agrément de société de bourse** (ou équivalent) **vérifié à la source**, un **RIB d'opérations** distinct pour : la réception des fonds des clients (variante C) et la restitution aux clients non servis, **les logins** du § 3.
 
-**Il voit.** Les clients qui l'ont **choisie et consentis** (DEC-134) : identité, dossier partagé, ordres. **Rien** avant le consentement du client.
+**Il voit.** **Depuis DEC-147 : le partenaire agréé, non les clients** [INTERPRÉTÉ, à confirmer] : il présente l'offre au SVT **sous la bannière du partenaire** et reçoit des fonds et des titres consolidés. **Avant DEC-147** (variante C), il voyait les clients qui l'avaient choisie et consentis (DEC-134).
 
 **Il ne voit jamais.** Les clients des autres sociétés, le sondage d'avant séance, les chiffres de la maison.
 
@@ -253,7 +266,7 @@ Le client passe **des ordres de placement dans plusieurs fonds, auprès de plusi
 5. **Un rapprochement quotidien** bancaire (EP-01).
 6. **Pour les fonds** : contrat-cadre à champs versionné, signature en un parcours de deux textes, éclatement d'un ordre en lignes par fonds, rapprochement avec le partenaire, **accès de dernier recours**, transfert d'encours ; **le montage final attend la décision du propriétaire** (PO-60).
 
-**Exigences correspondantes dans le cahier des charges** : EP-08 à EP-14 (section 6, après EP-06).
+**Exigences correspondantes dans le cahier des charges** : EP-08 à EP-15 (section 6, après EP-06).
 
 ## 9. Questions bloquantes
 
