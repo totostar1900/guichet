@@ -1,6 +1,6 @@
 # Les partenaires de la plateforme : identité, rôle, droits
 
-> **Annexe du dossier de transmission, écrite le 26 décembre 2026** après la demande du propriétaire (DEC-144 à DEC-147) : « chaque partenaire est défini par son identité et son rôle », avec une extension aux standards internationaux. Elle dit **qui sont les partenaires**, **ce que chacun fournit et peut faire**, **ce que la plateforme exige de lui**, **ce qu'il voit et ne voit jamais**.
+> **Annexe du dossier de transmission, écrite le 26 décembre 2026** après la demande du propriétaire (DEC-144 à DEC-148) : « chaque partenaire est défini par son identité et son rôle », avec une extension aux standards internationaux. Elle dit **qui sont les partenaires**, **ce que chacun fournit et peut faire**, **ce que la plateforme exige de lui**, **ce qu'il voit et ne voit jamais**.
 >
 > **Marques :** [DÉCIDÉ] dit par le propriétaire · [OBSERVÉ] vu dans le dépôt · [PROPOSÉ] proposition de l'auteur · [INCONNU] réponse manquante. **Les références internationales du § 7 sont celles de l'auteur, citées de mémoire et non vérifiées par un juriste [PROPOSÉ]** : elles servent de grille de questions pour la conformité, pas d'avis de droit. Dans la zone CEMAC, les textes applicables sont ceux de l'autorité de marché (COSUMAF), de la commission bancaire (COBAC) et du groupe d'action contre le blanchiment (GABAC) [À FAIRE VÉRIFIER].
 >
@@ -37,6 +37,43 @@ La plateforme **ne détient ni fonds ni titres en propre** dans la variante reco
 | **Marché secondaire** | aucun : **la plateforme met en relation** acheteur et vendeur | communication facilitée ; **règlement-livraison par un partenaire agréé** [INTERPRÉTÉ] | **oui, seul service** où les parties se parlent |
 
 **Ce que cela veut dire** : le même intermédiaire peut servir plusieurs services, ou **un par service** ; c'est le propriétaire qui choisit (PO-63). **Dans tous les cas** : **la notion d'omnibus est présente** (le partenaire est le client des sociétés de bourse et des sociétés de gestion), **le partenaire connaît les clients**, **les contrats nomment le partenaire dans un champ modifiable**, et **le client garde un accès de dernier recours** (PO-60).
+
+## 1 ter. Les comptes d'opérations : un compte cantonné, auquel le partenaire est associé [DÉCIDÉ, DEC-148]
+
+**Principe** (propos du propriétaire, 26 décembre 2026). Les comptes d'opérations **n'appartiennent ni aux partenaires ni à la plateforme**. Ce sont des **comptes cantonnés d'opérations**, tenus par une **banque** (et, pour la monnaie mobile, par un opérateur), **auxquels la plateforme associe le partenaire choisi** pour faciliter les opérations. **En cas de changement, la plateforme signale le nouveau partenaire à la banque.** Le client **garde le même RIB et le même numéro de monnaie mobile**.
+
+![Changer de partenaire : la banque en est avisée, le RIB et le mobile money ne changent pas](schemas/changement-partenaire.svg)
+
+| N° | Qui | Ce qui se passe |
+|---|---|---|
+| 1 | Plateforme | décide le changement ; le nouvel intermédiaire est **déjà accrédité** (KYB) |
+| 2 | Client | reçoit le **préavis** [30 jours, repris de la règle des frais, à confirmer] ; **accepte, refuse ou sort** (PO-62) |
+| 3 | Plateforme | **signale le nouveau partenaire à la banque**, avec la date d'effet |
+| 4 | Banque | **associe** le nouveau partenaire au compte et **retire l'ancien** |
+| 5 | Intermédiaire sortant | **remet le registre par client** et les positions |
+| 6 | Intermédiaire entrant | reprend le registre ; **rapproche** avec la banque |
+| 7 | Client | **même RIB, même numéro de monnaie mobile** : rien à changer |
+| 8 | Plateforme | journal ; avis au client ; suivi du transfert |
+
+**Ce que cela corrige.** Le risque que des clients **virent ou déposent sur un ancien RIB** après un changement de partenaire.
+
+**Ce que cela change dans ce qui précède** [INTERPRÉTÉ]
+
+| Sujet | Avant (option 1, DEC-147) | Maintenant (DEC-148) |
+|---|---|---|
+| Titulaire de l'argent à l'arrivée | le compte du partenaire, au nom du client | un **compte cantonné d'opérations**, **sans titulaire partenaire ni plateforme** [titulaire exact : INCONNU, PO-66] |
+| Le RIB que lit le client | celui du partenaire | **le même, quel que soit le partenaire** |
+| Qui voit et affecte les fonds | le partenaire, sur son compte | **le partenaire associé** au compte, qui **affecte** les fonds à chaque client dans son registre |
+| Changement de partenaire | nouveau RIB | **un avis à la banque** ; RIB inchangé |
+| Monnaie mobile | numéro du partenaire | **même principe** : un compte marchand ou un portefeuille **détenu par le même tiers** (PO-66) |
+
+**Ce qui reste à trancher, et ce que je conteste** (PO-66 à PO-68)
+- **Qui est le titulaire** : une banque, un fiduciaire, un séquestre ? Il faut une personne juridique qui tienne un compte « cantonné d'opérations » : **sans elle, le compte appartient de fait à la plateforme**. La banque a refusé un compte par client le 9 octobre 2026 ; accepterait-elle un **compte unique à association de partenaires** ? [INCONNU]
+- **Que veut dire « associer »** : une **procuration** donnée au partenaire pour **donner des ordres** au compte, ou une **simple désignation** pour **lire** les mouvements ? Si la plateforme peut **désigner qui peut débiter le compte**, elle en a **le contrôle de fait**, et un régulateur peut la traiter comme **détentrice** de fonds clients (PO-60).
+- **La monnaie mobile** : un opérateur ouvre un compte marchand à une **personne morale** ; laquelle ? [INCONNU]
+- **La ségrégation par client** reste faite par le **registre du partenaire**, rapproché chaque jour de la banque.
+- **L'accord de la banque** : elle doit accepter l'avis de la plateforme **sans une validation du partenaire sortant** ; qui répond si la banque se trompe de partenaire ?
+- **Garde-fou de transition** : l'avis à la banque **n'est jamais transmis seul** : **double validation** à la plateforme, **second canal** vers la banque, **délai** avant premier mouvement du nouveau partenaire.
 
 ## 2. La fiche d'identité commune à tout partenaire [PROPOSÉ]
 
@@ -141,14 +178,14 @@ Le propriétaire demande « les logins (personnes initiant les transactions et c
 
 | N° | Qui | Ce qui se passe |
 |---|---|---|
-| 1 | Intermédiaire agréé | dépose sa fiche (agrément, bénéficiaires effectifs, compte cantonné, personnes habilitées) |
+| 1 | Intermédiaire agréé | dépose sa fiche (agrément, bénéficiaires effectifs, personnes habilitées, accord sur le compte d'opérations) |
 | 2 | Plateforme | **revue KYB** : agrément vérifié **à la source**, sanctions, diligence ; convention ; accrédite |
 | 3 | Client | s'inscrit : identité, adresse, origine des fonds, résidence fiscale, profil de risque |
 | 4 | Plateforme | **contrôle de premier niveau** : pièces lisibles, sanctions et personnes exposées ; **dossier partagé** (une seule fois, EM-08) |
 | 5 | Client | choisit le partenaire, **signe les conditions de la plateforme et la convention du partenaire** |
 | 6 | Plateforme | transmet le dossier et la convention, **avec le consentement** du client |
 | 7 | Intermédiaire agréé | **revoit le dossier sous sa propre responsabilité** ; accepte ou refuse |
-| 8 | Intermédiaire agréé | **ouvre le compte au nom du client** ; compte de dépôt cantonné |
+| 8 | Intermédiaire agréé | **ouvre le dossier du client** (registre) ; **associé au compte d'opérations cantonné** (§ 1 ter) |
 | 9 | Plateforme | **opère le compte par interface** ; ne reçoit ni fonds ni titres |
 | 10 | Client | peut passer un ordre ; dossier revu **chaque année** |
 | 11 | Intermédiaire agréé | **surveille en continu** : alertes, mise à jour du KYC, gel en cas de sanction |
@@ -173,7 +210,7 @@ Le propriétaire demande « les logins (personnes initiant les transactions et c
 |---|---|---|
 | **Agrément** | autorité, numéro, **périmètre exact** (réception-transmission d'ordres, gestion, conservation), date, validité | plateforme, **à la source**, alerte avant échéance |
 | **Dirigeants et bénéficiaires effectifs** | honorabilité, sanctions, personnes exposées | plateforme et conformité |
-| **Compte cantonné** | titulaire, intitulé « clients », banque agréée, RIB **validé par un second canal** | plateforme |
+| **Compte d'opérations** | **accord du partenaire** sur le compte cantonné auquel il sera associé (titulaire, banque, RIB **validé par un second canal**) | plateforme |
 | **Personnes habilitées** | logins nominatifs, **deux facteurs**, **double validation** (§ 3) | plateforme |
 | **Chaîne de règlement** | dépositaire, teneur de compte, sociétés de gestion servies [INCONNU] | plateforme, par questionnaire |
 | **Diligence** | gouvernance, continuité d'activité, sécurité (attestation), incidents | plateforme, **chaque année** |
@@ -199,8 +236,8 @@ Le client passe **des ordres de placement dans plusieurs fonds, auprès de plusi
 |---|---|---|
 | 1 | Client | choisit trois fonds de deux gestionnaires, un **montant par fonds**, et signe |
 | 2 | Plateforme | contrôle : KYC à jour, profil, plafond ; **le prix n'est pas connu** (valeur liquidative du jour de valeur) |
-| 3 | Client | **verse le total** sur le compte cantonné du partenaire, **jamais** à la plateforme |
-| 4 | Intermédiaire agréé | reçoit les fonds sur un compte **au nom du client** |
+| 3 | Client | **verse le total** sur le **compte d'opérations cantonné** (même RIB), **jamais** sur un compte de la plateforme |
+| 4 | Intermédiaire agréé | **voit** les fonds sur le compte auquel il est associé et les **affecte** au client |
 | 5 | Plateforme | **éclate** l'ordre en trois lignes, une par fonds, et les transmet |
 | 6 | Intermédiaire agréé | **agrège** par fonds et par date de valeur ; règle d'allocation publiée |
 | 7 | Sociétés de gestion | reçoivent la **souscription en bloc** et calculent la valeur liquidative |
@@ -266,7 +303,7 @@ Le client passe **des ordres de placement dans plusieurs fonds, auprès de plusi
 5. **Un rapprochement quotidien** bancaire (EP-01).
 6. **Pour les fonds** : contrat-cadre à champs versionné, signature en un parcours de deux textes, éclatement d'un ordre en lignes par fonds, rapprochement avec le partenaire, **accès de dernier recours**, transfert d'encours ; **le montage final attend la décision du propriétaire** (PO-60).
 
-**Exigences correspondantes dans le cahier des charges** : EP-08 à EP-15 (section 6, après EP-06).
+**Exigences correspondantes dans le cahier des charges** : EP-08 à EP-16 (section 6, après EP-06).
 
 ## 9. Questions bloquantes
 

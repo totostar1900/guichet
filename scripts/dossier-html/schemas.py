@@ -359,14 +359,14 @@ def fonds_kyc():
     s = Schema("fonds-kyc", "Option 1 : le partenaire puis le client sont contrôlés avant le premier ordre dans un fonds",
                ["Client", "Plateforme", "Intermédiaire agréé"], 6,
                [("Le partenaire entre", 0, 1), ("Le client entre", 2, 4), ("Premier ordre", 5, 5)])
-    s.boite("a", 2, 0, "Dépose sa fiche : agrément, bénéficiaires effectifs, compte cantonné, personnes habilitées", 1, ico="doc")
+    s.boite("a", 2, 0, "Dépose sa fiche : agrément, bénéficiaires effectifs, personnes habilitées, accord sur le compte d'opérations", 1, ico="doc")
     s.boite("b", 1, 1, "Revue KYB : agrément vérifié à la source, sanctions, diligence ; convention ; accrédite", 2, "auto", delai="avant tout client", ico="shield")
     s.boite("c", 0, 2, "S'inscrit : identité, adresse, origine des fonds, résidence fiscale, profil de risque", 3, ico="user")
     s.boite("d", 1, 2, "Contrôle de premier niveau : pièces lisibles, sanctions et PPE ; dossier partagé", 4, "auto", ico="shield")
     s.boite("e", 0, 3, "Choisit le partenaire, signe les conditions de la plateforme et la convention du partenaire", 5, ico="pen")
     s.boite("g", 1, 3, "Transmet le dossier et la convention, avec le consentement du client", 6, "auto", ico="send")
     s.boite("f", 2, 3, "Revoit le dossier sous sa propre responsabilité ; accepte ou refuse", 7, ico="eye")
-    s.boite("h", 2, 4, "Ouvre le compte au nom du client ; compte de dépôt cantonné", 8, ico="coins")
+    s.boite("h", 2, 4, "Ouvre le dossier du client (registre) ; associé au compte d'opérations cantonné", 8, ico="coins")
     s.boite("i", 1, 4, "Opère le compte par interface ; ne reçoit ni fonds ni titres", 9, "auto", ico="shield")
     s.boite("j", 0, 5, "Peut passer un ordre ; dossier revu chaque année", 10, ico="check")
     s.boite("k", 2, 5, "Surveille en continu : alertes, mise à jour du KYC, gel si sanction", 11, ico="eye")
@@ -381,8 +381,8 @@ def fonds_ordres():
                [("Ordres", 0, 1), ("Fonds du client", 2, 2), ("Agrégation", 3, 3), ("Souscription", 4, 4), ("Confirmation", 5, 5)])
     s.boite("a", 0, 0, "Choisit trois fonds de deux gestionnaires, un montant par fonds ; signe", 1, ico="pen")
     s.boite("b", 1, 1, "Contrôle : KYC à jour, profil, plafond ; prix inconnu, valeur liquidative du jour", 2, "auto", ico="shield")
-    s.boite("c", 0, 2, "Verse le total sur le compte cantonné du partenaire, jamais à la plateforme", 3, "money", delai="avant l'heure limite", ico="coins")
-    s.boite("d", 2, 2, "Reçoit les fonds sur un compte au nom du client", 4, "money", ico="coins")
+    s.boite("c", 0, 2, "Verse le total sur le compte d'opérations cantonné, même RIB", 3, "money", delai="avant l'heure limite", ico="coins")
+    s.boite("d", 2, 2, "Voit les fonds sur le compte auquel il est associé ; les affecte au client", 4, "money", ico="coins")
     s.boite("e", 1, 3, "Éclate l'ordre en trois lignes, une par fonds, et les transmet", 5, "auto", ico="send")
     s.boite("f", 2, 3, "Agrège les ordres de tous ses clients par fonds et par date de valeur", 6, ico="scale")
     s.boite("g", 3, 4, "Fonds A et C : reçoit la souscription en bloc ; calcule la valeur liquidative", 7, ico="doc")
@@ -404,7 +404,7 @@ def adjudication_omnibus():
                [("Ordre", 0, 1), ("Fonds", 2, 2), ("Séance", 3, 3), ("Titres", 4, 5)])
     s.boite("a", 0, 0, "Choisit une annonce d'une société de bourse ; ordre ferme : totalité, ou partiel avec minimum ; signe", 1, ico="pen")
     s.boite("b", 1, 1, "Contrôle, centralise les ordres de tous les clients et les transmet au partenaire", 2, "auto", ico="send")
-    s.boite("c", 0, 2, "Verse les fonds sur le compte cantonné du partenaire", 3, "money", delai="avant l'heure limite", ico="coins")
+    s.boite("c", 0, 2, "Verse les fonds sur le compte d'opérations cantonné, même RIB", 3, "money", delai="avant l'heure limite", ico="coins")
     s.boite("d", 2, 2, "Détient tout le KYC ; consolide par société de bourse et par annonce ; route les fonds", 4, "money", ico="scale")
     s.boite("f", 3, 3, "Reçoit les fonds consolidés ; présente l'offre au SVT sous la bannière du partenaire", 5, "money", ico="briefcase")
     s.boite("g", 4, 3, "Tient la séance ; publie les résultats", 6, ico="gavel")
@@ -418,6 +418,23 @@ def adjudication_omnibus():
     s.fleche("b", "d", "ordres")
     s.fleche("c", "d", "FCFA", argent=True)
     s.fleche("d", "f", "fonds consolidés", argent=True)
+    return s
+
+
+def changement_partenaire():
+    s = Schema("changement-partenaire", "Changer de partenaire : la banque en est avisée, le RIB et le mobile money ne changent pas",
+               ["Client", "Plateforme", "Partenaire bancaire", "Intermédiaire sortant", "Intermédiaire entrant"], 6,
+               [("Décision", 0, 1), ("Préavis", 2, 2), ("Bascule", 3, 4), ("Après", 5, 5)])
+    s.boite("a", 1, 0, "Décide le changement ; le nouvel intermédiaire est déjà accrédité (KYB)", 1, "auto", ico="shield")
+    s.boite("b", 0, 1, "Reçoit le préavis ; accepte, refuse ou sort", 2, delai="30 jours", ico="eye")
+    s.boite("c", 1, 2, "Signale le nouveau partenaire à la banque, avec la date d'effet", 3, "auto", ico="send")
+    s.boite("d", 2, 3, "Associe le nouveau partenaire au compte ; retire l'ancien", 4, ico="scale")
+    s.boite("e", 3, 4, "Remet le registre par client et les positions", 5, ico="doc")
+    s.boite("f", 4, 4, "Reprend le registre ; rapproche avec la banque", 6, ico="check")
+    s.boite("g", 0, 5, "Même RIB, même numéro de monnaie mobile : rien à changer", 7, ico="coins")
+    s.boite("h", 1, 5, "Journal ; avis au client ; suivi du transfert", 8, "auto", ico="doc")
+    for a, b in [("a", "b"), ("b", "c"), ("c", "d"), ("d", "e"), ("e", "f")]:
+        s.fleche(a, b)
     return s
 
 
@@ -480,7 +497,7 @@ def chrono():
     return Chrono()
 
 
-SCHEMAS = [communique, annonce, argent, reglement, chrono, sondage, fonds_kyc, fonds_ordres, adjudication_omnibus]
+SCHEMAS = [communique, annonce, argent, reglement, chrono, sondage, fonds_kyc, fonds_ordres, adjudication_omnibus, changement_partenaire]
 
 if __name__ == "__main__":
     os.makedirs(SORTIE, exist_ok=True)

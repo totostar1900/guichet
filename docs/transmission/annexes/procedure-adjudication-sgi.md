@@ -695,7 +695,7 @@ Déjà présent dans le prototype (base, **non suffisant**) : journal d'espèces
 |---|---|---|
 | 1 | Client | choisit une annonce d'une société de bourse ; **ordre ferme** (totalité, ou partiel avec minimum) ; signe |
 | 2 | Plateforme | contrôle, **centralise les ordres de tous les clients** et les transmet au partenaire |
-| 3 | Client | **verse les fonds sur le compte cantonné du partenaire** (plus à la société de bourse) |
+| 3 | Client | **verse les fonds sur le compte d'opérations cantonné** (même RIB, DEC-148 ; plus à la société de bourse) |
 | 4 | Intermédiaire agréé | **détient tout le KYC** ; **consolide** par société de bourse et par annonce ; **route les fonds** |
 | 5 | Société de bourse choisie | reçoit les fonds **consolidés** ; **présente l'offre au SVT sous la bannière du partenaire** |
 | 6 | SVT | tient la séance ; publie les résultats |
@@ -712,7 +712,7 @@ Déjà présent dans le prototype (base, **non suffisant**) : journal d'espèces
 | **Qui est le client de la société de bourse** | **chaque client** | **le partenaire agréé seul** |
 | **Qui connaît le client** | la société, après consentement (EM-08) | **le partenaire** ; la société **voit le partenaire**, non les clients [INTERPRÉTÉ, à confirmer] |
 | **L'anonymat du client** | incompatible (EM-08) | **atteint à l'égard de la société de bourse et du SVT** ; le partenaire et la plateforme connaissent le client |
-| **Où va l'argent** | du client à la société | **du client au compte cantonné du partenaire**, puis **consolidé** vers chaque société |
+| **Où va l'argent** | du client à la société | **du client au compte d'opérations cantonné** (auquel le partenaire est associé), puis **consolidé** vers chaque société |
 | **Qui soumet au SVT** | la société, pour chaque client | la société, **pour le partenaire** (un seul ordre consolidé par annonce) |
 | **Qui alloue entre clients** | **la société** (prorata, totalité, minimum) | **le partenaire**, qui reçoit un résultat global et applique **la règle de chaque ordre** (PO-51 devient la règle du partenaire) |
 | **La livraison** | titres au nom du client | **deux temps** : au nom du partenaire, puis au nom de chaque client (PO-64) |

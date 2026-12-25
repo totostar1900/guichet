@@ -1583,6 +1583,17 @@ Preuve : `docs/transmission/entretien/notes.md`
 Certitude : [DÉCIDÉ]
 Preuve : `docs/transmission/entretien/notes.md`
 
+### DEC-148 — Les comptes d'opérations sont des comptes cantonnés, ni aux partenaires ni à la plateforme ; le partenaire y est associé ; le RIB et le mobile money ne changent pas
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (messages du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Contexte : le propriétaire avait d'abord dit que les comptes d'opérations appartiennent à la plateforme, pour qu'un changement de partenaire ne fasse pas virer les clients vers un mauvais RIB. L'auteur du dossier a objecté que détenir des fonds de clients est l'activité la plus encadrée (agrément, ségrégation, insolvabilité) et a proposé trois options ; le propriétaire a retenu la B.
+- Décision : le compte n'est pas au nom de la plateforme ; c'est un compte cantonné d'opérations auquel la plateforme peut associer le partenaire choisi pour faciliter les opérations. En cas de changement, la plateforme signale le nouveau partenaire à la banque. Le client garde le même RIB et le même numéro de monnaie mobile, le même principe s'appliquant au mobile money.
+- Options écartées : comptes au nom de la plateforme (détention de fonds clients) ; comptes des partenaires avec garde-fous seuls.
+- État : [DÉCIDÉ] pour le principe ; le titulaire du compte, la nature de l'association (procuration ou lecture) et le titulaire du compte de monnaie mobile restent ouverts (PO-66 à PO-68)
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
 ## Chronologie courte
 
 - 2026-09-14 : socle (offres, intentions, desk, KYC, documents, WhatsApp, marché secondaire, ingestion du bulletin de la cote) en une journée de 25 commits (DEC-001, DEC-057, DEC-058, DEC-117).
@@ -1624,6 +1635,7 @@ Preuve : `docs/transmission/entretien/notes.md`
 | Barre qui cède son titre (dans DEC-103) | DEC-106 la barre dit le lieu | 2026-10-31 |
 | Validation avant publication d'une annonce de la Place | DEC-019 dépôt immédiat | 2026-12-07 |
 | Version 1 recommandée de l'adjudication : variante C, paiement direct du client à la société (annexe procédure SGI, EM-10) | DEC-147 intermédiaire agréé en omnibus | 2026-12-26 |
+| Compte cantonné du partenaire, au nom du client (option 1 illustrée, DEC-147) | DEC-148 compte d'opérations cantonné, partenaire associé | 2026-12-26 |
 | DEC-145 la plateforme collecte les fonds des clients et les investit de façon groupée | DEC-146 la plateforme apporte, le client choisit le fonds, un partenaire agréé exécute | 2026-12-26 |
 
 ## Questions que le journal laisse ouvertes
@@ -1652,4 +1664,4 @@ Preuve : `docs/transmission/entretien/notes.md`
 - **Production** : aucune donnée de production, aucun client, aucune clé n'a été lu ; l'état de la mise en ligne au 2026-12-13 est donc inconnu.
 - **Décisions orales non écrites** : les décisions du propriétaire absentes des commits, commentaires et skills ne peuvent pas apparaître ici ; les dates et mots rapportés sont ceux des sources.
 - **Corps de commit des 1 600 commits** : parcourus par sujets (tous), par corps pour environ 150 d'entre eux choisis sur motifs de décision.
-- 2026-12-26 : place de marché des sociétés de bourse : plusieurs vendeurs, taux ferme, abonnement, pas de frais client (DEC-134 à DEC-138) ; communiqués déposés par les acteurs du marché et validés par la société qui les dépose (DEC-139) ; prises fermes seulement, totalité ou minimum (DEC-140). Le sondage d'avant séance devient un service à part, réservé à des partenaires privilégiés, sans marge : rendement minimum, montant fixe, date en plage (DEC-141, DEC-142), a une durée limitée avec push et fermeture automatique (DEC-143) ; les partenaires sont définis par identité et rôle (DEC-144) et la gestion des fonds est déléguée (DEC-145), puis la plateforme redevient apporteur d'affaires, le client choisit le fonds et le partenaire est remplaçable (DEC-146) ; chaque service passe par un partenaire de choix, l'adjudication en omnibus avec titres livrés en deux temps (DEC-147).
+- 2026-12-26 : place de marché des sociétés de bourse : plusieurs vendeurs, taux ferme, abonnement, pas de frais client (DEC-134 à DEC-138) ; communiqués déposés par les acteurs du marché et validés par la société qui les dépose (DEC-139) ; prises fermes seulement, totalité ou minimum (DEC-140). Le sondage d'avant séance devient un service à part, réservé à des partenaires privilégiés, sans marge : rendement minimum, montant fixe, date en plage (DEC-141, DEC-142), a une durée limitée avec push et fermeture automatique (DEC-143) ; les partenaires sont définis par identité et rôle (DEC-144) et la gestion des fonds est déléguée (DEC-145), puis la plateforme redevient apporteur d'affaires, le client choisit le fonds et le partenaire est remplaçable (DEC-146) ; chaque service passe par un partenaire de choix, l'adjudication en omnibus avec titres livrés en deux temps (DEC-147) ; les comptes d'opérations sont des comptes cantonnés auxquels le partenaire est associé, RIB inchangé (DEC-148).
