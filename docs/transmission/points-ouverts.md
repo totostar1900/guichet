@@ -76,7 +76,8 @@ Le propriétaire a décidé de **ne pas corriger l'existant** (13 décembre 2026
 | PO-70 | Marché boursier : que devient l'appariement interne (T-06), fermé par défaut ? Quelle interface entre la plateforme et l'intermédiaire, quel délai de confirmation ? | l'exécution, DEC-003 | idem |
 | PO-71 | Marché secondaire : à quel moment les parties se connaissent-elles (accord de principe, signature, ou messagerie sans noms) ? | le contact direct, l'anonymat, le contournement | `annexes/procedure-marche-secondaire.md`, section 8 |
 | PO-72 | Marché secondaire : qui règle (intermédiaire du compte d'opérations ou teneurs de compte des parties) ; statut de l'arrangeur ; valeur de l'accord de principe ; détention vérifiée avant publication | le règlement, la conformité | idem |
-| PO-73 | Marché boursier : titres inscrits au nom du client (lu, non dit) ; le client signe-t-il une convention de compte avec l'intermédiaire, comme l'option 1 des fonds ? Quel dépositaire ? | la conservation, le contrat | `annexes/procedure-marche-boursier.md`, section 8 |
+| PO-73 | Marché boursier : titres inscrits au nom du client (lu, non dit) ; quel dépositaire ? La convention de compte du client avec l'intermédiaire est posée par DEC-150 (le client ouvre ses comptes) ; son contenu reste à écrire | la conservation, le contrat | `annexes/procedure-marche-boursier.md`, section 8 |
+| PO-74 | Ouverture des comptes (DEC-150) : tous à l'inscription ou par service au premier ordre ? Quels comptes exactement par service ? Un partenaire peut-il refuser un client que la plateforme a accepté, et le client peut-il alors choisir un autre partenaire ? Délai d'ouverture ? | le parcours d'inscription, le premier ordre | `annexes/partenaires.md`, § 1 quater |
 
 ## 4. Ouverts, pour la conformité et le juriste
 

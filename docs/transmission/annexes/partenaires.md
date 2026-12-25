@@ -1,6 +1,6 @@
 # Les partenaires de la plateforme : identité, rôle, droits
 
-> **Annexe du dossier de transmission, écrite le 26 décembre 2026** après la demande du propriétaire (DEC-144 à DEC-149) : « chaque partenaire est défini par son identité et son rôle », avec une extension aux standards internationaux. Elle dit **qui sont les partenaires**, **ce que chacun fournit et peut faire**, **ce que la plateforme exige de lui**, **ce qu'il voit et ne voit jamais**.
+> **Annexe du dossier de transmission, écrite le 26 décembre 2026** après la demande du propriétaire (DEC-144 à DEC-150) : « chaque partenaire est défini par son identité et son rôle », avec une extension aux standards internationaux. Elle dit **qui sont les partenaires**, **ce que chacun fournit et peut faire**, **ce que la plateforme exige de lui**, **ce qu'il voit et ne voit jamais**.
 >
 > **Marques :** [DÉCIDÉ] dit par le propriétaire · [OBSERVÉ] vu dans le dépôt · [PROPOSÉ] proposition de l'auteur · [INCONNU] réponse manquante. **Les références internationales du § 7 sont celles de l'auteur, citées de mémoire et non vérifiées par un juriste [PROPOSÉ]** : elles servent de grille de questions pour la conformité, pas d'avis de droit. Dans la zone CEMAC, les textes applicables sont ceux de l'autorité de marché (COSUMAF), de la commission bancaire (COBAC) et du groupe d'action contre le blanchiment (GABAC) [À FAIRE VÉRIFIER].
 >
@@ -74,6 +74,37 @@ La plateforme **ne détient ni fonds ni titres en propre** dans la variante reco
 - **La ségrégation par client** reste faite par le **registre du partenaire**, rapproché chaque jour de la banque.
 - **L'accord de la banque** : elle doit accepter l'avis de la plateforme **sans une validation du partenaire sortant** ; qui répond si la banque se trompe de partenaire ?
 - **Garde-fou de transition** : l'avis à la banque **n'est jamais transmis seul** : **double validation** à la plateforme, **second canal** vers la banque, **délai** avant premier mouvement du nouveau partenaire.
+
+## 1 quater. L'ouverture des comptes : avant toute transaction, par la plateforme auprès du partenaire [DÉCIDÉ, DEC-150]
+
+**Règle** (propos du propriétaire, 26 décembre 2026). **Tout client, avant toute transaction sur la plateforme, ouvre les comptes nécessaires pour le marché des titres et le marché financier.** **La plateforme se charge de la procédure d'ouverture auprès du partenaire choisi.**
+
+**Ce que dit déjà le prototype** [IMPLÉMENTÉ, PARTIEL] : un ordre n'est **pas transmis** tant que le **sous-compte titres n'est pas ouvert** ; le **desk examine le dossier**, atteste le criblage, fixe le risque, puis **saisit à la main** le numéro de sous-compte SVT. La cible fait de cette porte **la règle de toute transaction** et **confie l'ouverture au partenaire**.
+
+| Étape | Qui | Ce qui se passe |
+|---|---|---|
+| 1 | Client | s'inscrit ; **choisit le partenaire** de chaque service qu'il veut utiliser (bourse, fonds, adjudication) |
+| 2 | Plateforme | **monte le dossier** une seule fois (EM-08) et le **transmet avec son consentement** |
+| 3 | Partenaire | **revoit le dossier sous sa responsabilité** ; **ouvre le compte** (titres, espèces, parts selon le service) ; accepte ou refuse avec motif |
+| 4 | Plateforme | **suit l'état par compte** (à l'étude, ouvert, refusé, à compléter) ; **avise le client** |
+| 5 | Client | **ne peut passer aucun ordre** tant que le compte du service n'est pas ouvert ; il **peut lire** le reste |
+| 6 | Plateforme | **rouvre le dossier** quand une pièce expire ; **gèle** le compte si le partenaire le demande |
+
+**Quels comptes** [INTERPRÉTÉ] : le propriétaire dit « les comptes nécessaires pour le marché des titres et le marché financier » sans les nommer. Lecture de l'auteur du dossier :
+
+| Service | Compte à ouvrir | Chez qui |
+|---|---|---|
+| Marché boursier | **compte titres et compte espèces** au nom du client | l'intermédiaire agréé (Purpose Capital ou un autre) |
+| Fonds | **compte de parts** (registre par client) | le partenaire des fonds |
+| Adjudication | **compte** chez l'intermédiaire, **titres livrés en deux temps** (DEC-147) | l'intermédiaire agréé |
+| Marché secondaire | **le compte du règlement** (blocage, livraison contre paiement) | l'intermédiaire agréé |
+| Argent | **aucun compte au nom du client** : le **compte d'opérations cantonné** est commun (DEC-148) | la banque |
+
+**Ce que je conteste, à trancher** (PO-74)
+- **« Avant toute transaction » : tout d'un coup ou par service ?** Ouvrir **tous** les comptes à l'inscription **retarde** le premier ordre (délai du partenaire) et **fait remplir** des conventions pour des services inutilisés. **Standard occidental** : l'ouverture **par produit, au moment du premier besoin**, avec **un dossier commun déjà prêt**. **Recommandation** [PROPOSÉ] : **dossier commun à l'inscription, compte ouvert au premier ordre d'un service** ; la règle du propriétaire reste vraie : **aucun ordre avant l'ouverture**.
+- **Un refus du partenaire.** Un partenaire peut refuser un client que la plateforme a accepté : **le client le voit-il, peut-il choisir un autre partenaire** ? [INCONNU]
+- **Le délai.** Combien de jours le partenaire met-il à ouvrir un compte ? Le prototype ne le sait pas : l'ouverture du sous-compte SVT est **manuelle**.
+- **Plusieurs partenaires, plusieurs comptes** : un client avec Purpose pour la bourse et un autre partenaire pour les fonds **signe deux conventions** ; la plateforme doit **suivre les deux** et **les rouvrir en cas de changement de partenaire** (DEC-148).
 
 ## 2. La fiche d'identité commune à tout partenaire [PROPOSÉ]
 
@@ -303,7 +334,7 @@ Le client passe **des ordres de placement dans plusieurs fonds, auprès de plusi
 5. **Un rapprochement quotidien** bancaire (EP-01).
 6. **Pour les fonds** : contrat-cadre à champs versionné, signature en un parcours de deux textes, éclatement d'un ordre en lignes par fonds, rapprochement avec le partenaire, **accès de dernier recours**, transfert d'encours ; **le montage final attend la décision du propriétaire** (PO-60).
 
-**Exigences correspondantes dans le cahier des charges** : EP-08 à EP-16 (section 6, après EP-06).
+**Exigences correspondantes dans le cahier des charges** : EP-08 à EP-17 (section 6, après EP-06).
 
 ## 9. Questions bloquantes
 

@@ -1605,6 +1605,17 @@ Preuve : `docs/transmission/entretien/notes.md`
 Certitude : [DÉCIDÉ]
 Preuve : `docs/transmission/entretien/notes.md`
 
+### DEC-150 — Tout client ouvre les comptes nécessaires avant toute transaction ; la plateforme conduit l'ouverture auprès du partenaire choisi
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Contexte : DEC-149 fait exécuter l'ordre au nom du client par l'intermédiaire ; il faut donc un compte du client chez lui. Le prototype exige déjà un sous-compte titres ouvert avant la transmission d'un ordre.
+- Décision : tout client, avant toute transaction sur la plateforme, ouvre les comptes nécessaires pour le marché des titres et le marché financier ; la plateforme se charge de la procédure d'ouverture auprès du partenaire choisi.
+- Options écartées : aucune discutée ; l'ouverture par service au premier ordre est proposée, non retenue (PO-74).
+- État : [DÉCIDÉ] pour la règle ; quels comptes, à quel moment, et le sort d'un refus du partenaire restent à confirmer (PO-74)
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
 ## Chronologie courte
 
 - 2026-09-14 : socle (offres, intentions, desk, KYC, documents, WhatsApp, marché secondaire, ingestion du bulletin de la cote) en une journée de 25 commits (DEC-001, DEC-057, DEC-058, DEC-117).
@@ -1675,4 +1686,4 @@ Preuve : `docs/transmission/entretien/notes.md`
 - **Production** : aucune donnée de production, aucun client, aucune clé n'a été lu ; l'état de la mise en ligne au 2026-12-13 est donc inconnu.
 - **Décisions orales non écrites** : les décisions du propriétaire absentes des commits, commentaires et skills ne peuvent pas apparaître ici ; les dates et mots rapportés sont ceux des sources.
 - **Corps de commit des 1 600 commits** : parcourus par sujets (tous), par corps pour environ 150 d'entre eux choisis sur motifs de décision.
-- 2026-12-26 : place de marché des sociétés de bourse : plusieurs vendeurs, taux ferme, abonnement, pas de frais client (DEC-134 à DEC-138) ; communiqués déposés par les acteurs du marché et validés par la société qui les dépose (DEC-139) ; prises fermes seulement, totalité ou minimum (DEC-140). Le sondage d'avant séance devient un service à part, réservé à des partenaires privilégiés, sans marge : rendement minimum, montant fixe, date en plage (DEC-141, DEC-142), a une durée limitée avec push et fermeture automatique (DEC-143) ; les partenaires sont définis par identité et rôle (DEC-144) et la gestion des fonds est déléguée (DEC-145), puis la plateforme redevient apporteur d'affaires, le client choisit le fonds et le partenaire est remplaçable (DEC-146) ; chaque service passe par un partenaire de choix, l'adjudication en omnibus avec titres livrés en deux temps (DEC-147) ; les comptes d'opérations sont des comptes cantonnés auxquels le partenaire est associé, RIB inchangé (DEC-148) ; sur le marché boursier l'intermédiaire exécute au nom du client, la plateforme est apporteur d'affaires (DEC-149).
+- 2026-12-26 : place de marché des sociétés de bourse : plusieurs vendeurs, taux ferme, abonnement, pas de frais client (DEC-134 à DEC-138) ; communiqués déposés par les acteurs du marché et validés par la société qui les dépose (DEC-139) ; prises fermes seulement, totalité ou minimum (DEC-140). Le sondage d'avant séance devient un service à part, réservé à des partenaires privilégiés, sans marge : rendement minimum, montant fixe, date en plage (DEC-141, DEC-142), a une durée limitée avec push et fermeture automatique (DEC-143) ; les partenaires sont définis par identité et rôle (DEC-144) et la gestion des fonds est déléguée (DEC-145), puis la plateforme redevient apporteur d'affaires, le client choisit le fonds et le partenaire est remplaçable (DEC-146) ; chaque service passe par un partenaire de choix, l'adjudication en omnibus avec titres livrés en deux temps (DEC-147) ; les comptes d'opérations sont des comptes cantonnés auxquels le partenaire est associé, RIB inchangé (DEC-148) ; sur le marché boursier l'intermédiaire exécute au nom du client, la plateforme est apporteur d'affaires (DEC-149) ; tout client ouvre ses comptes avant toute transaction, la plateforme conduit l'ouverture (DEC-150).
