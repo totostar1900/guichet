@@ -21,14 +21,25 @@ Retour à l'[index](../README.md). Procédure de l'adjudication : `procedure-adj
 | N° | Qui | Ce qui se passe | Contrainte |
 |---|---|---|---|
 | 1 | Partenaire privilégié | **compose la ligne à sonder** : OTA ou BTA, pays, ligne, rendement visé, date et taille de l'opération | avant que le Trésor n'annonce |
-| 2 | Plateforme | contrôle la fiche, la **marque « simulation »**, ouvre le sondage dans l'espace dédié | immédiat |
+| 2 | Plateforme | contrôle la fiche, la **marque « simulation »**, **fixe la date de fermeture**, ouvre le sondage dans son espace et **prévient le public par notification push** | immédiat ; **durée limitée** (DEC-143) |
 | 3 | Desk | peut **suspendre** un sondage avec un motif [PROPOSÉ, à confirmer] | à tout moment |
-| 4 | Clients | voient la ligne ; indiquent **rendement demandé ± marge**, **date ± marge**, **montants** ; ou passent | aucun engagement |
-| 5 | Plateforme | **retient** chaque intention (horodatée, modifiable, jamais signée) | |
-| 6 | Plateforme | **agrège** : combien de clients, pour quels montants, à chaque rendement et chaque date | |
+| 4 | Clients | voient la ligne ; indiquent leur **rendement minimum** (« je suis partant à partir de… »), une **plage de dates**, un **montant fixe** ; ou passent | aucun engagement |
+| 5 | Plateforme | **retient** chaque intention (horodatée, modifiable, jamais signée), **conservée pour un usage ultérieur** [DÉCIDÉ] | |
+| 6 | Plateforme | **ferme automatiquement le sondage à la date prévue** et **agrège** : combien de clients, pour quels montants, à chaque rendement et chaque date | à la date de fermeture, **sans geste humain** |
 | 7 | Partenaire privilégié | lit la **demande agrégée** (jamais les noms, sauf accord du client [PROPOSÉ]) et ajuste sa ligne | |
 | 8 | Partenaire privilégié | **pousse sa ligne vers le Trésor**, ou renonce | |
-| 9 | Plateforme | **conserve** les intentions pour un **usage ultérieur** [DÉCIDÉ], dont la nature est à décider (§ 6) | |
+| 9 | Desk | **analyse le sondage fermé** ; **le cycle s'arrête là** (DEC-143) | après la fermeture |
+
+**La vie d'un sondage, décidée le 26 décembre 2026 [DÉCIDÉ, DEC-143]** :
+
+1. **Il a une durée limitée** : une **date de fermeture** est fixée **à l'ouverture**.
+2. **Le public est prévenu par notification push** à l'ouverture.
+3. **Il se ferme automatiquement à la date prévue** : aucun geste humain, aucune prolongation silencieuse.
+4. **Le desk procède alors à l'analyse du sondage, et le cycle s'arrête là** : pas de relance, pas de réouverture, pas d'ordre qui en découle automatiquement.
+
+**Ce que le prototype fait déjà** [OBSERVÉ] : un robot quotidien (6 h 40 UTC) clôt les attentes arrivées à leur date et **prévient le client dont l'attente est close** (`src/lib/notify/sondage.ts`) ; l'application sait envoyer des **notifications push** (abonnement sur le téléphone, clés VAPID ; `PushToggle`, `src/lib/notify/push.ts`). **Ce qu'il ne fait pas** : la **durée est celle de chaque attente**, pas celle d'un sondage ouvert par un partenaire ; **aucune notification à l'ouverture** ; **l'analyse du desk n'est pas une étape** (il y a un consensus recalculé à la lecture et une prise de position « portée au Trésor », sans état « analysé ») ; **il n'y a pas de clôture du sondage entier**.
+
+**Ce qui est ouvert** (PO-59) : la **durée** (minimale, maximale, qui la fixe : le partenaire, ou la plateforme ?) ; **les clients qui n'ont pas activé le push** (second canal) ; **ce que contient** la notification (la ligne, la date de fermeture, rien d'un ordre) ; **ce que le desk fait de l'analyse** (rapport, transmission au partenaire, archivage) ; **une réponse tardive** après la date est refusée.
 
 ## 2. Ce que le propriétaire a décrit [DÉCIDÉ]
 
@@ -39,7 +50,8 @@ Le 26 décembre 2026, après avoir demandé de retirer tout sondage de l'adjudic
 3. **Seuls certains partenaires privilégiés ont le droit de sonder**, **en simulant la participation du public à la ligne qu'ils poussent**.
 4. **Les intentions sont retenues pour utilisation ultérieure.**
 5. **OTA et BTA** sont concernés.
-6. Le sondage **capture** : les **rendements demandés avec une marge ±** ; **de même** la **date de l'opération**, **la ligne**, **le pays**, **les montants**, « … » (la liste est ouverte : voir § 5).
+6. Le sondage **capture** : les **rendements demandés**, la **date de l'opération**, **la ligne**, **le pays**, **les montants**, « … » (la liste est ouverte : voir § 5).
+7. **Précisé le même jour (DEC-142) : plus de marge ±.** Le client dit le **rendement minimum** pour lequel il serait partant ; le **montant est fixe** ; la **date est une plage**.
 
 ## 3. Ce qui existe déjà dans le prototype [IMPLÉMENTÉ]
 
@@ -92,33 +104,30 @@ Le prototype a **un second mécanisme** : sur une séance **déjà annoncée**, 
 | **Qui sonde** | le **desk**, et le client qui pousse sa ligne | **certains partenaires privilégiés** seulement | **nouveau rôle**, accréditation, droits ; que devient le sondage par le desk ? (question 1) |
 | **Qui répond** | les clients | le **public**, qui **simule sa participation** | même public, mais l'**étiquette « simulation »** et la lecture par le partenaire sont nouvelles (question 2) |
 | **Environnement** | une page client `/sondage`, un écran `/desk/sondage` | **environnement distinct**, **page dédiée** | un espace propre, des écrans pour le partenaire, un accès par rôle |
-| **Niveau demandé** | **taux / coupon**, un chiffre | **rendement demandé ± marge** | **deux notions différentes** : un **rendement** (actuariel) n'est **ni** un coupon **ni** un taux précompté ; formule non arrêtée (PO-45) ; **ajouter la marge** |
-| **Date** | **une date ou un délai**, exclusifs | **date de l'opération ± marge** | une **fenêtre**, pas un point ; **date de l'opération** (séance ? valeur ?) à préciser |
+| **Niveau demandé** | **taux / coupon**, un chiffre | **rendement minimum** pour lequel le client serait partant (DEC-142) | **deux notions différentes** : un **rendement** (actuariel) n'est **ni** un coupon **ni** un taux précompté ; formule non arrêtée (PO-45) ; **plus de marge** : le chiffre devient un **plancher** |
+| **Date** | **une date ou un délai**, exclusifs | **plage de dates** (du … au …), DEC-142 | une **fenêtre** explicite ; **date de l'opération** (séance ? valeur ?) à préciser |
 | **Ligne** | instrument + pays + **durée** (liste) | **la ligne**, **le pays** | « la ligne » est-elle **un type** (OTA 5 ans du Congo) ou **une ligne existante** à abonder (un code d'émission) ? (question 4) |
-| **Montants** | **un** montant | **les montants** | une **fourchette** ou **minimum / maximum** ? à rapprocher de la **totalité ou minimum** de DEC-140 (question 5) |
+| **Montant** | **un** montant | **montant fixe** (DEC-142) | **déjà conforme** ; pas de fourchette, pas de minimum (le minimum de DEC-140 est propre à l'adjudication) |
 | **Conservation** | l'attente **expire**, le robot la **clôt** | **retenues pour utilisation ultérieure** | **changer l'expiration en archivage** ; durée, consentement, finalités (question 6) |
 | **Ce que voit celui qui sonde** | le desk voit tout, **y compris les noms** | le **partenaire** lit la demande | **agrégat sans noms** par défaut [PROPOSÉ] ; ce qui sort vers le partenaire doit être décidé |
-| **Alternatives** | les « sœurs » ne s'additionnent pas | idem nécessaire avec des marges | **à conserver** ; une marge **est** une alternative continue |
+| **Alternatives** | les « sœurs » ne s'additionnent pas | un client qui sonde plusieurs lignes ne doit pas compter plusieurs fois le même argent | **à conserver** |
 
 **Ce qui se réutilise tel quel** : l'enregistrement des intentions, les listes de durées, l'agrégation, l'échelle « à ce niveau ou mieux », le robot d'expiration, l'export, la doctrine « rien n'engage », la **non-exposition du consensus au client**, l'audit.
 
-## 5. La capture demandée : ce qu'une intention contient [INTERPRÉTÉ]
+## 5. La capture demandée : ce qu'une intention contient [DÉCIDÉ, DEC-142]
 
 | Champ | Contenu | Remarque |
 |---|---|---|
-| **Ligne** | instrument (OTA, BTA), **pays**, **durée** ou **ligne existante** | une ligne pousse par un partenaire ; le client y répond |
-| **Rendement demandé** | une valeur **et une marge ±** (par exemple 6,50 % ± 0,25 point) | l'intervalle est **[6,25 %, 6,75 %]** |
-| **Date de l'opération** | une date **et une marge ±** en jours (par exemple 15 février 2027 ± 10 jours) | **[5 février, 25 février]** |
-| **Montant** | un montant souhaité et un **minimum** | aligné sur DEC-140 : « totalité » ou « partiel avec minimum » [PROPOSÉ] |
-| **Réserve** | « d'autres champs » (« … ») | par exemple le **maximum par ligne**, l'**horizon**, une **note** : à compléter par le propriétaire |
+| **Ligne** | instrument (OTA, BTA), **pays**, **durée** ou **ligne existante** | une ligne poussée par un partenaire ; le client y répond |
+| **Rendement minimum** | **un seul chiffre** : le rendement **à partir duquel** le client serait partant (par exemple 6,25 %) | **plancher** : toute ligne à ce rendement **ou plus** lui convient ; **aucune marge** |
+| **Plage de dates** | **du … au …** (par exemple du 5 au 25 février 2027) | l'opération doit tomber **dans la plage** |
+| **Montant** | **un montant fixe** (par exemple 10 M FCFA) | pas de fourchette ni de minimum |
+| **Réserve** | « d'autres champs » (« … ») | par exemple l'**horizon**, une **note** : à compléter par le propriétaire |
 | **Qui, quand** | client, segment, horodatage, version | **modifiable**, jamais signée |
 
-**La sémantique de la marge est la première chose à confirmer** (question 3). Deux lectures :
+**Règle de lecture.** Une intention **compte** pour une hypothèse de ligne (rendement R, date D) si **R est au moins égal au rendement minimum** du client **et** que **D est dans sa plage de dates**. Elle compte alors pour **son montant fixe, en entier**. Le résultat pour le partenaire est une **courbe de la demande** : plus le rendement offert monte, plus la demande croît (§ 7).
 
-- **Lecture symétrique** [INTERPRÉTÉ] : le client dit « 6,50 % ± 0,25 » ; la ligne **lui convient** si son rendement est **dans [6,25 ; 6,75]**. Au-dessus de 6,75 %, elle sortirait de sa fourchette alors qu'elle est **meilleure** pour lui : cela n'a de sens que si la marge **haute** dit autre chose (par exemple « je prendrais plus ») ou si le partenaire **veut ne pas voir** une demande trop optimiste.
-- **Lecture « plancher »** : seule la borne **basse** compte (« je prends à partir de 6,25 %, et je le voudrais à 6,50 % ») ; **la marge haute est ignorée**.
-
-**Recommandation** [PROPOSÉ] : stocker **la valeur et la marge**, et **laisser le calcul du partenaire choisir la lecture**, après arbitrage du propriétaire. Les exemples du § 7 utilisent la lecture symétrique, **la plus littérale**.
+**Ce que cela simplifie** : plus d'ambiguïté sur la marge, un seul chiffre à saisir, un calcul sans interprétation. **Ce que cela ne dit pas encore** : si le **maximum** n'existe pas, un client prêt à 6,25 % l'est aussi à 9 % ; la courbe est donc **toujours croissante**, ce qui est le comportement attendu d'un plancher.
 
 ## 6. Ce que l'on fait des intentions retenues : à décider
 
@@ -136,30 +145,34 @@ Le propriétaire a dit « retenues pour utilisation ultérieure » **sans dire l
 
 ## 7. Un exemple, avec des personnes fictives
 
-> **Tout est fictif** : la société « **Brazza Valeurs** », les clients et les montants sont **inventés**. Les marges sont lues **symétriquement** (§ 5).
+> **Tout est fictif** : la société « **Brazza Valeurs** », les clients et les montants sont **inventés**. Règle de lecture du § 5.
 
 **La ligne poussée.** Brazza Valeurs, **partenaire privilégié**, veut savoir si une **OTA du Congo à 5 ans** plairait : **rendement visé 6,50 %**, opération **vers le 15 février 2027**, taille **2 000 M FCFA**. Elle la compose dans l'espace sondage ; la plateforme l'ouvre au public avec la mention **« simulation : rien n'engage »**.
 
 **Les cinq intentions des clients** :
 
-| Client (fictif) | Rendement demandé ± marge | Date ± marge | Montant souhaité (minimum) |
+| Client (fictif) | Rendement minimum | Plage de dates | Montant fixe |
 |---|---|---|---|
-| M. Ngoma | 6,50 % ± 0,25 → **[6,25 ; 6,75]** | 15 févr. ± 10 j → **[5 févr. ; 25 févr.]** | 10 M (5 M) |
-| Mme Okemba | 6,75 % ± 0,25 → **[6,50 ; 7,00]** | 1ᵉʳ mars ± 15 j → **[14 févr. ; 16 mars]** | 20 M (20 M, totalité) |
-| Groupe Mbaïki SARL | 6,40 % ± 0,30 → **[6,10 ; 6,70]** | 15 févr. ± 20 j → **[26 janv. ; 7 mars]** | 120 M (60 M) |
-| Assur-Vie Centrale | 6,10 % ± 0,10 → **[6,00 ; 6,20]** | 10 févr. ± 5 j → **[5 févr. ; 15 févr.]** | 250 M (100 M) |
-| M. Mabiala | 7,00 % ± 0,25 → **[6,75 ; 7,25]** | 15 févr. ± 15 j → **[31 janv. ; 2 mars]** | 30 M (10 M) |
+| M. Ngoma | 6,25 % | du 5 au 25 févr. | 10 M |
+| Mme Okemba | 6,50 % | du 14 févr. au 16 mars | 20 M |
+| Groupe Mbaïki SARL | 6,10 % | du 26 janv. au 7 mars | 120 M |
+| Assur-Vie Centrale | 6,00 % | du 5 au 15 févr. | 250 M |
+| M. Mabiala | 6,75 % | du 31 janv. au 2 mars | 30 M |
 
 **Ce que lit le partenaire**, pour deux hypothèses de la ligne :
 
-| Hypothèse | Clients dont la fourchette contient le rendement **et** la date | Demande agrégée |
+| Hypothèse | Clients dont le minimum est atteint **et** dont la plage contient la date | Demande agrégée |
 |---|---|---|
-| **A : 6,50 % le 15 février** | M. Ngoma, Mme Okemba (6,50 = sa borne basse), Groupe Mbaïki | **3 clients, entre 85 M et 150 M** (minimums 5 + 20 + 60 ; souhaités 10 + 20 + 120) |
-| **B : 6,75 % le 1ᵉʳ mars** | Mme Okemba, M. Mabiala (6,75 = sa borne basse) | **2 clients, entre 30 M et 50 M** (minimums 20 + 10 ; souhaités 20 + 30) |
+| **A : 6,50 % le 15 février** | M. Ngoma, Mme Okemba (6,50 = son minimum), Groupe Mbaïki, Assur-Vie Centrale (15 févr. = fin de sa plage) | **4 clients, 400 M** (10 + 20 + 120 + 250) ; M. Mabiala **hors** (il veut 6,75 %) |
+| **B : 6,75 % le 1ᵉʳ mars** | Mme Okemba, Groupe Mbaïki, M. Mabiala (6,75 = son minimum) | **3 clients, 170 M** (20 + 120 + 30) ; M. Ngoma et Assur-Vie **hors** (leurs plages finissent avant le 1ᵉʳ mars) |
 
-**Ce que le partenaire en déduit** : à 6,50 % **le 15 février**, la ligne attire **150 M au plus** pour une taille visée de **2 000 M** ; **Assur-Vie Centrale** (250 M) est **hors fourchette** à 6,50 % (elle veut **6,00 à 6,20**) ; **le partenaire peut baisser son rendement visé** pour la capter, **au prix de perdre M. Ngoma et Mme Okemba** (dont les fourchettes commencent à 6,25 % et 6,50 %). **Aucun nom** ne lui est montré (§ 6) ; **aucun client n'a rien signé**.
+**La courbe de la demande au 15 février** (rendement offert → demande) :
 
-**Et la lecture « plancher »** (§ 5) aurait **ajouté Assur-Vie Centrale** à l'hypothèse A (6,50 est au-dessus de sa borne basse 6,00) : **400 M** au lieu de **150 M**. **L'écart entre les deux lectures est de 250 M** sur cet exemple : c'est pourquoi la sémantique doit être arrêtée **avant** la conception.
+| Rendement offert | 6,00 % | 6,10 % | 6,25 % | 6,50 % | 6,75 % |
+|---|---|---|---|---|---|
+| **Demande cumulée** | 250 M | 370 M | 380 M | 400 M | **430 M** |
+
+**Ce que le partenaire en déduit** : à 6,50 % le 15 février, la ligne attire **400 M** pour une taille visée de **2 000 M**, soit **un cinquième** ; monter à 6,75 % n'ajoute que **30 M**, et **250 M** (Assur-Vie Centrale) sont déjà acquis dès 6,00 %. **Aucun nom** ne lui est montré (§ 6) ; **aucun client n'a rien signé**.
 
 ## 8. Ce qu'il faut pour le construire
 
@@ -167,12 +180,12 @@ Le propriétaire a dit « retenues pour utilisation ultérieure » **sans dire l
 
 1. **Un rôle « partenaire privilégié »** (accréditation, nom, droits, journal), distinct des sociétés de bourse ordinaires de l'adjudication, même si un partenaire peut être l'une d'elles.
 2. **Un environnement distinct** : navigation propre, accès par rôle, **page dédiée** pour le client (« Sondages ») et **espace du partenaire** (composer, suivre, lire l'agrégat).
-3. **Le gabarit d'une intention** (§ 5) : valeur + marge pour le rendement, la date et les montants ; **conserver** l'enregistrement.
+3. **Le gabarit d'une intention** (§ 5) : **rendement minimum**, **plage de dates**, **montant fixe** ; **conserver** l'enregistrement.
 4. **Le calcul d'agrégat** par hypothèse de la ligne (rendement et date au choix du partenaire), **sans noms**.
 5. **La mention « simulation »** visible partout, **jamais** un vocabulaire d'ordre.
 6. **Un journal d'audit** : qui sonde, qui répond, qui lit, avant et après.
 
-**Ce qui est réutilisé** : voir la fin du § 4. **Ce qui change** : l'expiration devient un **archivage** ; la **colonne « taux » unique** devient **rendement ± marge** (PO-45 pour la formule) ; la **date exclusive** devient une **fenêtre**.
+**Ce qui est réutilisé** : voir la fin du § 4. **Ce qui change** : l'expiration devient un **archivage** ; la **colonne « taux » unique** devient **rendement minimum** (PO-45 pour la formule) ; la **date exclusive** devient une **plage**.
 
 **Exigences correspondantes dans le cahier des charges** : section 4.3, SO-01 à SO-08.
 
@@ -182,9 +195,9 @@ Le propriétaire a dit « retenues pour utilisation ultérieure » **sans dire l
 |---|---|---|
 | 1 | **Qui sont les « partenaires privilégiés »** : sociétés de bourse accréditées, SVT, Trésors, sociétés de gestion, arrangeurs ? Comment sont-ils choisis, combien de sondages à la fois, un tarif particulier ? **Le desk continue-t-il de sonder** comme aujourd'hui ? | accréditation, droits, modèle économique (PO-52) |
 | 2 | **« Simuler la participation du public »** : (a) le partenaire pousse une ligne et **les clients réels** répondent comme s'ils participaient ; (b) le partenaire **entre lui-même** des intentions fictives pour tester ; (c) la plateforme **simule** un public. **Je lis (a).** Le public est-il **informé** qu'il s'agit d'une simulation ? | tout le service (PO-53) |
-| 3 | **La marge ±** : symétrique, ou seulement une borne basse ? Même question pour la date et les montants. | le calcul d'agrégat (PO-54) |
+| 3 | ~~La marge ±~~ **Tranchée le 26 décembre (DEC-142)** : pas de marge ; rendement minimum, montant fixe, plage de dates. | : |
 | 4 | **« La ligne »** : un **type** (OTA 5 ans du Congo) ou une **ligne existante** à abonder (un code d'émission) ? Les abondements peuvent-ils être sondés ? | modèle de données |
-| 5 | **Les montants** : fourchette, minimum, totalité ? Un maximum par client ? | aligner sur DEC-140 |
+| 5 | ~~Les montants~~ **Tranchée (DEC-142)** : montant fixe. | : |
 | 6 | **« Utilisation ultérieure »** : laquelle (§ 6) ? durée de conservation ? consentement ? | conformité, données personnelles (PO-55) |
 | 7 | **L'appétit de l'adjudication** (prototype) : supprimé, ou **déplacé** dans ce sondage ? | catalogue (T-07, T-10, O-11) |
 | 8 | **Ce que voit le partenaire** : agrégat seulement, ou identités avec accord ? Peut-il **écrire** au client ? | confidentialité, démarchage |
@@ -195,5 +208,5 @@ Le propriétaire a dit « retenues pour utilisation ultérieure » **sans dire l
 
 - **Catalogue** : **O-11** et **T-10** décrivent le prototype ; **le service demandé les modifie** sans les remplacer. Le catalogue de 116 services **n'est pas renuméroté** ; l'écart est dans la section 4.3 du cahier des charges.
 - **Adjudication** : **aucun changement** à la procédure au-delà de DEC-140.
-- **Journal** : DEC-141 ; **points ouverts** : PO-52 à PO-56.
+- **Journal** : DEC-141 ; **points ouverts** : PO-52, PO-53, PO-55, PO-56.
 - **Sécurité** : le sondage est un **nouveau périmètre** (un rôle, des données de demande qui sont **sensibles** pour un partenaire concurrent) ; les essais E-01, E-16 et la séparation par rôle s'y appliquent.

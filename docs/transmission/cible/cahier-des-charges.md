@@ -2,7 +2,7 @@
 
 > **Projet de cahier des charges, à compléter et à faire valider avant signature.** Rédigé le 14 décembre 2026, **complété le 26 décembre 2026 par les services de la place de marché des sociétés de bourse** (section 4.2), à partir du cahier de la cible (`cahier.md`), de l'entretien (`../entretien/notes.md`), du journal des décisions, du plan de recette, des exigences de sécurité et du dossier d'exploitation. Il met ces pièces sous la forme d'un document contractuel : des exigences numérotées, vérifiables, avec les conditions de livraison et de recette. **Il ne tient pas lieu de contrat** : tout ce qui est juridique ou financier y est un **modèle** que le propriétaire et son conseil complètent. Rien de ce qui touche au modèle économique, aux rétrocessions ou au commissionnement n'y est écrit : « existe, voir fichier séparé confidentiel », conservé hors du dépôt.
 
-Marques : **[DÉCIDÉ]** (dit par le propriétaire, ou consigné en DEC-134 à DEC-141), **[PROPOSÉ]** (proposé par l'auteur du dossier, à valider), **[INCONNU]** (réponse manquante), **[À COMPLÉTER]** (case que seul le propriétaire peut remplir : aucune valeur n'est inventée). Retour à l'[index](../README.md) ; le périmètre détaillé service par service est dans le [cahier de la cible](cahier.md).
+Marques : **[DÉCIDÉ]** (dit par le propriétaire, ou consigné en DEC-134 à DEC-145), **[PROPOSÉ]** (proposé par l'auteur du dossier, à valider), **[INCONNU]** (réponse manquante), **[À COMPLÉTER]** (case que seul le propriétaire peut remplir : aucune valeur n'est inventée). Retour à l'[index](../README.md) ; le périmètre détaillé service par service est dans le [cahier de la cible](cahier.md).
 
 ## 1. Objet et contexte
 
@@ -20,7 +20,7 @@ Marques : **[DÉCIDÉ]** (dit par le propriétaire, ou consigné en DEC-134 à D
 | Catalogue des services | `existant/services.md` et ses trois relevés | ce que chaque service fait aujourd'hui, avec sa preuve dans le code |
 | Calculs | `existant/calculs.md` | 45 calculs financiers avec exemples chiffrés (K-01 à K-45) |
 | Données | `existant/donnees.md` | l'origine de chaque famille de données (réel, simulé, démonstration) |
-| Journal des décisions | `decisions/journal.md` | 141 décisions (DEC-001 à DEC-141) |
+| Journal des décisions | `decisions/journal.md` | 145 décisions (DEC-001 à DEC-145) |
 | Plan de recette | `recette/*.md` | une fiche par service (RC-…) et les parcours de bout en bout |
 | Sécurité | `securite/securite.md` | constats (S, X) et 24 exigences (E-01 à E-24) |
 | Exploitation | `exploitation/exploitation.md` | l'exploitation actuelle, 20 incidents types, la liste de contrôle de bascule |
@@ -28,7 +28,7 @@ Marques : **[DÉCIDÉ]** (dit par le propriétaire, ou consigné en DEC-134 à D
 | Procédure de la place de marché | `annexes/procedure-adjudication-sgi.md` | le workflow cible du communiqué à la livraison des titres : cinq schémas en couloirs par rôle, états de l'ordre, parcours de l'argent, contrôles |
 | Adjudication, état du prototype | `annexes/adjudication-de-bout-en-bout.md` | ce que le prototype fait aujourd'hui, avec la maison pour seule intermédiaire |
 | Glossaire | `annexes/glossaire.md` | 90 termes |
-| Points ouverts | `points-ouverts.md` | 56 questions sans réponse |
+| Points ouverts | `points-ouverts.md` | 58 questions sans réponse |
 
 **1.5 Ordre de priorité en cas de contradiction** [PROPOSÉ] : (1) le présent cahier ; (2) les décisions du propriétaire datées postérieurement au dossier, consignées par écrit ; (3) le cahier de la cible ; (4) le plan de recette ; (5) la sécurité et l'exploitation ; (6) le catalogue, les calculs et les données ; (7) le code du prototype. **Une contradiction entre le code et le dossier se signale, elle ne se tranche pas seule** : l'agence la remonte au propriétaire (voir 12.2).
 
@@ -50,7 +50,7 @@ Le dossier est lu par des **développeurs** et un **chef de projet** [DÉCIDÉ].
 
 **3.1 Ce qui est dans le périmètre.** Les **116 services** du catalogue, **sans découpage dans le temps** : « les délais sont les mêmes pour la totalité » [DÉCIDÉ]. Les cinq services d'abord classés « après » en font partie : robot WhatsApp, espace des gestionnaires de fonds, appariement automatique de deux ordres, sondage d'avant séance, commissionnement [DÉCIDÉ le 13 décembre 2026]. Le tableau service par service, avec l'écart à combler, est dans `cahier.md`, section 3 (Reproduire 59, Compléter 33, À qualifier 14, Reproduire puis qualifier 6, Rendre réel 4).
 
-**3.1 bis Les services de la place de marché, en plus du catalogue.** Le 26 décembre 2026 le propriétaire a décidé que plusieurs sociétés de bourse publient sur la plateforme (DEC-134 à DEC-141). Les services correspondants **ne sont pas dans les 116 du catalogue** : ils forment un lot supplémentaire, décrit en 4.2 (exigences EM-01 à EM-13), qui **ne renumérote pas** le catalogue. Ils relèvent de la procédure de changement du 12.3 : **le propriétaire l'accepte en les commandant, mais leur chiffrage en délai et en coût reste à faire par l'agence à l'audit** [PROPOSÉ]. Le propriétaire refusant tout découpage dans le temps, ils sont dans la livraison, sous la réserve de risque du 13.3.
+**3.1 bis Les services de la place de marché, en plus du catalogue.** Le 26 décembre 2026 le propriétaire a décidé que plusieurs sociétés de bourse publient sur la plateforme (DEC-134 à DEC-145). Les services correspondants **ne sont pas dans les 116 du catalogue** : ils forment un lot supplémentaire, décrit en 4.2 (exigences EM-01 à EM-13), qui **ne renumérote pas** le catalogue. Ils relèvent de la procédure de changement du 12.3 : **le propriétaire l'accepte en les commandant, mais leur chiffrage en délai et en coût reste à faire par l'agence à l'audit** [PROPOSÉ]. Le propriétaire refusant tout découpage dans le temps, ils sont dans la livraison, sous la réserve de risque du 13.3.
 
 **3.2 Ce qui doit devenir réel.** Le **mobile money** (aujourd'hui simulé) et le **règlement des opérations** (aujourd'hui, un seul des trois chemins de passage à « réglée » écrit le mouvement d'espèces) [DÉCIDÉ].
 
@@ -81,7 +81,7 @@ Le dossier est lu par des **développeurs** et un **chef de projet** [DÉCIDÉ].
 
 ### 4.2 Exigences de la place de marché des sociétés de bourse
 
-> **Statut.** Les décisions qui fondent ces exigences sont **[DÉCIDÉ]** (DEC-134 à DEC-141) ; leur mise en forme ci-dessous est **[PROPOSÉ]** et **n'a pas été relue par le propriétaire**. La description détaillée, avec les cinq schémas par rôle, est `annexes/procedure-adjudication-sgi.md` ; le format des communiqués est `annexes/communiques-du-tresor.md`. Les fiches de recette de ce lot **ne sont pas écrites** (voir 11.7).
+> **Statut.** Les décisions qui fondent ces exigences sont **[DÉCIDÉ]** (DEC-134 à DEC-145) ; leur mise en forme ci-dessous est **[PROPOSÉ]** et **n'a pas été relue par le propriétaire**. La description détaillée, avec les cinq schémas par rôle, est `annexes/procedure-adjudication-sgi.md` ; le format des communiqués est `annexes/communiques-du-tresor.md`. Les fiches de recette de ce lot **ne sont pas écrites** (voir 11.7).
 
 **Le principe.** La page Adjudications devient une **place de marché** : plusieurs sociétés de bourse accréditées y publient leurs annonces de participation à une séance (taux ferme, décote, taux actuariel, minimum, heures limites), le client compare, choisit et **ordonne ferme** (pas de sondage : DEC-140). Le même produit peut avoir un **prix différent selon le vendeur**. Le **client ne paie aucun frais** sur ces annonces ; les sociétés paient un **abonnement**, dû qu'un ordre s'exécute ou non. Le desk publie aussi, pour compte propre ou pour compte de tiers.
 
@@ -110,11 +110,15 @@ Le dossier est lu par des **développeurs** et un **chef de projet** [DÉCIDÉ].
 | **SO-01** | **Un service distinct de l'adjudication**, avec son environnement et sa page dédiée. Il n'ouvre aucun ordre, aucune signature, aucun mouvement d'argent. |
 | **SO-02** | **Seuls des partenaires privilégiés** peuvent sonder une ligne OTA ou BTA ; le rôle, son accréditation et ses droits sont journalisés (PO-52). |
 | **SO-03** | Le sondage **simule la participation du public** à la ligne poussée ; il porte partout la mention « simulation : rien n'engage » (PO-53). |
-| **SO-04** | Une intention capture le **rendement demandé avec une marge ±**, la **date de l'opération avec une marge ±**, la **ligne**, le **pays**, les **montants** ; la lecture de la marge est arrêtée avant la conception (PO-54). |
+| **SO-04** | Une intention capture le **rendement minimum** pour lequel le client serait partant, une **plage de dates**, un **montant fixe**, la **ligne** et le **pays** ; **aucune marge** (DEC-142). |
 | **SO-05** | Les intentions sont **retenues** pour un usage ultérieur : durée, consentement et finalités écrits avant la mise en service ; le client peut les retirer (PO-55). |
 | **SO-06** | Le partenaire lit une **demande agrégée sans noms** ; aucune identité ne lui est transmise sans l'accord du client [PROPOSÉ]. |
 | **SO-07** | Le client **ne voit pas** la demande agrégée avant de répondre (doctrine du prototype). |
 | **SO-08** | Chaque sondage, réponse, lecture et suspension porte son auteur, son horodatage, **avant et après** (audit). |
+| **SO-09** | Un sondage a une **durée limitée** : la **date de fermeture** est fixée à l'ouverture et visible du public (DEC-143, PO-59). |
+| **SO-10** | Le public est **prévenu par notification push** à l'ouverture ; un second canal existe pour qui n'a pas activé le push [PROPOSÉ]. |
+| **SO-11** | Le sondage **se ferme automatiquement** à la date prévue ; aucune réponse n'est reçue après. |
+| **SO-12** | Après la fermeture, le **desk analyse** le sondage ; l'état « analysé » **clôt le cycle** : aucune réouverture, aucun ordre automatique. |
 
 ## 5. Exigences sur les données et la migration
 
@@ -142,6 +146,16 @@ Le dossier est lu par des **développeurs** et un **chef de projet** [DÉCIDÉ].
 | Teneur de compte, dépositaire | titres | confirmations | **EP-05** : blocage, livraison, transfert, crédit des coupons |
 
 **EP-06 — Passerelles remplaçables** [PROPOSÉ]. Le propriétaire veut automatiser le plus possible à long terme, sans date. Chaque échange avec un partenaire est donc conçu comme une **interface remplaçable** : aujourd'hui un lot (fichier ou saisie par le desk), plus tard un appel automatique, sans toucher au reste. Le **format des lots** est [INCONNU] et se fixe avec chaque partenaire ; tant qu'il manque, la recette utilise les bouchons décrits en `recette/transactions.md`, 0.2.
+
+**6 bis Fiche, logins et cycle de vie d'un partenaire** (DEC-144, `../annexes/partenaires.md`) [PROPOSÉ].
+
+| Id | Exigence |
+|---|---|
+| **EP-08** | **Registre des partenaires** : fiche d'identité commune (entité, représentants, bénéficiaires effectifs, agrément, RIB par usage, conventions, diligence), **versionnée**, visible du desk et de la direction. |
+| **EP-09** | **Accréditation et cycle de vie** : candidature, revue KYB, convention, accréditation, activation, revue **annuelle**, suspension avec motif, sortie avec réversibilité (PO-58). |
+| **EP-10** | **Logins nominatifs** des personnes qui initient et valident, **deux facteurs**, **double validation** (initiateur ≠ validateur) pour publier, allouer, communiquer et **changer un RIB** ; revue trimestrielle ; journal d'audit. |
+| **EP-11** | **Contrôle de l'agrément** à l'entrée et à échéance, **alerte** avant expiration ; **aucun virement vers un RIB non validé** (second canal, délai avant premier paiement). |
+| **EP-12** | **Gestion déléguée des fonds** (DEC-145) : **non démarrée** tant que le propriétaire n'a pas tranché le montage et que la conformité n'a pas qualifié le service (PO-57) ; registre des parts par client, politique d'allocation, adéquation, relevés périodiques. |
 
 ## 7. Exigences de sécurité et de conformité
 

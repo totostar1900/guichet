@@ -8,6 +8,7 @@ import re
 import sys
 
 import subprocess
+import time
 
 try:
     import markdown
@@ -30,12 +31,12 @@ else:
 
 # (groupe, [(id, chemin relatif, libellé du rail)])
 PLAN = [
-    ("Vue d'ensemble", [
+    ("Par où commencer", [
         ("index", "README.md", "Plan du dossier"),
-        ("points-ouverts", "points-ouverts.md", "Points ouverts (56)"),
+        ("points-ouverts", "points-ouverts.md", "Points ouverts (58)"),
+        ("cdc", "cible/cahier-des-charges.md", "Cahier des charges"),
     ]),
     ("La cible", [
-        ("cdc", "cible/cahier-des-charges.md", "Cahier des charges"),
         ("cahier", "cible/cahier.md", "Cahier de la cible"),
         ("entretien", "entretien/notes.md", "Entretien avec le propriétaire"),
     ]),
@@ -51,7 +52,7 @@ PLAN = [
         ("desk-m-z", "existant/desk-M-Z.md", "Écrans du desk, M à Z"),
     ]),
     ("Les décisions", [
-        ("journal", "decisions/journal.md", "Journal des décisions (141)"),
+        ("journal", "decisions/journal.md", "Journal des décisions (145)"),
     ]),
     ("La recette", [
         ("recette-1-3", "recette/informer-eduquer-outils.md", "Informer, éduquer, outils"),
@@ -66,7 +67,8 @@ PLAN = [
         ("communiques", "annexes/communiques-du-tresor.md", "Les communiqués d'annonce (OTA, BTA)"),
         ("adjudication", "annexes/adjudication-de-bout-en-bout.md", "L'adjudication de bout en bout"),
         ("procedure-sgi", "annexes/procedure-adjudication-sgi.md", "Procédure cible : sociétés de bourse, workflow"),
-    ("sondage", "annexes/sondage-avant-seance.md", "Le sondage d'avant séance (service à part)"),
+        ("sondage", "annexes/sondage-avant-seance.md", "Le sondage d'avant séance (service à part)"),
+        ("partenaires", "annexes/partenaires.md", "Les partenaires : identité, rôle, droits"),
         ("glossaire", "annexes/glossaire.md", "Glossaire (90 termes)"),
     ]),
     ("Référence générée du code", [
@@ -152,13 +154,59 @@ for groupe, liste in PLAN:
         docs.append({"id": i, "groupe": groupe, "libelle": libelle, "titre": titre, "chemin": "docs/transmission/" + chemin,
                      "html": corps, "texte": texte.lower()})
 
+# Pastilles du rail : « récent » (modifié il y a moins de RECENT_JOURS jours, ou pas encore commité)
+# et « n PO » (points ouverts, au sens de points-ouverts.md, cités par le document).
+RECENT_JOURS = 1
+
+
+def fichiers_recents():
+    recents = {}
+    try:
+        sale = subprocess.check_output(["git", "-C", DEPOT, "status", "--porcelain", "--", "docs/transmission"], text=True)
+        for l in sale.splitlines():
+            recents[l[3:].strip().strip('"')] = "pas encore commité"
+        for _, liste in PLAN:
+            for _i, chemin, _l in liste:
+                p = "docs/transmission/" + chemin
+                t = subprocess.check_output(["git", "-C", DEPOT, "log", "-1", "--format=%ct", "--", p], text=True).strip()
+                if t and time.time() - int(t) < RECENT_JOURS * 86400 and p not in recents:
+                    recents[p] = "modifié le " + time.strftime("%d/%m/%Y", time.localtime(int(t)))
+    except Exception:
+        pass
+    return recents
+
+
+def points_ouverts():
+    brut = open(os.path.join(RACINE, "points-ouverts.md"), encoding="utf-8").read()
+    tous = set(re.findall(r"^\| (PO-\d+) ", brut, re.M))
+    m = re.search(r"^## 1\. .*?(?=^## )", brut, re.M | re.S)
+    tranches = set(re.findall(r"^\| (PO-\d+) ", m.group(0), re.M)) if m else set()
+    return tous - tranches
+
+
+RECENTS = fichiers_recents()
+OUVERTS = points_ouverts()
+
 rail = []
-for groupe, liste in PLAN:
-    rail.append(f'<div class="groupe"><h2>{groupe}</h2>')
+for n, (groupe, liste) in enumerate(PLAN):
+    depart = n == 0
+    rail.append(f'<div class="groupe{" depart ouvert" if depart else ""}" data-groupe="{n}">'
+                f'<button class="gt" type="button" aria-expanded="{"true" if depart else "false"}">'
+                f'<span class="gl">{groupe}</span><span class="gn">{len(liste)}</span><span class="chev" aria-hidden="true"></span></button>'
+                f'<div class="gc">')
     for i, chemin, libelle in liste:
-        rail.append(f'<a class="item" href="#{i}" data-id="{i}"><span class="lib">{libelle}</span><span class="n"></span></a>'
+        brut = open(os.path.join(RACINE, chemin), encoding="utf-8").read()
+        pas = ""
+        quand = RECENTS.get("docs/transmission/" + chemin)
+        if quand:
+            pas += f'<i class="nv" title="{quand}">récent</i>'
+        k = len(OUVERTS & set(re.findall(r"PO-\d+", brut))) if i != "points-ouverts" else 0
+        if k:
+            pas += f'<i class="po" title="{k} point(s) ouvert(s) cité(s) dans ce document">{k} PO</i>'
+        rail.append(f'<a class="item" href="#{i}" data-id="{i}"><span class="lib">{libelle}</span>'
+                    f'<span class="pas">{pas}</span><span class="n"></span></a>'
                     f'<div class="plan" data-plan="{i}"></div>')
-    rail.append("</div>")
+    rail.append("</div></div>")
 
 sections = "\n".join(
     f'<article class="doc" id="doc-{d["id"]}" data-id="{d["id"]}" hidden>'

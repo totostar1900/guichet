@@ -1523,6 +1523,44 @@ Preuve : `docs/transmission/entretien/notes.md`
 Certitude : [DÉCIDÉ]
 Preuve : `docs/transmission/entretien/notes.md`
 
+### DEC-142 — Sondage : plus de marge ; rendement minimum, montant fixe, date en plage
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Décision : on retire la marge ± du sondage d'avant séance. Les clients disent le rendement minimum pour lequel ils seraient partants. Le montant est fixe. La date est une plage. Cette décision précise DEC-141 et ferme PO-54.
+- État : [DÉCIDÉ]
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
+### DEC-143 — Le sondage a une durée limitée, le public est prévenu par notification push, il se ferme seul, le desk l'analyse et le cycle s'arrête
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Décision : un sondage d'avant séance a une durée limitée ; le public est prévenu par notification push ; le sondage se ferme automatiquement à la date prévue ; le desk procède alors à l'analyse du sondage et le cycle s'arrête là.
+- État : [DÉCIDÉ] ; la durée, le second canal et le sort de l'analyse restent ouverts (PO-59)
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
+### DEC-144 — Chaque partenaire est défini par son identité et son rôle ; quatre familles et un partenaire du sondage
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Décision : chaque partenaire est défini par son identité et son rôle. Le partenaire d'adjudication présente son identité, son agrément, le RIB de ses opérations, son KYC, ainsi que les logins des personnes qui initient les transactions et les communications sur la plateforme. Il y a de même un partenaire du marché boursier, par lequel les ordres transitent, et des partenaires bancaires. Le propriétaire demande d'étendre la discussion, de définir le rôle de chacun et de s'inspirer des opérations et plateformes internationales.
+- État : [DÉCIDÉ] pour le principe ; les critères d'accréditation et les droits de chaque rôle sont [PROPOSÉ] dans `annexes/partenaires.md` (PO-58)
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
+### DEC-145 — Côté fonds, la plateforme opte pour la gestion déléguée : elle collecte les fonds et investit de manière groupée
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Contexte : DEC-002 posait que la maison « distribue, ne gère pas », faute d'agrément de gestion ; le prototype retire tout mandat à un tiers.
+- Décision : côté fonds, la plateforme opte pour la gestion déléguée : elle collecte les fonds auprès des clients et les investit de manière groupée dans les fonds sélectionnés.
+- Options écartées : aucune consignée ; deux montages décrits dans l'annexe (mandat de gestion, ou gestion par un partenaire agréé).
+- État : [DÉCIDÉ] pour le principe ; **heurte DEC-002** : qualification et agrément à établir avant tout développement (PO-57)
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
 ## Chronologie courte
 
 - 2026-09-14 : socle (offres, intentions, desk, KYC, documents, WhatsApp, marché secondaire, ingestion du bulletin de la cote) en une journée de 25 commits (DEC-001, DEC-057, DEC-058, DEC-117).
@@ -1590,4 +1628,4 @@ Preuve : `docs/transmission/entretien/notes.md`
 - **Production** : aucune donnée de production, aucun client, aucune clé n'a été lu ; l'état de la mise en ligne au 2026-12-13 est donc inconnu.
 - **Décisions orales non écrites** : les décisions du propriétaire absentes des commits, commentaires et skills ne peuvent pas apparaître ici ; les dates et mots rapportés sont ceux des sources.
 - **Corps de commit des 1 600 commits** : parcourus par sujets (tous), par corps pour environ 150 d'entre eux choisis sur motifs de décision.
-- 2026-12-26 : place de marché des sociétés de bourse : plusieurs vendeurs, taux ferme, abonnement, pas de frais client (DEC-134 à DEC-138) ; communiqués déposés par les acteurs du marché et validés par la société qui les dépose (DEC-139) ; prises fermes seulement, totalité ou minimum (DEC-140). Le sondage d'avant séance devient un service à part, réservé à des partenaires privilégiés (DEC-141).
+- 2026-12-26 : place de marché des sociétés de bourse : plusieurs vendeurs, taux ferme, abonnement, pas de frais client (DEC-134 à DEC-138) ; communiqués déposés par les acteurs du marché et validés par la société qui les dépose (DEC-139) ; prises fermes seulement, totalité ou minimum (DEC-140). Le sondage d'avant séance devient un service à part, réservé à des partenaires privilégiés, sans marge : rendement minimum, montant fixe, date en plage (DEC-141, DEC-142), a une durée limitée avec push et fermeture automatique (DEC-143) ; les partenaires sont définis par identité et rôle (DEC-144) et la gestion des fonds est déléguée (DEC-145).

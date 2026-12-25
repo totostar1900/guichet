@@ -10,6 +10,7 @@ Retour à l'[index](README.md).
 |---|---|---|---|
 | PO-01 | Quelle est l'attente de l'agence ? | Auditer, concevoir la suite, développer la version 1, exploiter après la livraison. | `entretien/notes.md`, bloc 1 |
 | PO-06 | Où va le fichier confidentiel (modèle économique, rétrocessions, commissionnement) ? | Hors du dépôt. Son support reste à choisir (PO-38). | `entretien/notes.md`, bloc 1 |
+| PO-54 | Sondage : la marge ± est-elle symétrique ou seulement une borne basse ? | **Sans objet : la marge est retirée.** Le client dit le rendement minimum pour lequel il serait partant, le montant est fixe, la date est une plage (DEC-142). | `annexes/sondage-avant-seance.md`, § 5 |
 | PO-07 | Où versionner le dossier ? | Dans le dépôt, sous `docs/transmission/`. | `README.md` |
 
 ## 2. À fermer par la refonte
@@ -57,9 +58,11 @@ Le propriétaire a décidé de **ne pas corriger l'existant** (13 décembre 2026
 | PO-51 | Allocation avec des ordres « totalité » et des minimums : dans quel ordre la société retire-t-elle les ordres que le prorata ne satisfait pas, redistribue-t-elle le reliquat (20 bons sur 600 dans l'exemple), et la règle est-elle publiée avant la séance ? | l'équité entre clients, les résidus | procédure SGI, phase 7 et section 12 |
 | PO-52 | Sondage d'avant séance : qui sont les « partenaires privilégiés » (sociétés de bourse accréditées, SVT, Trésors, sociétés de gestion, arrangeurs), comment sont-ils choisis, à quelles conditions, et le desk continue-t-il de sonder comme dans le prototype ? | l'accréditation, les droits, le modèle économique | `annexes/sondage-avant-seance.md`, question 1 |
 | PO-53 | Sondage : « simuler la participation du public » veut-il dire que des clients réels répondent sans s'engager (lecture de l'auteur), que le partenaire saisit lui-même des intentions fictives, ou que la plateforme simule un public ? Le public est-il informé qu'il s'agit d'une simulation ? | tout le service ; la loyauté de l'information | idem, question 2 |
-| PO-54 | Sondage : la marge ± du rendement, de la date et des montants est-elle symétrique ou seulement une borne basse ? L'écart sur l'exemple de l'annexe est de 250 M sur 400 M. | le calcul de la demande agrégée | idem, question 3 |
 | PO-55 | Sondage : quelle « utilisation ultérieure » des intentions retenues, pour quelle durée, avec quel consentement, et la demande agrégée peut-elle être remise à un Trésor ou à un SVT ? | la conformité, les données personnelles | idem, question 6 |
 | PO-56 | Sondage : un partenaire qui sonde la ligne qu'il pousse a un intérêt. Qui contrôle que la demande n'est ni sollicitée ni fabriquée, et le statut de l'opération (communication promotionnelle, sollicitation, conseil) ? | la confiance, la conformité | idem, questions 9 et 10 |
+| PO-57 | Gestion déléguée des fonds (DEC-145) : quelle qualification (mandat de gestion, ou gestion par une société agréée), **qui détient l'agrément de gestion** alors que la maison est société de bourse sans agrément de gestion (DEC-002), le service s'ajoute-t-il à l'ordre direct du client ou le remplace-t-il, quelle règle d'allocation entre clients ? | la conception des fonds, l'agrément, la responsabilité | `annexes/partenaires.md`, § 5 D |
+| PO-58 | Partenaires : qui accrédite (direction seule ?), sur quels critères et quelles pièces ; double validation obligatoire pour toutes les sociétés ; second canal pour les changements de RIB ; qui est le partenaire du marché boursier, avec quel dépositaire et quel teneur de compte ? | l'accréditation, les logins, le règlement-livraison | `annexes/partenaires.md`, § 9 |
+| PO-59 | Sondage : durée minimale et maximale (qui la fixe), second canal pour les clients sans notification push, contenu de la notification, sort de l'analyse du desk (rapport, transmission au partenaire, archivage), refus d'une réponse tardive | le cycle de vie du sondage | `annexes/sondage-avant-seance.md`, § 1 |
 
 ## 4. Ouverts, pour la conformité et le juriste
 

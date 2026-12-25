@@ -54,11 +54,28 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 ui-sans-serif,s
 .recherche input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .recherche kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%);font:inherit;font-size:.72rem;color:var(--fg3);border:1px solid var(--line);border-radius:5px;padding:0 5px;background:var(--rail)}
 .recherche .vider{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--fg3);font-size:1.1rem;cursor:pointer;padding:4px 8px;display:none}
-.groupe h2{font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--fg3);margin:14px 8px 5px;font-weight:600}
+.gt{display:flex;width:100%;align-items:center;gap:8px;font:inherit;font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--fg3);background:none;border:0;border-radius:8px;padding:11px 8px 6px;font-weight:600;cursor:pointer;text-align:left}
+.gt:hover{color:var(--fg)}
+.gt:focus-visible,.item:focus-visible,.plan a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gt .gn{margin-left:auto;font-size:.68rem;font-weight:500}
+.chev{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.groupe.ouvert .chev{transform:rotate(45deg)}
+.groupe:not(.ouvert) .gc{display:none}
+.depart{counter-reset:etape;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 4px 4px}
+.depart .gt{color:var(--accent)}
+.depart .item .lib::before{counter-increment:etape;content:counter(etape);display:inline-block;width:1.35em;height:1.35em;line-height:1.35em;text-align:center;border-radius:50%;background:var(--accent-bg);color:var(--accent);font-size:.72rem;font-weight:700;margin-right:8px}
+.depart .item.actif{background:var(--rail)}
+.pas{display:flex;gap:4px;margin-left:auto;flex:none}
+.pas i{font-style:normal;font-size:.66rem;font-weight:600;border-radius:99px;padding:0 6px;line-height:1.5}
+.pas .nv{background:var(--ok-bg);color:var(--ok)}
+.pas .po{background:var(--warn-bg);color:var(--warn)}
+.item .lib{flex:1;min-width:0}
+.cherche .item.vide,.groupe.sans{display:none}
+.cherche .groupe .gc{display:block}
+.cherche .plan{display:none}
 .item{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:7px 10px;border-radius:9px;color:var(--fg2);text-decoration:none;font-size:.92rem;line-height:1.35;border:1px solid transparent}
 .item:hover{background:var(--panel);color:var(--fg)}
 .item.actif{background:var(--panel);color:var(--fg);font-weight:600;border-color:var(--line);box-shadow:var(--shadow)}
-.item.vide{opacity:.38}
 .item .n{font-size:.72rem;color:var(--accent);background:var(--accent-bg);border-radius:99px;padding:0 7px;display:none;font-weight:600}
 .item .n.on{display:inline}
 .plan{display:none;margin:2px 0 6px 14px;padding-left:10px;border-left:2px solid var(--line)}
@@ -183,12 +200,41 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
     if(!cible.firstChild){
       $$('h2',art).forEach(function(h){
         if(!h.id) return;
-        var a = document.createElement('a'); a.href = '#'+h.id; a.textContent = h.textContent.replace(/^\s*\d+(\.\d+)*\.?\s+/,'');
+        var a = document.createElement('a'); a.href = '#'+h.id; var c = h.cloneNode(true); $$('.tag',c).forEach(function(t){t.remove()}); a.textContent = c.textContent.replace(/\s*\[[^\]]*\]\s*$/,'').replace(/^\s*\d+(\.\d+)*\.?\s+/,'').trim();
         cible.appendChild(a);
       });
     }
     if(cible.firstChild) cible.classList.add('ouvert');
   }
+
+  /* ——— groupes repliables : le groupe du document affiché s'ouvre, les autres restent comme laissés ——— */
+  function basculer(g,ouvrir){
+    var o = ouvrir===undefined ? !g.classList.contains('ouvert') : ouvrir;
+    g.classList.toggle('ouvert',o); $('.gt',g).setAttribute('aria-expanded',o?'true':'false');
+  }
+  $$('.gt').forEach(function(b){ b.addEventListener('click',function(){ basculer(b.parentNode); }); });
+  function ouvrirGroupeDe(id){
+    var a = $('.item[data-id="'+id+'"]'); if(a) basculer(a.closest('.groupe'),true);
+  }
+  function montrerDansLeRail(el){
+    var r = $('#rail'); if(!el||!r) return;
+    var a = el.getBoundingClientRect(), b = r.getBoundingClientRect();
+    if(a.top<b.top+70) r.scrollTop -= (b.top+70-a.top);
+    else if(a.bottom>b.bottom-60) r.scrollTop += (a.bottom-b.bottom+60);
+  }
+
+  /* ——— section lue : suit le défilement ——— */
+  var attente = false;
+  function suivreLaLecture(){
+    attente = false;
+    var art = $('#doc-'+courant); if(!art) return;
+    var cur = null;
+    $$('h2',art).forEach(function(h){ if(h.id && h.getBoundingClientRect().top<=140) cur = h.id; });
+    var lien = null;
+    $$('.plan a').forEach(function(a){ var on = !!cur && a.getAttribute('href')==='#'+cur; a.classList.toggle('cur',on); if(on) lien = a; });
+    if(lien) montrerDansLeRail(lien);
+  }
+  window.addEventListener('scroll',function(){ if(!attente){ attente = true; requestAnimationFrame(suivreLaLecture); } },{passive:true});
 
   /* ——— voisins ——— */
   $$('[data-voisins]').forEach(function(n){
@@ -227,6 +273,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
       $$('.item').forEach(function(a){a.classList.toggle('actif',a.getAttribute('data-id')===id)});
       courant = id;
       construirePlan(id);
+      ouvrirGroupeDe(id);
       $('#ht').textContent = LIB[id];
       document.title = LIB[id]+' · Guichet, dossier de transmission';
       window.scrollTo(0,0);
@@ -235,6 +282,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
     if(ancre){ var e = document.getElementById(ancre); if(e) e.scrollIntoView(); }
     else if(terme){ var m = $('#doc-'+id+' mark'); if(m) m.scrollIntoView({block:'center'}); }
     $$('.plan a').forEach(function(a){a.classList.toggle('cur', ancre && a.getAttribute('href')==='#'+ancre)});
+    montrerDansLeRail($('.item.actif'));
+    suivreLaLecture();
     document.body.classList.remove('menu');
   }
   function route(){
@@ -262,6 +311,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
         if(c>0 && !premier) premier = id;
       } else { n.classList.remove('on'); a.classList.remove('vide'); }
     });
+    $('#nav').classList.toggle('cherche',terme.length>=2);
+    $$('.groupe').forEach(function(g){ g.classList.toggle('sans', terme.length>=2 && !$('.item:not(.vide)',g)); });
     marquer($('#doc-'+courant));
     return premier;
   }
