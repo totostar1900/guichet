@@ -265,8 +265,10 @@ for n, (groupe, liste) in enumerate(PLAN):
         k = len(OUVERTS & set(re.findall(r"PO-\d+", brut))) if i != "points-ouverts" else 0
         if k:
             pas += f'<i class="po" title="{k} point(s) ouvert(s) cité(s) dans ce document">{k} PO</i>'
-        rail.append(f'<a class="item" href="#{i}" data-id="{i}"><span class="lib">{libelle}</span>'
-                    f'<span class="pas">{pas}</span><span class="n"></span></a>'
+        rail.append(f'<div class="ligne"><button class="ic" type="button" data-ic="{i}" aria-expanded="false" '
+                    f'aria-label="Sections de « {libelle} »"><span class="chev" aria-hidden="true"></span></button>'
+                    f'<a class="item" href="#{i}" data-id="{i}"><span class="lib">{libelle}</span>'
+                    f'<span class="pas">{pas}</span><span class="n"></span></a></div>'
                     f'<div class="plan" data-plan="{i}"></div>')
     rail.append("</div></div>")
     if depart:
