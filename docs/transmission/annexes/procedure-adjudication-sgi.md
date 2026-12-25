@@ -370,6 +370,20 @@ Deux lectures, à faire trancher par un juriste [HYPOTHÈSE de l'auteur, pas un 
 
 **Prix.** La remise se fait **au prix de l'adjudication**, sans écart : c'est ce qui préserve le « client sans frais » (DEC-136). Un écart ferait de la plateforme un négociateur pour compte propre.
 
+#### À quel instrument connu la promesse ressemble-t-elle ? [HYPOTHÈSE de l'auteur, pas un avis]
+
+Question du propriétaire (26 décembre 2026) : la promesse de livraison s'apparente-t-elle à un *forward* entre le client et la plateforme, ou à un autre instrument bien connu ?
+
+| Analogie | Ce qui ressemble | Ce qui diffère | Conséquence si la qualification est retenue |
+|---|---|---|---|
+| **Contrat à terme (forward)** : prix fixé maintenant, livraison à la date de valeur | prix connu à l'avance (le taux de l'annonce) ; livraison plus tard | la promesse est **conditionnelle à l'allocation** : si rien n'est servi, rien n'est dû ; le prix est celui de l'adjudication, sans écart de marché | des règles propres aux instruments à terme peuvent s'appliquer (qui peut en vendre, avec quel statut) |
+| **Opération « à émettre » (*when-issued*)** : vente à terme d'un titre pas encore émis | le titre n'existe pas au moment de l'engagement ; livraison une fois émis | une telle opération se traite en principe entre professionnels, sur un marché ; ici la plateforme n'a pas de position ni de risque de prix | idem ; en outre, la notion de lieu de négociation peut être évoquée |
+| **Option** | engagement conditionnel | **à écarter** : dans une option le détenteur paie une prime et **choisit** d'exercer ; ici le client ne paie pas de prime et **n'a pas le choix** : si des titres lui sont servis, il doit payer. L'analogie exacte est un **contrat à terme conditionnel** (condition : l'allocation, plus les fonds à temps et le KYC) | |
+| **Souscription par un intermédiaire** (placement primaire : l'intermédiaire souscrit pour ses clients, puis leur remet les titres) | c'est le schéma décrit ; **E1 (mandat)** s'y rattache directement | | la qualification la plus courante pour un placement primaire ; **rien d'un dérivé** |
+| **Précommande** (produit pas encore créé, prix fixé, livraison suit) | image simple pour le client | langage de consommation, sans valeur de qualification | |
+
+**Lecture.** Quelle que soit l'étiquette, **la qualification se juge sur ce qui se passe** (qui détient, qui supporte quoi), et elle appartient à un juriste. **Un argument de plus pour E1** : il se lit comme une souscription par intermédiaire, non comme un instrument dérivé. Si la rédaction E2 (promesse ou revente) est retenue, **vérifier qu'elle n'entraîne pas** les règles propres aux instruments à terme ou aux opérations « à émettre » dans chacun des six pays [INCONNU]. À rattacher à PO-48.
+
 #### Le contrat du client : signé automatiquement, valable sous conditions [ENVISAGÉ, 26 décembre 2026]
 
 **Ce que le propriétaire décrit.** Un contrat **à rédiger**, **signé automatiquement** dans l'application, **valable à deux conditions** : (1) le client **a acheminé ses fonds à temps** ; (2) son **KYC est bien établi**.
