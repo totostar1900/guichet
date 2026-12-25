@@ -456,7 +456,7 @@ def boursier():
 
 
 def secondaire():
-    s = Schema("marche-secondaire", "Marché secondaire : les parties se parlent, l'intermédiaire règle la livraison contre paiement",
+    s = Schema("marche-secondaire", "Gré à gré professionnel : les parties se parlent, l'intermédiaire règle la livraison contre paiement",
                ["Client vendeur", "Plateforme", "Client acheteur", "Intermédiaire agréé"], 6,
                [("Annonce", 0, 1), ("Négociation", 2, 3), ("Contrat", 4, 4), ("Règlement", 5, 5)])
     s.boite("a", 0, 0, "Dépose une annonce : titre, taux, échéance, nominal, prix ; elle est anonyme", 1, ico="pen")
@@ -474,7 +474,7 @@ def secondaire():
 
 
 def secondaire_particuliers():
-    s = Schema("marche-secondaire-particuliers", "Marché secondaire des particuliers : vente validée, titre mis de côté, échange par le partenaire",
+    s = Schema("marche-secondaire-particuliers", "Gré à gré particuliers : vente validée, titre mis de côté, échange par le partenaire",
                ["Client vendeur", "Plateforme", "Client acheteur", "Intermédiaire agréé"], 6,
                [("Mise en vente", 0, 2), ("Annonce", 3, 3), ("Accord", 4, 4), ("Échange", 5, 5)])
     s.boite("a", 0, 0, "Demande à vendre un titre : quantité, prix souhaité", 1, ico="pen")

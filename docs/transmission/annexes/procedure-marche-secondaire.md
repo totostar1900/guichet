@@ -1,10 +1,12 @@
-# Le marché secondaire : la procédure cible d'un échange entre deux clients
+# Le gré à gré professionnel : la procédure cible d'un échange entre deux clients
 
-> **Annexe du dossier de transmission, rédigée le 26 décembre 2026.** Elle décrit **la procédure cible** de la place de marché de gré à gré, où **un client vend à un autre client** un titre du Trésor. Le propriétaire a dit que **le marché secondaire est le seul service qui permet un contact direct entre les parties** et que la plateforme y **facilite la communication** entre acheteur et vendeur (DEC-147). **Tout le reste est [PROPOSÉ]** ou décrit le prototype.
+> **Nom (DEC-154).** Ce service s'appelait « marché secondaire » ; il s'appelle désormais **« gré à gré professionnel »**, par le propriétaire (26 décembre 2026). Les fichiers gardent leur nom d'origine.
+>
+> **Annexe du dossier de transmission, rédigée le 26 décembre 2026.** Elle décrit **la procédure cible** de la place de marché de gré à gré, où **un client vend à un autre client** un titre du Trésor. Le propriétaire a dit que **le gré à gré est le seul service qui permet un contact direct entre les parties** et que la plateforme y **facilite la communication** entre acheteur et vendeur (DEC-147). **Tout le reste est [PROPOSÉ]** ou décrit le prototype.
 >
 > **Marques.** **[DÉCIDÉ]** dit par le propriétaire. **[IMPLÉMENTÉ]** présent dans le prototype. **[PARTIEL]** en partie. **[PROPOSÉ]** proposition de l'auteur du dossier. **[INCONNU]** réponse manquante, reprise en section 8. Rien ici ne tient lieu d'avis juridique.
 
-> **Mise à jour du 26 décembre 2026 (DEC-153).** Cette annexe décrit le **marché secondaire professionnel**. **Les particuliers ont un service à part**, décrit dans [`procedure-marche-secondaire-particuliers.md`](procedure-marche-secondaire-particuliers.md). Les **sociétés de bourse s'enregistrent comme professionnelles** auprès de la plateforme (section 2 bis).
+> **Mise à jour du 26 décembre 2026 (DEC-153).** Cette annexe décrit le **gré à gré professionnel**. **Les particuliers ont un service à part**, décrit dans [`procedure-marche-secondaire-particuliers.md`](procedure-marche-secondaire-particuliers.md). Les **sociétés de bourse s'enregistrent comme professionnelles** auprès de la plateforme (section 2 bis).
 
 Retour à l'[index](../README.md). Le détail du code est dans [Transactions](../existant/services-4-transactions.md), section 7 (fiches T-24 à T-26) ; la recette dans [la recette des transactions](../recette/transactions.md), fiches RC-T-24 à RC-T-26.
 
@@ -14,7 +16,7 @@ Retour à l'[index](../README.md). Le détail du code est dans [Transactions](..
 
 **Cible** [PROPOSÉ] : même parcours, avec trois changements voulus par le propriétaire ou imposés par DEC-147 et DEC-148 : **les parties peuvent se parler** ; **le règlement passe par l'intermédiaire agréé** et le **compte d'opérations cantonné** ; **le client lit une seule ligne de frais**.
 
-![Marché secondaire : les parties se parlent, l'intermédiaire règle la livraison contre paiement](schemas/marche-secondaire.svg)
+![Gré à gré professionnel : les parties se parlent, l'intermédiaire règle la livraison contre paiement](schemas/marche-secondaire.svg)
 
 | N° | Qui | Ce qui se passe |
 |---|---|---|
@@ -41,13 +43,13 @@ Retour à l'[index](../README.md). Le détail du code est dans [Transactions](..
 
 ## 2 bis. L'inscription des professionnels [DÉCIDÉ, DEC-153]
 
-**Règle** (propos du propriétaire). Sur le marché secondaire professionnel, **les sociétés de bourse s'enregistrent comme professionnelles auprès de la plateforme**, avec **leur KYC, leur agrément et toutes les informations nécessaires**. Le contenu est celui de la **fiche d'identité commune** de `partenaires.md` (§ 2) : agrément vérifié à la source, bénéficiaires effectifs, personnes habilitées avec logins nominatifs et double validation, compte de règlement validé par un second canal.
+**Règle** (propos du propriétaire). Sur le gré à gré professionnel, **les sociétés de bourse s'enregistrent comme professionnelles auprès de la plateforme**, avec **leur KYC, leur agrément et toutes les informations nécessaires**. Le contenu est celui de la **fiche d'identité commune** de `partenaires.md` (§ 2) : agrément vérifié à la source, bénéficiaires effectifs, personnes habilitées avec logins nominatifs et double validation, compte de règlement validé par un second canal.
 
 **Ce qui reste à trancher** (PO-79) : **les clients des sociétés de bourse** peuvent-ils être publiés **sous la bannière de la société** ? **Un professionnel peut-il vendre ou acheter pour son compte propre** et pour ses clients ? **Comment se distingue-t-il** d'un particulier qui entrerait sur ce marché ?
 
 ## 3. Le contact direct : ce qui est décidé et ce qui ne l'est pas
 
-**Décidé** [DÉCIDÉ, DEC-147] : le marché secondaire est **le seul service où les parties se parlent** ; la plateforme **facilite la communication**.
+**Décidé** [DÉCIDÉ, DEC-147] : le gré à gré est **le seul service où les parties se parlent** ; la plateforme **facilite la communication**.
 
 **Ce que dit le prototype** [IMPLÉMENTÉ] : **l'anonymat des parties est préservé** pendant toute la négociation (T-25). **La décision du propriétaire contredit cela**, ou le déplace : à quel moment les parties se connaissent-elles ?
 
@@ -85,8 +87,8 @@ Retour à l'[index](../README.md). Le détail du code est dans [Transactions](..
 | Où | Changement |
 |---|---|
 | T-24 à T-26 | « qui exécute » : l'intermédiaire règle ; l'application ne déplace encore rien |
-| Cahier des charges | EM-13 ajouté (marché secondaire) ; EP-15 (un partenaire par service, sauf contact direct) |
-| Rail | la procédure « Marché secondaire » pointe ici en premier |
+| Cahier des charges | EM-13 ajouté (gré à gré) ; EP-15 (un partenaire par service, sauf contact direct) |
+| Rail | la procédure « Gré à gré » pointe ici en premier |
 
 ## 8. Questions bloquantes
 

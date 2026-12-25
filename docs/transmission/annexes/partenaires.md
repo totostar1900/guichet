@@ -34,8 +34,8 @@ La plateforme **ne détient ni fonds ni titres en propre** dans la variante reco
 | **Marché boursier** | Purpose Capital (ou un autre partenaire) | l'intermédiaire agréé **exécute directement à la BVMAC, au nom du client** ; la plateforme est **purement apporteur d'affaires** (DEC-149) | **non** |
 | **Accès aux fonds** | partenaire agréé | tripartite, option 1 (§ 5 D) ; **ordres consolidés** auprès des sociétés de gestion | **non** |
 | **Adjudications** | intermédiaire agréé, **en compte omnibus** | **les ordres sont consolidés** ; les **sociétés de bourse choisies par les clients** présentent l'offre **sous la bannière du partenaire** ; **titres livrés en deux temps** (`procedure-adjudication-sgi.md`, section 13) | **non** : le client ne contacte pas la société de bourse |
-| **Marché secondaire professionnel** | aucun : **la plateforme met en relation** les sociétés de bourse **inscrites comme professionnelles** (DEC-153) | communication facilitée ; **règlement-livraison par un partenaire agréé** [INTERPRÉTÉ] | **oui, seul service** où les parties se parlent |
-| **Marché secondaire des particuliers** (DEC-153) | **un partenaire unique** : il **reçoit le titre** sur un compte dédié, **confirme sa disponibilité**, **règle l'échange** | vente **validée par la plateforme et le partenaire** ; **messagerie anonyme** ; `procedure-marche-secondaire-particuliers.md` | **non** : discussion **anonyme** dans la plateforme |
+| **Gré à gré professionnel** | aucun : **la plateforme met en relation** les sociétés de bourse **inscrites comme professionnelles** (DEC-153) | communication facilitée ; **règlement-livraison par un partenaire agréé** [INTERPRÉTÉ] | **oui, seul service** où les parties se parlent |
+| **Gré à gré particuliers** (DEC-153) | **un partenaire unique** : il **reçoit le titre** sur un compte dédié, **confirme sa disponibilité**, **règle l'échange** | vente **validée par la plateforme et le partenaire** ; **messagerie anonyme** ; `procedure-marche-secondaire-particuliers.md` | **non** : discussion **anonyme** dans la plateforme |
 
 **Ce que cela veut dire** : le même intermédiaire peut servir plusieurs services, ou **un par service** ; c'est le propriétaire qui choisit (PO-63). **Dans tous les cas** : **la notion d'omnibus est présente** (le partenaire est le client des sociétés de bourse et des sociétés de gestion), **le partenaire connaît les clients**, **les contrats nomment le partenaire dans un champ modifiable**, et **le client garde un accès de dernier recours** (PO-60).
 
@@ -98,7 +98,7 @@ La plateforme **ne détient ni fonds ni titres en propre** dans la variante reco
 | Marché boursier | **compte titres et compte espèces** au nom du client | l'intermédiaire agréé (Purpose Capital ou un autre) |
 | Fonds | **compte de parts** (registre par client) | le partenaire des fonds |
 | Adjudication | **compte** chez l'intermédiaire, **titres livrés en deux temps** (DEC-147) | l'intermédiaire agréé |
-| Marché secondaire | **le compte du règlement** (blocage, livraison contre paiement) | l'intermédiaire agréé |
+| Gré à gré (professionnel et particuliers) | **le compte du règlement** (blocage, livraison contre paiement) | l'intermédiaire agréé |
 | Argent | **aucun compte au nom du client** : le **compte d'opérations cantonné** est commun (DEC-148) | la banque |
 
 **Réponses du propriétaire, 26 décembre 2026** [DÉCIDÉ, DEC-151]

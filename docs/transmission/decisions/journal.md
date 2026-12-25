@@ -1649,6 +1649,17 @@ Preuve : `docs/transmission/entretien/notes.md`
 Certitude : [DÉCIDÉ]
 Preuve : `docs/transmission/entretien/notes.md`
 
+### DEC-154 — Les marchés secondaires s'appellent « gré à gré professionnel » et « gré à gré particuliers »
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Contexte : DEC-153 avait créé deux services appelés « marché secondaire professionnel » et « marché secondaire des particuliers ».
+- Décision : renommer les marchés secondaires en « gré à gré professionnel » et « gré à gré particuliers ». Les fiches antérieures du journal gardent leur ancien nom, comme dit à l'époque.
+- Options écartées : aucune.
+- État : [DÉCIDÉ]
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
 ## Chronologie courte
 
 - 2026-09-14 : socle (offres, intentions, desk, KYC, documents, WhatsApp, marché secondaire, ingestion du bulletin de la cote) en une journée de 25 commits (DEC-001, DEC-057, DEC-058, DEC-117).

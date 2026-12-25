@@ -83,6 +83,7 @@ Le propriétaire a décidé de **ne pas corriger l'existant** (13 décembre 2026
 | PO-77 | Compte titres dédié : dépôt, blocage chez le teneur d'origine, ou titre déjà au compte du partenaire ? Frais et délais de transfert ? Coopération des teneurs de compte ? | la mise en vente | idem |
 | PO-78 | Messagerie anonyme : conservation, filtrage des coordonnées, signalement, responsabilité de la plateforme ; prix libre sans repère : plafond par client, avertissement ? | la protection des particuliers | idem |
 | PO-79 | Professionnels : leurs clients sous leur bannière ? compte propre ? Dans le service des particuliers : identité visible, étiquette, annonces croisées ? Catégorie « particulier » : attestation, plafond ? Les particuliers peuvent-ils acheter sur le marché professionnel ? | les deux services, la distinction | `annexes/procedure-marche-secondaire.md`, section 2 bis ; idem |
+| PO-80 | Gré à gré particuliers, appariement assisté : information seule, suggestions non contraignantes ou croisement automatique ? Seuil d'observations avant affichage d'un repère ? Garde-fous contre les faux intérêts d'achat ? Un moteur de croisement exige-t-il un agrément (PO-76) ? | la conception du service, la qualification | `annexes/procedure-marche-secondaire-particuliers.md`, section 8 bis |
 
 ## 4. Ouverts, pour la conformité et le juriste
 

@@ -33,7 +33,7 @@ else:
 PLAN = [
     ("Par où commencer", [
         ("index", "README.md", "Plan du dossier"),
-        ("points-ouverts", "points-ouverts.md", "Points ouverts (79)"),
+        ("points-ouverts", "points-ouverts.md", "Points ouverts (80)"),
         ("cdc", "cible/cahier-des-charges.md", "Cahier des charges"),
     ]),
     ("La cible", [
@@ -52,7 +52,7 @@ PLAN = [
         ("desk-m-z", "existant/desk-M-Z.md", "Écrans du desk, M à Z"),
     ]),
     ("Les décisions", [
-        ("journal", "decisions/journal.md", "Journal des décisions (153)"),
+        ("journal", "decisions/journal.md", "Journal des décisions (154)"),
     ]),
     ("La recette", [
         ("recette-1-3", "recette/informer-eduquer-outils.md", "Informer, éduquer, outils"),
@@ -68,8 +68,8 @@ PLAN = [
         ("adjudication", "annexes/adjudication-de-bout-en-bout.md", "L'adjudication de bout en bout"),
         ("procedure-sgi", "annexes/procedure-adjudication-sgi.md", "Procédure cible : sociétés de bourse, workflow"),
         ("proc-boursier", "annexes/procedure-marche-boursier.md", "Procédure cible : le marché boursier"),
-        ("proc-secondaire", "annexes/procedure-marche-secondaire.md", "Procédure cible : le marché secondaire professionnel"),
-        ("proc-particuliers", "annexes/procedure-marche-secondaire-particuliers.md", "Procédure cible : le marché secondaire des particuliers"),
+        ("proc-secondaire", "annexes/procedure-marche-secondaire.md", "Procédure cible : le gré à gré professionnel"),
+        ("proc-particuliers", "annexes/procedure-marche-secondaire-particuliers.md", "Procédure cible : le gré à gré particuliers"),
         ("sondage", "annexes/sondage-avant-seance.md", "Le sondage d'avant séance (service à part)"),
         ("partenaires", "annexes/partenaires.md", "Les partenaires : identité, rôle, droits"),
         ("glossaire", "annexes/glossaire.md", "Glossaire (90 termes)"),
@@ -217,12 +217,16 @@ PROCEDURES = [
         ("Se porter preneur (T-07 à T-09)", "services-4", "T-07 ·", "existant"),
         ("Omnibus, titres en deux temps (DEC-147)", "journal", "DEC-147", "décision"),
     ]),
-    ("Marché secondaire", "#b4540a", [
-        ("Procédure cible : le marché des particuliers", "proc-particuliers", None, "annexe"),
-        ("Procédure cible : le marché professionnel", "proc-secondaire", None, "annexe"),
+    ("Gré à gré professionnel", "#b4540a", [
+        ("Procédure cible : le gré à gré professionnel", "proc-secondaire", None, "annexe"),
         ("Annonce, négociation, contrat (T-24 à T-26)", "services-4", "T-24 ·", "existant"),
-        ("Contact direct des parties", "partenaires", "1 bis.", "annexe"),
+        ("Inscription des professionnels (§ 2 bis)", "proc-secondaire", "2 bis.", "annexe"),
         ("Recette de l'annonce", "recette-4", "RC-T-24 ·", "recette"),
+    ]),
+    ("Gré à gré particuliers", "#c0392b", [
+        ("Procédure cible : le gré à gré particuliers", "proc-particuliers", None, "annexe"),
+        ("Appariement assisté (§ 8 bis)", "proc-particuliers", "8 bis.", "annexe"),
+        ("Questions ouvertes (PO-76 à PO-80)", "points-ouverts", None, "questions"),
     ]),
     ("Sondage d'avant séance", "#a8329a", [
         ("Le service, écrans, exemple", "sondage", None, "annexe"),
