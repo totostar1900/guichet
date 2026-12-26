@@ -34,7 +34,7 @@
 |---|---|---|
 | **1** | référence générée, installation vérifiée, plan | **fait** (ce fichier et `reference/`) |
 | 2 | carte de l'existant : services, calculs, données réelles ou simulées, dette, écrans du desk | **fait pour sa première version** : sept fichiers sous `existant/` (voir 3 bis). Reste à approfondir : les écrans du client un à un, et les écrans du desk marqués « lus au niveau des en-têtes » |
-| 3 | journal des décisions | **fait pour sa première version** : `decisions/journal.md`, 155 fiches ; reste à compléter avec ce que le propriétaire n'a écrit nulle part (entretien du lot 4) |
+| 3 | journal des décisions | **fait pour sa première version** : `decisions/journal.md`, 156 fiches ; reste à compléter avec ce que le propriétaire n'a écrit nulle part (entretien du lot 4) |
 | 4 | entretien, puis cahier de la cible (vision, modèle économique, version 1, réglementaire) | **commencé** : entretien blocs 1 à 3 faits (`entretien/notes.md`), bloc 4 laissé ouvert pour l'agence ; cahier de la cible rédigé (`cible/cahier.md`) ; fichier confidentiel (modèle économique) **pas écrit**, hors dépôt |
 | 5 | exploitation, sécurité, plan de recette, annexes, points ouverts | **fait pour sa première version** : plan de recette sur les 116 services (`recette/`), document de sécurité (`securite/`), exploitation et runbook (`exploitation/`), glossaire (`annexes/`), points ouverts consolidés (`points-ouverts.md`) |
 
@@ -65,7 +65,7 @@ Les décomptes figurent en tête de chaque fichier (ils changent avec le code, d
 | [`existant/donnees.md`](existant/donnees.md) | l'origine de chaque famille de données (réel, simulé, démonstration, saisi à la main), les chaînes d'alimentation, ce que l'application montre sans `.env.local`, les droits de réutilisation des sources ([INCONNU]) |
 | [`existant/dette.md`](existant/dette.md) | 45 fiches de dette technique (D-01…D-45), par gravité et effort ; attention : `docs/plan-dette.md` traite de la dette du **marché**, pas de la dette technique |
 | [`existant/desk-A-L.md`](existant/desk-A-L.md), [`existant/desk-M-Z.md`](existant/desk-M-Z.md) | 81 écrans du desk (DK-01…DK-43, DM-01…DM-38) : accès, lectures, écritures, audit, second regard, dépendances |
-| [`decisions/journal.md`](decisions/journal.md) | couche 4 : 155 décisions datées (DEC-001…DEC-155), dix-sept renversements, chronologie, questions ouvertes |
+| [`decisions/journal.md`](decisions/journal.md) | couche 4 : 156 décisions datées (DEC-001…DEC-156), dix-sept renversements, chronologie, questions ouvertes |
 
 Les tests `src/test/transmission-services.test.ts` et `src/test/transmission-releves.test.ts` gardent la forme de ce catalogue (identifiants uniques, étiquette et preuve par fiche, synthèse alignée, aucun secret, aucun chiffre de ce que la maison perçoit de tiers).
 
@@ -91,11 +91,12 @@ Le test `src/test/transmission-cible.test.ts` garde le cahier : il liste exactem
 | [`annexes/procedure-adjudication-sgi.md`](annexes/procedure-adjudication-sgi.md) | la **procédure cible** du communiqué à la livraison des titres, avec **cinq schémas en couloirs par rôle** (échéances, publication d'un communiqué, annonce à l'ordre, fonds et soumission, règlement-livraison), quand des sociétés de bourse accréditées publient leurs annonces : acteurs, dix phases, états de l'ordre, parcours de l'argent en trois variantes, documents, échanges, frictions, **discussion du rôle de la plateforme après l'intérêt du client** (mise en relation, service de fonds et de titres, ou orchestration sans garde), quatorze questions bloquantes |
 | [`annexes/sondage-avant-seance.md`](annexes/sondage-avant-seance.md) | le sondage d'avant séance, service à part pour des partenaires privilégiés : ce qui est décrit, ce que le prototype fait déjà (écrans réels), l'écart, les questions |
 | [`annexes/partenaires.md`](annexes/partenaires.md) | les partenaires (adjudication, marché boursier, banques, fonds, sondage) : identité, rôle, logins, cycle de vie, gestion déléguée, grille des standards internationaux |
+| [`annexes/architecture-des-services.md`](annexes/architecture-des-services.md) | les **cinq services principaux** et les **fonctionnalités transversales** : descriptif, points importants, points d'attention (PO-82) |
 | [`annexes/procedure-marche-boursier.md`](annexes/procedure-marche-boursier.md) | la **procédure cible d'un ordre sur la cote** : intermédiaire agréé, compte d'opérations, écarts avec le prototype (PO-69, PO-70) |
 | [`annexes/procedure-marche-secondaire.md`](annexes/procedure-marche-secondaire.md) | la **procédure cible du gré à gré professionnel** (ex-marché secondaire) : contact entre les parties, règlement par l'intermédiaire (PO-71, PO-72) |
 | [`annexes/procedure-marche-secondaire-particuliers.md`](annexes/procedure-marche-secondaire-particuliers.md) | le **gré à gré particuliers** (service à part, appariement assisté) : vente validée, compte titres dédié, messagerie anonyme, échange par le partenaire (PO-76 à PO-79) |
 | [`annexes/glossaire.md`](annexes/glossaire.md) | 90 termes de la zone, des instruments, du marché, des ordres et de la conformité, avec leur mention d'origine |
-| [`points-ouverts.md`](points-ouverts.md) | les 81 questions restées ouvertes dans tout le dossier, par destinataire : tranchées, à fermer par la refonte, propriétaire, conformité, agence |
+| [`points-ouverts.md`](points-ouverts.md) | les 82 questions restées ouvertes dans tout le dossier, par destinataire : tranchées, à fermer par la refonte, propriétaire, conformité, agence |
 
 Le test `src/test/transmission-lot5.test.ts` garde ces fichiers : la recette couvre exactement les 116 services avec l'écart du cahier, les constats de sécurité et leurs exigences se renvoient l'un à l'autre, les points ouverts n'ont pas de doublon et couvrent ceux que le dossier cite.
 

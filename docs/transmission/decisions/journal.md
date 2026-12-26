@@ -1671,6 +1671,17 @@ Preuve : `docs/transmission/entretien/notes.md`
 Certitude : [DÉCIDÉ]
 Preuve : `docs/transmission/entretien/notes.md`
 
+### DEC-156 — Cinq services principaux, des fonctionnalités transversales autour
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Contexte : le dossier décrit cinq procédures ; la structure d'ensemble n'était pas écrite.
+- Décision : cinq services principaux (marché boursier, accès aux fonds, adjudications, gré à gré professionnel, gré à gré particuliers) ; autour d'eux se greffent des fonctionnalités : versements et épargne récurrents, gestion de comptes titres, arbitrage entre instruments, et d'autres. Une fonctionnalité n'a pas de partenaire propre : elle lance des ordres dans un service ou lit ce qu'il a produit. Le tableau complet est dans `annexes/architecture-des-services.md`.
+- Options écartées : aucune.
+- État : [DÉCIDÉ] pour la structure ; les cinq fonctionnalités ajoutées par l'auteur du dossier et les hypothèses de fiscalité et de délais restent à confirmer (PO-82)
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
 ## Chronologie courte
 
 - 2026-09-14 : socle (offres, intentions, desk, KYC, documents, WhatsApp, marché secondaire, ingestion du bulletin de la cote) en une journée de 25 commits (DEC-001, DEC-057, DEC-058, DEC-117).

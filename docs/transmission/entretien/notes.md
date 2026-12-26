@@ -90,6 +90,7 @@ Réponses du propriétaire après la discussion sur le rôle du desk (`../annexe
 | Nom des marchés secondaires | **« Renomme les marchés secondaires en gré à gré pro et gré à gré particuliers. »** | [DÉCIDÉ] |
 | Appariement assisté (idée) | **« Peut-être rajouter, à la possibilité de discussion, une approche plus technologique d'appareillage entre vendeur et acheteur, avec des supports informatifs aux deux sur les quantités et prix expérimentés pour les guider dans leur décision de révision de leur position initiale. »** | [DÉCIDÉ] pour l'idée ; la forme est ouverte (PO-80) |
 | Appariement : choix | **« Allons-y avec A et C, pas de suggestion. Faire de même chez les pros. »** | [DÉCIDÉ] |
+| Architecture des services | **« 5 services principaux : marché boursier, accès au FCP, adjudications, gré à gré pro, gré à gré particulier. Autour de ces services principaux se greffent des fonctionnalités : versements/épargnes récurrents, gestion de comptes titres, arbitrage entre instruments… »** Demande : développer et compléter brièvement. Puis : compléter le tableau avec les points supplémentaires, en listes, avec descriptif bref, points importants et points d'attention. « Enregistrer. » | [DÉCIDÉ] |
 
 ## Questions restées ouvertes
 

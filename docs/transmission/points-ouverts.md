@@ -85,6 +85,7 @@ Le propriétaire a décidé de **ne pas corriger l'existant** (13 décembre 2026
 | PO-78 | Messagerie anonyme : conservation, filtrage des coordonnées, signalement, responsabilité de la plateforme ; prix libre sans repère : plafond par client, avertissement ? | la protection des particuliers | idem |
 | PO-79 | Professionnels : leurs clients sous leur bannière ? compte propre ? Dans le service des particuliers : identité visible, étiquette, annonces croisées ? Catégorie « particulier » : attestation, plafond ? Les particuliers peuvent-ils acheter sur le marché professionnel ? | les deux services, la distinction | `annexes/procedure-marche-secondaire.md`, section 2 bis ; idem |
 | PO-81 | Séance de croisement (DEC-155) : fréquence (quotidienne, hebdomadaire) et heure limite ; règle de prix et bande autour du repère ; répartition au prorata ; seuils d'affichage de l'indicatif (au moins trois ordres de part et d'autre ?) ; discussion et séance coexistent-elles ? Séances séparées pour les professionnels ? | la conception de la séance | `annexes/procedure-marche-secondaire-particuliers.md`, section 8 bis |
+| PO-82 | Architecture des services (DEC-156) : confirmer ou retirer les cinq fonctionnalités ajoutées (réinvestissement des coupons, suivi et valorisation, alertes, avis et relevé fiscal, sorties) ; vérifier fiscalité, délais de retrait et tenue des comptes ; rattacher l'annexe aux sept natures du catalogue existant | la liste des fonctionnalités | `annexes/architecture-des-services.md`, section 3 |
 
 ## 4. Ouverts, pour la conformité et le juriste
 
