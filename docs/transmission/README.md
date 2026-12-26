@@ -92,11 +92,12 @@ Le test `src/test/transmission-cible.test.ts` garde le cahier : il liste exactem
 | [`annexes/sondage-avant-seance.md`](annexes/sondage-avant-seance.md) | le sondage d'avant séance, service à part pour des partenaires privilégiés : ce qui est décrit, ce que le prototype fait déjà (écrans réels), l'écart, les questions |
 | [`annexes/partenaires.md`](annexes/partenaires.md) | les partenaires (adjudication, marché boursier, banques, fonds, sondage) : identité, rôle, logins, cycle de vie, gestion déléguée, grille des standards internationaux |
 | [`annexes/architecture-des-services.md`](annexes/architecture-des-services.md) | les **cinq services principaux** et les **fonctionnalités transversales** : descriptif, points importants, points d'attention (PO-82) |
+| [`annexes/diaspora-et-rapatriement.md`](annexes/diaspora-et-rapatriement.md) | l'**audit du rapatriement des fonds d'un investisseur de la diaspora** : quatre couches, douze risques, parcours en quatorze étapes, ce que l'on peut promettre (PO-84 à PO-88) |
 | [`annexes/procedure-marche-boursier.md`](annexes/procedure-marche-boursier.md) | la **procédure cible d'un ordre sur la cote** : intermédiaire agréé, compte d'opérations, écarts avec le prototype (PO-69, PO-70) |
 | [`annexes/procedure-marche-secondaire.md`](annexes/procedure-marche-secondaire.md) | la **procédure cible du gré à gré professionnel** (ex-marché secondaire) : contact entre les parties, règlement par l'intermédiaire (PO-71, PO-72) |
 | [`annexes/procedure-marche-secondaire-particuliers.md`](annexes/procedure-marche-secondaire-particuliers.md) | le **gré à gré particuliers** (service à part, appariement assisté) : vente validée, compte titres dédié, messagerie anonyme, échange par le partenaire (PO-76 à PO-79) |
 | [`annexes/glossaire.md`](annexes/glossaire.md) | 90 termes de la zone, des instruments, du marché, des ordres et de la conformité, avec leur mention d'origine |
-| [`points-ouverts.md`](points-ouverts.md) | les 83 questions restées ouvertes dans tout le dossier, par destinataire : tranchées, à fermer par la refonte, propriétaire, conformité, agence |
+| [`points-ouverts.md`](points-ouverts.md) | les 88 questions restées ouvertes dans tout le dossier, par destinataire : tranchées, à fermer par la refonte, propriétaire, conformité, agence |
 
 Le test `src/test/transmission-lot5.test.ts` garde ces fichiers : la recette couvre exactement les 116 services avec l'écart du cahier, les constats de sécurité et leurs exigences se renvoient l'un à l'autre, les points ouverts n'ont pas de doublon et couvrent ceux que le dossier cite.
 

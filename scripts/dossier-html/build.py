@@ -33,7 +33,7 @@ else:
 PLAN = [
     ("Par où commencer", [
         ("index", "README.md", "Plan du dossier"),
-        ("points-ouverts", "points-ouverts.md", "Points ouverts (83)"),
+        ("points-ouverts", "points-ouverts.md", "Points ouverts (88)"),
         ("cdc", "cible/cahier-des-charges.md", "Cahier des charges"),
     ]),
     ("La cible", [
@@ -68,6 +68,7 @@ PLAN = [
         ("communiques", "annexes/communiques-du-tresor.md", "Les communiqués d'annonce (OTA, BTA)"),
         ("adjudication", "annexes/adjudication-de-bout-en-bout.md", "L'adjudication de bout en bout"),
         ("procedure-sgi", "annexes/procedure-adjudication-sgi.md", "Procédure - adjudication (sociétés de bourse)"),
+        ("diaspora", "annexes/diaspora-et-rapatriement.md", "Diaspora et rapatriement : audit et étapes"),
         ("proc-boursier", "annexes/procedure-marche-boursier.md", "Procédure - marché boursier"),
         ("proc-secondaire", "annexes/procedure-marche-secondaire.md", "Procédure - gré à gré pro"),
         ("proc-particuliers", "annexes/procedure-marche-secondaire-particuliers.md", "Procédure - gré à gré particuliers"),

@@ -92,6 +92,7 @@ Réponses du propriétaire après la discussion sur le rôle du desk (`../annexe
 | Appariement : choix | **« Allons-y avec A et C, pas de suggestion. Faire de même chez les pros. »** | [DÉCIDÉ] |
 | Architecture des services | **« 5 services principaux : marché boursier, accès au FCP, adjudications, gré à gré pro, gré à gré particulier. Autour de ces services principaux se greffent des fonctionnalités : versements/épargnes récurrents, gestion de comptes titres, arbitrage entre instruments… »** Demande : développer et compléter brièvement. Puis : compléter le tableau avec les points supplémentaires, en listes, avec descriptif bref, points importants et points d'attention. « Enregistrer. » | [DÉCIDÉ] |
 | Espagnol | **« Rajouter l'espagnol comme langue à intégrer. »** | [DÉCIDÉ] |
+| Diaspora et rapatriement | **« Quelle est la procédure adaptée pour une diaspora qui souhaiterait participer aux marchés financiers tout en ayant la capacité de rapatrier les fonds hors de la zone CEMAC ? »** puis **« Quelle est la procédure auprès de la BEAC pour faciliter le rapatriement des devises ? »** puis **« Fais un audit complet de la question et prépare les étapes nécessaires pour garantir le rapatriement des fonds pour l'investisseur diaspora. »** | [DÉCIDÉ] pour la demande ; contenu [PROPOSÉ] |
 
 ## Questions restées ouvertes
 
