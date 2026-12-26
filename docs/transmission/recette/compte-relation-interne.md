@@ -24,7 +24,7 @@ Retour à l'[index](../README.md).
 **Une fiche, un gabarit.** Préalable, Étapes, Résultat attendu, Droits, Traces attendues, Cas limites, Preuve de recette, Écart à combler. Deux règles valent pour toutes :
 
 1. **Scénario négatif obligatoire pour tout geste réservé** : la ligne « Droits » nomme le rôle exact qui peut faire le geste et ce qui doit être **REFUSÉ** aux autres rôles, avec le résultat attendu du refus.
-2. **Bilingue.** Tout texte lu par un client existe en français et en anglais (DEC-121 : deux langues, l'espagnol est abandonné). Quand l'anglais existe déjà dans le dictionnaire actuel, il est cité. Quand il est absent, la fiche écrit « EN à valider » : l'agence propose, la direction valide le français d'abord (DEC-121 : « aucun anglais tant que la direction n'a pas validé le français »). L'interface du desk est lue en français ; son anglais est **à définir avec le propriétaire** (le dictionnaire actuel en contient une partie, `existant/dette.md` dette D-21, étendue non mesurée).
+2. **Bilingue.** Tout texte lu par un client existe en français et en anglais (DEC-121 : deux langues ; l'espagnol, abandonné alors, revient comme troisième langue à intégrer, DEC-157, PO-83 : la recette de l'espagnol reste à écrire). Quand l'anglais existe déjà dans le dictionnaire actuel, il est cité. Quand il est absent, la fiche écrit « EN à valider » : l'agence propose, la direction valide le français d'abord (DEC-121 : « aucun anglais tant que la direction n'a pas validé le français »). L'interface du desk est lue en français ; son anglais est **à définir avec le propriétaire** (le dictionnaire actuel en contient une partie, `existant/dette.md` dette D-21, étendue non mesurée).
 
 ### 0.1 Jeu de données fictif commun
 

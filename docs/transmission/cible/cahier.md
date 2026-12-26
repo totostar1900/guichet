@@ -15,7 +15,7 @@ Retour à l'[index](../README.md).
 - **Public :** « tout le monde » [DÉCIDÉ].
 - **Promesse :** Guichet **connecte investisseurs et opportunités** [DÉCIDÉ]. Lecture de l'auteur du dossier : la Place de marché (publier une offre, négocier, conclure) et les offres de placement en sont le cœur [PROPOSÉ].
 - **Pays :** les six pays de la CEMAC (Cameroun, Congo, Gabon, Guinée équatoriale, République centrafricaine, Tchad), **tous ouverts** à la livraison ; d'autres zones plus tard [DÉCIDÉ].
-- **Langues :** français et anglais [DÉCIDÉ]. État actuel : interface en français et dictionnaire anglais d'étendue non mesurée (`src/i18n`) ; les textes juridiques et l'aide sont à vérifier un par un [INCONNU].
+- **Langues :** français et anglais [DÉCIDÉ] ; espagnol à intégrer [DÉCIDÉ le 26 décembre 2026, DEC-157, étendue ouverte, PO-83]. État actuel : interface en français et dictionnaire anglais d'étendue non mesurée (`src/i18n`) ; les textes juridiques et l'aide sont à vérifier un par un [INCONNU].
 - **Statut :** la maison opère sous une licence de la COSUMAF [DÉCIDÉ]. La nature exacte de l'agrément et son état (obtenu, en cours, à déposer) sont [INCONNU].
 
 ## 3. Le périmètre

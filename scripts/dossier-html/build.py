@@ -33,7 +33,7 @@ else:
 PLAN = [
     ("Par où commencer", [
         ("index", "README.md", "Plan du dossier"),
-        ("points-ouverts", "points-ouverts.md", "Points ouverts (82)"),
+        ("points-ouverts", "points-ouverts.md", "Points ouverts (83)"),
         ("cdc", "cible/cahier-des-charges.md", "Cahier des charges"),
     ]),
     ("La cible", [
@@ -53,7 +53,7 @@ PLAN = [
         ("desk-m-z", "existant/desk-M-Z.md", "Écrans du desk, M à Z"),
     ]),
     ("Les décisions", [
-        ("journal", "decisions/journal.md", "Journal des décisions (156)"),
+        ("journal", "decisions/journal.md", "Journal des décisions (157)"),
     ]),
     ("La recette", [
         ("recette-1-3", "recette/informer-eduquer-outils.md", "Informer, éduquer, outils"),
@@ -67,11 +67,11 @@ PLAN = [
     ("Annexes", [
         ("communiques", "annexes/communiques-du-tresor.md", "Les communiqués d'annonce (OTA, BTA)"),
         ("adjudication", "annexes/adjudication-de-bout-en-bout.md", "L'adjudication de bout en bout"),
-        ("procedure-sgi", "annexes/procedure-adjudication-sgi.md", "Procédure cible : sociétés de bourse, workflow"),
-        ("proc-boursier", "annexes/procedure-marche-boursier.md", "Procédure cible : le marché boursier"),
-        ("proc-secondaire", "annexes/procedure-marche-secondaire.md", "Procédure cible : le gré à gré professionnel"),
-        ("proc-particuliers", "annexes/procedure-marche-secondaire-particuliers.md", "Procédure cible : le gré à gré particuliers"),
-        ("sondage", "annexes/sondage-avant-seance.md", "Le sondage d'avant séance (service à part)"),
+        ("procedure-sgi", "annexes/procedure-adjudication-sgi.md", "Procédure - adjudication (sociétés de bourse)"),
+        ("proc-boursier", "annexes/procedure-marche-boursier.md", "Procédure - marché boursier"),
+        ("proc-secondaire", "annexes/procedure-marche-secondaire.md", "Procédure - gré à gré pro"),
+        ("proc-particuliers", "annexes/procedure-marche-secondaire-particuliers.md", "Procédure - gré à gré particuliers"),
+        ("sondage", "annexes/sondage-avant-seance.md", "Procédure - sondage d'avant séance"),
         ("partenaires", "annexes/partenaires.md", "Les partenaires : identité, rôle, droits"),
         ("glossaire", "annexes/glossaire.md", "Glossaire (90 termes)"),
     ]),
@@ -198,40 +198,40 @@ OUVERTS = points_ouverts()
 
 # Les procédures distinctes : chaque entrée renvoie à une section qui existe déjà (document, début du titre, genre).
 PROCEDURES = [
-    ("Marché boursier", "#2f7d6d", [
-        ("Procédure cible : l'ordre sur la cote", "proc-boursier", None, "annexe"),
+    ("Procédure - marché boursier", "#2f7d6d", [
+        ("Parcours cible : l'ordre sur la cote", "proc-boursier", None, "annexe"),
         ("Ordre sur la cote (T-05)", "services-4", "T-05 ·", "existant"),
         ("Appariement interne (T-06)", "services-4", "T-06 ·", "existant"),
         ("Partenaire : Purpose Capital", "partenaires", "1 bis.", "annexe"),
         ("Recette de l'ordre sur la cote", "recette-4", "RC-T-05 ·", "recette"),
     ]),
-    ("Fonds", "#8b5e34", [
+    ("Procédure - fonds", "#8b5e34", [
         ("Souscrire des parts (T-13)", "services-4", "T-13 ·", "existant"),
         ("Racheter, arbitrer (T-14, T-15)", "services-4", "T-14 ·", "existant"),
         ("Option 1 tripartite, KYC, plusieurs fonds", "partenaires", "D.", "annexe"),
         ("Apporteur d'affaires (DEC-146)", "journal", "DEC-146", "décision"),
     ]),
-    ("Adjudication", "#5b47c6", [
+    ("Procédure - adjudication", "#5b47c6", [
         ("Les communiqués d'annonce", "communiques", None, "annexe"),
         ("De bout en bout, avec exemple", "adjudication", None, "annexe"),
-        ("Procédure cible, omnibus (§ 13)", "procedure-sgi", "13.", "annexe"),
+        ("Parcours cible, omnibus (§ 13)", "procedure-sgi", "13.", "annexe"),
         ("Se porter preneur (T-07 à T-09)", "services-4", "T-07 ·", "existant"),
         ("Omnibus, titres en deux temps (DEC-147)", "journal", "DEC-147", "décision"),
     ]),
-    ("Gré à gré professionnel", "#b4540a", [
-        ("Procédure cible : le gré à gré professionnel", "proc-secondaire", None, "annexe"),
+    ("Procédure - gré à gré pro", "#b4540a", [
+        ("Parcours cible : le gré à gré pro", "proc-secondaire", None, "annexe"),
         ("Annonce, négociation, contrat (T-24 à T-26)", "services-4", "T-24 ·", "existant"),
         ("Inscription des professionnels (§ 2 bis)", "proc-secondaire", "2 bis.", "annexe"),
         ("Information et séance de croisement (§ 4 bis)", "proc-secondaire", "4 bis.", "annexe"),
         ("Recette de l'annonce", "recette-4", "RC-T-24 ·", "recette"),
     ]),
-    ("Gré à gré particuliers", "#c0392b", [
-        ("Procédure cible : le gré à gré particuliers", "proc-particuliers", None, "annexe"),
+    ("Procédure - gré à gré particuliers", "#c0392b", [
+        ("Parcours cible : le gré à gré particuliers", "proc-particuliers", None, "annexe"),
         ("Information et séance de croisement (§ 8 bis)", "proc-particuliers", "8 bis.", "annexe"),
         ("Questions ouvertes (PO-76 à PO-81)", "points-ouverts", None, "questions"),
     ]),
-    ("Sondage d'avant séance", "#a8329a", [
-        ("Le service, écrans, exemple", "sondage", None, "annexe"),
+    ("Procédure - sondage d'avant séance", "#a8329a", [
+        ("Parcours cible : écrans et exemple", "sondage", None, "annexe"),
         ("Sondage d'avant séance (T-10)", "services-4", "T-10 ·", "existant"),
         ("Durée limitée (DEC-143)", "journal", "DEC-143", "décision"),
         ("Points ouverts du sondage", "points-ouverts", None, "questions"),

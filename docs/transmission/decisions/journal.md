@@ -1682,6 +1682,17 @@ Preuve : `docs/transmission/entretien/notes.md`
 Certitude : [DÉCIDÉ]
 Preuve : `docs/transmission/entretien/notes.md`
 
+### DEC-157 — L'espagnol revient comme troisième langue à intégrer (renverse DEC-121 sur l'espagnol)
+- Date : 2026-12-26 (entretien)
+- Qui a tranché : propriétaire (message du 26 décembre 2026 : « rajouter l'espagnol comme langue à intégrer »)
+- Source : `docs/transmission/entretien/notes.md`, bloc 5
+- Contexte : DEC-121 (18 novembre 2026, « Oublier ES ») avait ramené le produit à deux langues, français et anglais.
+- Décision : l'espagnol est une langue à intégrer au produit, avec le français et l'anglais. Le propriétaire n'a pas donné de raison ; l'auteur du dossier lit ce choix comme lié à la Guinée équatoriale, pays hispanophone de la zone (PO-83) [INTERPRÉTÉ]. L'étendue, le calendrier et la règle « français validé d'abord » pour l'espagnol sont ouverts.
+- Options écartées : aucune discutée.
+- État : [DÉCIDÉ] pour le principe ; rien n'est encore codé (le dictionnaire du prototype ne contient que l'anglais) ; étendue et calendrier ouverts (PO-83)
+Certitude : [DÉCIDÉ]
+Preuve : `docs/transmission/entretien/notes.md`
+
 ## Chronologie courte
 
 - 2026-09-14 : socle (offres, intentions, desk, KYC, documents, WhatsApp, marché secondaire, ingestion du bulletin de la cote) en une journée de 25 commits (DEC-001, DEC-057, DEC-058, DEC-117).
@@ -1725,6 +1736,7 @@ Preuve : `docs/transmission/entretien/notes.md`
 | Version 1 recommandée de l'adjudication : variante C, paiement direct du client à la société (annexe procédure SGI, EM-10) | DEC-147 intermédiaire agréé en omnibus | 2026-12-26 |
 | Compte cantonné du partenaire, au nom du client (option 1 illustrée, DEC-147) | DEC-148 compte d'opérations cantonné, partenaire associé | 2026-12-26 |
 | DEC-145 la plateforme collecte les fonds des clients et les investit de façon groupée | DEC-146 la plateforme apporte, le client choisit le fonds, un partenaire agréé exécute | 2026-12-26 |
+| DEC-121 « deux langues, l'espagnol est abandonné » (partie espagnol seulement) | DEC-157 l'espagnol revient comme troisième langue | 2026-12-26 |
 
 ## Questions que le journal laisse ouvertes
 
